@@ -1,0 +1,14 @@
+{
+  "name": "shop-b",
+  "from": {
+    "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-b/shop-b-catalog/catalogs/v0.9.1/catalog.json",
+    "repo": "a2uiverse-apps",
+    "path": "mocks/shop-b/shop-b-catalog/catalogs/v0.9.1/catalog.json"
+  },
+  "to": {
+    "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-b/shop-b-catalog/catalogs/v1.0/catalog.json",
+    "repo": "a2uiverse-apps",
+    "path": "mocks/shop-b/shop-b-catalog/catalogs/v1.0/catalog.json"
+  },
+  "heading": "Text"
+}

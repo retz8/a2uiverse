@@ -94,7 +94,7 @@ describe('ButtonApi.schema', () => {
 
   it('accepts a data-binding for disabled (DynamicBoolean)', () => {
     expect(
-      ButtonApi.schema.safeParse({child: 'l', action, disabled: {path: '/canSubmit'}}).success,
+      ButtonApi.schema.safeParse({child: 'l', action, disabled: {'@path': '/canSubmit'}}).success,
     ).toBe(true);
   });
 });
@@ -103,7 +103,7 @@ describe('ButtonApi.schema', () => {
 Cases derive mechanically from the table: minimal-valid parse (required rows only); full-surface
 parse; one missing-required rejection per `carry (required)` row; one unknown-prop rejection
 (`.strict()`); one out-of-enum rejection per enum row; one data-binding acceptance per `Dynamic*`
-row.
+row, the binding written `{'@path': ...}`.
 
 ### Render — `primer-a2ui-adapter/src/components/button/button.tsx`
 
@@ -206,7 +206,7 @@ export type {ButtonProps} from './button.schema';
 `src/catalog.ts` imports the component from this barrel, not from the `.tsx`/`.schema.ts`
 directly.
 
-### `catalog.json` entry — `primer-a2ui-adapter/catalogs/v0.9.1/catalog.json`
+### `catalog.json` entry — `primer-a2ui-adapter/catalogs/v1.0/catalog.json`
 
 ```json
 "Button": {
@@ -215,7 +215,7 @@ directly.
   "properties": {
     "component": {"const": "Button"},
     "child": {
-      "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/ComponentId",
+      "$ref": "common_types.json#/$defs/ComponentId",
       "description": "The ID of the component used as the button's label. Use a Text component; do not define it inline."
     },
     "variant": {
@@ -225,25 +225,28 @@ directly.
       "description": "The visual style. 'primary' marks the main call-to-action; 'danger' a destructive action."
     }
   },
-  "required": ["component", "child", "action"],
-  "unevaluatedProperties": false
+  "required": ["component", "child", "action"]
 }
 ```
 
+The document is in A2UI v1.0's layout: it declares `"protocolVersion": "1.0"`, and its
+`catalogId` and `$id` are its own repo-path URL, ending `catalogs/v1.0/catalog.json`.
 `properties` mirror the schema key-for-key, keyed the same way: `Action`/`ComponentId`/
-`AccessibilityAttributes`/`Dynamic*` → `{"$ref": "<common_types base>#/$defs/<Type>"}`; an enum
+`AccessibilityAttributes`/`Dynamic*` → `{"$ref": "common_types.json#/$defs/<Type>"}`; an enum
 → `{"type": "string", "enum": [...]}`; a plain type → `{"type": "<string|boolean|number>"}`.
 Every `"description"` (top-level and per-prop) is copied verbatim from the decision doc. A
 `(default: X)` annotation adds `"default": X`. Add the `"component"` discriminator
-(`{"const": "<Name>"}`), set `"required"` to the `carry (required)` rows plus `"component"`,
-close with `"unevaluatedProperties": false`, and add `{"$ref": "#/components/<Name>"}` to
-`$defs.anyComponent.oneOf`.
+(`{"const": "<Name>"}`), set `"required"` to the `carry (required)` rows plus `"component"`, and
+add `{"$ref": "#/components/<Name>"}` to `$defs.anyComponent.oneOf`. The root carries no `allOf`
+over `ComponentCommon` and no `unevaluatedProperties`; the message envelope composes the common
+properties. Component and property names are UAX #31 identifiers, and `Surface` is reserved.
 
 ### Catalog registration — `primer-a2ui-adapter/src/catalog.ts`
 
 ```ts
-export const CATALOG = new Catalog<ReactComponentImplementation>(
+export const CATALOG = new Catalog<ReactCatalogComponent>(
   CATALOG_ID,
+  CATALOG_PROTOCOL_VERSION, // '1.0'
   [TextComponent, ButtonComponent],
   [consoleLog],
 );
@@ -278,7 +281,7 @@ arg as the corresponding `Dynamic*` (it may still be a literal or a binding when
 
 ```ts
 import {describe, it, expect, vi} from 'vitest';
-import type {DataContext} from '@a2ui/web_core/v0_9';
+import type {DataContext} from '@a2ui/web_core/v1_0';
 import {consoleLog} from './console-log';
 
 describe('consoleLog function', () => {
@@ -307,28 +310,28 @@ The `catalog.json` function entry (`functions.consoleLog`, in the same catalog.j
 "consoleLog": {
   "type": "object",
   "description": "Logs a message to the browser console. A local client-side effect.",
+  "returnType": "void",
   "properties": {
-    "call": {"const": "consoleLog"},
+    "@call": {"const": "consoleLog"},
     "args": {
       "type": "object",
       "properties": {
         "message": {
-          "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
+          "$ref": "common_types.json#/$defs/DynamicString",
           "description": "The message to log."
         }
       },
       "required": ["message"],
-      "additionalProperties": false
-    },
-    "returnType": {"const": "void"}
+      "unevaluatedProperties": false
+    }
   },
-  "required": ["call", "args"],
-  "unevaluatedProperties": false
+  "required": ["@call", "args"]
 }
 ```
 
-`call` discriminator const, `args` typed with the wire `Dynamic*` per arg, `returnType` const,
-`unevaluatedProperties: false`, and its `$ref` added to `$defs.anyFunction.oneOf`. Descriptions
+`returnType` beside `properties` (`validationResult` for a check), the `@call` discriminator
+const, `args` typed with the wire `Dynamic*` per arg and closed by `unevaluatedProperties: false`,
+and its `$ref` added to `$defs.anyFunction.oneOf`. Descriptions
 copied verbatim from the decision doc's functions list. Register the function in the
 `new Catalog(...)` functions array and add it to the `FUNCTIONS` registry map in
 `src/catalog.registry.ts`.
@@ -345,9 +348,9 @@ Literal content (`text.ts`):
 export const textFixture: Fixture = {
   name: 'text',
   messages: [
-    {version: 'v0.9', createSurface: {surfaceId: 'text', catalogId: CATALOG_ID}},
+    {version: '1.0', createSurface: {surfaceId: 'text', catalogId: CATALOG_ID}},
     {
-      version: 'v0.9',
+      version: '1.0',
       updateComponents: {
         surfaceId: 'text',
         components: [{id: 'root', component: 'Text', text: 'Hello from Primer'}],
@@ -358,8 +361,8 @@ export const textFixture: Fixture = {
 ```
 
 The bound counterpart (`text-bound.ts`) adds one message —
-`{version: 'v0.9', updateDataModel: {surfaceId: 'text-bound', path: '/', value: {greeting: 'Bound hello'}}}`
-— with the prop set to `{path: '/greeting'}`. `button-fn.ts`/`button-event.ts` follow the same
+`{version: '1.0', updateDataModel: {surfaceId: 'text-bound', path: '/', value: {greeting: 'Bound hello'}}}`
+— with the prop set to `{'@path': '/greeting'}`. `button-fn.ts`/`button-event.ts` follow the same
 `createSurface`/`updateComponents` shape, differing in the `action` cell (`functionCall` vs
 `event`). A gallery (`button-variants.ts`) factors the per-value surface into a helper and
 flat-maps it over the enum:
@@ -367,11 +370,11 @@ flat-maps it over the enum:
 ```ts
 const VARIANTS = ['default', 'primary', 'invisible', 'danger', 'link'] as const;
 
-function variantSurface(variant: (typeof VARIANTS)[number]): A2uiMessage[] {
+function variantSurface(variant: (typeof VARIANTS)[number]): AgentToRendererMessage[] {
   const surfaceId = `variant-${variant}`;
   return [
-    {version: 'v0.9', createSurface: {surfaceId, catalogId: CATALOG_ID}},
-    {version: 'v0.9', updateComponents: {surfaceId, components: [/* … the variant's surface … */]}},
+    {version: '1.0', createSurface: {surfaceId, catalogId: CATALOG_ID}},
+    {version: '1.0', updateComponents: {surfaceId, components: [/* … the variant's surface … */]}},
   ];
 }
 
@@ -439,9 +442,15 @@ fixture; a gallery yields one `fullPage` PNG covering all its surfaces.
 
 ```json
 [
-  { "version": "v0.9", "updateDataModel": { "path": "/submitted", "value": true } },
-  { "version": "v0.9", "updateComponents": {
-    "components": [ { "id": "label", "component": "Text", "text": "✅ Sent — server received submit" } ] } }
+  {"version": "1.0", "updateDataModel": {"path": "/submitted", "value": true}},
+  {
+    "version": "1.0",
+    "updateComponents": {
+      "components": [
+        {"id": "label", "component": "Text", "text": "✅ Sent — server received submit"}
+      ]
+    }
+  }
 ]
 ```
 
@@ -458,8 +467,8 @@ _EVENT_FIXTURES = {"submit": "submit.json"}
 ### Coupling edit — `client/src/fixtures/button-event.ts`
 
 Amend the existing client event fixture in place: the root `Button` gains
-`disabled: {path: '/submitted'}`, and a trailing
-`{version: 'v0.9', updateDataModel: {path: '/', value: {submitted: false}}}` initializes the
+`disabled: {'@path': '/submitted'}`, and a trailing
+`{version: '1.0', updateDataModel: {path: '/', value: {submitted: false}}}` initializes the
 data model — so the server's `/submitted = true` write visibly disables the button.
 
 ### Response-content test — `agent/tests/test_responses.py`

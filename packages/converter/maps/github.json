@@ -1,0 +1,101 @@
+{
+  "name": "github",
+  "from": {
+    "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v0.9.1/catalog.json",
+    "repo": "a2uiverse-apps",
+    "path": "github/github-catalog/catalogs/v0.9.1/catalog.json"
+  },
+  "to": {
+    "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json",
+    "repo": "a2uiverse-apps",
+    "path": "github/github-catalog/catalogs/v1.0/catalog.json"
+  },
+  "components": {
+    "ActionBar.IconButton": "ActionBarIconButton",
+    "ActionBar.Divider": "ActionBarDivider",
+    "ActionBar.Group": "ActionBarGroup",
+    "ActionBar.Menu": "ActionBarMenu",
+    "ActionList.Item": "ActionListItem",
+    "ActionList.LinkItem": "ActionListLinkItem",
+    "ActionList.Group": "ActionListGroup",
+    "ActionList.GroupHeading": "ActionListGroupHeading",
+    "ActionList.LeadingVisual": "ActionListLeadingVisual",
+    "ActionList.TrailingVisual": "ActionListTrailingVisual",
+    "ActionList.Description": "ActionListDescription",
+    "ActionList.Divider": "ActionListDivider",
+    "ActionList.TrailingAction": "ActionListTrailingAction",
+    "ActionList.Heading": "ActionListHeading",
+    "TextInput.Action": "TextInputAction",
+    "NavList.Item": "NavListItem",
+    "NavList.SubNav": "NavListSubNav",
+    "NavList.LeadingVisual": "NavListLeadingVisual",
+    "NavList.TrailingVisual": "NavListTrailingVisual",
+    "NavList.TrailingAction": "NavListTrailingAction",
+    "NavList.Group": "NavListGroup",
+    "NavList.GroupHeading": "NavListGroupHeading",
+    "NavList.Divider": "NavListDivider",
+    "NavList.Description": "NavListDescription",
+    "NavList.GroupExpand": "NavListGroupExpand",
+    "PageLayout.Header": "PageLayoutHeader",
+    "PageLayout.Content": "PageLayoutContent",
+    "PageLayout.Pane": "PageLayoutPane",
+    "PageLayout.Sidebar": "PageLayoutSidebar",
+    "PageLayout.Footer": "PageLayoutFooter",
+    "SplitPageLayout.Header": "SplitPageLayoutHeader",
+    "SplitPageLayout.Content": "SplitPageLayoutContent",
+    "SplitPageLayout.Pane": "SplitPageLayoutPane",
+    "SplitPageLayout.Sidebar": "SplitPageLayoutSidebar",
+    "SplitPageLayout.Footer": "SplitPageLayoutFooter",
+    "PageHeader.ContextArea": "PageHeaderContextArea",
+    "PageHeader.ParentLink": "PageHeaderParentLink",
+    "PageHeader.ContextBar": "PageHeaderContextBar",
+    "PageHeader.ContextAreaActions": "PageHeaderContextAreaActions",
+    "PageHeader.TitleArea": "PageHeaderTitleArea",
+    "PageHeader.LeadingAction": "PageHeaderLeadingAction",
+    "PageHeader.LeadingVisual": "PageHeaderLeadingVisual",
+    "PageHeader.Title": "PageHeaderTitle",
+    "PageHeader.TrailingVisual": "PageHeaderTrailingVisual",
+    "PageHeader.TrailingAction": "PageHeaderTrailingAction",
+    "PageHeader.Actions": "PageHeaderActions",
+    "PageHeader.Breadcrumbs": "PageHeaderBreadcrumbs",
+    "PageHeader.Description": "PageHeaderDescription",
+    "PageHeader.Navigation": "PageHeaderNavigation",
+    "UnderlineNav.Item": "UnderlineNavItem",
+    "ActionMenu.Anchor": "ActionMenuAnchor",
+    "ActionMenu.Button": "ActionMenuButton",
+    "ActionMenu.Divider": "ActionMenuDivider",
+    "ActionMenu.Overlay": "ActionMenuOverlay",
+    "SelectPanel.Item": "SelectPanelItem",
+    "Autocomplete.Input": "AutocompleteInput",
+    "Autocomplete.Overlay": "AutocompleteOverlay",
+    "Autocomplete.Menu": "AutocompleteMenu"
+  },
+  "properties": {
+    "NavList": {
+      "aria-label": "ariaLabel",
+      "aria-labelledby": "ariaLabelledBy"
+    },
+    "NavList.Item": {
+      "aria-current": "ariaCurrent"
+    },
+    "PageHeader": {
+      "aria-label": "ariaLabel"
+    },
+    "PageHeader.ParentLink": {
+      "aria-label": "ariaLabel"
+    },
+    "PageHeader.Navigation": {
+      "aria-label": "ariaLabel",
+      "aria-labelledby": "ariaLabelledBy"
+    },
+    "UnderlineNav": {
+      "aria-label": "ariaLabel"
+    },
+    "UnderlineNav.Item": {
+      "aria-current": "ariaCurrent"
+    },
+    "RadioGroup": {
+      "aria-labelledby": "ariaLabelledBy"
+    }
+  }
+}
