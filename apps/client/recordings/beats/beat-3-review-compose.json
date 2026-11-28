@@ -18,26 +18,24 @@
           "offsetMs": 3231,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "shell:main",
-                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v0.9.1/catalog.json"
+                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v1.0/catalog.json"
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "attribution-github_slot"
-                    ]
+                    "children": ["attribution_github_slot"]
                   },
                   {
-                    "id": "attribution-github_slot",
+                    "id": "attribution_github_slot",
                     "component": "Attribution",
                     "displayName": "GitHub",
                     "source": "github",
@@ -63,9 +61,7 @@
         {
           "offsetMs": 25634,
           "messages": [],
-          "texts": [
-            "\n"
-          ],
+          "texts": ["\n"],
           "stamp": {
             "source": "github",
             "role": "fragment"
@@ -75,10 +71,10 @@
           "offsetMs": 25776,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "github:draft-pr-review-2123",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             }
@@ -93,7 +89,7 @@
           "offsetMs": 25991,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -103,24 +99,24 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "loading_header-stack",
-                      "loading_fc-verdict",
-                      "loading_fc-body",
+                      "loading_header_stack",
+                      "loading_fc_verdict",
+                      "loading_fc_body",
                       "loading_actions"
                     ]
                   },
                   {
-                    "id": "loading_header-stack",
+                    "id": "loading_header_stack",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_fc-verdict",
+                    "id": "loading_fc_verdict",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_fc-body",
+                    "id": "loading_fc_body",
                     "component": "Row",
                     "children": []
                   },
@@ -144,11 +140,11 @@
           "offsetMs": 26054,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack"
                   },
                   {
@@ -158,19 +154,19 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
-                      "loading_fc-verdict",
-                      "loading_fc-body",
+                      "header_stack",
+                      "loading_fc_verdict",
+                      "loading_fc_body",
                       "loading_actions"
                     ]
                   },
                   {
-                    "id": "loading_fc-verdict",
+                    "id": "loading_fc_verdict",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_fc-body",
+                    "id": "loading_fc_body",
                     "component": "Row",
                     "children": []
                   },
@@ -194,19 +190,16 @@
           "offsetMs": 26172,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "loading_title-icon",
-                      "loading_title-heading"
-                    ]
+                    "children": ["loading_title_icon", "loading_title_heading"]
                   },
                   {
                     "id": "root",
@@ -215,29 +208,29 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
-                      "loading_fc-verdict",
-                      "loading_fc-body",
+                      "header_stack",
+                      "loading_fc_verdict",
+                      "loading_fc_body",
                       "loading_actions"
                     ]
                   },
                   {
-                    "id": "loading_title-icon",
+                    "id": "loading_title_icon",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_title-heading",
+                    "id": "loading_title_heading",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_fc-verdict",
+                    "id": "loading_fc_verdict",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_fc-body",
+                    "id": "loading_fc_body",
                     "component": "Row",
                     "children": []
                   },
@@ -261,19 +254,16 @@
           "offsetMs": 26234,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "loading_title-heading"
-                    ]
+                    "children": ["title_icon", "loading_title_heading"]
                   },
                   {
                     "id": "root",
@@ -282,28 +272,28 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
-                      "loading_fc-verdict",
-                      "loading_fc-body",
+                      "header_stack",
+                      "loading_fc_verdict",
+                      "loading_fc_body",
                       "loading_actions"
                     ]
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon"
                   },
                   {
-                    "id": "loading_title-heading",
+                    "id": "loading_title_heading",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_fc-verdict",
+                    "id": "loading_fc_verdict",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_fc-body",
+                    "id": "loading_fc_body",
                     "component": "Row",
                     "children": []
                   },
@@ -327,19 +317,16 @@
           "offsetMs": 26364,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "loading_title-heading"
-                    ]
+                    "children": ["title_icon", "loading_title_heading"]
                   },
                   {
                     "id": "root",
@@ -348,14 +335,14 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
-                      "loading_fc-verdict",
-                      "loading_fc-body",
+                      "header_stack",
+                      "loading_fc_verdict",
+                      "loading_fc_body",
                       "loading_actions"
                     ]
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -364,17 +351,17 @@
                     }
                   },
                   {
-                    "id": "loading_title-heading",
+                    "id": "loading_title_heading",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_fc-verdict",
+                    "id": "loading_fc_verdict",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_fc-body",
+                    "id": "loading_fc_body",
                     "component": "Row",
                     "children": []
                   },
@@ -398,19 +385,16 @@
           "offsetMs": 26481,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
                     "id": "root",
@@ -419,21 +403,21 @@
                     "gap": "normal",
                     "padding": "normal",
                     "children": [
-                      "header-stack",
-                      "loading_fc-verdict",
-                      "loading_fc-body",
+                      "header_stack",
+                      "loading_fc_verdict",
+                      "loading_fc_body",
                       "loading_actions"
                     ]
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -442,12 +426,12 @@
                     }
                   },
                   {
-                    "id": "loading_fc-verdict",
+                    "id": "loading_fc_verdict",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_fc-body",
+                    "id": "loading_fc_body",
                     "component": "Row",
                     "children": []
                   },
@@ -471,27 +455,21 @@
           "offsetMs": 26616,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "loading_verdict-label",
-                      "loading_verdict-select"
-                    ]
+                    "children": ["loading_verdict_label", "loading_verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
                     "id": "root",
@@ -499,22 +477,17 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "loading_fc-body",
-                      "loading_actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "loading_fc_body", "loading_actions"]
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -523,17 +496,17 @@
                     }
                   },
                   {
-                    "id": "loading_verdict-label",
+                    "id": "loading_verdict_label",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_verdict-select",
+                    "id": "loading_verdict_select",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_fc-body",
+                    "id": "loading_fc_body",
                     "component": "Row",
                     "children": []
                   },
@@ -557,27 +530,21 @@
           "offsetMs": 26689,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "loading_verdict-select"
-                    ]
+                    "children": ["verdict_label", "loading_verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
                     "id": "root",
@@ -585,22 +552,17 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "loading_fc-body",
-                      "loading_actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "loading_fc_body", "loading_actions"]
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -609,17 +571,17 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "loading_verdict-select",
+                    "id": "loading_verdict_select",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_fc-body",
+                    "id": "loading_fc_body",
                     "component": "Row",
                     "children": []
                   },
@@ -643,27 +605,21 @@
           "offsetMs": 27006,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
                     "id": "root",
@@ -671,22 +627,17 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "loading_fc-body",
-                      "loading_actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "loading_fc_body", "loading_actions"]
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -695,24 +646,24 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
                     "children": [
-                      "loading_seg-approve",
-                      "loading_seg-comment",
-                      "loading_seg-changes"
+                      "loading_seg_approve",
+                      "loading_seg_comment",
+                      "loading_seg_changes"
                     ]
                   },
                   {
-                    "id": "loading_fc-body",
+                    "id": "loading_fc_body",
                     "component": "Row",
                     "children": []
                   },
@@ -722,17 +673,17 @@
                     "children": []
                   },
                   {
-                    "id": "loading_seg-approve",
+                    "id": "loading_seg_approve",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_seg-comment",
+                    "id": "loading_seg_comment",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_seg-changes",
+                    "id": "loading_seg_changes",
                     "component": "Row",
                     "children": []
                   }
@@ -751,27 +702,21 @@
           "offsetMs": 27180,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
                     "id": "root",
@@ -779,28 +724,23 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "loading_fc-body",
-                      "loading_actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "loading_fc_body", "loading_actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -809,24 +749,20 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "loading_seg-comment",
-                      "loading_seg-changes"
-                    ]
+                    "children": ["seg_approve", "loading_seg_comment", "loading_seg_changes"]
                   },
                   {
-                    "id": "loading_fc-body",
+                    "id": "loading_fc_body",
                     "component": "Row",
                     "children": []
                   },
@@ -836,12 +772,12 @@
                     "children": []
                   },
                   {
-                    "id": "loading_seg-comment",
+                    "id": "loading_seg_comment",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_seg-changes",
+                    "id": "loading_seg_changes",
                     "component": "Row",
                     "children": []
                   }
@@ -860,30 +796,24 @@
           "offsetMs": 27364,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
@@ -894,28 +824,23 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "loading_fc-body",
-                      "loading_actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "loading_fc_body", "loading_actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -924,24 +849,20 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "loading_seg-comment",
-                      "loading_seg-changes"
-                    ]
+                    "children": ["seg_approve", "loading_seg_comment", "loading_seg_changes"]
                   },
                   {
-                    "id": "loading_fc-body",
+                    "id": "loading_fc_body",
                     "component": "Row",
                     "children": []
                   },
@@ -951,12 +872,12 @@
                     "children": []
                   },
                   {
-                    "id": "loading_seg-comment",
+                    "id": "loading_seg_comment",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_seg-changes",
+                    "id": "loading_seg_changes",
                     "component": "Row",
                     "children": []
                   }
@@ -975,30 +896,24 @@
           "offsetMs": 27427,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
@@ -1009,32 +924,27 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "loading_fc-body",
-                      "loading_actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "loading_fc_body", "loading_actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "seg-comment",
+                    "id": "seg_comment",
                     "component": "SegmentedControlButton"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -1043,24 +953,20 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "seg-comment",
-                      "loading_seg-changes"
-                    ]
+                    "children": ["seg_approve", "seg_comment", "loading_seg_changes"]
                   },
                   {
-                    "id": "loading_fc-body",
+                    "id": "loading_fc_body",
                     "component": "Row",
                     "children": []
                   },
@@ -1070,7 +976,7 @@
                     "children": []
                   },
                   {
-                    "id": "loading_seg-changes",
+                    "id": "loading_seg_changes",
                     "component": "Row",
                     "children": []
                   }
@@ -1089,30 +995,24 @@
           "offsetMs": 27494,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
@@ -1123,34 +1023,29 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "loading_fc-body",
-                      "loading_actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "loading_fc_body", "loading_actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "seg-comment",
+                    "id": "seg_comment",
                     "component": "SegmentedControlButton",
                     "label": "Comment",
-                    "leadingVisual": "icon-comment-btn"
+                    "leadingVisual": "icon_comment_btn"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -1159,24 +1054,20 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "seg-comment",
-                      "loading_seg-changes"
-                    ]
+                    "children": ["seg_approve", "seg_comment", "loading_seg_changes"]
                   },
                   {
-                    "id": "loading_fc-body",
+                    "id": "loading_fc_body",
                     "component": "Row",
                     "children": []
                   },
@@ -1186,7 +1077,7 @@
                     "children": []
                   },
                   {
-                    "id": "loading_seg-changes",
+                    "id": "loading_seg_changes",
                     "component": "Row",
                     "children": []
                   }
@@ -1205,36 +1096,30 @@
           "offsetMs": 27629,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
                   },
                   {
-                    "id": "icon-comment-btn",
+                    "id": "icon_comment_btn",
                     "component": "Icon",
                     "name": "comment"
                   },
@@ -1244,34 +1129,29 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "loading_fc-body",
-                      "loading_actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "loading_fc_body", "loading_actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "seg-comment",
+                    "id": "seg_comment",
                     "component": "SegmentedControlButton",
                     "label": "Comment",
-                    "leadingVisual": "icon-comment-btn"
+                    "leadingVisual": "icon_comment_btn"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -1280,24 +1160,20 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "seg-comment",
-                      "loading_seg-changes"
-                    ]
+                    "children": ["seg_approve", "seg_comment", "loading_seg_changes"]
                   },
                   {
-                    "id": "loading_fc-body",
+                    "id": "loading_fc_body",
                     "component": "Row",
                     "children": []
                   },
@@ -1307,7 +1183,7 @@
                     "children": []
                   },
                   {
-                    "id": "loading_seg-changes",
+                    "id": "loading_seg_changes",
                     "component": "Row",
                     "children": []
                   }
@@ -1326,36 +1202,30 @@
           "offsetMs": 27757,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
                   },
                   {
-                    "id": "icon-comment-btn",
+                    "id": "icon_comment_btn",
                     "component": "Icon",
                     "name": "comment"
                   },
@@ -1365,40 +1235,35 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "loading_fc-body",
-                      "loading_actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "loading_fc_body", "loading_actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "seg-changes",
+                    "id": "seg_changes",
                     "component": "SegmentedControlButton",
                     "label": "Request Changes",
-                    "leadingVisual": "icon-changes-btn"
+                    "leadingVisual": "icon_changes_btn"
                   },
                   {
-                    "id": "seg-comment",
+                    "id": "seg_comment",
                     "component": "SegmentedControlButton",
                     "label": "Comment",
-                    "leadingVisual": "icon-comment-btn"
+                    "leadingVisual": "icon_comment_btn"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -1407,24 +1272,20 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "seg-comment",
-                      "seg-changes"
-                    ]
+                    "children": ["seg_approve", "seg_comment", "seg_changes"]
                   },
                   {
-                    "id": "loading_fc-body",
+                    "id": "loading_fc_body",
                     "component": "Row",
                     "children": []
                   },
@@ -1448,42 +1309,36 @@
           "offsetMs": 27898,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
                   },
                   {
-                    "id": "icon-changes-btn",
+                    "id": "icon_changes_btn",
                     "component": "Icon",
                     "name": "x-circle",
                     "fill": "danger"
                   },
                   {
-                    "id": "icon-comment-btn",
+                    "id": "icon_comment_btn",
                     "component": "Icon",
                     "name": "comment"
                   },
@@ -1493,40 +1348,35 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "loading_fc-body",
-                      "loading_actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "loading_fc_body", "loading_actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "seg-changes",
+                    "id": "seg_changes",
                     "component": "SegmentedControlButton",
                     "label": "Request Changes",
-                    "leadingVisual": "icon-changes-btn"
+                    "leadingVisual": "icon_changes_btn"
                   },
                   {
-                    "id": "seg-comment",
+                    "id": "seg_comment",
                     "component": "SegmentedControlButton",
                     "label": "Comment",
-                    "leadingVisual": "icon-comment-btn"
+                    "leadingVisual": "icon_comment_btn"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -1535,24 +1385,20 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "seg-comment",
-                      "seg-changes"
-                    ]
+                    "children": ["seg_approve", "seg_comment", "seg_changes"]
                   },
                   {
-                    "id": "loading_fc-body",
+                    "id": "loading_fc_body",
                     "component": "Row",
                     "children": []
                   },
@@ -1576,52 +1422,46 @@
           "offsetMs": 28041,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "fc-body",
+                    "id": "fc_body",
                     "component": "FormControl",
                     "required": true,
                     "children": [
-                      "loading_body-label",
-                      "loading_body-caption",
-                      "loading_body-textarea"
+                      "loading_body_label",
+                      "loading_body_caption",
+                      "loading_body_textarea"
                     ]
                   },
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
                   },
                   {
-                    "id": "icon-changes-btn",
+                    "id": "icon_changes_btn",
                     "component": "Icon",
                     "name": "x-circle",
                     "fill": "danger"
                   },
                   {
-                    "id": "icon-comment-btn",
+                    "id": "icon_comment_btn",
                     "component": "Icon",
                     "name": "comment"
                   },
@@ -1631,40 +1471,35 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "fc-body",
-                      "loading_actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "fc_body", "loading_actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "seg-changes",
+                    "id": "seg_changes",
                     "component": "SegmentedControlButton",
                     "label": "Request Changes",
-                    "leadingVisual": "icon-changes-btn"
+                    "leadingVisual": "icon_changes_btn"
                   },
                   {
-                    "id": "seg-comment",
+                    "id": "seg_comment",
                     "component": "SegmentedControlButton",
                     "label": "Comment",
-                    "leadingVisual": "icon-comment-btn"
+                    "leadingVisual": "icon_comment_btn"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -1673,34 +1508,30 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "seg-comment",
-                      "seg-changes"
-                    ]
+                    "children": ["seg_approve", "seg_comment", "seg_changes"]
                   },
                   {
-                    "id": "loading_body-label",
+                    "id": "loading_body_label",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_body-caption",
+                    "id": "loading_body_caption",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_body-textarea",
+                    "id": "loading_body_textarea",
                     "component": "Row",
                     "children": []
                   },
@@ -1724,57 +1555,47 @@
           "offsetMs": 28123,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "body-label",
+                    "id": "body_label",
                     "component": "FormControlLabel",
                     "text": "Review Comments"
                   },
                   {
-                    "id": "fc-body",
+                    "id": "fc_body",
                     "component": "FormControl",
                     "required": true,
-                    "children": [
-                      "body-label",
-                      "loading_body-caption",
-                      "loading_body-textarea"
-                    ]
+                    "children": ["body_label", "loading_body_caption", "loading_body_textarea"]
                   },
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
                   },
                   {
-                    "id": "icon-changes-btn",
+                    "id": "icon_changes_btn",
                     "component": "Icon",
                     "name": "x-circle",
                     "fill": "danger"
                   },
                   {
-                    "id": "icon-comment-btn",
+                    "id": "icon_comment_btn",
                     "component": "Icon",
                     "name": "comment"
                   },
@@ -1784,40 +1605,35 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "fc-body",
-                      "loading_actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "fc_body", "loading_actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "seg-changes",
+                    "id": "seg_changes",
                     "component": "SegmentedControlButton",
                     "label": "Request Changes",
-                    "leadingVisual": "icon-changes-btn"
+                    "leadingVisual": "icon_changes_btn"
                   },
                   {
-                    "id": "seg-comment",
+                    "id": "seg_comment",
                     "component": "SegmentedControlButton",
                     "label": "Comment",
-                    "leadingVisual": "icon-comment-btn"
+                    "leadingVisual": "icon_comment_btn"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -1826,29 +1642,25 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "seg-comment",
-                      "seg-changes"
-                    ]
+                    "children": ["seg_approve", "seg_comment", "seg_changes"]
                   },
                   {
-                    "id": "loading_body-caption",
+                    "id": "loading_body_caption",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_body-textarea",
+                    "id": "loading_body_textarea",
                     "component": "Row",
                     "children": []
                   },
@@ -1872,62 +1684,52 @@
           "offsetMs": 28258,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "body-caption",
+                    "id": "body_caption",
                     "component": "FormControlCaption",
                     "text": "Markdown formatting is supported. Your feedback is sent directly to the author."
                   },
                   {
-                    "id": "body-label",
+                    "id": "body_label",
                     "component": "FormControlLabel",
                     "text": "Review Comments"
                   },
                   {
-                    "id": "fc-body",
+                    "id": "fc_body",
                     "component": "FormControl",
                     "required": true,
-                    "children": [
-                      "body-label",
-                      "body-caption",
-                      "loading_body-textarea"
-                    ]
+                    "children": ["body_label", "body_caption", "loading_body_textarea"]
                   },
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
                   },
                   {
-                    "id": "icon-changes-btn",
+                    "id": "icon_changes_btn",
                     "component": "Icon",
                     "name": "x-circle",
                     "fill": "danger"
                   },
                   {
-                    "id": "icon-comment-btn",
+                    "id": "icon_comment_btn",
                     "component": "Icon",
                     "name": "comment"
                   },
@@ -1937,40 +1739,35 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "fc-body",
-                      "loading_actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "fc_body", "loading_actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "seg-changes",
+                    "id": "seg_changes",
                     "component": "SegmentedControlButton",
                     "label": "Request Changes",
-                    "leadingVisual": "icon-changes-btn"
+                    "leadingVisual": "icon_changes_btn"
                   },
                   {
-                    "id": "seg-comment",
+                    "id": "seg_comment",
                     "component": "SegmentedControlButton",
                     "label": "Comment",
-                    "leadingVisual": "icon-comment-btn"
+                    "leadingVisual": "icon_comment_btn"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -1979,24 +1776,20 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "seg-comment",
-                      "seg-changes"
-                    ]
+                    "children": ["seg_approve", "seg_comment", "seg_changes"]
                   },
                   {
-                    "id": "loading_body-textarea",
+                    "id": "loading_body_textarea",
                     "component": "Row",
                     "children": []
                   },
@@ -2020,66 +1813,56 @@
           "offsetMs": 28323,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "body-caption",
+                    "id": "body_caption",
                     "component": "FormControlCaption",
                     "text": "Markdown formatting is supported. Your feedback is sent directly to the author."
                   },
                   {
-                    "id": "body-label",
+                    "id": "body_label",
                     "component": "FormControlLabel",
                     "text": "Review Comments"
                   },
                   {
-                    "id": "body-textarea",
+                    "id": "body_textarea",
                     "component": "Textarea"
                   },
                   {
-                    "id": "fc-body",
+                    "id": "fc_body",
                     "component": "FormControl",
                     "required": true,
-                    "children": [
-                      "body-label",
-                      "body-caption",
-                      "body-textarea"
-                    ]
+                    "children": ["body_label", "body_caption", "body_textarea"]
                   },
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
                   },
                   {
-                    "id": "icon-changes-btn",
+                    "id": "icon_changes_btn",
                     "component": "Icon",
                     "name": "x-circle",
                     "fill": "danger"
                   },
                   {
-                    "id": "icon-comment-btn",
+                    "id": "icon_comment_btn",
                     "component": "Icon",
                     "name": "comment"
                   },
@@ -2089,40 +1872,35 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "fc-body",
-                      "loading_actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "fc_body", "loading_actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "seg-changes",
+                    "id": "seg_changes",
                     "component": "SegmentedControlButton",
                     "label": "Request Changes",
-                    "leadingVisual": "icon-changes-btn"
+                    "leadingVisual": "icon_changes_btn"
                   },
                   {
-                    "id": "seg-comment",
+                    "id": "seg_comment",
                     "component": "SegmentedControlButton",
                     "label": "Comment",
-                    "leadingVisual": "icon-comment-btn"
+                    "leadingVisual": "icon_comment_btn"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -2131,21 +1909,17 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "seg-comment",
-                      "seg-changes"
-                    ]
+                    "children": ["seg_approve", "seg_comment", "seg_changes"]
                   },
                   {
                     "id": "loading_actions",
@@ -2167,70 +1941,60 @@
           "offsetMs": 28390,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "body-caption",
+                    "id": "body_caption",
                     "component": "FormControlCaption",
                     "text": "Markdown formatting is supported. Your feedback is sent directly to the author."
                   },
                   {
-                    "id": "body-label",
+                    "id": "body_label",
                     "component": "FormControlLabel",
                     "text": "Review Comments"
                   },
                   {
-                    "id": "body-textarea",
+                    "id": "body_textarea",
                     "component": "Textarea",
                     "value": {
-                      "path": "/reviewBody"
+                      "@path": "/reviewBody"
                     },
                     "required": true
                   },
                   {
-                    "id": "fc-body",
+                    "id": "fc_body",
                     "component": "FormControl",
                     "required": true,
-                    "children": [
-                      "body-label",
-                      "body-caption",
-                      "body-textarea"
-                    ]
+                    "children": ["body_label", "body_caption", "body_textarea"]
                   },
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
                   },
                   {
-                    "id": "icon-changes-btn",
+                    "id": "icon_changes_btn",
                     "component": "Icon",
                     "name": "x-circle",
                     "fill": "danger"
                   },
                   {
-                    "id": "icon-comment-btn",
+                    "id": "icon_comment_btn",
                     "component": "Icon",
                     "name": "comment"
                   },
@@ -2240,40 +2004,35 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "fc-body",
-                      "loading_actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "fc_body", "loading_actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "seg-changes",
+                    "id": "seg_changes",
                     "component": "SegmentedControlButton",
                     "label": "Request Changes",
-                    "leadingVisual": "icon-changes-btn"
+                    "leadingVisual": "icon_changes_btn"
                   },
                   {
-                    "id": "seg-comment",
+                    "id": "seg_comment",
                     "component": "SegmentedControlButton",
                     "label": "Comment",
-                    "leadingVisual": "icon-comment-btn"
+                    "leadingVisual": "icon_comment_btn"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -2282,21 +2041,17 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "seg-comment",
-                      "seg-changes"
-                    ]
+                    "children": ["seg_approve", "seg_comment", "seg_changes"]
                   },
                   {
                     "id": "loading_actions",
@@ -2318,72 +2073,62 @@
           "offsetMs": 28466,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "body-caption",
+                    "id": "body_caption",
                     "component": "FormControlCaption",
                     "text": "Markdown formatting is supported. Your feedback is sent directly to the author."
                   },
                   {
-                    "id": "body-label",
+                    "id": "body_label",
                     "component": "FormControlLabel",
                     "text": "Review Comments"
                   },
                   {
-                    "id": "body-textarea",
+                    "id": "body_textarea",
                     "component": "Textarea",
                     "value": {
-                      "path": "/reviewBody"
+                      "@path": "/reviewBody"
                     },
                     "required": true,
                     "block": true,
                     "rows": 6
                   },
                   {
-                    "id": "fc-body",
+                    "id": "fc_body",
                     "component": "FormControl",
                     "required": true,
-                    "children": [
-                      "body-label",
-                      "body-caption",
-                      "body-textarea"
-                    ]
+                    "children": ["body_label", "body_caption", "body_textarea"]
                   },
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
                   },
                   {
-                    "id": "icon-changes-btn",
+                    "id": "icon_changes_btn",
                     "component": "Icon",
                     "name": "x-circle",
                     "fill": "danger"
                   },
                   {
-                    "id": "icon-comment-btn",
+                    "id": "icon_comment_btn",
                     "component": "Icon",
                     "name": "comment"
                   },
@@ -2393,40 +2138,35 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "fc-body",
-                      "loading_actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "fc_body", "loading_actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "seg-changes",
+                    "id": "seg_changes",
                     "component": "SegmentedControlButton",
                     "label": "Request Changes",
-                    "leadingVisual": "icon-changes-btn"
+                    "leadingVisual": "icon_changes_btn"
                   },
                   {
-                    "id": "seg-comment",
+                    "id": "seg_comment",
                     "component": "SegmentedControlButton",
                     "label": "Comment",
-                    "leadingVisual": "icon-comment-btn"
+                    "leadingVisual": "icon_comment_btn"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -2435,21 +2175,17 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "seg-comment",
-                      "seg-changes"
-                    ]
+                    "children": ["seg_approve", "seg_comment", "seg_changes"]
                   },
                   {
                     "id": "loading_actions",
@@ -2471,80 +2207,67 @@
           "offsetMs": 28613,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "actions",
                     "component": "ButtonGroup",
-                    "children": [
-                      "loading_btn-cancel",
-                      "loading_btn-submit"
-                    ]
+                    "children": ["loading_btn_cancel", "loading_btn_submit"]
                   },
                   {
-                    "id": "body-caption",
+                    "id": "body_caption",
                     "component": "FormControlCaption",
                     "text": "Markdown formatting is supported. Your feedback is sent directly to the author."
                   },
                   {
-                    "id": "body-label",
+                    "id": "body_label",
                     "component": "FormControlLabel",
                     "text": "Review Comments"
                   },
                   {
-                    "id": "body-textarea",
+                    "id": "body_textarea",
                     "component": "Textarea",
                     "value": {
-                      "path": "/reviewBody"
+                      "@path": "/reviewBody"
                     },
                     "required": true,
                     "block": true,
                     "rows": 6
                   },
                   {
-                    "id": "fc-body",
+                    "id": "fc_body",
                     "component": "FormControl",
                     "required": true,
-                    "children": [
-                      "body-label",
-                      "body-caption",
-                      "body-textarea"
-                    ]
+                    "children": ["body_label", "body_caption", "body_textarea"]
                   },
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
                   },
                   {
-                    "id": "icon-changes-btn",
+                    "id": "icon_changes_btn",
                     "component": "Icon",
                     "name": "x-circle",
                     "fill": "danger"
                   },
                   {
-                    "id": "icon-comment-btn",
+                    "id": "icon_comment_btn",
                     "component": "Icon",
                     "name": "comment"
                   },
@@ -2554,40 +2277,35 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "fc-body",
-                      "actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "fc_body", "actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "seg-changes",
+                    "id": "seg_changes",
                     "component": "SegmentedControlButton",
                     "label": "Request Changes",
-                    "leadingVisual": "icon-changes-btn"
+                    "leadingVisual": "icon_changes_btn"
                   },
                   {
-                    "id": "seg-comment",
+                    "id": "seg_comment",
                     "component": "SegmentedControlButton",
                     "label": "Comment",
-                    "leadingVisual": "icon-comment-btn"
+                    "leadingVisual": "icon_comment_btn"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -2596,29 +2314,25 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "seg-comment",
-                      "seg-changes"
-                    ]
+                    "children": ["seg_approve", "seg_comment", "seg_changes"]
                   },
                   {
-                    "id": "loading_btn-cancel",
+                    "id": "loading_btn_cancel",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_btn-submit",
+                    "id": "loading_btn_submit",
                     "component": "Row",
                     "children": []
                   }
@@ -2637,95 +2351,81 @@
           "offsetMs": 28826,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "actions",
                     "component": "ButtonGroup",
-                    "children": [
-                      "btn-cancel",
-                      "loading_btn-submit"
-                    ]
+                    "children": ["btn_cancel", "loading_btn_submit"]
                   },
                   {
-                    "id": "body-caption",
+                    "id": "body_caption",
                     "component": "FormControlCaption",
                     "text": "Markdown formatting is supported. Your feedback is sent directly to the author."
                   },
                   {
-                    "id": "body-label",
+                    "id": "body_label",
                     "component": "FormControlLabel",
                     "text": "Review Comments"
                   },
                   {
-                    "id": "body-textarea",
+                    "id": "body_textarea",
                     "component": "Textarea",
                     "value": {
-                      "path": "/reviewBody"
+                      "@path": "/reviewBody"
                     },
                     "required": true,
                     "block": true,
                     "rows": 6
                   },
                   {
-                    "id": "btn-cancel",
+                    "id": "btn_cancel",
                     "component": "Button",
-                    "child": "loading_cancel-txt",
+                    "child": "loading_cancel_txt",
                     "variant": "invisible",
                     "action": {
                       "functionCall": {
-                        "call": "clearValue",
+                        "@call": "clearValue",
                         "args": {
                           "path": "/reviewBody"
-                        },
-                        "returnType": "void"
+                        }
                       }
                     }
                   },
                   {
-                    "id": "fc-body",
+                    "id": "fc_body",
                     "component": "FormControl",
                     "required": true,
-                    "children": [
-                      "body-label",
-                      "body-caption",
-                      "body-textarea"
-                    ]
+                    "children": ["body_label", "body_caption", "body_textarea"]
                   },
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
                   },
                   {
-                    "id": "icon-changes-btn",
+                    "id": "icon_changes_btn",
                     "component": "Icon",
                     "name": "x-circle",
                     "fill": "danger"
                   },
                   {
-                    "id": "icon-comment-btn",
+                    "id": "icon_comment_btn",
                     "component": "Icon",
                     "name": "comment"
                   },
@@ -2735,40 +2435,35 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "fc-body",
-                      "actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "fc_body", "actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "seg-changes",
+                    "id": "seg_changes",
                     "component": "SegmentedControlButton",
                     "label": "Request Changes",
-                    "leadingVisual": "icon-changes-btn"
+                    "leadingVisual": "icon_changes_btn"
                   },
                   {
-                    "id": "seg-comment",
+                    "id": "seg_comment",
                     "component": "SegmentedControlButton",
                     "label": "Comment",
-                    "leadingVisual": "icon-comment-btn"
+                    "leadingVisual": "icon_comment_btn"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -2777,29 +2472,25 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "seg-comment",
-                      "seg-changes"
-                    ]
+                    "children": ["seg_approve", "seg_comment", "seg_changes"]
                   },
                   {
-                    "id": "loading_btn-submit",
+                    "id": "loading_btn_submit",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_cancel-txt",
+                    "id": "loading_cancel_txt",
                     "component": "Row",
                     "children": []
                   }
@@ -2818,99 +2509,85 @@
           "offsetMs": 28890,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "actions",
                     "component": "ButtonGroup",
-                    "children": [
-                      "btn-cancel",
-                      "loading_btn-submit"
-                    ]
+                    "children": ["btn_cancel", "loading_btn_submit"]
                   },
                   {
-                    "id": "body-caption",
+                    "id": "body_caption",
                     "component": "FormControlCaption",
                     "text": "Markdown formatting is supported. Your feedback is sent directly to the author."
                   },
                   {
-                    "id": "body-label",
+                    "id": "body_label",
                     "component": "FormControlLabel",
                     "text": "Review Comments"
                   },
                   {
-                    "id": "body-textarea",
+                    "id": "body_textarea",
                     "component": "Textarea",
                     "value": {
-                      "path": "/reviewBody"
+                      "@path": "/reviewBody"
                     },
                     "required": true,
                     "block": true,
                     "rows": 6
                   },
                   {
-                    "id": "btn-cancel",
+                    "id": "btn_cancel",
                     "component": "Button",
-                    "child": "cancel-txt",
+                    "child": "cancel_txt",
                     "variant": "invisible",
                     "action": {
                       "functionCall": {
-                        "call": "clearValue",
+                        "@call": "clearValue",
                         "args": {
                           "path": "/reviewBody"
-                        },
-                        "returnType": "void"
+                        }
                       }
                     }
                   },
                   {
-                    "id": "cancel-txt",
+                    "id": "cancel_txt",
                     "component": "Text"
                   },
                   {
-                    "id": "fc-body",
+                    "id": "fc_body",
                     "component": "FormControl",
                     "required": true,
-                    "children": [
-                      "body-label",
-                      "body-caption",
-                      "body-textarea"
-                    ]
+                    "children": ["body_label", "body_caption", "body_textarea"]
                   },
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
                   },
                   {
-                    "id": "icon-changes-btn",
+                    "id": "icon_changes_btn",
                     "component": "Icon",
                     "name": "x-circle",
                     "fill": "danger"
                   },
                   {
-                    "id": "icon-comment-btn",
+                    "id": "icon_comment_btn",
                     "component": "Icon",
                     "name": "comment"
                   },
@@ -2920,40 +2597,35 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "fc-body",
-                      "actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "fc_body", "actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "seg-changes",
+                    "id": "seg_changes",
                     "component": "SegmentedControlButton",
                     "label": "Request Changes",
-                    "leadingVisual": "icon-changes-btn"
+                    "leadingVisual": "icon_changes_btn"
                   },
                   {
-                    "id": "seg-comment",
+                    "id": "seg_comment",
                     "component": "SegmentedControlButton",
                     "label": "Comment",
-                    "leadingVisual": "icon-comment-btn"
+                    "leadingVisual": "icon_comment_btn"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -2962,24 +2634,20 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "seg-comment",
-                      "seg-changes"
-                    ]
+                    "children": ["seg_approve", "seg_comment", "seg_changes"]
                   },
                   {
-                    "id": "loading_btn-submit",
+                    "id": "loading_btn_submit",
                     "component": "Row",
                     "children": []
                   }
@@ -2998,100 +2666,86 @@
           "offsetMs": 28954,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "actions",
                     "component": "ButtonGroup",
-                    "children": [
-                      "btn-cancel",
-                      "loading_btn-submit"
-                    ]
+                    "children": ["btn_cancel", "loading_btn_submit"]
                   },
                   {
-                    "id": "body-caption",
+                    "id": "body_caption",
                     "component": "FormControlCaption",
                     "text": "Markdown formatting is supported. Your feedback is sent directly to the author."
                   },
                   {
-                    "id": "body-label",
+                    "id": "body_label",
                     "component": "FormControlLabel",
                     "text": "Review Comments"
                   },
                   {
-                    "id": "body-textarea",
+                    "id": "body_textarea",
                     "component": "Textarea",
                     "value": {
-                      "path": "/reviewBody"
+                      "@path": "/reviewBody"
                     },
                     "required": true,
                     "block": true,
                     "rows": 6
                   },
                   {
-                    "id": "btn-cancel",
+                    "id": "btn_cancel",
                     "component": "Button",
-                    "child": "cancel-txt",
+                    "child": "cancel_txt",
                     "variant": "invisible",
                     "action": {
                       "functionCall": {
-                        "call": "clearValue",
+                        "@call": "clearValue",
                         "args": {
                           "path": "/reviewBody"
-                        },
-                        "returnType": "void"
+                        }
                       }
                     }
                   },
                   {
-                    "id": "cancel-txt",
+                    "id": "cancel_txt",
                     "component": "Text",
                     "text": "Clear"
                   },
                   {
-                    "id": "fc-body",
+                    "id": "fc_body",
                     "component": "FormControl",
                     "required": true,
-                    "children": [
-                      "body-label",
-                      "body-caption",
-                      "body-textarea"
-                    ]
+                    "children": ["body_label", "body_caption", "body_textarea"]
                   },
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
                   },
                   {
-                    "id": "icon-changes-btn",
+                    "id": "icon_changes_btn",
                     "component": "Icon",
                     "name": "x-circle",
                     "fill": "danger"
                   },
                   {
-                    "id": "icon-comment-btn",
+                    "id": "icon_comment_btn",
                     "component": "Icon",
                     "name": "comment"
                   },
@@ -3101,40 +2755,35 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "fc-body",
-                      "actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "fc_body", "actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "seg-changes",
+                    "id": "seg_changes",
                     "component": "SegmentedControlButton",
                     "label": "Request Changes",
-                    "leadingVisual": "icon-changes-btn"
+                    "leadingVisual": "icon_changes_btn"
                   },
                   {
-                    "id": "seg-comment",
+                    "id": "seg_comment",
                     "component": "SegmentedControlButton",
                     "label": "Comment",
-                    "leadingVisual": "icon-comment-btn"
+                    "leadingVisual": "icon_comment_btn"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -3143,24 +2792,20 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "seg-comment",
-                      "seg-changes"
-                    ]
+                    "children": ["seg_approve", "seg_comment", "seg_changes"]
                   },
                   {
-                    "id": "loading_btn-submit",
+                    "id": "loading_btn_submit",
                     "component": "Row",
                     "children": []
                   }
@@ -3179,114 +2824,100 @@
           "offsetMs": 29086,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "actions",
                     "component": "ButtonGroup",
-                    "children": [
-                      "btn-cancel",
-                      "btn-submit"
-                    ]
+                    "children": ["btn_cancel", "btn_submit"]
                   },
                   {
-                    "id": "body-caption",
+                    "id": "body_caption",
                     "component": "FormControlCaption",
                     "text": "Markdown formatting is supported. Your feedback is sent directly to the author."
                   },
                   {
-                    "id": "body-label",
+                    "id": "body_label",
                     "component": "FormControlLabel",
                     "text": "Review Comments"
                   },
                   {
-                    "id": "body-textarea",
+                    "id": "body_textarea",
                     "component": "Textarea",
                     "value": {
-                      "path": "/reviewBody"
+                      "@path": "/reviewBody"
                     },
                     "required": true,
                     "block": true,
                     "rows": 6
                   },
                   {
-                    "id": "btn-cancel",
+                    "id": "btn_cancel",
                     "component": "Button",
-                    "child": "cancel-txt",
+                    "child": "cancel_txt",
                     "variant": "invisible",
                     "action": {
                       "functionCall": {
-                        "call": "clearValue",
+                        "@call": "clearValue",
                         "args": {
                           "path": "/reviewBody"
-                        },
-                        "returnType": "void"
-                      }
-                    }
-                  },
-                  {
-                    "id": "btn-submit",
-                    "component": "Button",
-                    "child": "loading_submit-txt",
-                    "variant": "primary",
-                    "disabled": {
-                      "call": "not",
-                      "args": {
-                        "value": {
-                          "call": "required"
                         }
                       }
                     }
                   },
                   {
-                    "id": "cancel-txt",
+                    "id": "btn_submit",
+                    "component": "Button",
+                    "child": "loading_submit_txt",
+                    "variant": "primary",
+                    "disabled": {
+                      "@call": "not",
+                      "args": {
+                        "value": {
+                          "@call": "required"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "cancel_txt",
                     "component": "Text",
                     "text": "Clear"
                   },
                   {
-                    "id": "fc-body",
+                    "id": "fc_body",
                     "component": "FormControl",
                     "required": true,
-                    "children": [
-                      "body-label",
-                      "body-caption",
-                      "body-textarea"
-                    ]
+                    "children": ["body_label", "body_caption", "body_textarea"]
                   },
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
                   },
                   {
-                    "id": "icon-changes-btn",
+                    "id": "icon_changes_btn",
                     "component": "Icon",
                     "name": "x-circle",
                     "fill": "danger"
                   },
                   {
-                    "id": "icon-comment-btn",
+                    "id": "icon_comment_btn",
                     "component": "Icon",
                     "name": "comment"
                   },
@@ -3296,40 +2927,35 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "fc-body",
-                      "actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "fc_body", "actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "seg-changes",
+                    "id": "seg_changes",
                     "component": "SegmentedControlButton",
                     "label": "Request Changes",
-                    "leadingVisual": "icon-changes-btn"
+                    "leadingVisual": "icon_changes_btn"
                   },
                   {
-                    "id": "seg-comment",
+                    "id": "seg_comment",
                     "component": "SegmentedControlButton",
                     "label": "Comment",
-                    "leadingVisual": "icon-comment-btn"
+                    "leadingVisual": "icon_comment_btn"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -3338,24 +2964,20 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "seg-comment",
-                      "seg-changes"
-                    ]
+                    "children": ["seg_approve", "seg_comment", "seg_changes"]
                   },
                   {
-                    "id": "loading_submit-txt",
+                    "id": "loading_submit_txt",
                     "component": "Row",
                     "children": []
                   }
@@ -3374,65 +2996,61 @@
           "offsetMs": 29155,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "actions",
                     "component": "ButtonGroup",
-                    "children": [
-                      "btn-cancel",
-                      "btn-submit"
-                    ]
+                    "children": ["btn_cancel", "btn_submit"]
                   },
                   {
-                    "id": "body-caption",
+                    "id": "body_caption",
                     "component": "FormControlCaption",
                     "text": "Markdown formatting is supported. Your feedback is sent directly to the author."
                   },
                   {
-                    "id": "body-label",
+                    "id": "body_label",
                     "component": "FormControlLabel",
                     "text": "Review Comments"
                   },
                   {
-                    "id": "body-textarea",
+                    "id": "body_textarea",
                     "component": "Textarea",
                     "value": {
-                      "path": "/reviewBody"
+                      "@path": "/reviewBody"
                     },
                     "required": true,
                     "block": true,
                     "rows": 6
                   },
                   {
-                    "id": "btn-cancel",
+                    "id": "btn_cancel",
                     "component": "Button",
-                    "child": "cancel-txt",
+                    "child": "cancel_txt",
                     "variant": "invisible",
                     "action": {
                       "functionCall": {
-                        "call": "clearValue",
+                        "@call": "clearValue",
                         "args": {
                           "path": "/reviewBody"
-                        },
-                        "returnType": "void"
+                        }
                       }
                     }
                   },
                   {
-                    "id": "btn-submit",
+                    "id": "btn_submit",
                     "component": "Button",
-                    "child": "loading_submit-txt",
+                    "child": "loading_submit_txt",
                     "variant": "primary",
                     "disabled": {
-                      "call": "not",
+                      "@call": "not",
                       "args": {
                         "value": {
-                          "call": "required",
+                          "@call": "required",
                           "args": {
                             "value": {
-                              "path": "/reviewBody"
+                              "@path": "/reviewBody"
                             }
                           }
                         }
@@ -3440,53 +3058,43 @@
                     }
                   },
                   {
-                    "id": "cancel-txt",
+                    "id": "cancel_txt",
                     "component": "Text",
                     "text": "Clear"
                   },
                   {
-                    "id": "fc-body",
+                    "id": "fc_body",
                     "component": "FormControl",
                     "required": true,
-                    "children": [
-                      "body-label",
-                      "body-caption",
-                      "body-textarea"
-                    ]
+                    "children": ["body_label", "body_caption", "body_textarea"]
                   },
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
                   },
                   {
-                    "id": "icon-changes-btn",
+                    "id": "icon_changes_btn",
                     "component": "Icon",
                     "name": "x-circle",
                     "fill": "danger"
                   },
                   {
-                    "id": "icon-comment-btn",
+                    "id": "icon_comment_btn",
                     "component": "Icon",
                     "name": "comment"
                   },
@@ -3496,40 +3104,35 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "fc-body",
-                      "actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "fc_body", "actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "seg-changes",
+                    "id": "seg_changes",
                     "component": "SegmentedControlButton",
                     "label": "Request Changes",
-                    "leadingVisual": "icon-changes-btn"
+                    "leadingVisual": "icon_changes_btn"
                   },
                   {
-                    "id": "seg-comment",
+                    "id": "seg_comment",
                     "component": "SegmentedControlButton",
                     "label": "Comment",
-                    "leadingVisual": "icon-comment-btn"
+                    "leadingVisual": "icon_comment_btn"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -3538,24 +3141,20 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "seg-comment",
-                      "seg-changes"
-                    ]
+                    "children": ["seg_approve", "seg_comment", "seg_changes"]
                   },
                   {
-                    "id": "loading_submit-txt",
+                    "id": "loading_submit_txt",
                     "component": "Row",
                     "children": []
                   }
@@ -3574,121 +3173,105 @@
           "offsetMs": 29233,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "actions",
                     "component": "ButtonGroup",
-                    "children": [
-                      "btn-cancel",
-                      "btn-submit"
-                    ]
+                    "children": ["btn_cancel", "btn_submit"]
                   },
                   {
-                    "id": "body-caption",
+                    "id": "body_caption",
                     "component": "FormControlCaption",
                     "text": "Markdown formatting is supported. Your feedback is sent directly to the author."
                   },
                   {
-                    "id": "body-label",
+                    "id": "body_label",
                     "component": "FormControlLabel",
                     "text": "Review Comments"
                   },
                   {
-                    "id": "body-textarea",
+                    "id": "body_textarea",
                     "component": "Textarea",
                     "value": {
-                      "path": "/reviewBody"
+                      "@path": "/reviewBody"
                     },
                     "required": true,
                     "block": true,
                     "rows": 6
                   },
                   {
-                    "id": "btn-cancel",
+                    "id": "btn_cancel",
                     "component": "Button",
-                    "child": "cancel-txt",
+                    "child": "cancel_txt",
                     "variant": "invisible",
                     "action": {
                       "functionCall": {
-                        "call": "clearValue",
+                        "@call": "clearValue",
                         "args": {
                           "path": "/reviewBody"
-                        },
-                        "returnType": "void"
+                        }
                       }
                     }
                   },
                   {
-                    "id": "btn-submit",
+                    "id": "btn_submit",
                     "component": "Button",
-                    "child": "loading_submit-txt",
+                    "child": "loading_submit_txt",
                     "variant": "primary",
                     "disabled": {
-                      "call": "not",
+                      "@call": "not",
                       "args": {
                         "value": {
-                          "call": "required",
+                          "@call": "required",
                           "args": {
                             "value": {
-                              "path": "/reviewBody"
+                              "@path": "/reviewBody"
                             }
-                          },
-                          "returnType": "boolean"
+                          }
                         }
-                      },
-                      "returnType": "boolean"
+                      }
                     }
                   },
                   {
-                    "id": "cancel-txt",
+                    "id": "cancel_txt",
                     "component": "Text",
                     "text": "Clear"
                   },
                   {
-                    "id": "fc-body",
+                    "id": "fc_body",
                     "component": "FormControl",
                     "required": true,
-                    "children": [
-                      "body-label",
-                      "body-caption",
-                      "body-textarea"
-                    ]
+                    "children": ["body_label", "body_caption", "body_textarea"]
                   },
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
                   },
                   {
-                    "id": "icon-changes-btn",
+                    "id": "icon_changes_btn",
                     "component": "Icon",
                     "name": "x-circle",
                     "fill": "danger"
                   },
                   {
-                    "id": "icon-comment-btn",
+                    "id": "icon_comment_btn",
                     "component": "Icon",
                     "name": "comment"
                   },
@@ -3698,40 +3281,35 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "fc-body",
-                      "actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "fc_body", "actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "seg-changes",
+                    "id": "seg_changes",
                     "component": "SegmentedControlButton",
                     "label": "Request Changes",
-                    "leadingVisual": "icon-changes-btn"
+                    "leadingVisual": "icon_changes_btn"
                   },
                   {
-                    "id": "seg-comment",
+                    "id": "seg_comment",
                     "component": "SegmentedControlButton",
                     "label": "Comment",
-                    "leadingVisual": "icon-comment-btn"
+                    "leadingVisual": "icon_comment_btn"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -3740,24 +3318,20 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "seg-comment",
-                      "seg-changes"
-                    ]
+                    "children": ["seg_approve", "seg_comment", "seg_changes"]
                   },
                   {
-                    "id": "loading_submit-txt",
+                    "id": "loading_submit_txt",
                     "component": "Row",
                     "children": []
                   }
@@ -3776,71 +3350,65 @@
           "offsetMs": 29434,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "actions",
                     "component": "ButtonGroup",
-                    "children": [
-                      "btn-cancel",
-                      "btn-submit"
-                    ]
+                    "children": ["btn_cancel", "btn_submit"]
                   },
                   {
-                    "id": "body-caption",
+                    "id": "body_caption",
                     "component": "FormControlCaption",
                     "text": "Markdown formatting is supported. Your feedback is sent directly to the author."
                   },
                   {
-                    "id": "body-label",
+                    "id": "body_label",
                     "component": "FormControlLabel",
                     "text": "Review Comments"
                   },
                   {
-                    "id": "body-textarea",
+                    "id": "body_textarea",
                     "component": "Textarea",
                     "value": {
-                      "path": "/reviewBody"
+                      "@path": "/reviewBody"
                     },
                     "required": true,
                     "block": true,
                     "rows": 6
                   },
                   {
-                    "id": "btn-cancel",
+                    "id": "btn_cancel",
                     "component": "Button",
-                    "child": "cancel-txt",
+                    "child": "cancel_txt",
                     "variant": "invisible",
                     "action": {
                       "functionCall": {
-                        "call": "clearValue",
+                        "@call": "clearValue",
                         "args": {
                           "path": "/reviewBody"
-                        },
-                        "returnType": "void"
+                        }
                       }
                     }
                   },
                   {
-                    "id": "btn-submit",
+                    "id": "btn_submit",
                     "component": "Button",
-                    "child": "loading_submit-txt",
+                    "child": "loading_submit_txt",
                     "variant": "primary",
                     "disabled": {
-                      "call": "not",
+                      "@call": "not",
                       "args": {
                         "value": {
-                          "call": "required",
+                          "@call": "required",
                           "args": {
                             "value": {
-                              "path": "/reviewBody"
+                              "@path": "/reviewBody"
                             }
-                          },
-                          "returnType": "boolean"
+                          }
                         }
-                      },
-                      "returnType": "boolean"
+                      }
                     },
                     "action": {
                       "event": {
@@ -3849,60 +3417,50 @@
                           "repository": "a2ui-project/a2ui",
                           "prNumber": 2123,
                           "body": {
-                            "path": "/reviewBody"
+                            "@path": "/reviewBody"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "cancel-txt",
+                    "id": "cancel_txt",
                     "component": "Text",
                     "text": "Clear"
                   },
                   {
-                    "id": "fc-body",
+                    "id": "fc_body",
                     "component": "FormControl",
                     "required": true,
-                    "children": [
-                      "body-label",
-                      "body-caption",
-                      "body-textarea"
-                    ]
+                    "children": ["body_label", "body_caption", "body_textarea"]
                   },
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
                   },
                   {
-                    "id": "icon-changes-btn",
+                    "id": "icon_changes_btn",
                     "component": "Icon",
                     "name": "x-circle",
                     "fill": "danger"
                   },
                   {
-                    "id": "icon-comment-btn",
+                    "id": "icon_comment_btn",
                     "component": "Icon",
                     "name": "comment"
                   },
@@ -3912,40 +3470,35 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "fc-body",
-                      "actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "fc_body", "actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "seg-changes",
+                    "id": "seg_changes",
                     "component": "SegmentedControlButton",
                     "label": "Request Changes",
-                    "leadingVisual": "icon-changes-btn"
+                    "leadingVisual": "icon_changes_btn"
                   },
                   {
-                    "id": "seg-comment",
+                    "id": "seg_comment",
                     "component": "SegmentedControlButton",
                     "label": "Comment",
-                    "leadingVisual": "icon-comment-btn"
+                    "leadingVisual": "icon_comment_btn"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -3954,24 +3507,20 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "seg-comment",
-                      "seg-changes"
-                    ]
+                    "children": ["seg_approve", "seg_comment", "seg_changes"]
                   },
                   {
-                    "id": "loading_submit-txt",
+                    "id": "loading_submit_txt",
                     "component": "Row",
                     "children": []
                   }
@@ -3990,71 +3539,65 @@
           "offsetMs": 29504,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "actions",
                     "component": "ButtonGroup",
-                    "children": [
-                      "btn-cancel",
-                      "btn-submit"
-                    ]
+                    "children": ["btn_cancel", "btn_submit"]
                   },
                   {
-                    "id": "body-caption",
+                    "id": "body_caption",
                     "component": "FormControlCaption",
                     "text": "Markdown formatting is supported. Your feedback is sent directly to the author."
                   },
                   {
-                    "id": "body-label",
+                    "id": "body_label",
                     "component": "FormControlLabel",
                     "text": "Review Comments"
                   },
                   {
-                    "id": "body-textarea",
+                    "id": "body_textarea",
                     "component": "Textarea",
                     "value": {
-                      "path": "/reviewBody"
+                      "@path": "/reviewBody"
                     },
                     "required": true,
                     "block": true,
                     "rows": 6
                   },
                   {
-                    "id": "btn-cancel",
+                    "id": "btn_cancel",
                     "component": "Button",
-                    "child": "cancel-txt",
+                    "child": "cancel_txt",
                     "variant": "invisible",
                     "action": {
                       "functionCall": {
-                        "call": "clearValue",
+                        "@call": "clearValue",
                         "args": {
                           "path": "/reviewBody"
-                        },
-                        "returnType": "void"
+                        }
                       }
                     }
                   },
                   {
-                    "id": "btn-submit",
+                    "id": "btn_submit",
                     "component": "Button",
-                    "child": "loading_submit-txt",
+                    "child": "loading_submit_txt",
                     "variant": "primary",
                     "disabled": {
-                      "call": "not",
+                      "@call": "not",
                       "args": {
                         "value": {
-                          "call": "required",
+                          "@call": "required",
                           "args": {
                             "value": {
-                              "path": "/reviewBody"
+                              "@path": "/reviewBody"
                             }
-                          },
-                          "returnType": "boolean"
+                          }
                         }
-                      },
-                      "returnType": "boolean"
+                      }
                     },
                     "action": {
                       "event": {
@@ -4063,63 +3606,53 @@
                           "repository": "a2ui-project/a2ui",
                           "prNumber": 2123,
                           "body": {
-                            "path": "/reviewBody"
+                            "@path": "/reviewBody"
                           },
                           "verdict": {
-                            "path": "/verdictIndex"
+                            "@path": "/verdictIndex"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "cancel-txt",
+                    "id": "cancel_txt",
                     "component": "Text",
                     "text": "Clear"
                   },
                   {
-                    "id": "fc-body",
+                    "id": "fc_body",
                     "component": "FormControl",
                     "required": true,
-                    "children": [
-                      "body-label",
-                      "body-caption",
-                      "body-textarea"
-                    ]
+                    "children": ["body_label", "body_caption", "body_textarea"]
                   },
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
                   },
                   {
-                    "id": "icon-changes-btn",
+                    "id": "icon_changes_btn",
                     "component": "Icon",
                     "name": "x-circle",
                     "fill": "danger"
                   },
                   {
-                    "id": "icon-comment-btn",
+                    "id": "icon_comment_btn",
                     "component": "Icon",
                     "name": "comment"
                   },
@@ -4129,40 +3662,35 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "fc-body",
-                      "actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "fc_body", "actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "seg-changes",
+                    "id": "seg_changes",
                     "component": "SegmentedControlButton",
                     "label": "Request Changes",
-                    "leadingVisual": "icon-changes-btn"
+                    "leadingVisual": "icon_changes_btn"
                   },
                   {
-                    "id": "seg-comment",
+                    "id": "seg_comment",
                     "component": "SegmentedControlButton",
                     "label": "Comment",
-                    "leadingVisual": "icon-comment-btn"
+                    "leadingVisual": "icon_comment_btn"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -4171,24 +3699,20 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "seg-comment",
-                      "seg-changes"
-                    ]
+                    "children": ["seg_approve", "seg_comment", "seg_changes"]
                   },
                   {
-                    "id": "loading_submit-txt",
+                    "id": "loading_submit_txt",
                     "component": "Row",
                     "children": []
                   }
@@ -4207,71 +3731,65 @@
           "offsetMs": 29708,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "actions",
                     "component": "ButtonGroup",
-                    "children": [
-                      "btn-cancel",
-                      "btn-submit"
-                    ]
+                    "children": ["btn_cancel", "btn_submit"]
                   },
                   {
-                    "id": "body-caption",
+                    "id": "body_caption",
                     "component": "FormControlCaption",
                     "text": "Markdown formatting is supported. Your feedback is sent directly to the author."
                   },
                   {
-                    "id": "body-label",
+                    "id": "body_label",
                     "component": "FormControlLabel",
                     "text": "Review Comments"
                   },
                   {
-                    "id": "body-textarea",
+                    "id": "body_textarea",
                     "component": "Textarea",
                     "value": {
-                      "path": "/reviewBody"
+                      "@path": "/reviewBody"
                     },
                     "required": true,
                     "block": true,
                     "rows": 6
                   },
                   {
-                    "id": "btn-cancel",
+                    "id": "btn_cancel",
                     "component": "Button",
-                    "child": "cancel-txt",
+                    "child": "cancel_txt",
                     "variant": "invisible",
                     "action": {
                       "functionCall": {
-                        "call": "clearValue",
+                        "@call": "clearValue",
                         "args": {
                           "path": "/reviewBody"
-                        },
-                        "returnType": "void"
+                        }
                       }
                     }
                   },
                   {
-                    "id": "btn-submit",
+                    "id": "btn_submit",
                     "component": "Button",
-                    "child": "submit-txt",
+                    "child": "submit_txt",
                     "variant": "primary",
                     "disabled": {
-                      "call": "not",
+                      "@call": "not",
                       "args": {
                         "value": {
-                          "call": "required",
+                          "@call": "required",
                           "args": {
                             "value": {
-                              "path": "/reviewBody"
+                              "@path": "/reviewBody"
                             }
-                          },
-                          "returnType": "boolean"
+                          }
                         }
-                      },
-                      "returnType": "boolean"
+                      }
                     },
                     "action": {
                       "event": {
@@ -4280,63 +3798,53 @@
                           "repository": "a2ui-project/a2ui",
                           "prNumber": 2123,
                           "body": {
-                            "path": "/reviewBody"
+                            "@path": "/reviewBody"
                           },
                           "verdict": {
-                            "path": "/verdictIndex"
+                            "@path": "/verdictIndex"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "cancel-txt",
+                    "id": "cancel_txt",
                     "component": "Text",
                     "text": "Clear"
                   },
                   {
-                    "id": "fc-body",
+                    "id": "fc_body",
                     "component": "FormControl",
                     "required": true,
-                    "children": [
-                      "body-label",
-                      "body-caption",
-                      "body-textarea"
-                    ]
+                    "children": ["body_label", "body_caption", "body_textarea"]
                   },
                   {
-                    "id": "fc-verdict",
+                    "id": "fc_verdict",
                     "component": "FormControl",
-                    "children": [
-                      "verdict-label",
-                      "verdict-select"
-                    ]
+                    "children": ["verdict_label", "verdict_select"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "condensed",
-                    "children": [
-                      "title-icon",
-                      "title-heading"
-                    ]
+                    "children": ["title_icon", "title_heading"]
                   },
                   {
-                    "id": "icon-approve-btn",
+                    "id": "icon_approve_btn",
                     "component": "Icon",
                     "name": "check",
                     "fill": "success"
                   },
                   {
-                    "id": "icon-changes-btn",
+                    "id": "icon_changes_btn",
                     "component": "Icon",
                     "name": "x-circle",
                     "fill": "danger"
                   },
                   {
-                    "id": "icon-comment-btn",
+                    "id": "icon_comment_btn",
                     "component": "Icon",
                     "name": "comment"
                   },
@@ -4346,45 +3854,40 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "fc-verdict",
-                      "fc-body",
-                      "actions"
-                    ]
+                    "children": ["header_stack", "fc_verdict", "fc_body", "actions"]
                   },
                   {
-                    "id": "seg-approve",
+                    "id": "seg_approve",
                     "component": "SegmentedControlButton",
                     "label": "Approve",
-                    "leadingVisual": "icon-approve-btn"
+                    "leadingVisual": "icon_approve_btn"
                   },
                   {
-                    "id": "seg-changes",
+                    "id": "seg_changes",
                     "component": "SegmentedControlButton",
                     "label": "Request Changes",
-                    "leadingVisual": "icon-changes-btn"
+                    "leadingVisual": "icon_changes_btn"
                   },
                   {
-                    "id": "seg-comment",
+                    "id": "seg_comment",
                     "component": "SegmentedControlButton",
                     "label": "Comment",
-                    "leadingVisual": "icon-comment-btn"
+                    "leadingVisual": "icon_comment_btn"
                   },
                   {
-                    "id": "submit-txt",
+                    "id": "submit_txt",
                     "component": "Text",
                     "text": "Submit Review"
                   },
                   {
-                    "id": "title-heading",
+                    "id": "title_heading",
                     "component": "Heading",
                     "text": "Submit Review on #2123",
                     "as": "h2",
                     "variant": "medium"
                   },
                   {
-                    "id": "title-icon",
+                    "id": "title_icon",
                     "component": "Icon",
                     "name": "pencil",
                     "fill": "accent",
@@ -4393,21 +3896,17 @@
                     }
                   },
                   {
-                    "id": "verdict-label",
+                    "id": "verdict_label",
                     "component": "FormControlLabel",
                     "text": "Review Decision"
                   },
                   {
-                    "id": "verdict-select",
+                    "id": "verdict_select",
                     "component": "SegmentedControl",
                     "selectedIndex": {
-                      "path": "/verdictIndex"
+                      "@path": "/verdictIndex"
                     },
-                    "children": [
-                      "seg-approve",
-                      "seg-comment",
-                      "seg-changes"
-                    ]
+                    "children": ["seg_approve", "seg_comment", "seg_changes"]
                   }
                 ],
                 "surfaceId": "github:draft-pr-review-2123"
@@ -4424,7 +3923,7 @@
           "offsetMs": 30034,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:draft-pr-review-2123",
                 "value": {
@@ -4443,7 +3942,7 @@
           "offsetMs": 30184,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:draft-pr-review-2123",
                 "value": {
@@ -4462,7 +3961,7 @@
           "offsetMs": 30260,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:draft-pr-review-2123",
                 "path": "/",
@@ -4483,5 +3982,6 @@
       "outcome": "completed",
       "durationMs": 30413
     }
-  ]
+  ],
+  "convertedFrom": ["v0.9"]
 }

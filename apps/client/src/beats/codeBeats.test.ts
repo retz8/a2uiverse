@@ -1,12 +1,13 @@
 /**
  * Every beat written by code, in v1.0's forms (task-21.14 decision 13): each surface it paints,
  * from each create on, through the sdk's validator — the release's verdicts — and the schema-form
- * check, against the catalog document the surface is in. A piece invalid on purpose — a paint a
- * beat sends so the client can fail it — is named in `ON_PURPOSE`, and must still fail. A surface
- * painted in an app catalog waits for the registry snapshot (decision 14).
+ * check, each component against the document of the catalog it is drawn in. A piece invalid on
+ * purpose — a paint a beat sends so the client can fail it — is named in `ON_PURPOSE`, and must
+ * still fail. An app catalog's document is the one the registry snapshot packs for it.
  */
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
+import {join} from 'node:path';
 import {describe, expect, it} from 'vitest';
 import {
   BASIC_CATALOG_ID,
@@ -18,6 +19,7 @@ import {
 } from '@a2uiverse/sdk';
 import {CATALOG_ID as SHELL_CATALOG_ID} from '@a2uiverse/shell-catalog/id';
 import type {AgentToRendererMessage} from '@a2ui/web_core/v1_0';
+import {SNAPSHOT_ARTIFACTS} from '../../tests/snapshot';
 import type {BeatFixture} from './beatFixtures';
 import {DURABLE_BEATS, DURABLE_RESTING} from './durableBeats';
 import {LATE_FAILURE_BEATS, LATE_FAILURE_RESTING} from './lateFailureBeats';
@@ -31,10 +33,17 @@ const SHELL_DOCUMENT = JSON.parse(
   ),
 ) as A2uiCatalogSchema;
 
-/** The catalog documents a code-written beat may paint in with no registry: the client's own. */
+/** The catalog documents a code-written beat paints in: the client's own, then the snapshot's. */
 const DOCUMENTS = new Map<string, A2uiCatalogSchema>([
   [SHELL_CATALOG_ID, SHELL_DOCUMENT],
   [BASIC_CATALOG_ID, BASIC_CATALOG_SCHEMA],
+  ...SNAPSHOT_ARTIFACTS.map(
+    ({catalogId, dir}) =>
+      [
+        catalogId,
+        JSON.parse(readFileSync(join(dir, 'catalog.json'), 'utf8')) as A2uiCatalogSchema,
+      ] as const,
+  ),
 ]);
 
 /** The names `?beat=` replays a beat written by code under. */
@@ -56,6 +65,10 @@ const SYNTHETIC = [
   'merging',
   'long-merging',
   'trail',
+  'mixed-catalogs',
+  'mixed-catalogs-github',
+  'mixed-catalogs-shop-a',
+  'mixed-catalogs-basic',
 ];
 const STORE_LOOP = [
   'gap-unreached',
@@ -144,25 +157,63 @@ function paintsOf(beat: BeatFixture): Painted[] {
 }
 
 const PAINTS = BEATS.flatMap(paintsOf);
-const OWN = PAINTS.filter(paint => paint.catalogId && DOCUMENTS.has(paint.catalogId));
+const WALKED = PAINTS.filter(paint => paint.catalogId && DOCUMENTS.has(paint.catalogId));
+
+/**
+ * A paint as the schema form judges it, one catalog at a time: the messages with only the
+ * components each catalog draws, the create with the surface's own. The form's component union is
+ * one catalog document's, so a mixed paint's components are each held to the document of the
+ * catalog they name.
+ */
+function byCatalog(paint: Painted): Map<string, AgentToRendererMessage[]> {
+  const own = paint.catalogId!;
+  const catalogOf = (component: unknown) =>
+    isObject(component) && typeof component['@catalogId'] === 'string'
+      ? component['@catalogId']
+      : own;
+  const named = new Set([own]);
+  for (const message of paint.messages) {
+    const body = (message as Record<string, unknown>).updateComponents;
+    if (isObject(body) && Array.isArray(body.components))
+      for (const component of body.components) named.add(catalogOf(component));
+  }
+  return new Map(
+    [...named].map(catalogId => [
+      catalogId,
+      paint.messages.flatMap(message => {
+        const body = (message as Record<string, unknown>).updateComponents;
+        if (!isObject(body) || !Array.isArray(body.components))
+          return catalogId === own ? [message] : [];
+        const components = body.components.filter(c => catalogOf(c) === catalogId);
+        if (components.length === 0) return [];
+        return [{...message, updateComponents: {...body, components}} as AgentToRendererMessage];
+      }),
+    ]),
+  );
+}
 
 /** Every finding over a paint: the release's verdicts, then the schema form's. */
 function findingsOf(paint: Painted): A2uiFinding[] {
   const document = DOCUMENTS.get(paint.catalogId!)!;
   const others = [...DOCUMENTS.values()].filter(d => d !== document);
   const validator = createA2uiValidator({catalogs: [document, ...others]});
-  const check = createSchemaFormCheck({catalog: document});
-  return [...validator.validate(paint.messages), ...check.agentToRenderer(paint.messages)];
+  const form = [...byCatalog(paint)].flatMap(([catalogId, messages]) => {
+    const named = DOCUMENTS.get(catalogId);
+    if (!named)
+      return [{category: 'ValidationError' as const, message: `no document for ${catalogId}`}];
+    return createSchemaFormCheck({catalog: named}).agentToRenderer(messages);
+  });
+  return [...validator.validate(paint.messages), ...form];
 }
 
 describe('every beat written by code, in v1.0’s forms', () => {
-  it('paints in the client’s own catalogs, and every piece invalid on purpose is one it paints', () => {
-    expect(OWN.length).toBeGreaterThan(20);
-    const painted = new Set(OWN.map(paint => `${paint.beat} ${paint.surfaceId}`));
+  it('paints in catalogs the walk holds, and every piece invalid on purpose is one it paints', () => {
+    expect(PAINTS.filter(paint => !WALKED.includes(paint))).toEqual([]);
+    const painted = new Set(WALKED.map(paint => `${paint.beat} ${paint.surfaceId}`));
     expect([...ON_PURPOSE].filter(piece => !painted.has(piece))).toEqual([]);
   });
 
-  it.each(OWN.map(paint => [`${paint.beat} ${paint.surfaceId}`, paint] as const))(
+  it.each(WALKED.map(paint => [`${paint.beat} ${paint.surfaceId}`, paint] as const))(
     '%s',
     (piece, paint) => {
       const findings = findingsOf(paint);

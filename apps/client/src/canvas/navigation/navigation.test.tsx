@@ -18,7 +18,7 @@ import {clientCatalogs, resolveCatalog} from '../../catalogs/clientCatalogs';
 import {FragmentBoundary} from '../composition/FragmentBoundary';
 import {BindingIndexContext, createBindingIndex} from './bindingIndex';
 import {createNavigator, resolveLanding, RING_CLASS, RING_MS, SCROLL_SETTLE_MS} from './landing';
-import {snapshotCatalogId, snapshotCatalogs, SNAPSHOT_READY} from '../../../tests/snapshot';
+import {snapshotCatalogId, snapshotCatalogs} from '../../../tests/snapshot';
 
 /** The storefront's own component: a React one, beside the basic catalog's custom elements. */
 const PriceTag = createComponentImplementation(
@@ -201,7 +201,7 @@ describe('landing', () => {
   });
 });
 
-describe.skipIf(!SNAPSHOT_READY)('over the registry snapshot', () => {
+describe('over the registry snapshot', () => {
   test('a tap lands on a vendor’s React component and on a themed store’s basic one', async () => {
     const catalogs = await snapshotCatalogs();
     const github = snapshotCatalogId('github-catalog');

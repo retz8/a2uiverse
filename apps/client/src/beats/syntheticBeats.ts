@@ -12,7 +12,7 @@
  * `lateFailureBeats.ts`.
  */
 import type {AgentToRendererMessage} from '@a2ui/web_core/v1_0';
-import {A2UI_VERSION} from '@a2uiverse/sdk';
+import {A2UI_VERSION, BASIC_CATALOG_ID} from '@a2uiverse/sdk';
 import {CATALOG_ID as SHELL_CATALOG_ID} from '@a2uiverse/shell-catalog/id';
 import {GITHUB_CATALOG_ID as CATALOG_ID, SHOP_A_CATALOG_ID, SHOP_B_CATALOG_ID} from './catalogIds';
 import {getBeatFixture, type BeatFixture, type BeatTurn} from './beatFixtures';
@@ -226,6 +226,130 @@ function plainPaint(name: string, surfaceId: string, prompt: string, heading: st
     ],
   };
 }
+
+/** One catalog's components on the mixed surface, each drawn by its own catalog. */
+const MIXED_PARTS = {
+  github: [
+    {id: 'gh_text', component: 'Text', text: 'GitHub text'},
+    {
+      id: 'gh_button',
+      component: 'Button',
+      child: 'gh_button_label',
+      action: {event: {name: 'noop'}},
+    },
+    {id: 'gh_button_label', component: 'Text', text: 'GitHub button'},
+  ],
+  shopA: [
+    {id: 'shop_text', component: 'Text', text: 'Shop A text'},
+    {
+      id: 'shop_button',
+      component: 'Button',
+      child: 'shop_button_label',
+      action: {event: {name: 'noop'}},
+    },
+    {id: 'shop_button_label', component: 'Text', text: 'Shop A button'},
+  ],
+  basic: [
+    {id: 'basic_text', component: 'Text', text: 'Basic text'},
+    {
+      id: 'basic_button',
+      component: 'Button',
+      child: 'basic_button_label',
+      action: {event: {name: 'noop'}},
+    },
+    {id: 'basic_button_label', component: 'Text', text: 'Basic button'},
+  ],
+} as const;
+
+/** Each part named in a catalog of its own, as a component of a surface in another catalog. */
+const inCatalog = (parts: ReadonlyArray<Record<string, unknown>>, catalogId: string) =>
+  parts.map(part => ({...part, '@catalogId': catalogId}));
+
+/** A paint of one surface on the stage: its catalog, its components. */
+function stagePaint(
+  name: string,
+  surfaceId: string,
+  catalogId: string,
+  components: ReadonlyArray<Record<string, unknown>>,
+): BeatFixture {
+  const prompt = 'show the three catalogs';
+  return {
+    ...base,
+    name,
+    beat: 0,
+    title: 'Three catalogs',
+    prompt,
+    turns: [
+      {
+        taskId: name,
+        kind: 'utterance',
+        prompt,
+        action: null,
+        outcome: 'completed',
+        durationMs: 200,
+        batches: [
+          {offsetMs: 0, messages: [msg({createSurface: {surfaceId, catalogId}})], texts: []},
+          {
+            offsetMs: 100,
+            messages: [msg({updateComponents: {surfaceId, components}})],
+            texts: [],
+          },
+        ],
+      },
+    ],
+  };
+}
+
+/**
+ * A surface mixing two app catalogs and the basic catalog (task-21.14 decisions 1 and 2): the
+ * GitHub catalog's, holding its own text and button, a Shop A column with its own and the basic
+ * catalog's inside it, and the basic catalog's beside it. Each part is drawn in its own catalog's
+ * frame, so it looks as it does on a surface of its own (`MIXED_ALONE_BEATS`).
+ */
+export const MIXED_CATALOGS_BEAT = stagePaint('synthetic-mixed-catalogs', 'mixed', CATALOG_ID, [
+  {
+    id: 'root',
+    component: 'Stack',
+    direction: 'vertical',
+    children: ['gh_text', 'gh_button', 'shop', 'basic_text', 'basic_button'],
+  },
+  ...MIXED_PARTS.github,
+  {
+    id: 'shop',
+    component: 'Column',
+    children: ['shop_text', 'shop_button', 'inner_text'],
+    '@catalogId': SHOP_A_CATALOG_ID,
+  },
+  ...inCatalog(MIXED_PARTS.shopA, SHOP_A_CATALOG_ID),
+  {
+    id: 'inner_text',
+    component: 'Text',
+    text: 'Basic text in Shop A',
+    '@catalogId': BASIC_CATALOG_ID,
+  },
+  ...inCatalog(MIXED_PARTS.basic, BASIC_CATALOG_ID),
+]);
+
+/** Each catalog's parts of the mixed surface on a surface of its own, by `?beat=` name. */
+export const MIXED_ALONE_BEATS: Readonly<Record<string, BeatFixture>> = {
+  'mixed-catalogs-github': stagePaint('synthetic-mixed-catalogs-github', 'alone', CATALOG_ID, [
+    {id: 'root', component: 'Stack', direction: 'vertical', children: ['gh_text', 'gh_button']},
+    ...MIXED_PARTS.github,
+  ]),
+  'mixed-catalogs-shop-a': stagePaint(
+    'synthetic-mixed-catalogs-shop-a',
+    'alone',
+    SHOP_A_CATALOG_ID,
+    [
+      {id: 'root', component: 'Column', children: ['shop_text', 'shop_button']},
+      ...MIXED_PARTS.shopA,
+    ],
+  ),
+  'mixed-catalogs-basic': stagePaint('synthetic-mixed-catalogs-basic', 'alone', BASIC_CATALOG_ID, [
+    {id: 'root', component: 'Column', children: ['basic_text', 'basic_button']},
+    ...MIXED_PARTS.basic,
+  ]),
+};
 
 export const PLAIN_PAINT_BEAT = plainPaint(
   'synthetic-plain',
@@ -820,11 +944,14 @@ export function syntheticBeat(name: string): BeatFixture | undefined {
       return mergeHeldBack(longQuestionBeat(), 'synthetic-long-merging', 118);
     case 'trail':
       return trailBeat();
+    case 'mixed-catalogs':
+      return MIXED_CATALOGS_BEAT;
     default:
       // The store loop's (task-15.10 decision 6), then
       // Phase 8's and Phase 9's cases by the name less its prefix — `?beat=fast-failure` — and
       // each resting mid-way: `?beat=fast-failure-offered`, `?beat=step-unseen-working`.
       return (
+        MIXED_ALONE_BEATS[name] ??
         storeLoopBeat(name) ??
         [...LATE_FAILURE_BEATS, ...LATE_FAILURE_RESTING, ...DURABLE_BEATS, ...DURABLE_RESTING].find(
           fixture => fixture.name === `synthetic-${name}`,

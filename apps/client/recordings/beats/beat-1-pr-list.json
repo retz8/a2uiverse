@@ -18,33 +18,29 @@
           "offsetMs": 2589,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "shell:main",
-                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v0.9.1/catalog.json"
+                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v1.0/catalog.json"
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "heading",
-                      "attribution-github_slot"
-                    ]
+                    "children": ["heading", "attribution_github_slot"]
                   },
                   {
                     "id": "heading",
                     "component": "Text",
-                    "variant": "h3",
-                    "text": "Open pull requests on a2ui-project/a2ui needing your review"
+                    "text": "### Open pull requests on a2ui-project/a2ui needing your review"
                   },
                   {
-                    "id": "attribution-github_slot",
+                    "id": "attribution_github_slot",
                     "component": "Attribution",
                     "displayName": "GitHub",
                     "source": "github",
@@ -70,9 +66,7 @@
         {
           "offsetMs": 33516,
           "messages": [],
-          "texts": [
-            "\n"
-          ],
+          "texts": ["\n"],
           "stamp": {
             "source": "github",
             "role": "fragment"
@@ -82,10 +76,10 @@
           "offsetMs": 33709,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "github:prs-needing-review-a2ui",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             }
@@ -100,7 +94,7 @@
           "offsetMs": 33953,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -109,10 +103,7 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "loading_ph",
-                      "loading_empty-state"
-                    ]
+                    "children": ["loading_ph", "loading_empty_state"]
                   },
                   {
                     "id": "loading_ph",
@@ -120,7 +111,7 @@
                     "children": []
                   },
                   {
-                    "id": "loading_empty-state",
+                    "id": "loading_empty_state",
                     "component": "Row",
                     "children": []
                   }
@@ -139,17 +130,14 @@
           "offsetMs": 34061,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Pull request review queue header",
-                    "children": [
-                      "loading_ph-ta",
-                      "loading_ph-desc"
-                    ]
+                    "ariaLabel": "Pull request review queue header",
+                    "children": ["loading_ph_ta", "loading_ph_desc"]
                   },
                   {
                     "id": "root",
@@ -157,23 +145,20 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "ph",
-                      "loading_empty-state"
-                    ]
+                    "children": ["ph", "loading_empty_state"]
                   },
                   {
-                    "id": "loading_ph-ta",
+                    "id": "loading_ph_ta",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_ph-desc",
+                    "id": "loading_ph_desc",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_empty-state",
+                    "id": "loading_empty_state",
                     "component": "Row",
                     "children": []
                   }
@@ -192,27 +177,20 @@
           "offsetMs": 34252,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Pull request review queue header",
-                    "children": [
-                      "ph-ta",
-                      "loading_ph-desc"
-                    ]
+                    "ariaLabel": "Pull request review queue header",
+                    "children": ["ph_ta", "loading_ph_desc"]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
-                    "children": [
-                      "loading_ph-lv",
-                      "loading_ph-title",
-                      "loading_ph-tv"
-                    ]
+                    "children": ["loading_ph_lv", "loading_ph_title", "loading_ph_tv"]
                   },
                   {
                     "id": "root",
@@ -220,33 +198,30 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "ph",
-                      "loading_empty-state"
-                    ]
+                    "children": ["ph", "loading_empty_state"]
                   },
                   {
-                    "id": "loading_ph-desc",
+                    "id": "loading_ph_desc",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_ph-lv",
+                    "id": "loading_ph_lv",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_ph-title",
+                    "id": "loading_ph_title",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_ph-tv",
+                    "id": "loading_ph_tv",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_empty-state",
+                    "id": "loading_empty_state",
                     "component": "Row",
                     "children": []
                   }
@@ -265,34 +240,25 @@
           "offsetMs": 34312,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Pull request review queue header",
-                    "children": [
-                      "ph-ta",
-                      "loading_ph-desc"
-                    ]
+                    "ariaLabel": "Pull request review queue header",
+                    "children": ["ph_ta", "loading_ph_desc"]
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
-                    "children": [
-                      "loading_ph-icon"
-                    ]
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
+                    "children": ["loading_ph_icon"]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
-                    "children": [
-                      "ph-lv",
-                      "loading_ph-title",
-                      "loading_ph-tv"
-                    ]
+                    "children": ["ph_lv", "loading_ph_title", "loading_ph_tv"]
                   },
                   {
                     "id": "root",
@@ -300,33 +266,30 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "ph",
-                      "loading_empty-state"
-                    ]
+                    "children": ["ph", "loading_empty_state"]
                   },
                   {
-                    "id": "loading_ph-desc",
+                    "id": "loading_ph_desc",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_ph-icon",
+                    "id": "loading_ph_icon",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_ph-title",
+                    "id": "loading_ph_title",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_ph-tv",
+                    "id": "loading_ph_tv",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_empty-state",
+                    "id": "loading_empty_state",
                     "component": "Row",
                     "children": []
                   }
@@ -345,20 +308,17 @@
           "offsetMs": 34493,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Pull request review queue header",
-                    "children": [
-                      "ph-ta",
-                      "loading_ph-desc"
-                    ]
+                    "ariaLabel": "Pull request review queue header",
+                    "children": ["ph_ta", "loading_ph_desc"]
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "muted",
@@ -367,21 +327,15 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
-                    "children": [
-                      "ph-icon"
-                    ]
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
+                    "children": ["ph_icon"]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
-                    "children": [
-                      "ph-lv",
-                      "loading_ph-title",
-                      "loading_ph-tv"
-                    ]
+                    "children": ["ph_lv", "loading_ph_title", "loading_ph_tv"]
                   },
                   {
                     "id": "root",
@@ -389,28 +343,25 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "ph",
-                      "loading_empty-state"
-                    ]
+                    "children": ["ph", "loading_empty_state"]
                   },
                   {
-                    "id": "loading_ph-desc",
+                    "id": "loading_ph_desc",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_ph-title",
+                    "id": "loading_ph_title",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_ph-tv",
+                    "id": "loading_ph_tv",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_empty-state",
+                    "id": "loading_empty_state",
                     "component": "Row",
                     "children": []
                   }
@@ -429,20 +380,17 @@
           "offsetMs": 34760,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Pull request review queue header",
-                    "children": [
-                      "ph-ta",
-                      "loading_ph-desc"
-                    ]
+                    "ariaLabel": "Pull request review queue header",
+                    "children": ["ph_ta", "loading_ph_desc"]
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "muted",
@@ -451,25 +399,19 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
-                    "children": [
-                      "ph-icon"
-                    ]
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
+                    "children": ["ph_icon"]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
-                    "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "loading_ph-tv"
-                    ]
+                    "children": ["ph_lv", "ph_title", "loading_ph_tv"]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "Pull Requests Awaiting Review",
                     "as": "h1"
                   },
@@ -479,23 +421,20 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "ph",
-                      "loading_empty-state"
-                    ]
+                    "children": ["ph", "loading_empty_state"]
                   },
                   {
-                    "id": "loading_ph-desc",
+                    "id": "loading_ph_desc",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_ph-tv",
+                    "id": "loading_ph_tv",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_empty-state",
+                    "id": "loading_empty_state",
                     "component": "Row",
                     "children": []
                   }
@@ -514,20 +453,17 @@
           "offsetMs": 34909,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Pull request review queue header",
-                    "children": [
-                      "ph-ta",
-                      "loading_ph-desc"
-                    ]
+                    "ariaLabel": "Pull request review queue header",
+                    "children": ["ph_ta", "loading_ph_desc"]
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "muted",
@@ -536,34 +472,26 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
-                    "children": [
-                      "ph-icon"
-                    ]
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
+                    "children": ["ph_icon"]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
-                    "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
-                    ]
+                    "children": ["ph_lv", "ph_title", "ph_tv"]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "Pull Requests Awaiting Review",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
-                    "children": [
-                      "loading_ph-counter"
-                    ]
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
+                    "children": ["loading_ph_counter"]
                   },
                   {
                     "id": "root",
@@ -571,23 +499,20 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "ph",
-                      "loading_empty-state"
-                    ]
+                    "children": ["ph", "loading_empty_state"]
                   },
                   {
-                    "id": "loading_ph-desc",
+                    "id": "loading_ph_desc",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_ph-counter",
+                    "id": "loading_ph_counter",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_empty-state",
+                    "id": "loading_empty_state",
                     "component": "Row",
                     "children": []
                   }
@@ -606,28 +531,25 @@
           "offsetMs": 35033,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Pull request review queue header",
-                    "children": [
-                      "ph-ta",
-                      "loading_ph-desc"
-                    ]
+                    "ariaLabel": "Pull request review queue header",
+                    "children": ["ph_ta", "loading_ph_desc"]
                   },
                   {
-                    "id": "ph-counter",
+                    "id": "ph_counter",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/reviewCount"
+                      "@path": "/reviewCount"
                     },
                     "variant": "secondary"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "muted",
@@ -636,34 +558,26 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
-                    "children": [
-                      "ph-icon"
-                    ]
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
+                    "children": ["ph_icon"]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
-                    "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
-                    ]
+                    "children": ["ph_lv", "ph_title", "ph_tv"]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "Pull Requests Awaiting Review",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
-                    "children": [
-                      "ph-counter"
-                    ]
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
+                    "children": ["ph_counter"]
                   },
                   {
                     "id": "root",
@@ -671,18 +585,15 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "ph",
-                      "loading_empty-state"
-                    ]
+                    "children": ["ph", "loading_empty_state"]
                   },
                   {
-                    "id": "loading_ph-desc",
+                    "id": "loading_ph_desc",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_empty-state",
+                    "id": "loading_empty_state",
                     "component": "Row",
                     "children": []
                   }
@@ -701,35 +612,30 @@
           "offsetMs": 35106,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Pull request review queue header",
-                    "children": [
-                      "ph-ta",
-                      "ph-desc"
-                    ]
+                    "ariaLabel": "Pull request review queue header",
+                    "children": ["ph_ta", "ph_desc"]
                   },
                   {
-                    "id": "ph-counter",
+                    "id": "ph_counter",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/reviewCount"
+                      "@path": "/reviewCount"
                     },
                     "variant": "secondary"
                   },
                   {
-                    "id": "ph-desc",
-                    "component": "PageHeader.Description",
-                    "children": [
-                      "loading_ph-desc-text"
-                    ]
+                    "id": "ph_desc",
+                    "component": "PageHeaderDescription",
+                    "children": ["loading_ph_desc_text"]
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "muted",
@@ -738,34 +644,26 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
-                    "children": [
-                      "ph-icon"
-                    ]
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
+                    "children": ["ph_icon"]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
-                    "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
-                    ]
+                    "children": ["ph_lv", "ph_title", "ph_tv"]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "Pull Requests Awaiting Review",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
-                    "children": [
-                      "ph-counter"
-                    ]
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
+                    "children": ["ph_counter"]
                   },
                   {
                     "id": "root",
@@ -773,18 +671,15 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "ph",
-                      "loading_empty-state"
-                    ]
+                    "children": ["ph", "loading_empty_state"]
                   },
                   {
-                    "id": "loading_ph-desc-text",
+                    "id": "loading_ph_desc_text",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_empty-state",
+                    "id": "loading_empty_state",
                     "component": "Row",
                     "children": []
                   }
@@ -803,40 +698,35 @@
           "offsetMs": 35260,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Pull request review queue header",
-                    "children": [
-                      "ph-ta",
-                      "ph-desc"
-                    ]
+                    "ariaLabel": "Pull request review queue header",
+                    "children": ["ph_ta", "ph_desc"]
                   },
                   {
-                    "id": "ph-counter",
+                    "id": "ph_counter",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/reviewCount"
+                      "@path": "/reviewCount"
                     },
                     "variant": "secondary"
                   },
                   {
-                    "id": "ph-desc",
-                    "component": "PageHeader.Description",
-                    "children": [
-                      "ph-desc-text"
-                    ]
+                    "id": "ph_desc",
+                    "component": "PageHeaderDescription",
+                    "children": ["ph_desc_text"]
                   },
                   {
-                    "id": "ph-desc-text",
+                    "id": "ph_desc_text",
                     "component": "Text",
                     "text": "Open pull requests in a2ui-project/a2ui requesting review from @retz8."
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "muted",
@@ -845,34 +735,26 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
-                    "children": [
-                      "ph-icon"
-                    ]
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
+                    "children": ["ph_icon"]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
-                    "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
-                    ]
+                    "children": ["ph_lv", "ph_title", "ph_tv"]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "Pull Requests Awaiting Review",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
-                    "children": [
-                      "ph-counter"
-                    ]
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
+                    "children": ["ph_counter"]
                   },
                   {
                     "id": "root",
@@ -880,13 +762,10 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "ph",
-                      "loading_empty-state"
-                    ]
+                    "children": ["ph", "loading_empty_state"]
                   },
                   {
-                    "id": "loading_empty-state",
+                    "id": "loading_empty_state",
                     "component": "Row",
                     "children": []
                   }
@@ -905,41 +784,36 @@
           "offsetMs": 35330,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Pull request review queue header",
-                    "children": [
-                      "ph-ta",
-                      "ph-desc"
-                    ]
+                    "ariaLabel": "Pull request review queue header",
+                    "children": ["ph_ta", "ph_desc"]
                   },
                   {
-                    "id": "ph-counter",
+                    "id": "ph_counter",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/reviewCount"
+                      "@path": "/reviewCount"
                     },
                     "variant": "secondary"
                   },
                   {
-                    "id": "ph-desc",
-                    "component": "PageHeader.Description",
-                    "children": [
-                      "ph-desc-text"
-                    ]
+                    "id": "ph_desc",
+                    "component": "PageHeaderDescription",
+                    "children": ["ph_desc_text"]
                   },
                   {
-                    "id": "ph-desc-text",
+                    "id": "ph_desc_text",
                     "component": "Text",
                     "text": "Open pull requests in a2ui-project/a2ui requesting review from @retz8.",
                     "size": "small"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "muted",
@@ -948,34 +822,26 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
-                    "children": [
-                      "ph-icon"
-                    ]
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
+                    "children": ["ph_icon"]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
-                    "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
-                    ]
+                    "children": ["ph_lv", "ph_title", "ph_tv"]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "Pull Requests Awaiting Review",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
-                    "children": [
-                      "ph-counter"
-                    ]
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
+                    "children": ["ph_counter"]
                   },
                   {
                     "id": "root",
@@ -983,13 +849,10 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "ph",
-                      "loading_empty-state"
-                    ]
+                    "children": ["ph", "loading_empty_state"]
                   },
                   {
-                    "id": "loading_empty-state",
+                    "id": "loading_empty_state",
                     "component": "Row",
                     "children": []
                   }
@@ -1008,11 +871,11 @@
           "offsetMs": 35466,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "empty-state",
+                    "id": "empty_state",
                     "component": "Stack",
                     "direction": "vertical",
                     "align": "center",
@@ -1023,35 +886,30 @@
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Pull request review queue header",
-                    "children": [
-                      "ph-ta",
-                      "ph-desc"
-                    ]
+                    "ariaLabel": "Pull request review queue header",
+                    "children": ["ph_ta", "ph_desc"]
                   },
                   {
-                    "id": "ph-counter",
+                    "id": "ph_counter",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/reviewCount"
+                      "@path": "/reviewCount"
                     },
                     "variant": "secondary"
                   },
                   {
-                    "id": "ph-desc",
-                    "component": "PageHeader.Description",
-                    "children": [
-                      "ph-desc-text"
-                    ]
+                    "id": "ph_desc",
+                    "component": "PageHeaderDescription",
+                    "children": ["ph_desc_text"]
                   },
                   {
-                    "id": "ph-desc-text",
+                    "id": "ph_desc_text",
                     "component": "Text",
                     "text": "Open pull requests in a2ui-project/a2ui requesting review from @retz8.",
                     "size": "small"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "muted",
@@ -1060,34 +918,26 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
-                    "children": [
-                      "ph-icon"
-                    ]
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
+                    "children": ["ph_icon"]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
-                    "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
-                    ]
+                    "children": ["ph_lv", "ph_title", "ph_tv"]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "Pull Requests Awaiting Review",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
-                    "children": [
-                      "ph-counter"
-                    ]
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
+                    "children": ["ph_counter"]
                   },
                   {
                     "id": "root",
@@ -1095,10 +945,7 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "ph",
-                      "empty-state"
-                    ]
+                    "children": ["ph", "empty_state"]
                   }
                 ],
                 "surfaceId": "github:prs-needing-review-a2ui"
@@ -1115,55 +962,46 @@
           "offsetMs": 35595,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "empty-state",
+                    "id": "empty_state",
                     "component": "Stack",
                     "direction": "vertical",
                     "align": "center",
                     "justify": "center",
                     "gap": "condensed",
                     "padding": "spacious",
-                    "children": [
-                      "loading_empty-icon",
-                      "loading_empty-title",
-                      "loading_empty-msg"
-                    ]
+                    "children": ["loading_empty_icon", "loading_empty_title", "loading_empty_msg"]
                   },
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Pull request review queue header",
-                    "children": [
-                      "ph-ta",
-                      "ph-desc"
-                    ]
+                    "ariaLabel": "Pull request review queue header",
+                    "children": ["ph_ta", "ph_desc"]
                   },
                   {
-                    "id": "ph-counter",
+                    "id": "ph_counter",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/reviewCount"
+                      "@path": "/reviewCount"
                     },
                     "variant": "secondary"
                   },
                   {
-                    "id": "ph-desc",
-                    "component": "PageHeader.Description",
-                    "children": [
-                      "ph-desc-text"
-                    ]
+                    "id": "ph_desc",
+                    "component": "PageHeaderDescription",
+                    "children": ["ph_desc_text"]
                   },
                   {
-                    "id": "ph-desc-text",
+                    "id": "ph_desc_text",
                     "component": "Text",
                     "text": "Open pull requests in a2ui-project/a2ui requesting review from @retz8.",
                     "size": "small"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "muted",
@@ -1172,34 +1010,26 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
-                    "children": [
-                      "ph-icon"
-                    ]
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
+                    "children": ["ph_icon"]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
-                    "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
-                    ]
+                    "children": ["ph_lv", "ph_title", "ph_tv"]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "Pull Requests Awaiting Review",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
-                    "children": [
-                      "ph-counter"
-                    ]
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
+                    "children": ["ph_counter"]
                   },
                   {
                     "id": "root",
@@ -1207,23 +1037,20 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "ph",
-                      "empty-state"
-                    ]
+                    "children": ["ph", "empty_state"]
                   },
                   {
-                    "id": "loading_empty-icon",
+                    "id": "loading_empty_icon",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_empty-title",
+                    "id": "loading_empty_title",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_empty-msg",
+                    "id": "loading_empty_msg",
                     "component": "Row",
                     "children": []
                   }
@@ -1242,61 +1069,52 @@
           "offsetMs": 35670,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "empty-icon",
+                    "id": "empty_icon",
                     "component": "Icon",
                     "name": "check-circle",
                     "size": "large"
                   },
                   {
-                    "id": "empty-state",
+                    "id": "empty_state",
                     "component": "Stack",
                     "direction": "vertical",
                     "align": "center",
                     "justify": "center",
                     "gap": "condensed",
                     "padding": "spacious",
-                    "children": [
-                      "empty-icon",
-                      "loading_empty-title",
-                      "loading_empty-msg"
-                    ]
+                    "children": ["empty_icon", "loading_empty_title", "loading_empty_msg"]
                   },
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Pull request review queue header",
-                    "children": [
-                      "ph-ta",
-                      "ph-desc"
-                    ]
+                    "ariaLabel": "Pull request review queue header",
+                    "children": ["ph_ta", "ph_desc"]
                   },
                   {
-                    "id": "ph-counter",
+                    "id": "ph_counter",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/reviewCount"
+                      "@path": "/reviewCount"
                     },
                     "variant": "secondary"
                   },
                   {
-                    "id": "ph-desc",
-                    "component": "PageHeader.Description",
-                    "children": [
-                      "ph-desc-text"
-                    ]
+                    "id": "ph_desc",
+                    "component": "PageHeaderDescription",
+                    "children": ["ph_desc_text"]
                   },
                   {
-                    "id": "ph-desc-text",
+                    "id": "ph_desc_text",
                     "component": "Text",
                     "text": "Open pull requests in a2ui-project/a2ui requesting review from @retz8.",
                     "size": "small"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "muted",
@@ -1305,34 +1123,26 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
-                    "children": [
-                      "ph-icon"
-                    ]
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
+                    "children": ["ph_icon"]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
-                    "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
-                    ]
+                    "children": ["ph_lv", "ph_title", "ph_tv"]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "Pull Requests Awaiting Review",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
-                    "children": [
-                      "ph-counter"
-                    ]
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
+                    "children": ["ph_counter"]
                   },
                   {
                     "id": "root",
@@ -1340,18 +1150,15 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "ph",
-                      "empty-state"
-                    ]
+                    "children": ["ph", "empty_state"]
                   },
                   {
-                    "id": "loading_empty-title",
+                    "id": "loading_empty_title",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_empty-msg",
+                    "id": "loading_empty_msg",
                     "component": "Row",
                     "children": []
                   }
@@ -1370,11 +1177,11 @@
           "offsetMs": 35728,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "empty-icon",
+                    "id": "empty_icon",
                     "component": "Icon",
                     "name": "check-circle",
                     "size": "large",
@@ -1384,51 +1191,42 @@
                     }
                   },
                   {
-                    "id": "empty-state",
+                    "id": "empty_state",
                     "component": "Stack",
                     "direction": "vertical",
                     "align": "center",
                     "justify": "center",
                     "gap": "condensed",
                     "padding": "spacious",
-                    "children": [
-                      "empty-icon",
-                      "loading_empty-title",
-                      "loading_empty-msg"
-                    ]
+                    "children": ["empty_icon", "loading_empty_title", "loading_empty_msg"]
                   },
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Pull request review queue header",
-                    "children": [
-                      "ph-ta",
-                      "ph-desc"
-                    ]
+                    "ariaLabel": "Pull request review queue header",
+                    "children": ["ph_ta", "ph_desc"]
                   },
                   {
-                    "id": "ph-counter",
+                    "id": "ph_counter",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/reviewCount"
+                      "@path": "/reviewCount"
                     },
                     "variant": "secondary"
                   },
                   {
-                    "id": "ph-desc",
-                    "component": "PageHeader.Description",
-                    "children": [
-                      "ph-desc-text"
-                    ]
+                    "id": "ph_desc",
+                    "component": "PageHeaderDescription",
+                    "children": ["ph_desc_text"]
                   },
                   {
-                    "id": "ph-desc-text",
+                    "id": "ph_desc_text",
                     "component": "Text",
                     "text": "Open pull requests in a2ui-project/a2ui requesting review from @retz8.",
                     "size": "small"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "muted",
@@ -1437,34 +1235,26 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
-                    "children": [
-                      "ph-icon"
-                    ]
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
+                    "children": ["ph_icon"]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
-                    "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
-                    ]
+                    "children": ["ph_lv", "ph_title", "ph_tv"]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "Pull Requests Awaiting Review",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
-                    "children": [
-                      "ph-counter"
-                    ]
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
+                    "children": ["ph_counter"]
                   },
                   {
                     "id": "root",
@@ -1472,18 +1262,15 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "ph",
-                      "empty-state"
-                    ]
+                    "children": ["ph", "empty_state"]
                   },
                   {
-                    "id": "loading_empty-title",
+                    "id": "loading_empty_title",
                     "component": "Row",
                     "children": []
                   },
                   {
-                    "id": "loading_empty-msg",
+                    "id": "loading_empty_msg",
                     "component": "Row",
                     "children": []
                   }
@@ -1502,11 +1289,11 @@
           "offsetMs": 35962,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "empty-icon",
+                    "id": "empty_icon",
                     "component": "Icon",
                     "name": "check-circle",
                     "size": "large",
@@ -1516,21 +1303,17 @@
                     }
                   },
                   {
-                    "id": "empty-state",
+                    "id": "empty_state",
                     "component": "Stack",
                     "direction": "vertical",
                     "align": "center",
                     "justify": "center",
                     "gap": "condensed",
                     "padding": "spacious",
-                    "children": [
-                      "empty-icon",
-                      "empty-title",
-                      "loading_empty-msg"
-                    ]
+                    "children": ["empty_icon", "empty_title", "loading_empty_msg"]
                   },
                   {
-                    "id": "empty-title",
+                    "id": "empty_title",
                     "component": "Heading",
                     "text": "You're all caught up",
                     "as": "h2",
@@ -1539,35 +1322,30 @@
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Pull request review queue header",
-                    "children": [
-                      "ph-ta",
-                      "ph-desc"
-                    ]
+                    "ariaLabel": "Pull request review queue header",
+                    "children": ["ph_ta", "ph_desc"]
                   },
                   {
-                    "id": "ph-counter",
+                    "id": "ph_counter",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/reviewCount"
+                      "@path": "/reviewCount"
                     },
                     "variant": "secondary"
                   },
                   {
-                    "id": "ph-desc",
-                    "component": "PageHeader.Description",
-                    "children": [
-                      "ph-desc-text"
-                    ]
+                    "id": "ph_desc",
+                    "component": "PageHeaderDescription",
+                    "children": ["ph_desc_text"]
                   },
                   {
-                    "id": "ph-desc-text",
+                    "id": "ph_desc_text",
                     "component": "Text",
                     "text": "Open pull requests in a2ui-project/a2ui requesting review from @retz8.",
                     "size": "small"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "muted",
@@ -1576,34 +1354,26 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
-                    "children": [
-                      "ph-icon"
-                    ]
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
+                    "children": ["ph_icon"]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
-                    "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
-                    ]
+                    "children": ["ph_lv", "ph_title", "ph_tv"]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "Pull Requests Awaiting Review",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
-                    "children": [
-                      "ph-counter"
-                    ]
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
+                    "children": ["ph_counter"]
                   },
                   {
                     "id": "root",
@@ -1611,13 +1381,10 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "ph",
-                      "empty-state"
-                    ]
+                    "children": ["ph", "empty_state"]
                   },
                   {
-                    "id": "loading_empty-msg",
+                    "id": "loading_empty_msg",
                     "component": "Row",
                     "children": []
                   }
@@ -1636,11 +1403,11 @@
           "offsetMs": 36016,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "empty-icon",
+                    "id": "empty_icon",
                     "component": "Icon",
                     "name": "check-circle",
                     "size": "large",
@@ -1650,26 +1417,22 @@
                     }
                   },
                   {
-                    "id": "empty-msg",
+                    "id": "empty_msg",
                     "component": "Text",
                     "text": "There are no open pull requests in a2ui-project/a2ui currently"
                   },
                   {
-                    "id": "empty-state",
+                    "id": "empty_state",
                     "component": "Stack",
                     "direction": "vertical",
                     "align": "center",
                     "justify": "center",
                     "gap": "condensed",
                     "padding": "spacious",
-                    "children": [
-                      "empty-icon",
-                      "empty-title",
-                      "empty-msg"
-                    ]
+                    "children": ["empty_icon", "empty_title", "empty_msg"]
                   },
                   {
-                    "id": "empty-title",
+                    "id": "empty_title",
                     "component": "Heading",
                     "text": "You're all caught up",
                     "as": "h2",
@@ -1678,35 +1441,30 @@
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Pull request review queue header",
-                    "children": [
-                      "ph-ta",
-                      "ph-desc"
-                    ]
+                    "ariaLabel": "Pull request review queue header",
+                    "children": ["ph_ta", "ph_desc"]
                   },
                   {
-                    "id": "ph-counter",
+                    "id": "ph_counter",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/reviewCount"
+                      "@path": "/reviewCount"
                     },
                     "variant": "secondary"
                   },
                   {
-                    "id": "ph-desc",
-                    "component": "PageHeader.Description",
-                    "children": [
-                      "ph-desc-text"
-                    ]
+                    "id": "ph_desc",
+                    "component": "PageHeaderDescription",
+                    "children": ["ph_desc_text"]
                   },
                   {
-                    "id": "ph-desc-text",
+                    "id": "ph_desc_text",
                     "component": "Text",
                     "text": "Open pull requests in a2ui-project/a2ui requesting review from @retz8.",
                     "size": "small"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "muted",
@@ -1715,34 +1473,26 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
-                    "children": [
-                      "ph-icon"
-                    ]
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
+                    "children": ["ph_icon"]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
-                    "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
-                    ]
+                    "children": ["ph_lv", "ph_title", "ph_tv"]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "Pull Requests Awaiting Review",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
-                    "children": [
-                      "ph-counter"
-                    ]
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
+                    "children": ["ph_counter"]
                   },
                   {
                     "id": "root",
@@ -1750,10 +1500,7 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "ph",
-                      "empty-state"
-                    ]
+                    "children": ["ph", "empty_state"]
                   }
                 ],
                 "surfaceId": "github:prs-needing-review-a2ui"
@@ -1770,11 +1517,11 @@
           "offsetMs": 36085,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
-                    "id": "empty-icon",
+                    "id": "empty_icon",
                     "component": "Icon",
                     "name": "check-circle",
                     "size": "large",
@@ -1784,27 +1531,23 @@
                     }
                   },
                   {
-                    "id": "empty-msg",
+                    "id": "empty_msg",
                     "component": "Text",
                     "text": "There are no open pull requests in a2ui-project/a2ui currently requesting your review.",
                     "size": "medium"
                   },
                   {
-                    "id": "empty-state",
+                    "id": "empty_state",
                     "component": "Stack",
                     "direction": "vertical",
                     "align": "center",
                     "justify": "center",
                     "gap": "condensed",
                     "padding": "spacious",
-                    "children": [
-                      "empty-icon",
-                      "empty-title",
-                      "empty-msg"
-                    ]
+                    "children": ["empty_icon", "empty_title", "empty_msg"]
                   },
                   {
-                    "id": "empty-title",
+                    "id": "empty_title",
                     "component": "Heading",
                     "text": "You're all caught up",
                     "as": "h2",
@@ -1813,35 +1556,30 @@
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Pull request review queue header",
-                    "children": [
-                      "ph-ta",
-                      "ph-desc"
-                    ]
+                    "ariaLabel": "Pull request review queue header",
+                    "children": ["ph_ta", "ph_desc"]
                   },
                   {
-                    "id": "ph-counter",
+                    "id": "ph_counter",
                     "component": "CounterLabel",
                     "count": {
-                      "path": "/reviewCount"
+                      "@path": "/reviewCount"
                     },
                     "variant": "secondary"
                   },
                   {
-                    "id": "ph-desc",
-                    "component": "PageHeader.Description",
-                    "children": [
-                      "ph-desc-text"
-                    ]
+                    "id": "ph_desc",
+                    "component": "PageHeaderDescription",
+                    "children": ["ph_desc_text"]
                   },
                   {
-                    "id": "ph-desc-text",
+                    "id": "ph_desc_text",
                     "component": "Text",
                     "text": "Open pull requests in a2ui-project/a2ui requesting review from @retz8.",
                     "size": "small"
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "muted",
@@ -1850,34 +1588,26 @@
                     }
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
-                    "children": [
-                      "ph-icon"
-                    ]
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
+                    "children": ["ph_icon"]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
-                    "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
-                    ]
+                    "children": ["ph_lv", "ph_title", "ph_tv"]
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "Pull Requests Awaiting Review",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
-                    "children": [
-                      "ph-counter"
-                    ]
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
+                    "children": ["ph_counter"]
                   },
                   {
                     "id": "root",
@@ -1885,10 +1615,7 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "ph",
-                      "empty-state"
-                    ]
+                    "children": ["ph", "empty_state"]
                   }
                 ],
                 "surfaceId": "github:prs-needing-review-a2ui"
@@ -1905,7 +1632,7 @@
           "offsetMs": 36437,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:prs-needing-review-a2ui",
                 "path": "/",
@@ -1926,5 +1653,6 @@
       "outcome": "completed",
       "durationMs": 36645
     }
-  ]
+  ],
+  "convertedFrom": ["v0.9"]
 }

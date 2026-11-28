@@ -24,24 +24,21 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "shell:main",
-                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v0.9.1/catalog.json"
+                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v1.0/catalog.json"
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "timeline",
-                      "sources"
-                    ]
+                    "children": ["timeline", "sources"]
                   },
                   {
                     "id": "timeline",
@@ -54,14 +51,10 @@
                   {
                     "id": "sources",
                     "component": "Row",
-                    "children": [
-                      "attribution-gmail",
-                      "attribution-github",
-                      "attribution-linear"
-                    ]
+                    "children": ["attribution_gmail", "attribution_github", "attribution_linear"]
                   },
                   {
-                    "id": "attribution-gmail",
+                    "id": "attribution_gmail",
                     "component": "Attribution",
                     "displayName": "Gmail",
                     "source": "gmail",
@@ -77,7 +70,7 @@
                     "label": "Gmail"
                   },
                   {
-                    "id": "attribution-github",
+                    "id": "attribution_github",
                     "component": "Attribution",
                     "displayName": "GitHub",
                     "source": "github",
@@ -93,7 +86,7 @@
                     "label": "GitHub"
                   },
                   {
-                    "id": "attribution-linear",
+                    "id": "attribution_linear",
                     "component": "Attribution",
                     "displayName": "Linear",
                     "source": "linear",
@@ -128,15 +121,15 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "gmail:gmail-1",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/gmail/gmail-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/gmail/gmail-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail:gmail-1",
                 "value": {
@@ -151,7 +144,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail:gmail-1",
                 "value": {
@@ -167,7 +160,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail:gmail-1",
                 "value": {
@@ -184,7 +177,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail:gmail-1",
                 "value": {
@@ -205,7 +198,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail:gmail-1",
                 "value": {
@@ -227,7 +220,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail:gmail-1",
                 "value": {
@@ -250,7 +243,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail:gmail-1",
                 "value": {
@@ -274,7 +267,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail:gmail-1",
                 "value": {
@@ -301,7 +294,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail:gmail-1",
                 "value": {
@@ -330,7 +323,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail:gmail-1",
                 "value": {
@@ -360,7 +353,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail:gmail-1",
                 "value": {
@@ -391,7 +384,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail:gmail-1",
                 "value": {
@@ -426,7 +419,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail:gmail-1",
                 "value": {
@@ -462,7 +455,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail:gmail-1",
                 "value": {
@@ -499,7 +492,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail:gmail-1",
                 "value": {
@@ -537,7 +530,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail:gmail-1",
                 "path": "/",
@@ -576,12 +569,12 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "low",
                     "shape": "large",
@@ -590,19 +583,13 @@
                   {
                     "id": "body",
                     "component": "Stack",
-                    "children": [
-                      "header",
-                      "sheet"
-                    ],
+                    "children": ["header", "sheet"],
                     "gap": "xs"
                   },
                   {
                     "id": "header",
                     "component": "Stack",
-                    "children": [
-                      "heading",
-                      "sub"
-                    ],
+                    "children": ["heading", "sub"],
                     "gap": "xs",
                     "padding": "sm"
                   },
@@ -621,91 +608,86 @@
                   },
                   {
                     "id": "sheet",
-                    "component": "Surface",
-                    "child": "thread-list",
+                    "component": "SurfaceContainer",
+                    "child": "thread_list",
                     "container": "lowest",
                     "shape": "large",
                     "padding": "none"
                   },
                   {
-                    "id": "thread-list",
+                    "id": "thread_list",
                     "component": "List",
                     "children": {
                       "path": "/threads",
-                      "componentId": "thread-row"
+                      "componentId": "thread_row"
                     },
                     "dividers": true,
                     "layout": "inline"
                   },
                   {
-                    "id": "thread-row",
+                    "id": "thread_row",
                     "component": "ListItem",
-                    "headline": "thread-sender",
-                    "supporting": "thread-preview",
-                    "meta": "thread-when",
-                    "leading": [
-                      "thread-avatar"
-                    ],
+                    "headline": "thread_sender",
+                    "supporting": "thread_preview",
+                    "meta": "thread_when",
+                    "leading": ["thread_avatar"],
                     "action": {
                       "event": {
                         "name": "open-thread",
                         "context": {
                           "threadId": {
-                            "path": "id"
+                            "@path": "id"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "thread-avatar",
+                    "id": "thread_avatar",
                     "component": "Avatar",
                     "name": {
-                      "path": "sender"
+                      "@path": "sender"
                     },
                     "size": "medium"
                   },
                   {
-                    "id": "thread-sender",
+                    "id": "thread_sender",
                     "component": "Text",
                     "text": {
-                      "path": "sender"
+                      "@path": "sender"
                     },
                     "weight": "bold",
                     "maxLines": 1
                   },
                   {
-                    "id": "thread-when",
+                    "id": "thread_when",
                     "component": "Text",
                     "text": {
-                      "path": "when"
+                      "@path": "when"
                     },
                     "variant": "labelMedium",
                     "color": "onSurfaceVariant"
                   },
                   {
-                    "id": "thread-preview",
+                    "id": "thread_preview",
                     "component": "Stack",
-                    "children": [
-                      "thread-subject",
-                      "thread-snippet"
-                    ],
+                    "children": ["thread_subject", "thread_snippet"],
                     "gap": "none"
                   },
                   {
-                    "id": "thread-subject",
+                    "id": "thread_subject",
                     "component": "Text",
                     "text": {
-                      "path": "subject"
+                      "@path": "subject"
                     },
                     "weight": "medium",
                     "maxLines": 1
                   },
                   {
-                    "id": "thread-snippet",
+                    "id": "thread_snippet",
                     "component": "Text",
                     "text": {
-                      "path": "snippet"
+                      "@path": "snippet"
                     },
                     "color": "onSurfaceVariant",
                     "maxLines": 1
@@ -731,15 +713,15 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "github:notifications-1",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -755,7 +737,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -773,7 +755,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -793,7 +775,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -815,7 +797,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -839,7 +821,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -864,7 +846,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -891,7 +873,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -920,7 +902,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -952,7 +934,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -985,7 +967,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -1019,7 +1001,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -1055,7 +1037,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -1095,7 +1077,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -1136,7 +1118,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -1178,7 +1160,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -1222,7 +1204,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -1267,7 +1249,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -1316,7 +1298,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -1366,7 +1348,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -1417,7 +1399,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -1469,7 +1451,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -1523,7 +1505,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -1578,7 +1560,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -1636,7 +1618,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -1696,7 +1678,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -1757,7 +1739,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -1820,7 +1802,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "value": {
@@ -1884,7 +1866,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-1",
                 "path": "/",
@@ -1949,7 +1931,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -1958,38 +1940,27 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "ph",
-                      "list"
-                    ]
+                    "children": ["ph", "list"]
                   },
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
-                    "children": [
-                      "ph-ta"
-                    ]
+                    "ariaLabel": "Open Pull Requests Header",
+                    "children": ["ph_ta"]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
-                    "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
-                    ]
+                    "children": ["ph_lv", "ph_title", "ph_tv"]
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
-                    "children": [
-                      "ph-icon"
-                    ]
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
+                    "children": ["ph_icon"]
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -1998,20 +1969,18 @@
                     }
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
-                    "children": [
-                      "ph-count"
-                    ]
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
+                    "children": ["ph_count"]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
@@ -2022,121 +1991,113 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
-                    "children": [
-                      "item-lv",
-                      "item-content"
-                    ],
+                    "id": "pr_item",
+                    "component": "ActionListItem",
+                    "children": ["item_lv", "item_content"],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual",
-                    "children": [
-                      "item-icon"
-                    ]
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual",
+                    "children": ["item_icon"]
                   },
                   {
-                    "id": "item-icon",
+                    "id": "item_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open"
                   },
                   {
-                    "id": "item-content",
+                    "id": "item_content",
                     "component": "Stack",
                     "direction": "vertical",
                     "gap": "condensed",
-                    "children": [
-                      "item-title",
-                      "item-meta"
-                    ]
+                    "children": ["item_title", "item_meta"]
                   },
                   {
-                    "id": "item-title",
+                    "id": "item_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
                   {
-                    "id": "item-meta",
+                    "id": "item_meta",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "wrap": "wrap",
                     "children": [
-                      "meta-ref",
-                      "meta-branch",
-                      "meta-review",
-                      "meta-sep",
-                      "meta-updated-label",
-                      "meta-time"
+                      "meta_ref",
+                      "meta_branch",
+                      "meta_review",
+                      "meta_sep",
+                      "meta_updated_label",
+                      "meta_time"
                     ]
                   },
                   {
-                    "id": "meta-ref",
+                    "id": "meta_ref",
                     "component": "Text",
                     "text": {
-                      "path": "prRef"
+                      "@path": "prRef"
                     },
                     "size": "small",
                     "weight": "medium"
                   },
                   {
-                    "id": "meta-branch",
+                    "id": "meta_branch",
                     "component": "BranchName",
                     "text": {
-                      "path": "branch"
+                      "@path": "branch"
                     },
                     "as": "span"
                   },
                   {
-                    "id": "meta-review",
+                    "id": "meta_review",
                     "component": "Label",
                     "text": {
-                      "path": "reviewStatus"
+                      "@path": "reviewStatus"
                     },
                     "size": "small",
                     "variant": "secondary"
                   },
                   {
-                    "id": "meta-sep",
+                    "id": "meta_sep",
                     "component": "Text",
                     "text": "•",
                     "size": "small"
                   },
                   {
-                    "id": "meta-updated-label",
+                    "id": "meta_updated_label",
                     "component": "Text",
                     "text": "Updated:",
                     "size": "small"
                   },
                   {
-                    "id": "meta-time",
+                    "id": "meta_time",
                     "component": "RelativeTime",
                     "datetime": {
-                      "path": "updatedAt"
+                      "@path": "updatedAt"
                     },
                     "format": "datetime",
                     "month": "short",
@@ -2167,15 +2128,15 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "linear:linear-1",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/linear/linear-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/linear/linear-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-1",
                 "value": {
@@ -2184,7 +2145,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-1",
                 "value": {
@@ -2202,7 +2163,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-1",
                 "value": {
@@ -2221,7 +2182,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-1",
                 "value": {
@@ -2244,7 +2205,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-1",
                 "value": {
@@ -2269,7 +2230,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-1",
                 "value": {
@@ -2297,7 +2258,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-1",
                 "value": {
@@ -2326,7 +2287,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-1",
                 "value": {
@@ -2356,7 +2317,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-1",
                 "value": {
@@ -2389,7 +2350,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-1",
                 "value": {
@@ -2426,7 +2387,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-1",
                 "value": {
@@ -2465,7 +2426,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-1",
                 "value": {
@@ -2505,7 +2466,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-1",
                 "path": "/",
@@ -2547,17 +2508,14 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "gap": "none",
-                    "children": [
-                      "header",
-                      "list"
-                    ]
+                    "children": ["header", "list"]
                   },
                   {
                     "id": "root",
@@ -2569,7 +2527,7 @@
                     "id": "header",
                     "component": "ViewHeader",
                     "context": {
-                      "path": "/team"
+                      "@path": "/team"
                     },
                     "title": "My issues"
                   },
@@ -2578,87 +2536,79 @@
                     "component": "List",
                     "children": {
                       "path": "/issues",
-                      "componentId": "issue-row"
+                      "componentId": "issue_row"
                     }
                   },
                   {
-                    "id": "issue-row",
+                    "id": "issue_row",
                     "component": "ListItem",
-                    "child": "row-title",
-                    "leading": [
-                      "row-priority",
-                      "row-id",
-                      "row-status"
-                    ],
-                    "trailing": [
-                      "row-labels",
-                      "row-link",
-                      "row-when"
-                    ],
+                    "child": "row_title",
+                    "leading": ["row_priority", "row_id", "row_status"],
+                    "trailing": ["row_labels", "row_link", "row_when"],
                     "action": {
                       "event": {
                         "name": "open-issue",
                         "context": {
                           "issueId": {
-                            "path": "id"
+                            "@path": "id"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "row-priority",
+                    "id": "row_priority",
                     "component": "PriorityIcon",
                     "priority": {
-                      "path": "priority"
+                      "@path": "priority"
                     }
                   },
                   {
-                    "id": "row-id",
+                    "id": "row_id",
                     "component": "Text",
                     "text": {
-                      "path": "id"
+                      "@path": "id"
                     },
                     "variant": "secondary"
                   },
                   {
-                    "id": "row-status",
+                    "id": "row_status",
                     "component": "StatusIcon",
                     "status": {
-                      "path": "status"
+                      "@path": "status"
                     },
                     "type": {
-                      "path": "statusType"
+                      "@path": "statusType"
                     }
                   },
                   {
-                    "id": "row-title",
+                    "id": "row_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "medium"
                   },
                   {
-                    "id": "row-labels",
+                    "id": "row_labels",
                     "component": "Chip",
                     "label": {
-                      "path": "labels"
+                      "@path": "labels"
                     }
                   },
                   {
-                    "id": "row-link",
+                    "id": "row_link",
                     "component": "Text",
                     "text": {
-                      "path": "link"
+                      "@path": "link"
                     },
                     "variant": "caption"
                   },
                   {
-                    "id": "row-when",
+                    "id": "row_when",
                     "component": "Text",
                     "text": {
-                      "path": "updated"
+                      "@path": "updated"
                     },
                     "variant": "caption"
                   }
@@ -2677,56 +2627,45 @@
           "offsetMs": 16313,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "shell:synthesis",
-                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v0.9.1/catalog.json"
+                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v1.0/catalog.json"
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:synthesis",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "head",
-                      "timeline"
-                    ]
+                    "children": ["head", "timeline"]
                   },
                   {
                     "id": "head",
                     "component": "Row",
                     "justify": "spaceBetween",
                     "align": "center",
-                    "children": [
-                      "heading",
-                      "sort"
-                    ]
+                    "children": ["heading", "sort"]
                   },
                   {
                     "id": "heading",
                     "component": "Text",
-                    "variant": "h5",
-                    "text": "Needs attention today"
+                    "text": "##### Needs attention today"
                   },
                   {
                     "id": "sort",
                     "component": "SortControl",
                     "sort": {
-                      "path": "/sorts/0"
+                      "@path": "/sorts/0"
                     }
                   },
                   {
                     "id": "timeline",
                     "component": "Table",
-                    "columns": [
-                      "Source",
-                      "When",
-                      "What"
-                    ],
+                    "columns": ["Source", "When", "What"],
                     "children": {
                       "path": "/timeline",
                       "componentId": "item"
@@ -2735,34 +2674,30 @@
                   {
                     "id": "item",
                     "component": "TableRow",
-                    "children": [
-                      "i-source",
-                      "i-when",
-                      "i-what"
-                    ]
+                    "children": ["i_source", "i_when", "i_what"]
                   },
                   {
-                    "id": "i-source",
+                    "id": "i_source",
                     "component": "DerivedValue",
                     "cell": {
-                      "path": "source"
+                      "@path": "source"
                     }
                   },
                   {
-                    "id": "i-when",
+                    "id": "i_when",
                     "component": "DerivedValue",
                     "cell": {
-                      "path": "when"
+                      "@path": "when"
                     },
                     "format": {
                       "kind": "datetime"
                     }
                   },
                   {
-                    "id": "i-what",
+                    "id": "i_what",
                     "component": "DerivedValue",
                     "cell": {
-                      "path": "what"
+                      "@path": "what"
                     }
                   }
                 ]
@@ -3175,17 +3110,14 @@
           "offsetMs": 16313,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "timeline",
-                      "sources"
-                    ]
+                    "children": ["timeline", "sources"]
                   },
                   {
                     "id": "timeline",
@@ -3194,23 +3126,15 @@
                     "state": "pending",
                     "label": "Synthesis",
                     "content": "shell",
-                    "merged": [
-                      "gmail",
-                      "github",
-                      "linear"
-                    ]
+                    "merged": ["gmail", "github", "linear"]
                   },
                   {
                     "id": "sources",
                     "component": "Row",
-                    "children": [
-                      "attribution-gmail",
-                      "attribution-github",
-                      "attribution-linear"
-                    ]
+                    "children": ["attribution_gmail", "attribution_github", "attribution_linear"]
                   },
                   {
-                    "id": "attribution-gmail",
+                    "id": "attribution_gmail",
                     "component": "Attribution",
                     "displayName": "Gmail",
                     "source": "gmail",
@@ -3226,7 +3150,7 @@
                     "label": "Gmail"
                   },
                   {
-                    "id": "attribution-github",
+                    "id": "attribution_github",
                     "component": "Attribution",
                     "displayName": "GitHub",
                     "source": "github",
@@ -3242,7 +3166,7 @@
                     "label": "GitHub"
                   },
                   {
-                    "id": "attribution-linear",
+                    "id": "attribution_linear",
                     "component": "Attribution",
                     "displayName": "Linear",
                     "source": "linear",
@@ -3271,5 +3195,6 @@
       "outcome": "completed",
       "durationMs": 16315
     }
-  ]
+  ],
+  "convertedFrom": ["v0.9"]
 }

@@ -80,7 +80,7 @@ export const newerBuild = (stamp: string) => async (copy: string) => {
 export const componentRemoved =
   (component: string) =>
   async (copy: string): Promise<void> => {
-    const schema = join(copy, 'catalogs', 'v0.9.1', 'catalog.json');
+    const schema = join(copy, 'catalogs', 'v1.0', 'catalog.json');
     const parsed = JSON.parse(await readFile(schema, 'utf8')) as {
       components: Record<string, unknown>;
     };

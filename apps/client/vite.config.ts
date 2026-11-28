@@ -44,7 +44,7 @@ function serveFiles(root: string, cache: (path: string) => string) {
 }
 
 /** The world, from the recordings and the snapshot's table. */
-function readWorld(): StoreWorld {
+function buildWorld(): StoreWorld {
   const recordings = readdirSync(STORE_RECORDINGS)
     .filter(name => name.endsWith('.json'))
     .map(
@@ -52,6 +52,21 @@ function readWorld(): StoreWorld {
     );
   const table = JSON.parse(readFileSync(join(REGISTRY_SNAPSHOT_DIR, 'catalogs.json'), 'utf8'));
   return storeWorld({recordings, table});
+}
+
+/**
+ * The world, or none while the Store captures and the snapshot name different catalogs: the
+ * snapshot is packed on v1.0 and the captures are still the ones recorded before the flip, until
+ * the dev harness sub-task 21.20 records them again (task-21.14 decision 16). The preview then
+ * serves the snapshot alone, so the canvas can be replayed, and the trusted page reads nothing.
+ */
+function readWorld(): StoreWorld | undefined {
+  try {
+    return buildWorld();
+  } catch (error) {
+    console.warn(`The preview serves no Store world: ${(error as Error).message}`);
+    return undefined;
+  }
 }
 
 /**
@@ -113,7 +128,8 @@ function registrySnapshot(): Plugin {
     name: 'a2uiverse-registry-snapshot',
     configurePreviewServer(server) {
       if (!process.env.A2UIVERSE_REGISTRY_SNAPSHOT) return;
-      server.middlewares.use(worldRoutes(readWorld()));
+      const world = readWorld();
+      if (world) server.middlewares.use(worldRoutes(world));
       server.middlewares.use(
         '/registry',
         serveFiles(REGISTRY_SNAPSHOT_DIR, path =>
