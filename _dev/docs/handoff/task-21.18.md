@@ -6,7 +6,7 @@
 
 On the platform repo, `phase-21/flip` took two merges: `fix/converter-allof-properties` (`b78f5639`, the converter reading a component's own `properties` beside its `allOf`, an off-task chore), then `phase-21/18-catalogs-on-v1-0` (`6b71abf3`, the seven maps and the skill).
 
-Neither flip branch is pushed: this session's permissions refused `git push`.
+Both flip branches are pushed.
 
 Two changes beyond the spec:
 
@@ -29,5 +29,4 @@ Proofs, spec decision 27:
 
 ## What's next
 
-1. Push both flip branches.
-2. Part two of the client sub-task 21.14 (its handoff, "What's next"); tick 21.18 with it (decision 12).
+1. Part two of the client sub-task 21.14 (its handoff, "What's next"); tick 21.18 with it (decision 12).
