@@ -8,7 +8,7 @@
  * `--repo` is given — and reports what converting each would change and what it could not place.
  * Without `--write` nothing is written. With it, a file is written only when it has no stop, every
  * catalog it paints in has a map and a v1.0 document, and each of its paints holds the verdict it
- * had before the flip, as `scripts/recorded-verdicts.json` keeps them.
+ * had before the flip, as `scripts/recorded-verdicts.json` keeps them, but for the named exceptions.
  */
 import {writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -60,6 +60,22 @@ interface VerdictList {
 const verdicts = JSON.parse(
   repos.read({repo: 'a2uiverse', path: 'scripts/recorded-verdicts.json'}),
 ) as VerdictList;
+
+/**
+ * The surfaces whose verdict changes on v1.0 by decision: beat 31's `shell:main`, refused before for
+ * what the v1.0 shell catalog now declares on `Slot` (task-21.12 decision 3).
+ */
+const PARITY_EXCEPTIONS: {repo: Repo; path: string; surface: string}[] = [
+  {
+    repo: 'a2uiverse',
+    path: 'apps/client/recordings/beats/beat-31-shop-b-offered.json',
+    surface: 'shell:main',
+  },
+];
+const isException = (file: RecordedFile, surface: string) =>
+  PARITY_EXCEPTIONS.some(
+    e => e.repo === file.repo && e.path === file.path && e.surface === surface,
+  );
 
 const shapes = new Map<
   string,
@@ -113,6 +129,8 @@ interface FileReport {
   dataStrings: string[];
   written?: boolean;
   parity?: string[];
+  /** The verdict changes of the named exceptions. */
+  excepted?: string[];
 }
 
 const targets: RecordedFile[] = [];
@@ -159,7 +177,14 @@ for (const file of targets) {
       const defaultNew = own ? newCatalog(maps.get(own.catalogId)?.to.catalogId ?? '') : undefined;
       const judged = judgeConverted(conversion.value, newCatalog, defaultNew, held ?? []);
       report.parity = judged.flatMap(p =>
-        p.parity ? [`${p.surface} paint ${p.paint}: ${p.parity}`] : [],
+        p.parity && !isException(file, p.surface)
+          ? [`${p.surface} paint ${p.paint}: ${p.parity}`]
+          : [],
+      );
+      report.excepted = judged.flatMap(p =>
+        p.parity && isException(file, p.surface)
+          ? [`${p.surface} paint ${p.paint}: ${p.parity}`]
+          : [],
       );
       if (report.parity.length === 0) {
         const indent = /\n( +)\S/.exec(text)?.[1]?.length ?? 2;
@@ -209,6 +234,8 @@ for (const report of reports) {
   for (const misfit of report.misfits) console.log(`  left as written: ${misfit}`);
   for (const data of report.dataStrings) console.log(`  data: ${data}`);
   for (const parity of report.parity ?? []) console.log(`  verdict: ${parity}`);
+  for (const excepted of report.excepted ?? [])
+    console.log(`  verdict, a named exception: ${excepted}`);
 }
 console.log('');
 for (const catalog of catalogs) {

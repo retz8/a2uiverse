@@ -4,7 +4,11 @@
  * model without mutating anything — the turn runner (`canvasTurn.ts`) owns all state and
  * orchestration and calls into here.
  */
-import type {AgentToRendererMessage} from '@a2ui/web_core/v1_0';
+import {
+  PayloadValidator,
+  type AgentToRendererMessage,
+  type CatalogInterface,
+} from '@a2ui/web_core/v1_0';
 
 /** The slice of a live/staging surface the runner reads: root type, title, catalog, data model. */
 export interface CanvasSurface {
@@ -20,11 +24,8 @@ export interface CanvasSurface {
   readonly defaultCatalog: CanvasCatalog | undefined;
 }
 
-/** The slice of a catalog the runner reads: its id, and each component's schema. */
-export interface CanvasCatalog {
-  readonly id: string;
-  readonly components: ReadonlyMap<string, {schema: {safeParse(v: unknown): {success: boolean}}}>;
-}
+/** A catalog the runner judges a component against, as the release holds it. */
+export type CanvasCatalog = CatalogInterface;
 
 export interface CanvasComponent {
   type: string;
@@ -80,17 +81,36 @@ export function callSurfaceOf(message: AgentToRendererMessage): string | undefin
   return typeof call?.surfaceId === 'string' ? call.surfaceId : undefined;
 }
 
+/** One validator per catalog: the release's own check of a component against its catalog. */
+const validators = new WeakMap<CanvasCatalog, PayloadValidator>();
+function validatorOf(catalog: CanvasCatalog): PayloadValidator {
+  let validator = validators.get(catalog);
+  if (!validator) validators.set(catalog, (validator = new PayloadValidator(catalog)));
+  return validator;
+}
+
 /**
  * Re-validate a settled surface against its catalogs — the ids of components whose final
  * properties fail the schema of the catalog each is drawn in (task-21.14 decision 12). The processor validates every streamed batch and throws a
  * partial one away, so mid-stream failures say nothing about the paint; this is the judgment
- * that does.
+ * that does. Each component is judged by the release's own check, which reads the envelope keys
+ * the model stores beside a component's properties, `@accessibility` and `@checks`, as the
+ * component's schema declares them.
  */
 export function invalidComponentsOf(surface: CanvasSurface): string[] {
   const invalid: string[] = [];
   for (const [id, component] of surface.componentsModel.entries) {
-    const api = (component.catalog ?? surface.defaultCatalog)?.components.get(component.type);
-    if (api && !api.schema.safeParse(component.properties).success) invalid.push(id);
+    const catalog = component.catalog ?? surface.defaultCatalog;
+    if (!catalog?.components.has(component.type)) continue;
+    try {
+      validatorOf(catalog).validateComponent(
+        {...component.properties, id, component: component.type},
+        component.type,
+        {skipNestedFunctions: true},
+      );
+    } catch {
+      invalid.push(id);
+    }
   }
   return invalid;
 }
