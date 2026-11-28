@@ -1519,8 +1519,41 @@ Let a v1.0 component definition name the envelope keys it requires. Two ways, ei
 1. `parseCatalogComponents` accepts the `@`-prefixed envelope keys (`@accessibility`, `@checks`) among a component's `properties`, as `toJson` already writes them, and checks every other key against UAX #31.
 2. `convertPropertiesToShape` enforces a `required` entry that names an envelope key, against the envelope's own schema.
 
-A2UIVerse's GitHub catalog keeps `accessibility` as a property of its own on 42 components, required on its seven icon-only controls, so the wire carries the bare key on those components (task-21.18 decision 15).
+A2UIVerse's GitHub catalog keeps `accessibility` as a property of its own on 42 components, required on its seven icon-only controls, so the wire carries the bare key on those components (task-21.18 decision 15). The release reads that bare key as the legacy envelope key, as the catalog declares it with the standard accessibility schema (`componentMixinLayout`, line 265 of `typescript/core/web_core/src/catalog/component_envelope.ts`), and stores it on the component's model under `@accessibility` (`componentPayloadState`, line 430); `@a2ui/react` hands it to the view as `accessibility`.
 
 ### Prior art
 
 None reports either behaviour (searched "@accessibility required", "required accessibility", "accessibility required catalog", "catalog require accessibility", "mandatory accessibility", "fromJson @accessibility", "fromJson identifier property", "toJson fromJson", "required envelope key catalog", on 2026-11-28). Related: issue [#4082](https://github.com/a2ui-project/a2ui/issues/4082) (open) asks to remove the legacy bare-key fallback for the v1.0 envelope keys, after which a bare `accessibility` a catalog declares stays an ordinary property; issue [#4166](https://github.com/a2ui-project/a2ui/issues/4166) (open) asks to expose resolved accessibility attributes on `ComponentNode` in place of `props['@accessibility']`.
+
+## 42. A web component cannot frame a child of another catalog on a mixed v1.0 surface, and a themed catalog's tokens reach it (web_core)
+
+**Component:** at `7a776e7a4`, the commit `@a2ui/web_core` 0.16.1 was released from, and unchanged on `upstream/main` at `36725eee0` (2026-11-25): `renderA2uiNode` and `renderNode` in `typescript/core/web_core/src/universal/render-a2ui-node.ts` (lines 85 to 110 and 133 to 144), and the default tokens in `typescript/core/web_core/src/universal/basic_catalog/styles/default.ts` (line 43).
+
+**Severity:** on a surface that mixes catalogs, a component drawn as a web component inside another catalog's web component is drawn in the outer catalog's look: a basic catalog `Text` inside a themed basic catalog's `Column` takes that catalog's text color and font. A renderer cannot keep each catalog's look to its own components when both are web components.
+
+**Reported:** not filed.
+
+### Issue
+
+From v1.0 a component names its own catalog with `@catalogId`, so one surface may draw components of several catalogs. A2UIVerse draws each component of a second catalog inside its own catalog's Provider and a mark the enclosing catalog's stylesheet stops at (task-21.14 decision 2). For a component drawn in React, `@a2ui/react` hands each view a `buildChild`, which the client wraps to put the mark around a child of another catalog.
+
+1. A web component draws its children itself. `renderA2uiNode` builds a child's element from its implementation's tag name, `a2uiElement(implementation.tagName, …)` (lines 110 and 144), with no step a renderer can wrap. A web component of one catalog building a web component of another puts nothing between them.
+2. A mark would not be enough. The basic catalog's design tokens are custom properties, declared only on `:where(:root), :where(.a2ui-dark), :where(.a2ui-light)` (line 43), and a themed basic catalog sets the same names on its own wrapper. Custom properties inherit, so a basic catalog component inside a themed catalog's component reads the themed catalog's values. The `.a2ui-light` and `.a2ui-dark` classes re-declare the defaults, but not the component-level tokens a themed catalog also sets, such as `--a2ui-button-border-radius`.
+
+### Reproduction
+
+`@a2ui/web_core` 0.16.1 and `@a2ui/react` 0.16.1, Chromium through Playwright, run on 2026-11-29: `apps/client/e2e/mixed-catalogs.spec.ts` on the platform's `phase-21/flip` at `5357cbea`. One surface in the GitHub catalog (drawn in React) holds a Shop A `Column` (Shop A a themed basic catalog, drawn as web components) and basic catalog components; each part's computed style is compared with the same part on a surface of its own catalog.
+
+| Part | Built by | Frame | Differences from itself alone |
+| --- | --- | --- | --- |
+| basic `Text`, beside the GitHub components | GitHub `Stack`, React | yes | none but `font-family`, inherited from what surrounds it |
+| Shop A `Text` and `Button`, in the Shop A `Column` | the `Column`, a web component of the same catalog | the Shop A `Column`'s | none |
+| basic `Text`, in the Shop A `Column` | the `Column`, a web component of another catalog | none | `color` `rgb(51, 51, 51)` alone and `rgb(28, 30, 33)` in the column, Shop A's `--a2ui-color-on-background`; `font-family` Shop A's |
+
+### Fix
+
+Give a web component the seam a React view has: `renderA2uiNode`, or `A2uiLitElement`'s child rendering, takes a renderer-supplied wrapper for a child node, as `buildChild` is for `@a2ui/react`, so a renderer can put a mark and a Provider around a child of another catalog. A scoped selector for the basic catalog's defaults, such as one a renderer can put on a mark, would let that mark reset the tokens a themed catalog set around it.
+
+### Prior art
+
+None reports either behaviour (searched "buildChild web component", "mixed catalogs nested", "renderA2uiNode child", "catalog scope nested web component", "theme tokens leak nested catalog", "multiple catalogs one surface styles", "renderA2uiNode", "multiple catalogs", "injectBasicCatalogStyles", "a2ui-dark", on 2026-11-29). Related: issue [#4279](https://github.com/a2ui-project/a2ui/issues/4279) (open) reports that the basic catalog always adopts its default stylesheet onto `document`, and suggests moving `color-scheme` to a scoped selector such as `.a2ui-light` or `.a2ui-dark`; issue [#3508](https://github.com/a2ui-project/a2ui/issues/3508) (closed) asked for a guide to registering and drawing several catalogs on one v1.0 surface with `@a2ui/react`.
