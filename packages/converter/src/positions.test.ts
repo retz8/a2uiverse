@@ -6,7 +6,7 @@
  */
 import {readFileSync} from 'node:fs';
 import {describe, expect, it} from 'vitest';
-import {COMMON_POSITIONS} from './positions.js';
+import {COMMON_POSITIONS, readCatalogShape} from './positions.js';
 
 const read = (name: string) =>
   JSON.parse(readFileSync(new URL(`../spec/v0_9_1/${name}`, import.meta.url), 'utf8')) as {
@@ -58,5 +58,35 @@ describe('the v0.9.1 messages', () => {
       'value',
     ]);
     expect(body('DeleteSurfaceMessage', 'deleteSurface')).toEqual(['surfaceId']);
+  });
+});
+
+describe('a component whose schema composes `allOf` beside its own properties', () => {
+  const COMMON = 'https://a2ui.org/specification/v0_9/common_types.json#/$defs';
+  const shape = readCatalogShape({
+    components: {
+      Stack: {
+        type: 'object',
+        allOf: [{$ref: `${COMMON}/ComponentCommon`}],
+        properties: {
+          component: {const: 'Stack'},
+          children: {$ref: `${COMMON}/ChildList`},
+          title: {$ref: `${COMMON}/DynamicString`},
+        },
+        required: ['component', 'children'],
+        unevaluatedProperties: false,
+      },
+    },
+  });
+
+  it('holds the positions of both', () => {
+    expect(shape.components.Stack!.properties).toEqual({
+      id: {kind: 'id'},
+      accessibility: COMMON_POSITIONS.AccessibilityAttributes,
+      component: {kind: 'literal'},
+      children: {kind: 'childList'},
+      title: {kind: 'dynamic'},
+    });
+    expect(shape.components.Stack!.envelope).toEqual({accessibility: '@accessibility'});
   });
 });
