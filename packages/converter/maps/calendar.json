@@ -1,0 +1,16 @@
+{
+  "name": "calendar",
+  "from": {
+    "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/calendar-catalog/catalogs/v0.9.1/catalog.json",
+    "repo": "a2uiverse-apps",
+    "path": "calendar/calendar-catalog/catalogs/v0.9.1/catalog.json"
+  },
+  "to": {
+    "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/calendar-catalog/catalogs/v1.0/catalog.json",
+    "repo": "a2uiverse-apps",
+    "path": "calendar/calendar-catalog/catalogs/v1.0/catalog.json"
+  },
+  "components": {
+    "Surface": "SurfaceContainer"
+  }
+}
