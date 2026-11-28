@@ -28,24 +28,21 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "shell:main",
-                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v0.9.1/catalog.json"
+                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v1.0/catalog.json"
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "merged",
-                      "shops"
-                    ]
+                    "children": ["merged", "shops"]
                   },
                   {
                     "id": "merged",
@@ -54,16 +51,8 @@
                     "state": "pending",
                     "label": "Synthesis",
                     "content": "shell",
-                    "columns": [
-                      "Camera",
-                      "Shop A",
-                      "Lowest price"
-                    ],
-                    "columnSources": [
-                      null,
-                      "shop-a",
-                      null
-                    ],
+                    "columns": ["Camera", "Shop A", "Lowest price"],
+                    "columnSources": [null, "shop-a", null],
                     "join": {
                       "home": null,
                       "entity": "cameras",
@@ -75,20 +64,17 @@
                   {
                     "id": "shops",
                     "component": "Row",
-                    "children": [
-                      "attribution-shop-a",
-                      "shop-b"
-                    ]
+                    "children": ["attribution_shop_a", "shop_b"]
                   },
                   {
-                    "id": "attribution-shop-a",
+                    "id": "attribution_shop_a",
                     "component": "Attribution",
                     "displayName": "Shop A",
                     "source": "shop-a",
-                    "child": "shop-a"
+                    "child": "shop_a"
                   },
                   {
-                    "id": "shop-a",
+                    "id": "shop_a",
                     "component": "Slot",
                     "source": "shop-a",
                     "state": "pending",
@@ -96,7 +82,7 @@
                     "noun": "Shop A cameras"
                   },
                   {
-                    "id": "shop-b",
+                    "id": "shop_b",
                     "component": "Slot",
                     "gap": "Shop B",
                     "offer": {
@@ -124,15 +110,15 @@
           "offsetMs": 22920,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "shop-a:list",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-a/shop-a-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-a/shop-a-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "shop-a:list",
                 "path": "/",
@@ -167,7 +153,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shop-a:list",
                 "components": [
@@ -179,31 +165,23 @@
                   {
                     "id": "body",
                     "component": "Column",
-                    "children": [
-                      "title",
-                      "controls",
-                      "rows"
-                    ]
+                    "children": ["title", "controls", "rows"]
                   },
                   {
                     "id": "title",
                     "component": "Text",
-                    "variant": "h3",
-                    "text": "Aperture & Co"
+                    "text": "### Aperture & Co"
                   },
                   {
                     "id": "controls",
                     "component": "Row",
-                    "children": [
-                      "sort-price",
-                      "sort-rating"
-                    ]
+                    "children": ["sort_price", "sort_rating"]
                   },
                   {
-                    "id": "sort-price",
+                    "id": "sort_price",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-price-label",
+                    "child": "sort_price_label",
                     "action": {
                       "event": {
                         "name": "sort-by",
@@ -214,15 +192,15 @@
                     }
                   },
                   {
-                    "id": "sort-price-label",
+                    "id": "sort_price_label",
                     "component": "Text",
                     "text": "Price"
                   },
                   {
-                    "id": "sort-rating",
+                    "id": "sort_rating",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-rating-label",
+                    "child": "sort_rating_label",
                     "action": {
                       "event": {
                         "name": "sort-by",
@@ -233,7 +211,7 @@
                     }
                   },
                   {
-                    "id": "sort-rating-label",
+                    "id": "sort_rating_label",
                     "component": "Text",
                     "text": "Rating"
                   },
@@ -249,47 +227,43 @@
                     "id": "row",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "row-body",
+                    "child": "row_body",
                     "action": {
                       "event": {
                         "name": "open-camera",
                         "context": {
                           "cameraId": {
-                            "path": "id"
+                            "@path": "id"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "row-body",
+                    "id": "row_body",
                     "component": "Row",
-                    "children": [
-                      "row-name",
-                      "row-price",
-                      "row-rating"
-                    ]
+                    "children": ["row_name", "row_price", "row_rating"]
                   },
                   {
-                    "id": "row-name",
+                    "id": "row_name",
                     "component": "Text",
                     "text": {
-                      "path": "name"
+                      "@path": "name"
                     }
                   },
                   {
-                    "id": "row-price",
+                    "id": "row_price",
                     "component": "Text",
                     "text": {
-                      "path": "price"
+                      "@path": "price"
                     }
                   },
                   {
-                    "id": "row-rating",
+                    "id": "row_rating",
                     "component": "Text",
                     "variant": "caption",
                     "text": {
-                      "path": "rating"
+                      "@path": "rating"
                     }
                   }
                 ]
@@ -309,17 +283,14 @@
           "offsetMs": 22922,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "merged",
-                      "shops"
-                    ]
+                    "children": ["merged", "shops"]
                   },
                   {
                     "id": "merged",
@@ -328,16 +299,8 @@
                     "state": "collapsed",
                     "label": "Synthesis",
                     "content": "shell",
-                    "columns": [
-                      "Camera",
-                      "Shop A",
-                      "Lowest price"
-                    ],
-                    "columnSources": [
-                      null,
-                      "shop-a",
-                      null
-                    ],
+                    "columns": ["Camera", "Shop A", "Lowest price"],
+                    "columnSources": [null, "shop-a", null],
                     "join": {
                       "home": null,
                       "entity": "cameras",
@@ -347,29 +310,24 @@
                     },
                     "collapse": {
                       "cause": "few",
-                      "answered": [
-                        "Shop A"
-                      ],
+                      "answered": ["Shop A"],
                       "failed": []
                     }
                   },
                   {
                     "id": "shops",
                     "component": "Row",
-                    "children": [
-                      "attribution-shop-a",
-                      "shop-b"
-                    ]
+                    "children": ["attribution_shop_a", "shop_b"]
                   },
                   {
-                    "id": "attribution-shop-a",
+                    "id": "attribution_shop_a",
                     "component": "Attribution",
                     "displayName": "Shop A",
                     "source": "shop-a",
-                    "child": "shop-a"
+                    "child": "shop_a"
                   },
                   {
-                    "id": "shop-a",
+                    "id": "shop_a",
                     "component": "Slot",
                     "source": "shop-a",
                     "state": "pending",
@@ -377,7 +335,7 @@
                     "noun": "Shop A cameras"
                   },
                   {
-                    "id": "shop-b",
+                    "id": "shop_b",
                     "component": "Slot",
                     "gap": "Shop B",
                     "offer": {
@@ -412,9 +370,7 @@
       "action": null,
       "operation": {
         "kind": "useApp",
-        "sources": [
-          "shop-b"
-        ],
+        "sources": ["shop-b"],
         "gap": "Shop B"
       },
       "canvas": 0,
@@ -423,17 +379,14 @@
           "offsetMs": 4,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "merged",
-                      "shops"
-                    ]
+                    "children": ["merged", "shops"]
                   },
                   {
                     "id": "merged",
@@ -442,16 +395,8 @@
                     "state": "collapsed",
                     "label": "Synthesis",
                     "content": "shell",
-                    "columns": [
-                      "Camera",
-                      "Shop A",
-                      "Lowest price"
-                    ],
-                    "columnSources": [
-                      null,
-                      "shop-a",
-                      null
-                    ],
+                    "columns": ["Camera", "Shop A", "Lowest price"],
+                    "columnSources": [null, "shop-a", null],
                     "join": {
                       "home": null,
                       "entity": "cameras",
@@ -461,32 +406,25 @@
                     },
                     "collapse": {
                       "cause": "few",
-                      "answered": [
-                        "Shop A"
-                      ],
+                      "answered": ["Shop A"],
                       "failed": []
                     },
-                    "retrying": [
-                      "shop-b.1"
-                    ]
+                    "retrying": ["shop-b.1"]
                   },
                   {
                     "id": "shops",
                     "component": "Row",
-                    "children": [
-                      "attribution-shop-a",
-                      "attribution-shop-b"
-                    ]
+                    "children": ["attribution_shop_a", "attribution_shop_b"]
                   },
                   {
-                    "id": "attribution-shop-a",
+                    "id": "attribution_shop_a",
                     "component": "Attribution",
                     "displayName": "Shop A",
                     "source": "shop-a",
-                    "child": "shop-a"
+                    "child": "shop_a"
                   },
                   {
-                    "id": "shop-a",
+                    "id": "shop_a",
                     "component": "Slot",
                     "source": "shop-a",
                     "state": "pending",
@@ -494,15 +432,15 @@
                     "noun": "Shop A cameras"
                   },
                   {
-                    "id": "attribution-shop-b",
+                    "id": "attribution_shop_b",
                     "component": "Attribution",
                     "displayName": "Shop B",
                     "source": "shop-b.1",
-                    "child": "shop-b",
+                    "child": "shop_b",
                     "fromOffer": true
                   },
                   {
-                    "id": "shop-b",
+                    "id": "shop_b",
                     "component": "Slot",
                     "source": "shop-b.1",
                     "state": "pending",
@@ -534,17 +472,14 @@
           "offsetMs": 4,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "merged",
-                      "shops"
-                    ]
+                    "children": ["merged", "shops"]
                   },
                   {
                     "id": "merged",
@@ -553,16 +488,8 @@
                     "state": "collapsed",
                     "label": "Synthesis",
                     "content": "shell",
-                    "columns": [
-                      "Camera",
-                      "Shop A",
-                      "Lowest price"
-                    ],
-                    "columnSources": [
-                      null,
-                      "shop-a",
-                      null
-                    ],
+                    "columns": ["Camera", "Shop A", "Lowest price"],
+                    "columnSources": [null, "shop-a", null],
                     "join": {
                       "home": null,
                       "entity": "cameras",
@@ -572,32 +499,25 @@
                     },
                     "collapse": {
                       "cause": "few",
-                      "answered": [
-                        "Shop A"
-                      ],
+                      "answered": ["Shop A"],
                       "failed": []
                     },
-                    "retrying": [
-                      "shop-b.1"
-                    ]
+                    "retrying": ["shop-b.1"]
                   },
                   {
                     "id": "shops",
                     "component": "Row",
-                    "children": [
-                      "attribution-shop-a",
-                      "attribution-shop-b"
-                    ]
+                    "children": ["attribution_shop_a", "attribution_shop_b"]
                   },
                   {
-                    "id": "attribution-shop-a",
+                    "id": "attribution_shop_a",
                     "component": "Attribution",
                     "displayName": "Shop A",
                     "source": "shop-a",
-                    "child": "shop-a"
+                    "child": "shop_a"
                   },
                   {
-                    "id": "shop-a",
+                    "id": "shop_a",
                     "component": "Slot",
                     "source": "shop-a",
                     "state": "pending",
@@ -605,14 +525,14 @@
                     "noun": "Shop A cameras"
                   },
                   {
-                    "id": "attribution-shop-b",
+                    "id": "attribution_shop_b",
                     "component": "Attribution",
                     "displayName": "Shop B",
                     "source": "shop-b.1",
-                    "child": "shop-b"
+                    "child": "shop_b"
                   },
                   {
-                    "id": "shop-b",
+                    "id": "shop_b",
                     "component": "Slot",
                     "source": "shop-b.1",
                     "state": "authority",
@@ -636,17 +556,14 @@
           "offsetMs": 4,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "merged",
-                      "shops"
-                    ]
+                    "children": ["merged", "shops"]
                   },
                   {
                     "id": "merged",
@@ -655,16 +572,8 @@
                     "state": "collapsed",
                     "label": "Synthesis",
                     "content": "shell",
-                    "columns": [
-                      "Camera",
-                      "Shop A",
-                      "Lowest price"
-                    ],
-                    "columnSources": [
-                      null,
-                      "shop-a",
-                      null
-                    ],
+                    "columns": ["Camera", "Shop A", "Lowest price"],
+                    "columnSources": [null, "shop-a", null],
                     "join": {
                       "home": null,
                       "entity": "cameras",
@@ -674,29 +583,24 @@
                     },
                     "collapse": {
                       "cause": "few",
-                      "answered": [
-                        "Shop A"
-                      ],
+                      "answered": ["Shop A"],
                       "failed": []
                     }
                   },
                   {
                     "id": "shops",
                     "component": "Row",
-                    "children": [
-                      "attribution-shop-a",
-                      "attribution-shop-b"
-                    ]
+                    "children": ["attribution_shop_a", "attribution_shop_b"]
                   },
                   {
-                    "id": "attribution-shop-a",
+                    "id": "attribution_shop_a",
                     "component": "Attribution",
                     "displayName": "Shop A",
                     "source": "shop-a",
-                    "child": "shop-a"
+                    "child": "shop_a"
                   },
                   {
-                    "id": "shop-a",
+                    "id": "shop_a",
                     "component": "Slot",
                     "source": "shop-a",
                     "state": "pending",
@@ -704,14 +608,14 @@
                     "noun": "Shop A cameras"
                   },
                   {
-                    "id": "attribution-shop-b",
+                    "id": "attribution_shop_b",
                     "component": "Attribution",
                     "displayName": "Shop B",
                     "source": "shop-b.1",
-                    "child": "shop-b"
+                    "child": "shop_b"
                   },
                   {
-                    "id": "shop-b",
+                    "id": "shop_b",
                     "component": "Slot",
                     "source": "shop-b.1",
                     "state": "authority",
@@ -743,9 +647,7 @@
       "action": null,
       "operation": {
         "kind": "retry",
-        "sources": [
-          "shop-b.1"
-        ]
+        "sources": ["shop-b.1"]
       },
       "canvas": 0,
       "batches": [
@@ -753,17 +655,14 @@
           "offsetMs": 2,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "merged",
-                      "shops"
-                    ]
+                    "children": ["merged", "shops"]
                   },
                   {
                     "id": "merged",
@@ -772,16 +671,8 @@
                     "state": "collapsed",
                     "label": "Synthesis",
                     "content": "shell",
-                    "columns": [
-                      "Camera",
-                      "Shop A",
-                      "Lowest price"
-                    ],
-                    "columnSources": [
-                      null,
-                      "shop-a",
-                      null
-                    ],
+                    "columns": ["Camera", "Shop A", "Lowest price"],
+                    "columnSources": [null, "shop-a", null],
                     "join": {
                       "home": null,
                       "entity": "cameras",
@@ -791,32 +682,25 @@
                     },
                     "collapse": {
                       "cause": "few",
-                      "answered": [
-                        "Shop A"
-                      ],
+                      "answered": ["Shop A"],
                       "failed": []
                     },
-                    "retrying": [
-                      "shop-b.1"
-                    ]
+                    "retrying": ["shop-b.1"]
                   },
                   {
                     "id": "shops",
                     "component": "Row",
-                    "children": [
-                      "attribution-shop-a",
-                      "attribution-shop-b"
-                    ]
+                    "children": ["attribution_shop_a", "attribution_shop_b"]
                   },
                   {
-                    "id": "attribution-shop-a",
+                    "id": "attribution_shop_a",
                     "component": "Attribution",
                     "displayName": "Shop A",
                     "source": "shop-a",
-                    "child": "shop-a"
+                    "child": "shop_a"
                   },
                   {
-                    "id": "shop-a",
+                    "id": "shop_a",
                     "component": "Slot",
                     "source": "shop-a",
                     "state": "pending",
@@ -824,14 +708,14 @@
                     "noun": "Shop A cameras"
                   },
                   {
-                    "id": "attribution-shop-b",
+                    "id": "attribution_shop_b",
                     "component": "Attribution",
                     "displayName": "Shop B",
                     "source": "shop-b.1",
-                    "child": "shop-b"
+                    "child": "shop_b"
                   },
                   {
-                    "id": "shop-b",
+                    "id": "shop_b",
                     "component": "Slot",
                     "source": "shop-b.1",
                     "state": "pending",
@@ -851,15 +735,15 @@
           "offsetMs": 5,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "shop-b.1:list",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-b/shop-b-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-b/shop-b-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "shop-b.1:list",
                 "path": "/",
@@ -894,7 +778,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shop-b.1:list",
                 "components": [
@@ -906,31 +790,23 @@
                   {
                     "id": "body",
                     "component": "Column",
-                    "children": [
-                      "title",
-                      "controls",
-                      "rows"
-                    ]
+                    "children": ["title", "controls", "rows"]
                   },
                   {
                     "id": "title",
                     "component": "Text",
-                    "variant": "h3",
-                    "text": "Northlight"
+                    "text": "### Northlight"
                   },
                   {
                     "id": "controls",
                     "component": "Row",
-                    "children": [
-                      "sort-price",
-                      "sort-rating"
-                    ]
+                    "children": ["sort_price", "sort_rating"]
                   },
                   {
-                    "id": "sort-price",
+                    "id": "sort_price",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-price-label",
+                    "child": "sort_price_label",
                     "action": {
                       "event": {
                         "name": "sort-by",
@@ -941,15 +817,15 @@
                     }
                   },
                   {
-                    "id": "sort-price-label",
+                    "id": "sort_price_label",
                     "component": "Text",
                     "text": "Price"
                   },
                   {
-                    "id": "sort-rating",
+                    "id": "sort_rating",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "sort-rating-label",
+                    "child": "sort_rating_label",
                     "action": {
                       "event": {
                         "name": "sort-by",
@@ -960,7 +836,7 @@
                     }
                   },
                   {
-                    "id": "sort-rating-label",
+                    "id": "sort_rating_label",
                     "component": "Text",
                     "text": "Rating"
                   },
@@ -976,47 +852,43 @@
                     "id": "row",
                     "component": "Button",
                     "variant": "borderless",
-                    "child": "row-body",
+                    "child": "row_body",
                     "action": {
                       "event": {
                         "name": "open-camera",
                         "context": {
                           "cameraId": {
-                            "path": "id"
+                            "@path": "id"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "row-body",
+                    "id": "row_body",
                     "component": "Row",
-                    "children": [
-                      "row-name",
-                      "row-price",
-                      "row-rating"
-                    ]
+                    "children": ["row_name", "row_price", "row_rating"]
                   },
                   {
-                    "id": "row-name",
+                    "id": "row_name",
                     "component": "Text",
                     "text": {
-                      "path": "name"
+                      "@path": "name"
                     }
                   },
                   {
-                    "id": "row-price",
+                    "id": "row_price",
                     "component": "Text",
                     "text": {
-                      "path": "price"
+                      "@path": "price"
                     }
                   },
                   {
-                    "id": "row-rating",
+                    "id": "row_rating",
                     "component": "Text",
                     "variant": "caption",
                     "text": {
-                      "path": "rating"
+                      "@path": "rating"
                     }
                   }
                 ]
@@ -1036,17 +908,14 @@
           "offsetMs": 7,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "merged",
-                      "shops"
-                    ]
+                    "children": ["merged", "shops"]
                   },
                   {
                     "id": "merged",
@@ -1055,16 +924,8 @@
                     "state": "collapsed",
                     "label": "Synthesis",
                     "content": "shell",
-                    "columns": [
-                      "Camera",
-                      "Shop A",
-                      "Lowest price"
-                    ],
-                    "columnSources": [
-                      null,
-                      "shop-a",
-                      null
-                    ],
+                    "columns": ["Camera", "Shop A", "Lowest price"],
+                    "columnSources": [null, "shop-a", null],
                     "join": {
                       "home": null,
                       "entity": "cameras",
@@ -1074,34 +935,27 @@
                     },
                     "collapse": {
                       "cause": "few",
-                      "answered": [
-                        "Shop A"
-                      ],
+                      "answered": ["Shop A"],
                       "failed": []
                     },
                     "working": {
-                      "sources": [
-                        "shop-b.1"
-                      ]
+                      "sources": ["shop-b.1"]
                     }
                   },
                   {
                     "id": "shops",
                     "component": "Row",
-                    "children": [
-                      "attribution-shop-a",
-                      "attribution-shop-b"
-                    ]
+                    "children": ["attribution_shop_a", "attribution_shop_b"]
                   },
                   {
-                    "id": "attribution-shop-a",
+                    "id": "attribution_shop_a",
                     "component": "Attribution",
                     "displayName": "Shop A",
                     "source": "shop-a",
-                    "child": "shop-a"
+                    "child": "shop_a"
                   },
                   {
-                    "id": "shop-a",
+                    "id": "shop_a",
                     "component": "Slot",
                     "source": "shop-a",
                     "state": "pending",
@@ -1109,14 +963,14 @@
                     "noun": "Shop A cameras"
                   },
                   {
-                    "id": "attribution-shop-b",
+                    "id": "attribution_shop_b",
                     "component": "Attribution",
                     "displayName": "Shop B",
                     "source": "shop-b.1",
-                    "child": "shop-b"
+                    "child": "shop_b"
                   },
                   {
-                    "id": "shop-b",
+                    "id": "shop_b",
                     "component": "Slot",
                     "source": "shop-b.1",
                     "state": "pending",
@@ -1136,90 +990,68 @@
           "offsetMs": 22741,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "shell:synthesis",
-                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v0.9.1/catalog.json"
+                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v1.0/catalog.json"
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:synthesis",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "head",
-                      "cameras-table"
-                    ]
+                    "children": ["head", "cameras_table"]
                   },
                   {
                     "id": "head",
                     "component": "Row",
                     "justify": "spaceBetween",
                     "align": "center",
-                    "children": [
-                      "title",
-                      "sort"
-                    ]
+                    "children": ["title", "sort"]
                   },
                   {
                     "id": "title",
                     "component": "Text",
-                    "variant": "h5",
-                    "text": "Camera Price Comparison"
+                    "text": "##### Camera Price Comparison"
                   },
                   {
                     "id": "sort",
                     "component": "SortControl",
                     "sort": {
-                      "path": "/sorts/0"
+                      "@path": "/sorts/0"
                     }
                   },
                   {
-                    "id": "cameras-table",
+                    "id": "cameras_table",
                     "component": "Table",
-                    "columns": [
-                      "Camera",
-                      "Shop A",
-                      "Shop B",
-                      "Lowest price"
-                    ],
-                    "columnSources": [
-                      null,
-                      "shop-a",
-                      "shop-b.1",
-                      null
-                    ],
+                    "columns": ["Camera", "Shop A", "Shop B", "Lowest price"],
+                    "columnSources": [null, "shop-a", "shop-b.1", null],
                     "children": {
                       "path": "/cameras",
-                      "componentId": "camera-row"
+                      "componentId": "camera_row"
                     }
                   },
                   {
-                    "id": "camera-row",
+                    "id": "camera_row",
                     "component": "TableRow",
-                    "children": [
-                      "c-name",
-                      "c-price-a",
-                      "c-price-b",
-                      "c-lowest"
-                    ]
+                    "children": ["c_name", "c_price_a", "c_price_b", "c_lowest"]
                   },
                   {
-                    "id": "c-name",
+                    "id": "c_name",
                     "component": "DerivedValue",
                     "cell": {
-                      "path": "name"
+                      "@path": "name"
                     }
                   },
                   {
-                    "id": "c-price-a",
+                    "id": "c_price_a",
                     "component": "DerivedValue",
                     "cell": {
-                      "path": "priceA"
+                      "@path": "priceA"
                     },
                     "format": {
                       "kind": "currency",
@@ -1227,10 +1059,10 @@
                     }
                   },
                   {
-                    "id": "c-price-b",
+                    "id": "c_price_b",
                     "component": "DerivedValue",
                     "cell": {
-                      "path": "priceB"
+                      "@path": "priceB"
                     },
                     "format": {
                       "kind": "currency",
@@ -1238,10 +1070,10 @@
                     }
                   },
                   {
-                    "id": "c-lowest",
+                    "id": "c_lowest",
                     "component": "DerivedValue",
                     "cell": {
-                      "path": "lowestPrice"
+                      "@path": "lowestPrice"
                     },
                     "format": {
                       "kind": "currency",
@@ -1522,17 +1354,14 @@
           "offsetMs": 22742,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "merged",
-                      "shops"
-                    ]
+                    "children": ["merged", "shops"]
                   },
                   {
                     "id": "merged",
@@ -1541,16 +1370,8 @@
                     "state": "pending",
                     "label": "Synthesis",
                     "content": "shell",
-                    "columns": [
-                      "Camera",
-                      "Shop A",
-                      "Lowest price"
-                    ],
-                    "columnSources": [
-                      null,
-                      "shop-a",
-                      null
-                    ],
+                    "columns": ["Camera", "Shop A", "Lowest price"],
+                    "columnSources": [null, "shop-a", null],
                     "join": {
                       "home": null,
                       "entity": "cameras",
@@ -1558,28 +1379,22 @@
                         "shop-a": "cameras"
                       }
                     },
-                    "merged": [
-                      "shop-a",
-                      "shop-b.1"
-                    ]
+                    "merged": ["shop-a", "shop-b.1"]
                   },
                   {
                     "id": "shops",
                     "component": "Row",
-                    "children": [
-                      "attribution-shop-a",
-                      "attribution-shop-b"
-                    ]
+                    "children": ["attribution_shop_a", "attribution_shop_b"]
                   },
                   {
-                    "id": "attribution-shop-a",
+                    "id": "attribution_shop_a",
                     "component": "Attribution",
                     "displayName": "Shop A",
                     "source": "shop-a",
-                    "child": "shop-a"
+                    "child": "shop_a"
                   },
                   {
-                    "id": "shop-a",
+                    "id": "shop_a",
                     "component": "Slot",
                     "source": "shop-a",
                     "state": "pending",
@@ -1587,14 +1402,14 @@
                     "noun": "Shop A cameras"
                   },
                   {
-                    "id": "attribution-shop-b",
+                    "id": "attribution_shop_b",
                     "component": "Attribution",
                     "displayName": "Shop B",
                     "source": "shop-b.1",
-                    "child": "shop-b"
+                    "child": "shop_b"
                   },
                   {
-                    "id": "shop-b",
+                    "id": "shop_b",
                     "component": "Slot",
                     "source": "shop-b.1",
                     "state": "pending",
@@ -1615,5 +1430,6 @@
       "durationMs": 22742,
       "atMs": 23006
     }
-  ]
+  ],
+  "convertedFrom": ["v0.9"]
 }

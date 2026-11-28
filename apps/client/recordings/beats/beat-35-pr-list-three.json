@@ -24,23 +24,21 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "shell:main",
-                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v0.9.1/catalog.json"
+                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v1.0/catalog.json"
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "prs"
-                    ]
+                    "children": ["prs"]
                   }
                 ]
               }
@@ -56,19 +54,17 @@
           "offsetMs": 3016,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "attribution-prs"
-                    ]
+                    "children": ["attribution_prs"]
                   },
                   {
-                    "id": "attribution-prs",
+                    "id": "attribution_prs",
                     "component": "Attribution",
                     "displayName": "GitHub",
                     "source": "github.1",
@@ -95,19 +91,17 @@
           "offsetMs": 3068,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "attribution-prs"
-                    ]
+                    "children": ["attribution_prs"]
                   },
                   {
-                    "id": "attribution-prs",
+                    "id": "attribution_prs",
                     "component": "Attribution",
                     "displayName": "GitHub",
                     "source": "github.1",
@@ -150,10 +144,10 @@
           "offsetMs": 64375,
           "messages": [
             {
-              "version": "v0.9.1",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "github.1:open-prs-needing-review",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             }
@@ -171,7 +165,7 @@
           "offsetMs": 64727,
           "messages": [
             {
-              "version": "v0.9.1",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "github.1:open-prs-needing-review",
                 "components": [
@@ -197,7 +191,7 @@
           "offsetMs": 65160,
           "messages": [
             {
-              "version": "v0.9.1",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "github.1:open-prs-needing-review",
                 "components": [
@@ -207,14 +201,10 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "header-stack",
-                      "description",
-                      "list"
-                    ]
+                    "children": ["header_stack", "description", "list"]
                   },
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal"
                   }
@@ -235,12 +225,12 @@
           "offsetMs": 65262,
           "messages": [
             {
-              "version": "v0.9.1",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "github.1:open-prs-needing-review",
                 "components": [
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
@@ -264,23 +254,20 @@
           "offsetMs": 65507,
           "messages": [
             {
-              "version": "v0.9.1",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "github.1:open-prs-needing-review",
                 "components": [
                   {
-                    "id": "header-stack",
+                    "id": "header_stack",
                     "component": "Stack",
                     "direction": "horizontal",
                     "justify": "space-between",
                     "align": "center",
-                    "children": [
-                      "header-left",
-                      "header-right"
-                    ]
+                    "children": ["header_left", "header_right"]
                   },
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal"
                   }
@@ -301,12 +288,12 @@
           "offsetMs": 65652,
           "messages": [
             {
-              "version": "v0.9.1",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "github.1:open-prs-needing-review",
                 "components": [
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
@@ -330,26 +317,20 @@
           "offsetMs": 66014,
           "messages": [
             {
-              "version": "v0.9.1",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "github.1:open-prs-needing-review",
                 "components": [
                   {
-                    "id": "header-left",
+                    "id": "header_left",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
-                    "children": [
-                      "repo-icon",
-                      "repo-link",
-                      "slash-text",
-                      "title",
-                      "count-label"
-                    ]
+                    "children": ["repo_icon", "repo_link", "slash_text", "title", "count_label"]
                   },
                   {
-                    "id": "repo-icon",
+                    "id": "repo_icon",
                     "component": "Icon",
                     "name": "repo",
                     "fill": "muted"
@@ -371,12 +352,12 @@
           "offsetMs": 66897,
           "messages": [
             {
-              "version": "v0.9.1",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "github.1:open-prs-needing-review",
                 "components": [
                   {
-                    "id": "repo-icon",
+                    "id": "repo_icon",
                     "component": "Icon",
                     "name": "repo",
                     "fill": "muted",
@@ -385,13 +366,13 @@
                     }
                   },
                   {
-                    "id": "repo-link",
+                    "id": "repo_link",
                     "component": "Link",
                     "text": "a2ui-project/a2ui",
                     "href": "https://github.com/a2ui-project/a2ui"
                   },
                   {
-                    "id": "slash-text",
+                    "id": "slash_text",
                     "component": "Text",
                     "text": "/"
                   },
@@ -418,7 +399,7 @@
           "offsetMs": 68125,
           "messages": [
             {
-              "version": "v0.9.1",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "github.1:open-prs-needing-review",
                 "components": [
@@ -430,13 +411,13 @@
                     "variant": "small"
                   },
                   {
-                    "id": "count-label",
+                    "id": "count_label",
                     "component": "CounterLabel",
                     "count": 3,
                     "variant": "primary"
                   },
                   {
-                    "id": "header-right",
+                    "id": "header_right",
                     "component": "Label",
                     "text": "Needs Review",
                     "variant": "attention"
@@ -453,7 +434,7 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-row",
+                      "componentId": "pr_row",
                       "path": "/prs"
                     }
                   }
@@ -474,17 +455,14 @@
           "offsetMs": 68451,
           "messages": [
             {
-              "version": "v0.9.1",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "github.1:open-prs-needing-review",
                 "components": [
                   {
-                    "id": "pr-row",
-                    "component": "ActionList.Item",
-                    "children": [
-                      "row-lv",
-                      "row-title"
-                    ]
+                    "id": "pr_row",
+                    "component": "ActionListItem",
+                    "children": ["row_lv", "row_title"]
                   }
                 ]
               }
@@ -503,19 +481,14 @@
           "offsetMs": 68642,
           "messages": [
             {
-              "version": "v0.9.1",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "github.1:open-prs-needing-review",
                 "components": [
                   {
-                    "id": "pr-row",
-                    "component": "ActionList.Item",
-                    "children": [
-                      "row-lv",
-                      "row-title",
-                      "row-desc",
-                      "row-tv"
-                    ],
+                    "id": "pr_row",
+                    "component": "ActionListItem",
+                    "children": ["row_lv", "row_title", "row_desc", "row_tv"],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
@@ -540,36 +513,31 @@
           "offsetMs": 69002,
           "messages": [
             {
-              "version": "v0.9.1",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "github.1:open-prs-needing-review",
                 "components": [
                   {
-                    "id": "pr-row",
-                    "component": "ActionList.Item",
-                    "children": [
-                      "row-lv",
-                      "row-title",
-                      "row-desc",
-                      "row-tv"
-                    ],
+                    "id": "pr_row",
+                    "component": "ActionListItem",
+                    "children": ["row_lv", "row_title", "row_desc", "row_tv"],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "row-lv",
-                    "component": "ActionList.LeadingVisual"
+                    "id": "row_lv",
+                    "component": "ActionListLeadingVisual"
                   }
                 ]
               }
@@ -588,19 +556,17 @@
           "offsetMs": 69405,
           "messages": [
             {
-              "version": "v0.9.1",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "github.1:open-prs-needing-review",
                 "components": [
                   {
-                    "id": "row-lv",
-                    "component": "ActionList.LeadingVisual",
-                    "children": [
-                      "row-icon"
-                    ]
+                    "id": "row_lv",
+                    "component": "ActionListLeadingVisual",
+                    "children": ["row_icon"]
                   },
                   {
-                    "id": "row-icon",
+                    "id": "row_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -625,12 +591,12 @@
           "offsetMs": 69635,
           "messages": [
             {
-              "version": "v0.9.1",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "github.1:open-prs-needing-review",
                 "components": [
                   {
-                    "id": "row-icon",
+                    "id": "row_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -639,10 +605,10 @@
                     }
                   },
                   {
-                    "id": "row-title",
+                    "id": "row_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     }
                   }
                 ]
@@ -662,23 +628,23 @@
           "offsetMs": 69870,
           "messages": [
             {
-              "version": "v0.9.1",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "github.1:open-prs-needing-review",
                 "components": [
                   {
-                    "id": "row-title",
+                    "id": "row_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
                   {
-                    "id": "row-desc",
-                    "component": "ActionList.Description",
+                    "id": "row_desc",
+                    "component": "ActionListDescription",
                     "text": {
-                      "path": "meta"
+                      "@path": "meta"
                     }
                   }
                 ]
@@ -698,30 +664,28 @@
           "offsetMs": 70368,
           "messages": [
             {
-              "version": "v0.9.1",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "github.1:open-prs-needing-review",
                 "components": [
                   {
-                    "id": "row-desc",
-                    "component": "ActionList.Description",
+                    "id": "row_desc",
+                    "component": "ActionListDescription",
                     "text": {
-                      "path": "meta"
+                      "@path": "meta"
                     },
                     "variant": "block"
                   },
                   {
-                    "id": "row-tv",
-                    "component": "ActionList.TrailingVisual",
-                    "children": [
-                      "row-time"
-                    ]
+                    "id": "row_tv",
+                    "component": "ActionListTrailingVisual",
+                    "children": ["row_time"]
                   },
                   {
-                    "id": "row-time",
+                    "id": "row_time",
                     "component": "RelativeTime",
                     "datetime": {
-                      "path": "updatedAt"
+                      "@path": "updatedAt"
                     }
                   }
                 ]
@@ -741,15 +705,15 @@
           "offsetMs": 70794,
           "messages": [
             {
-              "version": "v0.9.1",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "github.1:open-prs-needing-review",
                 "components": [
                   {
-                    "id": "row-time",
+                    "id": "row_time",
                     "component": "RelativeTime",
                     "datetime": {
-                      "path": "updatedAt"
+                      "@path": "updatedAt"
                     },
                     "format": "datetime",
                     "year": "numeric",
@@ -776,7 +740,7 @@
           "offsetMs": 71000,
           "messages": [
             {
-              "version": "v0.9.1",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github.1:open-prs-needing-review",
                 "path": "/",
@@ -797,7 +761,7 @@
           "offsetMs": 72724,
           "messages": [
             {
-              "version": "v0.9.1",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github.1:open-prs-needing-review",
                 "path": "/",
@@ -842,5 +806,6 @@
       "outcome": "completed",
       "durationMs": 72907
     }
-  ]
+  ],
+  "convertedFrom": ["v0.9", "v0.9.1"]
 }

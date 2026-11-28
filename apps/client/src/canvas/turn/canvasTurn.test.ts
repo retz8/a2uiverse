@@ -15,7 +15,7 @@ import type {FragmentFailure} from './canvasTurn';
 import {createTurnRunner} from './canvasTurn';
 import {createFragmentHistory} from '../history/fragmentHistory';
 import {capturePaint} from '../history/paintCopy';
-import {SNAPSHOT_READY, snapshotCatalog} from '../../../tests/snapshot';
+import {snapshotCatalog} from '../../../tests/snapshot';
 import {resolveCatalog, type ResolvedCatalog} from '../../catalogs/clientCatalogs';
 import {BuildProcessor, createPaintBuilds} from '../../catalogs/paintBuilds';
 import {turnProgress} from '../turnProgress';
@@ -293,7 +293,7 @@ describe('staged mode (occupied stage): hold-and-swap', () => {
       msg({
         updateComponents: {
           surfaceId: 'stage',
-          components: [{id: 'root', component: 'Text', text: {path: '/title'}}],
+          components: [{id: 'root', component: 'Text', text: {'@path': '/title'}}],
         },
       }),
       dataUpdate('stage', {title: 'one'}),
@@ -501,7 +501,7 @@ describe('streamed partials: validation is judged on the settled state', () => {
     expect(store.getState().stageId).toBe('s');
   });
 
-  it.skipIf(!SNAPSHOT_READY)('a partial still invalid at turn end is reported', () => {
+  it('a partial still invalid at turn end is reported', () => {
     const {store, runner} = setup();
     const turn = runner.begin(utterance('stream'));
     turn.apply([create('s'), partialLink('s')]);
@@ -716,32 +716,29 @@ describe('fragment failure reporting', () => {
     expect(failures).toHaveLength(1);
   });
 
-  it.skipIf(!SNAPSHOT_READY)(
-    'reports a fragment left invalid at turn end, and nothing for one that settles',
-    () => {
-      const {failures, runner} = failureSetup();
-      const turn = runner.begin(utterance('compose'));
-      turn.apply(shellPaint(['github']), SHELL);
-      // A half-built component: the batch is thrown away, leaving the fragment rootless.
-      turn.apply(
-        [
-          create('github:prs'),
-          msg({
-            updateComponents: {
-              surfaceId: 'github:prs',
-              components: [{id: 'root', component: 'Link', text: 'no href yet'}],
-            },
-          }),
-        ],
-        fragment('github'),
-      );
-      expect(failures).toHaveLength(0);
-      turn.end();
+  it('reports a fragment left invalid at turn end, and nothing for one that settles', () => {
+    const {failures, runner} = failureSetup();
+    const turn = runner.begin(utterance('compose'));
+    turn.apply(shellPaint(['github']), SHELL);
+    // A half-built component: the batch is thrown away, leaving the fragment rootless.
+    turn.apply(
+      [
+        create('github:prs'),
+        msg({
+          updateComponents: {
+            surfaceId: 'github:prs',
+            components: [{id: 'root', component: 'Link', text: 'no href yet'}],
+          },
+        }),
+      ],
+      fragment('github'),
+    );
+    expect(failures).toHaveLength(0);
+    turn.end();
 
-      expect(failures).toHaveLength(1);
-      expect(failures[0].message).toMatch(/no root component/);
-    },
-  );
+    expect(failures).toHaveLength(1);
+    expect(failures[0].message).toMatch(/no root component/);
+  });
 
   it('a fragment that streams a partial and then settles reports nothing', () => {
     const {failures, runner} = failureSetup();
@@ -765,37 +762,34 @@ describe('fragment failure reporting', () => {
     expect(failures).toEqual([]);
   });
 
-  it.skipIf(!SNAPSHOT_READY)(
-    'a source is judged at its own stream’s end, before the turn ends; the strip stays clear (task-8.7 decisions 25, 26)',
-    () => {
-      const {failures, runner, store} = failureSetup();
-      const turn = runner.begin(utterance('compose'));
-      turn.apply(shellPaint(['github', 'gmail']), SHELL);
-      turn.apply(
-        [
-          create('github:prs'),
-          msg({
-            updateComponents: {
-              surfaceId: 'github:prs',
-              components: [{id: 'root', component: 'Link', text: 'no href yet'}],
-            },
-          }),
-        ],
-        fragment('github'),
-      );
-      turn.apply([create('gmail:inbox'), textRoot('gmail:inbox', 'Inbox')], fragment('gmail'));
-      expect(failures).toHaveLength(0);
-      // GitHub's stream ends: its fragment is judged now, Gmail's not yet.
-      turn.apply([], {source: 'github', role: 'fragment', settled: true});
-      expect(failures).toHaveLength(1);
-      expect(failures[0]).toMatchObject({surfaceId: 'github:prs', source: 'github'});
-      turn.apply([], {source: 'gmail', role: 'fragment', settled: true});
-      turn.end();
-      expect(failures).toHaveLength(1);
-      // The failure is the tile's to say: the strip carries no line for it.
-      expect(store.getState().error).toBeFalsy();
-    },
-  );
+  it('a source is judged at its own stream’s end, before the turn ends; the strip stays clear (task-8.7 decisions 25, 26)', () => {
+    const {failures, runner, store} = failureSetup();
+    const turn = runner.begin(utterance('compose'));
+    turn.apply(shellPaint(['github', 'gmail']), SHELL);
+    turn.apply(
+      [
+        create('github:prs'),
+        msg({
+          updateComponents: {
+            surfaceId: 'github:prs',
+            components: [{id: 'root', component: 'Link', text: 'no href yet'}],
+          },
+        }),
+      ],
+      fragment('github'),
+    );
+    turn.apply([create('gmail:inbox'), textRoot('gmail:inbox', 'Inbox')], fragment('gmail'));
+    expect(failures).toHaveLength(0);
+    // GitHub's stream ends: its fragment is judged now, Gmail's not yet.
+    turn.apply([], {source: 'github', role: 'fragment', settled: true});
+    expect(failures).toHaveLength(1);
+    expect(failures[0]).toMatchObject({surfaceId: 'github:prs', source: 'github'});
+    turn.apply([], {source: 'gmail', role: 'fragment', settled: true});
+    turn.end();
+    expect(failures).toHaveLength(1);
+    // The failure is the tile's to say: the strip carries no line for it.
+    expect(store.getState().error).toBeFalsy();
+  });
 
   it('a fragment displaced by a later claim on its slot is superseded, not failed', () => {
     const {failures, runner} = failureSetup();

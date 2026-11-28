@@ -37,24 +37,21 @@
           "offsetMs": 7658,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "shell:main",
-                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v0.9.1/catalog.json"
+                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v1.0/catalog.json"
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "overview",
-                      "sources"
-                    ]
+                    "children": ["overview", "sources"]
                   },
                   {
                     "id": "overview",
@@ -68,14 +65,14 @@
                     "id": "sources",
                     "component": "Row",
                     "children": [
-                      "attribution-calendar",
-                      "attribution-gmail",
-                      "attribution-github",
-                      "attribution-linear"
+                      "attribution_calendar",
+                      "attribution_gmail",
+                      "attribution_github",
+                      "attribution_linear"
                     ]
                   },
                   {
-                    "id": "attribution-calendar",
+                    "id": "attribution_calendar",
                     "component": "Attribution",
                     "displayName": "Google Calendar",
                     "source": "calendar",
@@ -91,7 +88,7 @@
                     "label": "Google Calendar"
                   },
                   {
-                    "id": "attribution-gmail",
+                    "id": "attribution_gmail",
                     "component": "Attribution",
                     "displayName": "Gmail",
                     "source": "gmail",
@@ -107,7 +104,7 @@
                     "label": "Gmail"
                   },
                   {
-                    "id": "attribution-github",
+                    "id": "attribution_github",
                     "component": "Attribution",
                     "displayName": "GitHub",
                     "source": "github",
@@ -123,7 +120,7 @@
                     "label": "GitHub"
                   },
                   {
-                    "id": "attribution-linear",
+                    "id": "attribution_linear",
                     "component": "Attribution",
                     "displayName": "Linear",
                     "source": "linear",
@@ -152,17 +149,14 @@
           "offsetMs": 7658,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "overview",
-                      "sources"
-                    ]
+                    "children": ["overview", "sources"]
                   },
                   {
                     "id": "overview",
@@ -176,14 +170,14 @@
                     "id": "sources",
                     "component": "Row",
                     "children": [
-                      "attribution-calendar",
-                      "attribution-gmail",
-                      "attribution-github",
-                      "attribution-linear"
+                      "attribution_calendar",
+                      "attribution_gmail",
+                      "attribution_github",
+                      "attribution_linear"
                     ]
                   },
                   {
-                    "id": "attribution-calendar",
+                    "id": "attribution_calendar",
                     "component": "Attribution",
                     "displayName": "Google Calendar",
                     "source": "calendar",
@@ -202,7 +196,7 @@
                     }
                   },
                   {
-                    "id": "attribution-gmail",
+                    "id": "attribution_gmail",
                     "component": "Attribution",
                     "displayName": "Gmail",
                     "source": "gmail",
@@ -218,7 +212,7 @@
                     "label": "Gmail"
                   },
                   {
-                    "id": "attribution-github",
+                    "id": "attribution_github",
                     "component": "Attribution",
                     "displayName": "GitHub",
                     "source": "github",
@@ -234,7 +228,7 @@
                     "label": "GitHub"
                   },
                   {
-                    "id": "attribution-linear",
+                    "id": "attribution_linear",
                     "component": "Attribution",
                     "displayName": "Linear",
                     "source": "linear",
@@ -263,17 +257,14 @@
           "offsetMs": 7658,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "overview",
-                      "sources"
-                    ]
+                    "children": ["overview", "sources"]
                   },
                   {
                     "id": "overview",
@@ -287,14 +278,14 @@
                     "id": "sources",
                     "component": "Row",
                     "children": [
-                      "attribution-calendar",
-                      "attribution-gmail",
-                      "attribution-github",
-                      "attribution-linear"
+                      "attribution_calendar",
+                      "attribution_gmail",
+                      "attribution_github",
+                      "attribution_linear"
                     ]
                   },
                   {
-                    "id": "attribution-calendar",
+                    "id": "attribution_calendar",
                     "component": "Attribution",
                     "displayName": "Google Calendar",
                     "source": "calendar",
@@ -313,7 +304,7 @@
                     }
                   },
                   {
-                    "id": "attribution-gmail",
+                    "id": "attribution_gmail",
                     "component": "Attribution",
                     "displayName": "Gmail",
                     "source": "gmail",
@@ -329,7 +320,7 @@
                     "label": "Gmail"
                   },
                   {
-                    "id": "attribution-github",
+                    "id": "attribution_github",
                     "component": "Attribution",
                     "displayName": "GitHub",
                     "source": "github",
@@ -345,7 +336,7 @@
                     "label": "GitHub"
                   },
                   {
-                    "id": "attribution-linear",
+                    "id": "attribution_linear",
                     "component": "Attribution",
                     "displayName": "Linear",
                     "source": "linear",
@@ -377,17 +368,14 @@
           "offsetMs": 7658,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "overview",
-                      "sources"
-                    ]
+                    "children": ["overview", "sources"]
                   },
                   {
                     "id": "overview",
@@ -401,14 +389,14 @@
                     "id": "sources",
                     "component": "Row",
                     "children": [
-                      "attribution-calendar",
-                      "attribution-gmail",
-                      "attribution-github",
-                      "attribution-linear"
+                      "attribution_calendar",
+                      "attribution_gmail",
+                      "attribution_github",
+                      "attribution_linear"
                     ]
                   },
                   {
-                    "id": "attribution-calendar",
+                    "id": "attribution_calendar",
                     "component": "Attribution",
                     "displayName": "Google Calendar",
                     "source": "calendar",
@@ -427,7 +415,7 @@
                     }
                   },
                   {
-                    "id": "attribution-gmail",
+                    "id": "attribution_gmail",
                     "component": "Attribution",
                     "displayName": "Gmail",
                     "source": "gmail",
@@ -447,7 +435,7 @@
                     }
                   },
                   {
-                    "id": "attribution-github",
+                    "id": "attribution_github",
                     "component": "Attribution",
                     "displayName": "GitHub",
                     "source": "github",
@@ -463,7 +451,7 @@
                     "label": "GitHub"
                   },
                   {
-                    "id": "attribution-linear",
+                    "id": "attribution_linear",
                     "component": "Attribution",
                     "displayName": "Linear",
                     "source": "linear",
@@ -495,15 +483,15 @@
           "offsetMs": 7669,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "github:notifications-10",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -519,7 +507,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -537,7 +525,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -557,7 +545,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -579,7 +567,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -603,7 +591,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -628,7 +616,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -655,7 +643,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -684,7 +672,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -716,7 +704,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -749,7 +737,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -783,7 +771,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -819,7 +807,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -859,7 +847,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -900,7 +888,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -942,7 +930,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -986,7 +974,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -1031,7 +1019,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -1080,7 +1068,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -1130,7 +1118,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -1181,7 +1169,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -1233,7 +1221,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -1287,7 +1275,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -1342,7 +1330,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -1400,7 +1388,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -1460,7 +1448,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -1521,7 +1509,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -1584,7 +1572,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "value": {
@@ -1648,7 +1636,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-10",
                 "path": "/",
@@ -1713,7 +1701,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -1722,38 +1710,27 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "ph",
-                      "list"
-                    ]
+                    "children": ["ph", "list"]
                   },
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
-                    "children": [
-                      "ph-ta"
-                    ]
+                    "ariaLabel": "Open Pull Requests Header",
+                    "children": ["ph_ta"]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
-                    "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
-                    ]
+                    "children": ["ph_lv", "ph_title", "ph_tv"]
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
-                    "children": [
-                      "ph-icon"
-                    ]
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
+                    "children": ["ph_icon"]
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -1762,20 +1739,18 @@
                     }
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
-                    "children": [
-                      "ph-count"
-                    ]
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
+                    "children": ["ph_count"]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
@@ -1786,121 +1761,113 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
-                    "children": [
-                      "item-lv",
-                      "item-content"
-                    ],
+                    "id": "pr_item",
+                    "component": "ActionListItem",
+                    "children": ["item_lv", "item_content"],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual",
-                    "children": [
-                      "item-icon"
-                    ]
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual",
+                    "children": ["item_icon"]
                   },
                   {
-                    "id": "item-icon",
+                    "id": "item_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open"
                   },
                   {
-                    "id": "item-content",
+                    "id": "item_content",
                     "component": "Stack",
                     "direction": "vertical",
                     "gap": "condensed",
-                    "children": [
-                      "item-title",
-                      "item-meta"
-                    ]
+                    "children": ["item_title", "item_meta"]
                   },
                   {
-                    "id": "item-title",
+                    "id": "item_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
                   {
-                    "id": "item-meta",
+                    "id": "item_meta",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "wrap": "wrap",
                     "children": [
-                      "meta-ref",
-                      "meta-branch",
-                      "meta-review",
-                      "meta-sep",
-                      "meta-updated-label",
-                      "meta-time"
+                      "meta_ref",
+                      "meta_branch",
+                      "meta_review",
+                      "meta_sep",
+                      "meta_updated_label",
+                      "meta_time"
                     ]
                   },
                   {
-                    "id": "meta-ref",
+                    "id": "meta_ref",
                     "component": "Text",
                     "text": {
-                      "path": "prRef"
+                      "@path": "prRef"
                     },
                     "size": "small",
                     "weight": "medium"
                   },
                   {
-                    "id": "meta-branch",
+                    "id": "meta_branch",
                     "component": "BranchName",
                     "text": {
-                      "path": "branch"
+                      "@path": "branch"
                     },
                     "as": "span"
                   },
                   {
-                    "id": "meta-review",
+                    "id": "meta_review",
                     "component": "Label",
                     "text": {
-                      "path": "reviewStatus"
+                      "@path": "reviewStatus"
                     },
                     "size": "small",
                     "variant": "secondary"
                   },
                   {
-                    "id": "meta-sep",
+                    "id": "meta_sep",
                     "component": "Text",
                     "text": "•",
                     "size": "small"
                   },
                   {
-                    "id": "meta-updated-label",
+                    "id": "meta_updated_label",
                     "component": "Text",
                     "text": "Updated:",
                     "size": "small"
                   },
                   {
-                    "id": "meta-time",
+                    "id": "meta_time",
                     "component": "RelativeTime",
                     "datetime": {
-                      "path": "updatedAt"
+                      "@path": "updatedAt"
                     },
                     "format": "datetime",
                     "month": "short",
@@ -1925,17 +1892,14 @@
           "offsetMs": 7671,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "overview",
-                      "sources"
-                    ]
+                    "children": ["overview", "sources"]
                   },
                   {
                     "id": "overview",
@@ -1946,23 +1910,21 @@
                     "content": "shell",
                     "collapse": {
                       "cause": "few",
-                      "answered": [
-                        "GitHub"
-                      ]
+                      "answered": ["GitHub"]
                     }
                   },
                   {
                     "id": "sources",
                     "component": "Row",
                     "children": [
-                      "attribution-calendar",
-                      "attribution-gmail",
-                      "attribution-github",
-                      "attribution-linear"
+                      "attribution_calendar",
+                      "attribution_gmail",
+                      "attribution_github",
+                      "attribution_linear"
                     ]
                   },
                   {
-                    "id": "attribution-calendar",
+                    "id": "attribution_calendar",
                     "component": "Attribution",
                     "displayName": "Google Calendar",
                     "source": "calendar",
@@ -1981,7 +1943,7 @@
                     }
                   },
                   {
-                    "id": "attribution-gmail",
+                    "id": "attribution_gmail",
                     "component": "Attribution",
                     "displayName": "Gmail",
                     "source": "gmail",
@@ -2001,7 +1963,7 @@
                     }
                   },
                   {
-                    "id": "attribution-github",
+                    "id": "attribution_github",
                     "component": "Attribution",
                     "displayName": "GitHub",
                     "source": "github",
@@ -2017,7 +1979,7 @@
                     "label": "GitHub"
                   },
                   {
-                    "id": "attribution-linear",
+                    "id": "attribution_linear",
                     "component": "Attribution",
                     "displayName": "Linear",
                     "source": "linear",
@@ -2049,5 +2011,6 @@
       "outcome": "completed",
       "durationMs": 7671
     }
-  ]
+  ],
+  "convertedFrom": ["v0.9"]
 }

@@ -24,35 +24,32 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "shell:main",
-                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v0.9.1/catalog.json"
+                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v1.0/catalog.json"
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Row",
-                    "children": [
-                      "attribution-gmail-slot",
-                      "attribution-calendar-slot"
-                    ]
+                    "children": ["attribution_gmail_slot", "attribution_calendar_slot"]
                   },
                   {
-                    "id": "attribution-gmail-slot",
+                    "id": "attribution_gmail_slot",
                     "component": "Attribution",
                     "displayName": "Gmail",
                     "source": "gmail.1",
-                    "child": "gmail-slot",
+                    "child": "gmail_slot",
                     "weight": 1
                   },
                   {
-                    "id": "gmail-slot",
+                    "id": "gmail_slot",
                     "component": "Slot",
                     "source": "gmail.1",
                     "weight": 1,
@@ -60,15 +57,15 @@
                     "label": "Gmail"
                   },
                   {
-                    "id": "attribution-calendar-slot",
+                    "id": "attribution_calendar_slot",
                     "component": "Attribution",
                     "displayName": "Google Calendar",
                     "source": "calendar.1",
-                    "child": "calendar-slot",
+                    "child": "calendar_slot",
                     "weight": 1
                   },
                   {
-                    "id": "calendar-slot",
+                    "id": "calendar_slot",
                     "component": "Slot",
                     "source": "calendar.1",
                     "weight": 1,
@@ -95,15 +92,15 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "calendar.1:calendar-1",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/calendar-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/calendar-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "calendar.1:calendar-1",
                 "value": {
@@ -118,7 +115,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "calendar.1:calendar-1",
                 "value": {
@@ -134,7 +131,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "calendar.1:calendar-1",
                 "value": {
@@ -149,7 +146,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "calendar.1:calendar-1",
                 "value": {
@@ -165,7 +162,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "calendar.1:calendar-1",
                 "value": {
@@ -184,7 +181,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "calendar.1:calendar-1",
                 "value": {
@@ -204,7 +201,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "calendar.1:calendar-1",
                 "value": {
@@ -225,7 +222,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "calendar.1:calendar-1",
                 "value": {
@@ -247,7 +244,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "calendar.1:calendar-1",
                 "path": "/",
@@ -278,12 +275,12 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "low",
                     "shape": "large",
@@ -292,18 +289,13 @@
                   {
                     "id": "body",
                     "component": "Stack",
-                    "children": [
-                      "header",
-                      "sheet"
-                    ],
+                    "children": ["header", "sheet"],
                     "gap": "xs"
                   },
                   {
                     "id": "header",
                     "component": "Stack",
-                    "children": [
-                      "heading"
-                    ],
+                    "children": ["heading"],
                     "padding": "sm"
                   },
                   {
@@ -314,7 +306,7 @@
                   },
                   {
                     "id": "sheet",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "sections",
                     "container": "lowest",
                     "shape": "large",
@@ -324,93 +316,86 @@
                     "id": "sections",
                     "component": "Stack",
                     "children": [
-                      "waiting-label",
-                      "waiting-list",
+                      "waiting_label",
+                      "waiting_list",
                       "divider",
-                      "clash-label",
-                      "clash-list"
+                      "clash_label",
+                      "clash_list"
                     ],
                     "gap": "none"
                   },
                   {
-                    "id": "waiting-label",
+                    "id": "waiting_label",
                     "component": "Stack",
-                    "children": [
-                      "waiting-title"
-                    ],
+                    "children": ["waiting_title"],
                     "padding": "sm"
                   },
                   {
-                    "id": "waiting-title",
+                    "id": "waiting_title",
                     "component": "Text",
                     "text": "Unanswered invitations",
                     "variant": "titleSmall",
                     "color": "primary"
                   },
                   {
-                    "id": "waiting-list",
+                    "id": "waiting_list",
                     "component": "List",
                     "children": {
                       "path": "/waiting",
-                      "componentId": "waiting-row"
+                      "componentId": "waiting_row"
                     },
                     "layout": "inline"
                   },
                   {
-                    "id": "waiting-row",
+                    "id": "waiting_row",
                     "component": "ListItem",
-                    "headline": "waiting-when",
-                    "supporting": "waiting-body",
-                    "leading": [
-                      "waiting-swatch"
-                    ],
+                    "headline": "waiting_when",
+                    "supporting": "waiting_body",
+                    "leading": ["waiting_swatch"],
                     "action": {
                       "event": {
                         "name": "open-event",
                         "context": {
                           "eventId": {
-                            "path": "id"
+                            "@path": "id"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "waiting-swatch",
+                    "id": "waiting_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock",
                     "shape": "dot"
                   },
                   {
-                    "id": "waiting-when",
+                    "id": "waiting_when",
                     "component": "Text",
                     "text": {
-                      "path": "when"
+                      "@path": "when"
                     },
                     "variant": "labelLarge"
                   },
                   {
-                    "id": "waiting-body",
+                    "id": "waiting_body",
                     "component": "Stack",
-                    "children": [
-                      "waiting-summary",
-                      "waiting-note"
-                    ],
+                    "children": ["waiting_summary", "waiting_note"],
                     "gap": "none"
                   },
                   {
-                    "id": "waiting-summary",
+                    "id": "waiting_summary",
                     "component": "Text",
                     "text": {
-                      "path": "summary"
+                      "@path": "summary"
                     },
                     "maxLines": 1
                   },
                   {
-                    "id": "waiting-note",
+                    "id": "waiting_note",
                     "component": "Text",
                     "text": {
-                      "path": "note"
+                      "@path": "note"
                     },
                     "variant": "bodySmall",
                     "color": "onSurfaceVariant",
@@ -421,84 +406,77 @@
                     "component": "Divider"
                   },
                   {
-                    "id": "clash-label",
+                    "id": "clash_label",
                     "component": "Stack",
-                    "children": [
-                      "clash-title"
-                    ],
+                    "children": ["clash_title"],
                     "padding": "sm"
                   },
                   {
-                    "id": "clash-title",
+                    "id": "clash_title",
                     "component": "Text",
                     "text": "Double-booked today",
                     "variant": "titleSmall",
                     "color": "primary"
                   },
                   {
-                    "id": "clash-list",
+                    "id": "clash_list",
                     "component": "List",
                     "children": {
                       "path": "/clashes",
-                      "componentId": "clash-row"
+                      "componentId": "clash_row"
                     },
                     "layout": "inline"
                   },
                   {
-                    "id": "clash-row",
+                    "id": "clash_row",
                     "component": "ListItem",
-                    "headline": "clash-when",
-                    "supporting": "clash-body",
-                    "leading": [
-                      "clash-swatch"
-                    ],
+                    "headline": "clash_when",
+                    "supporting": "clash_body",
+                    "leading": ["clash_swatch"],
                     "action": {
                       "event": {
                         "name": "open-event",
                         "context": {
                           "eventId": {
-                            "path": "id"
+                            "@path": "id"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "clash-swatch",
+                    "id": "clash_swatch",
                     "component": "ColorSwatch",
                     "color": "peacock",
                     "shape": "dot"
                   },
                   {
-                    "id": "clash-when",
+                    "id": "clash_when",
                     "component": "Text",
                     "text": {
-                      "path": "when"
+                      "@path": "when"
                     },
                     "variant": "labelLarge"
                   },
                   {
-                    "id": "clash-body",
+                    "id": "clash_body",
                     "component": "Stack",
-                    "children": [
-                      "clash-summary",
-                      "clash-note"
-                    ],
+                    "children": ["clash_summary", "clash_note"],
                     "gap": "none"
                   },
                   {
-                    "id": "clash-summary",
+                    "id": "clash_summary",
                     "component": "Text",
                     "text": {
-                      "path": "summary"
+                      "@path": "summary"
                     },
                     "maxLines": 1
                   },
                   {
-                    "id": "clash-note",
+                    "id": "clash_note",
                     "component": "Text",
                     "text": {
-                      "path": "note"
+                      "@path": "note"
                     },
                     "variant": "bodySmall",
                     "color": "onSurfaceVariant",
@@ -525,15 +503,15 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "gmail.1:gmail-1",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/gmail/gmail-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/gmail/gmail-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail.1:gmail-1",
                 "value": {
@@ -548,7 +526,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail.1:gmail-1",
                 "value": {
@@ -564,7 +542,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail.1:gmail-1",
                 "value": {
@@ -581,7 +559,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail.1:gmail-1",
                 "value": {
@@ -602,7 +580,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail.1:gmail-1",
                 "value": {
@@ -624,7 +602,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail.1:gmail-1",
                 "value": {
@@ -647,7 +625,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail.1:gmail-1",
                 "value": {
@@ -671,7 +649,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail.1:gmail-1",
                 "value": {
@@ -698,7 +676,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail.1:gmail-1",
                 "value": {
@@ -727,7 +705,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail.1:gmail-1",
                 "value": {
@@ -757,7 +735,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail.1:gmail-1",
                 "value": {
@@ -788,7 +766,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail.1:gmail-1",
                 "value": {
@@ -823,7 +801,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail.1:gmail-1",
                 "value": {
@@ -859,7 +837,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail.1:gmail-1",
                 "value": {
@@ -896,7 +874,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail.1:gmail-1",
                 "value": {
@@ -934,7 +912,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "gmail.1:gmail-1",
                 "path": "/",
@@ -973,12 +951,12 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "root",
-                    "component": "Surface",
+                    "component": "SurfaceContainer",
                     "child": "body",
                     "container": "low",
                     "shape": "large",
@@ -987,19 +965,13 @@
                   {
                     "id": "body",
                     "component": "Stack",
-                    "children": [
-                      "header",
-                      "sheet"
-                    ],
+                    "children": ["header", "sheet"],
                     "gap": "xs"
                   },
                   {
                     "id": "header",
                     "component": "Stack",
-                    "children": [
-                      "heading",
-                      "sub"
-                    ],
+                    "children": ["heading", "sub"],
                     "gap": "xs",
                     "padding": "sm"
                   },
@@ -1018,91 +990,86 @@
                   },
                   {
                     "id": "sheet",
-                    "component": "Surface",
-                    "child": "thread-list",
+                    "component": "SurfaceContainer",
+                    "child": "thread_list",
                     "container": "lowest",
                     "shape": "large",
                     "padding": "none"
                   },
                   {
-                    "id": "thread-list",
+                    "id": "thread_list",
                     "component": "List",
                     "children": {
                       "path": "/threads",
-                      "componentId": "thread-row"
+                      "componentId": "thread_row"
                     },
                     "dividers": true,
                     "layout": "inline"
                   },
                   {
-                    "id": "thread-row",
+                    "id": "thread_row",
                     "component": "ListItem",
-                    "headline": "thread-sender",
-                    "supporting": "thread-preview",
-                    "meta": "thread-when",
-                    "leading": [
-                      "thread-avatar"
-                    ],
+                    "headline": "thread_sender",
+                    "supporting": "thread_preview",
+                    "meta": "thread_when",
+                    "leading": ["thread_avatar"],
                     "action": {
                       "event": {
                         "name": "open-thread",
                         "context": {
                           "threadId": {
-                            "path": "id"
+                            "@path": "id"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "thread-avatar",
+                    "id": "thread_avatar",
                     "component": "Avatar",
                     "name": {
-                      "path": "sender"
+                      "@path": "sender"
                     },
                     "size": "medium"
                   },
                   {
-                    "id": "thread-sender",
+                    "id": "thread_sender",
                     "component": "Text",
                     "text": {
-                      "path": "sender"
+                      "@path": "sender"
                     },
                     "weight": "bold",
                     "maxLines": 1
                   },
                   {
-                    "id": "thread-when",
+                    "id": "thread_when",
                     "component": "Text",
                     "text": {
-                      "path": "when"
+                      "@path": "when"
                     },
                     "variant": "labelMedium",
                     "color": "onSurfaceVariant"
                   },
                   {
-                    "id": "thread-preview",
+                    "id": "thread_preview",
                     "component": "Stack",
-                    "children": [
-                      "thread-subject",
-                      "thread-snippet"
-                    ],
+                    "children": ["thread_subject", "thread_snippet"],
                     "gap": "none"
                   },
                   {
-                    "id": "thread-subject",
+                    "id": "thread_subject",
                     "component": "Text",
                     "text": {
-                      "path": "subject"
+                      "@path": "subject"
                     },
                     "weight": "medium",
                     "maxLines": 1
                   },
                   {
-                    "id": "thread-snippet",
+                    "id": "thread_snippet",
                     "component": "Text",
                     "text": {
-                      "path": "snippet"
+                      "@path": "snippet"
                     },
                     "color": "onSurfaceVariant",
                     "maxLines": 1
@@ -1122,5 +1089,6 @@
       "outcome": "completed",
       "durationMs": 4051
     }
-  ]
+  ],
+  "convertedFrom": ["v0.9"]
 }

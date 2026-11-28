@@ -22,24 +22,21 @@
           "offsetMs": 8136,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "shell:main",
-                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v0.9.1/catalog.json"
+                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v1.0/catalog.json"
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "overview",
-                      "sources"
-                    ]
+                    "children": ["overview", "sources"]
                   },
                   {
                     "id": "overview",
@@ -48,20 +45,8 @@
                     "state": "pending",
                     "label": "Synthesis",
                     "content": "shell",
-                    "columns": [
-                      "Issue",
-                      "Status",
-                      "Pull request",
-                      "CI",
-                      "Updated"
-                    ],
-                    "columnSources": [
-                      "linear",
-                      "linear",
-                      "github",
-                      "circleci",
-                      "linear"
-                    ],
+                    "columns": ["Issue", "Status", "Pull request", "CI", "Updated"],
+                    "columnSources": ["linear", "linear", "github", "circleci", "linear"],
                     "join": {
                       "home": "linear",
                       "nouns": {
@@ -74,14 +59,10 @@
                   {
                     "id": "sources",
                     "component": "Row",
-                    "children": [
-                      "attribution-linear",
-                      "attribution-github",
-                      "attribution-circleci"
-                    ]
+                    "children": ["attribution_linear", "attribution_github", "attribution_circleci"]
                   },
                   {
-                    "id": "attribution-linear",
+                    "id": "attribution_linear",
                     "component": "Attribution",
                     "displayName": "Linear",
                     "source": "linear",
@@ -98,7 +79,7 @@
                     "noun": "Linear issues"
                   },
                   {
-                    "id": "attribution-github",
+                    "id": "attribution_github",
                     "component": "Attribution",
                     "displayName": "GitHub",
                     "source": "github",
@@ -115,7 +96,7 @@
                     "noun": "GitHub PRs"
                   },
                   {
-                    "id": "attribution-circleci",
+                    "id": "attribution_circleci",
                     "component": "Attribution",
                     "displayName": "CircleCI",
                     "source": "circleci",
@@ -145,15 +126,15 @@
           "offsetMs": 8147,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "github:notifications-11",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -169,7 +150,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -187,7 +168,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -207,7 +188,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -229,7 +210,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -253,7 +234,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -278,7 +259,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -305,7 +286,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -334,7 +315,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -366,7 +347,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -399,7 +380,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -433,7 +414,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -469,7 +450,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -509,7 +490,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -550,7 +531,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -592,7 +573,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -636,7 +617,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -681,7 +662,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -730,7 +711,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -780,7 +761,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -831,7 +812,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -883,7 +864,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -937,7 +918,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -992,7 +973,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -1050,7 +1031,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -1110,7 +1091,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -1171,7 +1152,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -1234,7 +1215,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "value": {
@@ -1298,7 +1279,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "github:notifications-11",
                 "path": "/",
@@ -1363,7 +1344,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -1372,38 +1353,27 @@
                     "direction": "vertical",
                     "gap": "normal",
                     "padding": "normal",
-                    "children": [
-                      "ph",
-                      "list"
-                    ]
+                    "children": ["ph", "list"]
                   },
                   {
                     "id": "ph",
                     "component": "PageHeader",
-                    "aria-label": "Open Pull Requests Header",
-                    "children": [
-                      "ph-ta"
-                    ]
+                    "ariaLabel": "Open Pull Requests Header",
+                    "children": ["ph_ta"]
                   },
                   {
-                    "id": "ph-ta",
-                    "component": "PageHeader.TitleArea",
+                    "id": "ph_ta",
+                    "component": "PageHeaderTitleArea",
                     "variant": "medium",
-                    "children": [
-                      "ph-lv",
-                      "ph-title",
-                      "ph-tv"
-                    ]
+                    "children": ["ph_lv", "ph_title", "ph_tv"]
                   },
                   {
-                    "id": "ph-lv",
-                    "component": "PageHeader.LeadingVisual",
-                    "children": [
-                      "ph-icon"
-                    ]
+                    "id": "ph_lv",
+                    "component": "PageHeaderLeadingVisual",
+                    "children": ["ph_icon"]
                   },
                   {
-                    "id": "ph-icon",
+                    "id": "ph_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open",
@@ -1412,20 +1382,18 @@
                     }
                   },
                   {
-                    "id": "ph-title",
-                    "component": "PageHeader.Title",
+                    "id": "ph_title",
+                    "component": "PageHeaderTitle",
                     "text": "My Open Pull Requests",
                     "as": "h1"
                   },
                   {
-                    "id": "ph-tv",
-                    "component": "PageHeader.TrailingVisual",
-                    "children": [
-                      "ph-count"
-                    ]
+                    "id": "ph_tv",
+                    "component": "PageHeaderTrailingVisual",
+                    "children": ["ph_count"]
                   },
                   {
-                    "id": "ph-count",
+                    "id": "ph_count",
                     "component": "CounterLabel",
                     "count": 6,
                     "variant": "primary"
@@ -1436,121 +1404,113 @@
                     "role": "listbox",
                     "showDividers": true,
                     "children": {
-                      "componentId": "pr-item",
+                      "componentId": "pr_item",
                       "path": "/prs"
                     }
                   },
                   {
-                    "id": "pr-item",
-                    "component": "ActionList.Item",
-                    "children": [
-                      "item-lv",
-                      "item-content"
-                    ],
+                    "id": "pr_item",
+                    "component": "ActionListItem",
+                    "children": ["item_lv", "item_content"],
                     "action": {
                       "event": {
                         "name": "open-pull-request",
                         "context": {
                           "repository": {
-                            "path": "repository"
+                            "@path": "repository"
                           },
                           "number": {
-                            "path": "number"
+                            "@path": "number"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "item-lv",
-                    "component": "ActionList.LeadingVisual",
-                    "children": [
-                      "item-icon"
-                    ]
+                    "id": "item_lv",
+                    "component": "ActionListLeadingVisual",
+                    "children": ["item_icon"]
                   },
                   {
-                    "id": "item-icon",
+                    "id": "item_icon",
                     "component": "Icon",
                     "name": "git-pull-request",
                     "fill": "open"
                   },
                   {
-                    "id": "item-content",
+                    "id": "item_content",
                     "component": "Stack",
                     "direction": "vertical",
                     "gap": "condensed",
-                    "children": [
-                      "item-title",
-                      "item-meta"
-                    ]
+                    "children": ["item_title", "item_meta"]
                   },
                   {
-                    "id": "item-title",
+                    "id": "item_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "semibold"
                   },
                   {
-                    "id": "item-meta",
+                    "id": "item_meta",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "condensed",
                     "align": "center",
                     "wrap": "wrap",
                     "children": [
-                      "meta-ref",
-                      "meta-branch",
-                      "meta-review",
-                      "meta-sep",
-                      "meta-updated-label",
-                      "meta-time"
+                      "meta_ref",
+                      "meta_branch",
+                      "meta_review",
+                      "meta_sep",
+                      "meta_updated_label",
+                      "meta_time"
                     ]
                   },
                   {
-                    "id": "meta-ref",
+                    "id": "meta_ref",
                     "component": "Text",
                     "text": {
-                      "path": "prRef"
+                      "@path": "prRef"
                     },
                     "size": "small",
                     "weight": "medium"
                   },
                   {
-                    "id": "meta-branch",
+                    "id": "meta_branch",
                     "component": "BranchName",
                     "text": {
-                      "path": "branch"
+                      "@path": "branch"
                     },
                     "as": "span"
                   },
                   {
-                    "id": "meta-review",
+                    "id": "meta_review",
                     "component": "Label",
                     "text": {
-                      "path": "reviewStatus"
+                      "@path": "reviewStatus"
                     },
                     "size": "small",
                     "variant": "secondary"
                   },
                   {
-                    "id": "meta-sep",
+                    "id": "meta_sep",
                     "component": "Text",
                     "text": "•",
                     "size": "small"
                   },
                   {
-                    "id": "meta-updated-label",
+                    "id": "meta_updated_label",
                     "component": "Text",
                     "text": "Updated:",
                     "size": "small"
                   },
                   {
-                    "id": "meta-time",
+                    "id": "meta_time",
                     "component": "RelativeTime",
                     "datetime": {
-                      "path": "updatedAt"
+                      "@path": "updatedAt"
                     },
                     "format": "datetime",
                     "month": "short",
@@ -1575,15 +1535,15 @@
           "offsetMs": 8148,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "linear:linear-11",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/linear/linear-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/linear/linear-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-11",
                 "value": {
@@ -1592,7 +1552,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-11",
                 "value": {
@@ -1610,7 +1570,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-11",
                 "value": {
@@ -1629,7 +1589,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-11",
                 "value": {
@@ -1652,7 +1612,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-11",
                 "value": {
@@ -1677,7 +1637,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-11",
                 "value": {
@@ -1705,7 +1665,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-11",
                 "value": {
@@ -1734,7 +1694,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-11",
                 "value": {
@@ -1764,7 +1724,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-11",
                 "value": {
@@ -1797,7 +1757,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-11",
                 "value": {
@@ -1834,7 +1794,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-11",
                 "value": {
@@ -1873,7 +1833,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-11",
                 "value": {
@@ -1913,7 +1873,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "linear:linear-11",
                 "path": "/",
@@ -1955,17 +1915,14 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
                     "id": "body",
                     "component": "Stack",
                     "gap": "none",
-                    "children": [
-                      "header",
-                      "list"
-                    ]
+                    "children": ["header", "list"]
                   },
                   {
                     "id": "root",
@@ -1977,7 +1934,7 @@
                     "id": "header",
                     "component": "ViewHeader",
                     "context": {
-                      "path": "/team"
+                      "@path": "/team"
                     },
                     "title": "My issues"
                   },
@@ -1986,87 +1943,79 @@
                     "component": "List",
                     "children": {
                       "path": "/issues",
-                      "componentId": "issue-row"
+                      "componentId": "issue_row"
                     }
                   },
                   {
-                    "id": "issue-row",
+                    "id": "issue_row",
                     "component": "ListItem",
-                    "child": "row-title",
-                    "leading": [
-                      "row-priority",
-                      "row-id",
-                      "row-status"
-                    ],
-                    "trailing": [
-                      "row-labels",
-                      "row-link",
-                      "row-when"
-                    ],
+                    "child": "row_title",
+                    "leading": ["row_priority", "row_id", "row_status"],
+                    "trailing": ["row_labels", "row_link", "row_when"],
                     "action": {
                       "event": {
                         "name": "open-issue",
                         "context": {
                           "issueId": {
-                            "path": "id"
+                            "@path": "id"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "row-priority",
+                    "id": "row_priority",
                     "component": "PriorityIcon",
                     "priority": {
-                      "path": "priority"
+                      "@path": "priority"
                     }
                   },
                   {
-                    "id": "row-id",
+                    "id": "row_id",
                     "component": "Text",
                     "text": {
-                      "path": "id"
+                      "@path": "id"
                     },
                     "variant": "secondary"
                   },
                   {
-                    "id": "row-status",
+                    "id": "row_status",
                     "component": "StatusIcon",
                     "status": {
-                      "path": "status"
+                      "@path": "status"
                     },
                     "type": {
-                      "path": "statusType"
+                      "@path": "statusType"
                     }
                   },
                   {
-                    "id": "row-title",
+                    "id": "row_title",
                     "component": "Text",
                     "text": {
-                      "path": "title"
+                      "@path": "title"
                     },
                     "weight": "medium"
                   },
                   {
-                    "id": "row-labels",
+                    "id": "row_labels",
                     "component": "Chip",
                     "label": {
-                      "path": "labels"
+                      "@path": "labels"
                     }
                   },
                   {
-                    "id": "row-link",
+                    "id": "row_link",
                     "component": "Text",
                     "text": {
-                      "path": "link"
+                      "@path": "link"
                     },
                     "variant": "caption"
                   },
                   {
-                    "id": "row-when",
+                    "id": "row_when",
                     "component": "Text",
                     "text": {
-                      "path": "updated"
+                      "@path": "updated"
                     },
                     "variant": "caption"
                   }
@@ -2085,15 +2034,15 @@
           "offsetMs": 8152,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "circleci:circleci-8",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/circleci/circleci-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/circleci/circleci-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2110,7 +2059,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2128,7 +2077,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2147,7 +2096,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2167,7 +2116,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2190,7 +2139,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2216,7 +2165,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2243,7 +2192,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2271,7 +2220,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2300,7 +2249,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2330,7 +2279,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2363,7 +2312,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2398,7 +2347,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2435,7 +2384,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2473,7 +2422,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2512,7 +2461,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2552,7 +2501,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2597,7 +2546,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2643,7 +2592,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2691,7 +2640,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2740,7 +2689,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2790,7 +2739,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2844,7 +2793,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2899,7 +2848,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -2956,7 +2905,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -3014,7 +2963,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -3073,7 +3022,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -3133,7 +3082,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -3197,7 +3146,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -3263,7 +3212,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -3330,7 +3279,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -3398,7 +3347,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -3467,7 +3416,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -3537,7 +3486,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -3612,7 +3561,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -3689,7 +3638,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -3767,7 +3716,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -3846,7 +3795,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -3926,7 +3875,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -4010,7 +3959,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -4096,7 +4045,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -4183,7 +4132,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -4271,7 +4220,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -4360,7 +4309,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -4450,7 +4399,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -4545,7 +4494,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -4641,7 +4590,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -4738,7 +4687,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -4837,7 +4786,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -4937,7 +4886,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -5040,7 +4989,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -5146,7 +5095,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -5253,7 +5202,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "value": {
@@ -5362,7 +5311,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-8",
                 "path": "/",
@@ -5473,7 +5422,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -5485,10 +5434,7 @@
                     "id": "body",
                     "component": "Stack",
                     "gap": "medium",
-                    "children": [
-                      "heading",
-                      "run-list"
-                    ]
+                    "children": ["heading", "run_list"]
                   },
                   {
                     "id": "heading",
@@ -5497,126 +5443,112 @@
                     "size": "large"
                   },
                   {
-                    "id": "run-list",
+                    "id": "run_list",
                     "component": "List",
                     "children": {
                       "path": "/runs",
-                      "componentId": "run-row"
+                      "componentId": "run_row"
                     }
                   },
                   {
-                    "id": "run-row",
+                    "id": "run_row",
                     "component": "ListItem",
-                    "child": "run-body",
+                    "child": "run_body",
                     "action": {
                       "event": {
                         "name": "open-run",
                         "context": {
                           "runId": {
-                            "path": "id"
+                            "@path": "id"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "run-body",
+                    "id": "run_body",
                     "component": "Stack",
                     "gap": "xsmall",
-                    "children": [
-                      "run-top",
-                      "run-meta"
-                    ]
+                    "children": ["run_top", "run_meta"]
                   },
                   {
-                    "id": "run-top",
+                    "id": "run_top",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "start",
                     "justify": "spaceBetween",
-                    "children": [
-                      "run-lead",
-                      "run-datetime"
-                    ]
+                    "children": ["run_lead", "run_datetime"]
                   },
                   {
-                    "id": "run-lead",
+                    "id": "run_lead",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "start",
                     "gap": "small",
-                    "children": [
-                      "run-status",
-                      "run-repo",
-                      "run-branch"
-                    ]
+                    "children": ["run_status", "run_repo", "run_branch"]
                   },
                   {
-                    "id": "run-status",
+                    "id": "run_status",
                     "component": "StatusBadge",
                     "status": {
-                      "path": "status"
+                      "@path": "status"
                     }
                   },
                   {
-                    "id": "run-repo",
+                    "id": "run_repo",
                     "component": "Text",
                     "text": {
-                      "path": "repository"
+                      "@path": "repository"
                     },
                     "tone": "muted"
                   },
                   {
-                    "id": "run-branch",
+                    "id": "run_branch",
                     "component": "Text",
                     "text": {
-                      "path": "branch"
+                      "@path": "branch"
                     },
                     "weight": "medium"
                   },
                   {
-                    "id": "run-datetime",
+                    "id": "run_datetime",
                     "component": "Text",
                     "text": {
-                      "path": "datetime"
+                      "@path": "datetime"
                     },
                     "tone": "muted",
                     "size": "small"
                   },
                   {
-                    "id": "run-meta",
+                    "id": "run_meta",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "baseline",
                     "gap": "small",
-                    "children": [
-                      "run-commit",
-                      "run-subject",
-                      "run-author"
-                    ]
+                    "children": ["run_commit", "run_subject", "run_author"]
                   },
                   {
-                    "id": "run-commit",
+                    "id": "run_commit",
                     "component": "Text",
                     "text": {
-                      "path": "commit"
+                      "@path": "commit"
                     },
                     "font": "mono",
                     "tone": "muted"
                   },
                   {
-                    "id": "run-subject",
+                    "id": "run_subject",
                     "component": "Text",
                     "text": {
-                      "path": "subject"
+                      "@path": "subject"
                     },
                     "truncate": true
                   },
                   {
-                    "id": "run-author",
+                    "id": "run_author",
                     "component": "Text",
                     "text": {
-                      "path": "author"
+                      "@path": "author"
                     },
                     "tone": "muted",
                     "size": "small"
@@ -5636,100 +5568,75 @@
           "offsetMs": 19568,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "shell:synthesis",
-                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v0.9.1/catalog.json"
+                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v1.0/catalog.json"
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:synthesis",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "head",
-                      "table"
-                    ]
+                    "children": ["head", "table"]
                   },
                   {
                     "id": "head",
                     "component": "Row",
                     "justify": "spaceBetween",
                     "align": "center",
-                    "children": [
-                      "heading",
-                      "sort"
-                    ]
+                    "children": ["heading", "sort"]
                   },
                   {
                     "id": "heading",
                     "component": "Text",
-                    "variant": "h5",
-                    "text": "Work in progress"
+                    "text": "##### Work in progress"
                   },
                   {
                     "id": "sort",
                     "component": "SortControl",
                     "sort": {
-                      "path": "/sorts/0"
+                      "@path": "/sorts/0"
                     }
                   },
                   {
                     "id": "table",
                     "component": "Table",
-                    "columns": [
-                      "Issue",
-                      "Status",
-                      "Pull request",
-                      "CI",
-                      "Updated"
-                    ],
-                    "columnSources": [
-                      "linear",
-                      "linear",
-                      "github",
-                      "circleci",
-                      "linear"
-                    ],
+                    "columns": ["Issue", "Status", "Pull request", "CI", "Updated"],
+                    "columnSources": ["linear", "linear", "github", "circleci", "linear"],
                     "children": {
                       "path": "/issues",
-                      "componentId": "issue-row"
+                      "componentId": "issue_row"
                     }
                   },
                   {
-                    "id": "issue-row",
+                    "id": "issue_row",
                     "component": "TableRow",
-                    "children": [
-                      "cell-issue",
-                      "cell-status",
-                      "cell-pr",
-                      "cell-ci",
-                      "cell-updated"
-                    ]
+                    "children": ["cell_issue", "cell_status", "cell_pr", "cell_ci", "cell_updated"]
                   },
                   {
-                    "id": "cell-issue",
+                    "id": "cell_issue",
                     "component": "DerivedValue",
                     "cell": {
-                      "path": "title"
+                      "@path": "title"
                     }
                   },
                   {
-                    "id": "cell-status",
+                    "id": "cell_status",
                     "component": "DerivedValue",
                     "cell": {
-                      "path": "status"
+                      "@path": "status"
                     }
                   },
                   {
-                    "id": "cell-pr",
+                    "id": "cell_pr",
                     "component": "DerivedValue",
                     "cell": {
-                      "path": "pr"
+                      "@path": "pr"
                     },
                     "format": {
                       "kind": "number",
@@ -5737,20 +5644,18 @@
                     }
                   },
                   {
-                    "id": "cell-ci",
+                    "id": "cell_ci",
                     "component": "DerivedValue",
                     "cell": {
-                      "path": "ci"
+                      "@path": "ci"
                     },
-                    "danger": [
-                      "Failed"
-                    ]
+                    "danger": ["Failed"]
                   },
                   {
-                    "id": "cell-updated",
+                    "id": "cell_updated",
                     "component": "DerivedValue",
                     "cell": {
-                      "path": "updated"
+                      "@path": "updated"
                     },
                     "format": {
                       "kind": "datetime"
@@ -5976,17 +5881,14 @@
           "offsetMs": 19568,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:main",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "overview",
-                      "sources"
-                    ]
+                    "children": ["overview", "sources"]
                   },
                   {
                     "id": "overview",
@@ -5995,20 +5897,8 @@
                     "state": "pending",
                     "label": "Synthesis",
                     "content": "shell",
-                    "columns": [
-                      "Issue",
-                      "Status",
-                      "Pull request",
-                      "CI",
-                      "Updated"
-                    ],
-                    "columnSources": [
-                      "linear",
-                      "linear",
-                      "github",
-                      "circleci",
-                      "linear"
-                    ],
+                    "columns": ["Issue", "Status", "Pull request", "CI", "Updated"],
+                    "columnSources": ["linear", "linear", "github", "circleci", "linear"],
                     "join": {
                       "home": "linear",
                       "nouns": {
@@ -6017,23 +5907,15 @@
                         "circleci": "runs"
                       }
                     },
-                    "merged": [
-                      "linear",
-                      "github",
-                      "circleci"
-                    ]
+                    "merged": ["linear", "github", "circleci"]
                   },
                   {
                     "id": "sources",
                     "component": "Row",
-                    "children": [
-                      "attribution-linear",
-                      "attribution-github",
-                      "attribution-circleci"
-                    ]
+                    "children": ["attribution_linear", "attribution_github", "attribution_circleci"]
                   },
                   {
-                    "id": "attribution-linear",
+                    "id": "attribution_linear",
                     "component": "Attribution",
                     "displayName": "Linear",
                     "source": "linear",
@@ -6050,7 +5932,7 @@
                     "noun": "Linear issues"
                   },
                   {
-                    "id": "attribution-github",
+                    "id": "attribution_github",
                     "component": "Attribution",
                     "displayName": "GitHub",
                     "source": "github",
@@ -6067,7 +5949,7 @@
                     "noun": "GitHub PRs"
                   },
                   {
-                    "id": "attribution-circleci",
+                    "id": "attribution_circleci",
                     "component": "Attribution",
                     "displayName": "CircleCI",
                     "source": "circleci",
@@ -6104,7 +5986,7 @@
       "action": {
         "name": "open-run",
         "surfaceId": "circleci:circleci-8",
-        "sourceComponentId": "run-row",
+        "sourceComponentId": "run_row",
         "timestamp": "2026-09-27T06:51:53.818Z",
         "context": {
           "runId": "8a6c87c2-978c-4f4b-a304-dc17e50b726c"
@@ -6116,15 +5998,15 @@
           "offsetMs": 8,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "circleci:circleci-9",
-                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/circleci/circleci-catalog/catalogs/v0.9.1/catalog.json",
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/circleci/circleci-catalog/catalogs/v1.0/catalog.json",
                 "sendDataModel": true
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-9",
                 "value": {
@@ -6135,7 +6017,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-9",
                 "value": {
@@ -6148,7 +6030,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-9",
                 "value": {
@@ -6162,7 +6044,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-9",
                 "value": {
@@ -6178,7 +6060,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-9",
                 "value": {
@@ -6202,7 +6084,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-9",
                 "value": {
@@ -6234,7 +6116,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-9",
                 "value": {
@@ -6269,7 +6151,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-9",
                 "value": {
@@ -6307,7 +6189,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-9",
                 "value": {
@@ -6348,7 +6230,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-9",
                 "value": {
@@ -6391,7 +6273,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-9",
                 "value": {
@@ -6435,7 +6317,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-9",
                 "value": {
@@ -6487,7 +6369,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-9",
                 "value": {
@@ -6543,7 +6425,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-9",
                 "value": {
@@ -6601,7 +6483,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateDataModel": {
                 "surfaceId": "circleci:circleci-9",
                 "path": "/",
@@ -6660,7 +6542,7 @@
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "components": [
                   {
@@ -6672,108 +6554,93 @@
                     "id": "body",
                     "component": "Stack",
                     "gap": "medium",
-                    "children": [
-                      "heading-row",
-                      "facts-row",
-                      "subject-text",
-                      "divider",
-                      "wf-list"
-                    ]
+                    "children": ["heading_row", "facts_row", "subject_text", "divider", "wf_list"]
                   },
                   {
-                    "id": "heading-row",
+                    "id": "heading_row",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "small",
-                    "children": [
-                      "heading",
-                      "run-status"
-                    ]
+                    "children": ["heading", "run_status"]
                   },
                   {
                     "id": "heading",
                     "component": "Heading",
                     "text": {
-                      "path": "/run/branch"
+                      "@path": "/run/branch"
                     },
                     "size": "large"
                   },
                   {
-                    "id": "run-status",
+                    "id": "run_status",
                     "component": "StatusBadge",
                     "status": {
-                      "path": "/run/status"
+                      "@path": "/run/status"
                     }
                   },
                   {
-                    "id": "facts-row",
+                    "id": "facts_row",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "medium",
-                    "children": [
-                      "field-branch",
-                      "div-1",
-                      "field-commit",
-                      "div-2",
-                      "field-author"
-                    ]
+                    "children": ["field_branch", "div_1", "field_commit", "div_2", "field_author"]
                   },
                   {
-                    "id": "field-branch",
+                    "id": "field_branch",
                     "component": "Field",
                     "label": "Branch",
-                    "child": "text-branch"
+                    "child": "text_branch"
                   },
                   {
-                    "id": "text-branch",
+                    "id": "text_branch",
                     "component": "Text",
                     "text": {
-                      "path": "/run/branch"
+                      "@path": "/run/branch"
                     }
                   },
                   {
-                    "id": "div-1",
+                    "id": "div_1",
                     "component": "Divider",
                     "orientation": "vertical"
                   },
                   {
-                    "id": "field-commit",
+                    "id": "field_commit",
                     "component": "Field",
                     "label": "Commit",
-                    "child": "text-commit"
+                    "child": "text_commit"
                   },
                   {
-                    "id": "text-commit",
+                    "id": "text_commit",
                     "component": "Text",
                     "text": {
-                      "path": "/run/commit"
+                      "@path": "/run/commit"
                     },
                     "font": "mono"
                   },
                   {
-                    "id": "div-2",
+                    "id": "div_2",
                     "component": "Divider",
                     "orientation": "vertical"
                   },
                   {
-                    "id": "field-author",
+                    "id": "field_author",
                     "component": "Field",
                     "label": "Author",
-                    "child": "text-author"
+                    "child": "text_author"
                   },
                   {
-                    "id": "text-author",
+                    "id": "text_author",
                     "component": "Text",
                     "text": {
-                      "path": "/run/author"
+                      "@path": "/run/author"
                     }
                   },
                   {
-                    "id": "subject-text",
+                    "id": "subject_text",
                     "component": "Text",
                     "text": {
-                      "path": "/run/subject"
+                      "@path": "/run/subject"
                     },
                     "tone": "muted"
                   },
@@ -6782,156 +6649,137 @@
                     "component": "Divider"
                   },
                   {
-                    "id": "wf-list",
+                    "id": "wf_list",
                     "component": "List",
                     "children": {
                       "path": "/run/workflows",
-                      "componentId": "wf-block"
+                      "componentId": "wf_block"
                     }
                   },
                   {
-                    "id": "wf-block",
+                    "id": "wf_block",
                     "component": "ListItem",
-                    "child": "wf-body"
+                    "child": "wf_body"
                   },
                   {
-                    "id": "wf-body",
+                    "id": "wf_body",
                     "component": "Stack",
                     "gap": "small",
-                    "children": [
-                      "wf-top",
-                      "job-list",
-                      "wf-actions"
-                    ]
+                    "children": ["wf_top", "job_list", "wf_actions"]
                   },
                   {
-                    "id": "wf-top",
+                    "id": "wf_top",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "justify": "spaceBetween",
-                    "children": [
-                      "wf-lead",
-                      "wf-when"
-                    ]
+                    "children": ["wf_lead", "wf_when"]
                   },
                   {
-                    "id": "wf-lead",
+                    "id": "wf_lead",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "small",
-                    "children": [
-                      "wf-name",
-                      "wf-status"
-                    ]
+                    "children": ["wf_name", "wf_status"]
                   },
                   {
-                    "id": "wf-name",
+                    "id": "wf_name",
                     "component": "Heading",
                     "text": {
-                      "path": "name"
+                      "@path": "name"
                     },
                     "size": "small"
                   },
                   {
-                    "id": "wf-status",
+                    "id": "wf_status",
                     "component": "StatusBadge",
                     "status": {
-                      "path": "status"
+                      "@path": "status"
                     }
                   },
                   {
-                    "id": "wf-when",
+                    "id": "wf_when",
                     "component": "Text",
                     "text": {
-                      "path": "when"
+                      "@path": "when"
                     },
                     "tone": "muted",
                     "size": "small"
                   },
                   {
-                    "id": "job-list",
+                    "id": "job_list",
                     "component": "List",
                     "connector": "tree",
                     "children": {
                       "path": "jobs",
-                      "componentId": "job-row"
+                      "componentId": "job_row"
                     }
                   },
                   {
-                    "id": "job-row",
+                    "id": "job_row",
                     "component": "ListItem",
-                    "child": "job-body",
+                    "child": "job_body",
                     "action": {
                       "event": {
                         "name": "open-job",
                         "context": {
                           "jobId": {
-                            "path": "id"
+                            "@path": "id"
                           }
                         }
                       }
                     }
                   },
                   {
-                    "id": "job-body",
+                    "id": "job_body",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "justify": "spaceBetween",
-                    "children": [
-                      "job-lead",
-                      "job-duration"
-                    ]
+                    "children": ["job_lead", "job_duration"]
                   },
                   {
-                    "id": "job-lead",
+                    "id": "job_lead",
                     "component": "Stack",
                     "direction": "horizontal",
                     "align": "center",
                     "gap": "small",
-                    "children": [
-                      "job-status",
-                      "job-name"
-                    ]
+                    "children": ["job_status", "job_name"]
                   },
                   {
-                    "id": "job-status",
+                    "id": "job_status",
                     "component": "StatusIcon",
                     "status": {
-                      "path": "status"
+                      "@path": "status"
                     },
                     "size": "small"
                   },
                   {
-                    "id": "job-name",
+                    "id": "job_name",
                     "component": "Text",
                     "text": {
-                      "path": "name"
+                      "@path": "name"
                     }
                   },
                   {
-                    "id": "job-duration",
+                    "id": "job_duration",
                     "component": "Text",
                     "text": {
-                      "path": "duration"
+                      "@path": "duration"
                     },
                     "tone": "muted",
                     "size": "small"
                   },
                   {
-                    "id": "wf-actions",
+                    "id": "wf_actions",
                     "component": "Stack",
                     "direction": "horizontal",
                     "gap": "small",
-                    "children": [
-                      "rerun-failed",
-                      "rerun-all"
-                    ]
+                    "children": ["rerun_failed", "rerun_all"]
                   },
                   {
-                    "id": "rerun-failed",
+                    "id": "rerun_failed",
                     "component": "Button",
                     "label": "Rerun from failed",
                     "action": {
@@ -6939,7 +6787,7 @@
                         "name": "rerun-workflow",
                         "context": {
                           "workflowId": {
-                            "path": "id"
+                            "@path": "id"
                           },
                           "fromFailed": true
                         }
@@ -6947,7 +6795,7 @@
                     }
                   },
                   {
-                    "id": "rerun-all",
+                    "id": "rerun_all",
                     "component": "Button",
                     "label": "Rerun from start",
                     "action": {
@@ -6955,7 +6803,7 @@
                         "name": "rerun-workflow",
                         "context": {
                           "workflowId": {
-                            "path": "id"
+                            "@path": "id"
                           },
                           "fromFailed": false
                         }
@@ -6977,100 +6825,75 @@
           "offsetMs": 9251,
           "messages": [
             {
-              "version": "v0.9",
+              "version": "1.0",
               "createSurface": {
                 "surfaceId": "shell:synthesis",
-                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v0.9.1/catalog.json"
+                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v1.0/catalog.json"
               }
             },
             {
-              "version": "v0.9",
+              "version": "1.0",
               "updateComponents": {
                 "surfaceId": "shell:synthesis",
                 "components": [
                   {
                     "id": "root",
                     "component": "Column",
-                    "children": [
-                      "head",
-                      "table"
-                    ]
+                    "children": ["head", "table"]
                   },
                   {
                     "id": "head",
                     "component": "Row",
                     "justify": "spaceBetween",
                     "align": "center",
-                    "children": [
-                      "heading",
-                      "sort"
-                    ]
+                    "children": ["heading", "sort"]
                   },
                   {
                     "id": "heading",
                     "component": "Text",
-                    "variant": "h5",
-                    "text": "Work in progress"
+                    "text": "##### Work in progress"
                   },
                   {
                     "id": "sort",
                     "component": "SortControl",
                     "sort": {
-                      "path": "/sorts/0"
+                      "@path": "/sorts/0"
                     }
                   },
                   {
                     "id": "table",
                     "component": "Table",
-                    "columns": [
-                      "Issue",
-                      "Status",
-                      "Pull request",
-                      "CI",
-                      "Updated"
-                    ],
-                    "columnSources": [
-                      "linear",
-                      "linear",
-                      "github",
-                      "circleci",
-                      "linear"
-                    ],
+                    "columns": ["Issue", "Status", "Pull request", "CI", "Updated"],
+                    "columnSources": ["linear", "linear", "github", "circleci", "linear"],
                     "children": {
                       "path": "/issues",
-                      "componentId": "issue-row"
+                      "componentId": "issue_row"
                     }
                   },
                   {
-                    "id": "issue-row",
+                    "id": "issue_row",
                     "component": "TableRow",
-                    "children": [
-                      "cell-issue",
-                      "cell-status",
-                      "cell-pr",
-                      "cell-ci",
-                      "cell-updated"
-                    ]
+                    "children": ["cell_issue", "cell_status", "cell_pr", "cell_ci", "cell_updated"]
                   },
                   {
-                    "id": "cell-issue",
+                    "id": "cell_issue",
                     "component": "DerivedValue",
                     "cell": {
-                      "path": "title"
+                      "@path": "title"
                     }
                   },
                   {
-                    "id": "cell-status",
+                    "id": "cell_status",
                     "component": "DerivedValue",
                     "cell": {
-                      "path": "status"
+                      "@path": "status"
                     }
                   },
                   {
-                    "id": "cell-pr",
+                    "id": "cell_pr",
                     "component": "DerivedValue",
                     "cell": {
-                      "path": "pr"
+                      "@path": "pr"
                     },
                     "format": {
                       "kind": "number",
@@ -7078,20 +6901,18 @@
                     }
                   },
                   {
-                    "id": "cell-ci",
+                    "id": "cell_ci",
                     "component": "DerivedValue",
                     "cell": {
-                      "path": "ci"
+                      "@path": "ci"
                     },
-                    "danger": [
-                      "Failed"
-                    ]
+                    "danger": ["Failed"]
                   },
                   {
-                    "id": "cell-updated",
+                    "id": "cell_updated",
                     "component": "DerivedValue",
                     "cell": {
-                      "path": "updated"
+                      "@path": "updated"
                     },
                     "format": {
                       "kind": "datetime"
@@ -7288,9 +7109,7 @@
       "action": null,
       "operation": {
         "kind": "step",
-        "sources": [
-          "circleci"
-        ],
+        "sources": ["circleci"],
         "step": 0
       },
       "canvas": 0,
@@ -7299,5 +7118,6 @@
       "durationMs": 5,
       "atMs": 9252
     }
-  ]
+  ],
+  "convertedFrom": ["v0.9"]
 }
