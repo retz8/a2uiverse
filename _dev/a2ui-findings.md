@@ -1484,3 +1484,43 @@ A2UIVerse's converter renames each refused id by turning its hyphens into unders
 ### Prior art
 
 Issue [#3390](https://github.com/a2ui-project/a2ui/issues/3390) (closed by pull request [#3394](https://github.com/a2ui-project/a2ui/pull/3394), merged 2026-10-22) reported that the Express decompilers did not account for the v1.0 rule that component ids themselves must be UAX 31 identifiers; the fix is in the Express grammar and decompilers, not the guide. No issue or pull request reports the guide's migration steps leaving out component ids (searched "UAX component id", "evolution guide component id", "hyphen component id", "UAX #31 migration", "component id identifier v1.0", "identifier rule", "XID_Start", on 2026-11-28).
+
+## 41. A v1.0 catalog document cannot require `@accessibility`: `Catalog.toJson()` writes what `Catalog.fromJson` refuses, and a bare `required` entry is not enforced (web_core)
+
+**Component:** at `7a776e7a4`, the commit `@a2ui/web_core` 0.16.1 was released from, and unchanged on `upstream/main` at `36725eee0` (2026-11-25): `parseCatalogComponents` in `typescript/core/web_core/src/catalog/schema_loader.ts` (line 1509), `convertPropertiesToShape` in the same file (line 659), `serializeComponentModel` in `typescript/core/web_core/src/catalog/schema_serializer.ts` (line 316), and the round-trip promise on `Catalog` in `typescript/core/web_core/src/catalog/types.ts` (line 466).
+
+**Severity:** a catalog whose icon-only controls must carry an accessible label cannot say so in a v1.0 document under the envelope key the protocol gives the label. A catalog written in code can, but the document it computes does not load, so the requirement does not reach an agent or a validator that reads the document.
+
+**Reported:** not filed.
+
+### Issue
+
+On v1.0, a component's accessibility attributes travel under the envelope key `@accessibility` (evolution guide, section 2.9). A catalog may want a component to require them: an icon-only button has no visible text from which a screen reader can infer a name.
+
+1. A catalog built in code whose component model declares `'@accessibility'` as a required key enforces it: a component without it is refused, one with it is applied.
+2. `Catalog.toJson()` writes that model as a component definition with `@accessibility` among its `properties` and its `required`.
+3. `Catalog.fromJson` refuses that document at `1.0`: `parseCatalogComponents` checks every key of a component's `properties` against UAX #31 (line 1509), and `@accessibility` is not an identifier. `types.ts` promises that `Catalog.fromJson(doc).toJson()` equals `doc` (line 466); for this document `fromJson` does not return.
+4. A document that lists `@accessibility` under `required` alone, with no entry in `properties`, loads, and the requirement is not enforced: `convertPropertiesToShape` builds the component's model from its `properties` (line 659), so a name only `required` lists is dropped.
+
+### Reproduction
+
+`@a2ui/web_core` 0.16.1, Node 22, run on 2026-11-28. A component `IconButton` with a required string `icon`; each payload is a `createSurface` at `1.0` and an `updateComponents` at `1.0` whose root is the `IconButton`.
+
+| Catalog | Load | Root without `@accessibility` | Root with `@accessibility: {label: 'More'}` |
+| --- | --- | --- | --- |
+| built in code, model `{icon, '@accessibility': CommonSchemas.AccessibilityAttributes}` | applied | refused: `Validation failed for component 'IconButton' (root): @accessibility: Expected object, received undefined` | applied |
+| `Catalog.fromJson(catalogInCode.toJson(), '1.0')` | refused: `Invalid UAX #31 property identifier: '@accessibility' in component 'IconButton'` | | |
+| a document whose `IconButton` has `required: ['component', 'icon', '@accessibility']` and no `@accessibility` property | applied | applied | |
+
+### Fix
+
+Let a v1.0 component definition name the envelope keys it requires. Two ways, either of which makes the document and the model agree:
+
+1. `parseCatalogComponents` accepts the `@`-prefixed envelope keys (`@accessibility`, `@checks`) among a component's `properties`, as `toJson` already writes them, and checks every other key against UAX #31.
+2. `convertPropertiesToShape` enforces a `required` entry that names an envelope key, against the envelope's own schema.
+
+A2UIVerse's GitHub catalog keeps `accessibility` as a property of its own on 42 components, required on its seven icon-only controls, so the wire carries the bare key on those components (task-21.18 decision 15).
+
+### Prior art
+
+None reports either behaviour (searched "@accessibility required", "required accessibility", "accessibility required catalog", "catalog require accessibility", "mandatory accessibility", "fromJson @accessibility", "fromJson identifier property", "toJson fromJson", "required envelope key catalog", on 2026-11-28). Related: issue [#4082](https://github.com/a2ui-project/a2ui/issues/4082) (open) asks to remove the legacy bare-key fallback for the v1.0 envelope keys, after which a bare `accessibility` a catalog declares stays an ordinary property; issue [#4166](https://github.com/a2ui-project/a2ui/issues/4166) (open) asks to expose resolved accessibility attributes on `ComponentNode` in place of `props['@accessibility']`.
