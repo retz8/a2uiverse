@@ -121,7 +121,11 @@ class Reader {
     if (schema === true || schema === undefined) return LITERAL;
     if (!isObject(schema)) return {kind: 'unsettled', why: `${where}: not a schema`};
     if (typeof schema.$ref === 'string') return this.ref(schema.$ref, where, root);
-    if (Array.isArray(schema.allOf)) return this.all(schema.allOf, where, root);
+    if (Array.isArray(schema.allOf)) {
+      // The schema's own keywords beside `allOf` are one more part of it.
+      const {allOf, ...own} = schema;
+      return this.all([...allOf, own], where, root);
+    }
     const union = schema.oneOf ?? schema.anyOf;
     if (Array.isArray(union)) return this.union(union, where);
     if (schema.type === 'object' || isObject(schema.properties)) return this.object(schema, where);
