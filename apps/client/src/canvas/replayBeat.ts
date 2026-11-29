@@ -200,8 +200,10 @@ function turnSteps(
       run: () => {
         // Fresh objects per batch, as a real stream delivers them: the processor stores a
         // data-model value by reference, so replaying a fixture's own objects would let a
-        // two-way edit or a later evaluation write back into the module-level fixture.
-        if (batch.messages.length)
+        // two-way edit or a later evaluation write back into the module-level fixture. What the
+        // live path applies is applied: messages, a source's settled marker, or a piece of the
+        // merged view streamed after its tree, which carries no message (task 17.10).
+        if (batch.messages.length || batch.stamp?.settled || batch.synthesis)
           handle!.apply(structuredClone(batch.messages), batch.stamp, batch.synthesis);
         // Same buffering as the live path: the batch's stamp says whose line the chunk joins.
         const source = batch.stamp?.role === 'fragment' ? batch.stamp.source : null;

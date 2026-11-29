@@ -76,6 +76,39 @@ describe('replayBeatOnCanvas', () => {
     expect(runner.applied).toEqual([[msg(1)], [msg(2)]]);
   });
 
+  it('applies a settled marker and a merged-view piece, which carry no message, as the live path does', async () => {
+    const store = createCanvasStore();
+    const runner = mockRunner(store);
+    const seen: Array<{stamp: unknown; synthesis: unknown}> = [];
+    const begin = runner.begin;
+    runner.begin = cause => {
+      const handle = begin(cause);
+      return {
+        ...handle,
+        apply: (messages, stamp, synthesis) => {
+          handle.apply(messages, stamp, synthesis);
+          seen.push({stamp, synthesis});
+        },
+      };
+    };
+    const settled = {source: 'gmail.1', role: 'fragment', settled: true} as const;
+    const piece = {dataModel: {rows: []}, sorts: []};
+    const shell = {source: 'shell', role: 'fragment'} as const;
+    const beat = fixture();
+    beat.turns[0]!.batches = [
+      {offsetMs: 0, messages: [msg(1)], texts: []},
+      {offsetMs: 50, messages: [], texts: [], stamp: settled},
+      {offsetMs: 80, messages: [], texts: [], stamp: shell, synthesis: piece as never},
+      {offsetMs: 90, messages: [], texts: ['prose alone']},
+    ];
+    await replayBeatOnCanvas(beat, {runner, store, paced: false});
+    expect(runner.applied).toEqual([[msg(1)], [], []]);
+    expect(seen.slice(1)).toEqual([
+      {stamp: settled, synthesis: undefined},
+      {stamp: shell, synthesis: piece},
+    ]);
+  });
+
   it('runs each recorded turn as one canvas turn with an utterance cause', async () => {
     const store = createCanvasStore();
     const runner = mockRunner(store);

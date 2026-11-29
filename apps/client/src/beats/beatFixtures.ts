@@ -16,7 +16,11 @@ export interface BeatBatch {
    * fixtures, which replay as shell paints exactly as they always did.
    */
   stamp?: CompositionStamp;
-  /** The synthesis payload beside the stamp, on the one batch that paints the merged view. */
+  /**
+   * The synthesis payload beside the stamp: on the batch that paints the merged view and, for a
+   * merge streamed as it is written, on each batch after it that carries a piece or the document
+   * as accepted, those with no messages.
+   */
   synthesis?: SynthesisPayload;
 }
 
