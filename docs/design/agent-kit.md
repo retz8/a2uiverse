@@ -153,7 +153,7 @@ The kit strips the tag out of the prose and sends it as its own A2A data part, *
 
 A surface that asks the user something the app can't go on without, such as which of two issues they mean, carries `kind="question"`: `{"surfaceId": "which-issue", "title": "Which issue?", "kind": "question"}`. A write the app drafts for the user to confirm, like Linear's proposal to move an issue to In Progress, is a **proposal**, not a question, and carries no kind: `{"surfaceId": "status-proposal", "title": "Move to In Progress"}`. And a turn that deliberately paints nothing (a change whose result is already on screen, a request outside the app, an action whose tool the agent doesn't hold) says so with `<no-surface/>`.
 
-**This is optional and degrades cleanly.** A client that doesn't know `paintMeta` ignores the part. A2UIVerse's canvas is the client that reads it: the title names the app's back and forward arrows, and a question is said on the progress line as the app needing an answer, its paint drawn like any other (see [client.md](client.md#questions)). An app opts in by adding the prose block that teaches the model the tags (`SHELL_DESCRIPTION`) and choosing a question policy; `create-a2ui-agent --ecosystem` does both.
+**This is optional and degrades cleanly.** A renderer that doesn't know `paintMeta` ignores the part. A2UIVerse's canvas is the one that reads it: the title names the app's back and forward arrows, and a question is said on the progress line as the app needing an answer, its paint drawn like any other (see [client.md](client.md#questions)). An app opts in by adding the prose block that teaches the model the tags (`SHELL_DESCRIPTION`) and choosing a question policy; `create-a2ui-agent --ecosystem` does both.
 
 ## One question, end to end
 
@@ -208,7 +208,7 @@ The three rules follow the SDK's base rules in the workflow section, ahead of an
 2. **A proposal is not a question.** A write the app drafts for the person to confirm (an event, a reply, an issue, a rerun) is never declared `kind="question"`; a question is for a choice the app can't go on without. A proposal dismissed outright, with Discard or Not now, is repainted as the same surface settled: its buttons gone, one plain line saying what didn't happen, like "Discarded — not added to your calendar". Backing out of a confirm step to edit returns to the draft.
 3. **A time is the person's, never converted by the model.** The model passes the person's time zone, which the request states, on every call to a tool that takes one, a wider second search included; where a tool takes none, it shows the time as the tool gave it, its zone named. It never converts a time from one zone to another itself. A time is written for a person to read, never a raw timestamp, with its date and year where the request asks for the full date and time; today and tomorrow are the person's, by the date the request states; and no code value like `None` or `null` is shown.
 
-These are guidance the model reads, not checks: an app whose model does otherwise still works on a client. What must hold every time is code, below: the catalog check and the question policy. (A2UIVerse's requests end with the person's local time and zone, which is what rule 3 reads; see [orchestrator.md](orchestrator.md#one-question-end-to-end), step 5.)
+These are guidance the model reads, not checks: an app whose model does otherwise still works on a renderer. What must hold every time is code, below: the catalog check and the question policy. (A2UIVerse's requests end with the person's local time and zone, which is what rule 3 reads; see [orchestrator.md](orchestrator.md#one-question-end-to-end), step 5.)
 
 ### Model and thinking tier
 
@@ -349,7 +349,7 @@ build_response, build_text_response = fixture_responder(
 
 - **Any question** answers with the same fixture, `my-issues.json`: 15 A2UI messages (one `createSurface`, 13 data model updates, one component update) and the paint's `paintMeta`. The text path doesn't try to understand the question. Guessing intent from words is the model modes' job, and a second, worse router here would only hide that.
 - **An action** looks up its fixture by name. An unknown action gets a visible `Unhandled event: <name>` text, never a silent no-op.
-- **Surface ids.** A client can't be asked to create a surface id that already exists, and the executor keeps no state between requests. So every answer that creates a surface gets a **fresh id** from a counter: `linear-1`, `linear-2`, and so on. That includes an action whose fixture carries a `createSurface`, like opening an issue: it's a new screen, as the live agent paints it. An action without one updates the surface the click came from.
+- **Surface ids.** A renderer can't be asked to create a surface id that already exists, and the executor keeps no state between requests. So every answer that creates a surface gets a **fresh id** from a counter: `linear-1`, `linear-2`, and so on. That includes an action whose fixture carries a `createSurface`, like opening an issue: it's a new screen, as the live agent paints it. An action without one updates the surface the click came from.
 - **Titles and question marks.** A fixture keeps the `paintMeta` its recording carried, after the A2UI messages: the paint's title (`"A2U-5"` on Linear's issue) and, on a question, its kind. It's stamped with the same surface id as the rest, and the executor sends it as the shell part ahead of them, so a deterministic screen is named on its back arrow and a question is marked, as in the model modes. `corpus.py`'s `settled_messages` keeps one per surface when a fixture is derived; the derive scripts leave it out of an answer that replays a question's own paint, like Gmail's `confirm-draft`.
 
 ### Tool hooks at the lowest boundary
@@ -463,9 +463,9 @@ The kit takes none of v1.0's additions: the model is shown four messages and all
 A catalog id is a catalog's version: removing a component or changing a type needs a new id, and an install still on the old id can't draw the new one. So the config can carry an **old catalog line**, `old_catalog_line=CatalogLine(...)`, beside its own catalog fields: the old catalog as published, its examples, brand doc, question policy and deterministic answers (`config.py`, `catalog_lines.py`). Prose, tools and sign-in stay shared. A breaking catalog change then ships as a suggested update rather than a forced one.
 
 - **The card names both ids, newest first**, and the kit won't start if both are the same id.
-- **A turn is painted in the newest id the client renders.** The hub advertises the ids the app is installed with, so an install still on the old line is answered in it, each line's own prompt in the one conversation; a client sending no capabilities gets the newest.
-- **An action is answered in the id of the surface it came from**, while a line holds it and the client renders it; otherwise as a fresh surface in the newest id the client renders. The kit knows a surface's id from the `createSurface` it sent, held in memory, so an action on a surface painted before the agent last started takes the newest line.
-- **A client that renders neither id** gets no UI, only "Shop A has changed and can't show this here.", and no model call.
+- **A turn is painted in the newest id the renderer supports.** The hub advertises the ids the app is installed with, so an install still on the old line is answered in it, each line's own prompt in the one conversation; a renderer sending no capabilities gets the newest.
+- **An action is answered in the id of the surface it came from**, while a line holds it and the renderer supports it; otherwise as a fresh surface in the newest id the renderer supports. The kit knows a surface's id from the `createSurface` it sent, held in memory, so an action on a surface painted before the agent last started takes the newest line.
+- **A renderer that supports neither id** gets no UI, only "Shop A has changed and can't show this here.", and no model call.
 
 Retiring the old line is deleting `old_catalog_line` and publishing. [`store-loop.md`](store-loop.md) follows one through: Shop A's 0.2.0 naming both ids, its 0.3.0 the new one alone, and the update on the canvas.
 
@@ -532,7 +532,7 @@ The kit knows nothing about A2UIVerse. The connection is made from A2UIVerse's s
 | **Three rules every app gets, ahead of its own prose** | Failures, proposals and times read the same in every app, without each app writing them | Guidance, not a check: a model can still do otherwise |
 | **Error messages that name the fix** | The retry has what it needs to succeed | Each common mistake needs its own targeted check |
 | **Canned data derived from one live run** | Stub and deterministic data are real-shaped, never invented | Refreshing them means a new live run, with real credentials |
-| **Titles and questions as tags beside A2UI** | A2UI stays standard; any client ignores what it doesn't know | The model must write the tags; the prose teaches it, and the question policy checks it |
+| **Titles and questions as tags beside A2UI** | A2UI stays standard; any renderer ignores what it doesn't know | The model must write the tags; the prose teaches it, and the question policy checks it |
 | **Tool hooks at the lowest boundary** | One payload each way, never a second copy for the model to read | Re-classing ADK's tool objects relies on ADK's internals |
 | **Terminal tasks can't move** | A cancelled task stays cancelled | A store of the kit's own over the SDK's, refusing a write the SDK would make |
 | **An old catalog line beside the new one** | A breaking catalog change ships as a suggested update; installs on the old id keep getting answers in it | Two lines to keep until the old one retires: its catalog, examples, brand doc and deterministic answers |
@@ -608,7 +608,7 @@ The scaffolder is `a2uiverse-apps/create-a2ui-agent/`: `src/cli.ts` (flags and t
 | **Mode** | `deterministic`, `stub` or `live`: who answers |
 | **Path** | One binding at one A2A version: JSON-RPC, HTTP+JSON or gRPC, at A2A 1.0 or 0.3; an agent answers six |
 | **gRPC port** | The port gRPC answers on, beside the HTTP port JSON-RPC and HTTP+JSON share; 100 above it in this repo |
-| **Press** | The A2UI `action` message a client sends when the person presses something inside a fragment |
+| **Press** | The A2UI `action` message a renderer sends when the person presses something inside a fragment |
 | **Mark** | The MIME type a data part carries, in its metadata's `mimeType` or its own `media_type` |
 | **Key set** | The public half of the card's signing key, served at `/.well-known/jwks.json` |
 | **Account's card** | The extended card an agent serves one signed-in account: the public card with that account's skills |

@@ -207,7 +207,7 @@ When something goes wrong, the same `Slot` draws it. A failed app's slot becomes
 That's **graph reachability**. Definitions are nodes, `$ref`s are edges:
 
 1. **Cut the edges to dropped things.** Every union (`oneOf`, `anyOf`) that lists a dropped component or function loses that branch. A union left empty becomes `[false]`, which matches nothing.
-2. **Pick the roots.** The kept components and functions, plus any definition nothing in the catalog references at all. Those are the spec's own entry points, like `anyComponent`, `anyFunction` and `theme`.
+2. **Pick the roots.** The kept components and functions, plus any definition nothing in the catalog references at all. Those are the spec's own entry points, `anyComponent` and `anyFunction`.
 3. **Walk.** Keep a work list, starting from the roots. Pop a schema, find every local `$ref` (one starting with `#/`) inside it with a recursive scan, and push each definition not seen yet. A `Set` of reached names stops the walk from visiting anything twice.
 4. **Keep what was reached**, and drop every other definition.
 
@@ -216,12 +216,12 @@ flowchart LR
     AC["$defs/anyComponent<br/>entry point"] -->|"kept branch"| T["components/Table"]
     AC -->|"kept branch"| TX["components/Text"]
     AC -.-|"branch cut"| SL["components/Slot<br/>dropped"]
-    TX --> CC["$defs/CatalogComponentCommon<br/>reached, so kept"]
+    TX --> W["$defs/Weight<br/>reached, so kept"]
     AF["$defs/anyFunction<br/>entry point"] -->|"kept branch"| MIN["functions/min"]
     AF -.-|"branch cut"| OS["functions/openStore<br/>dropped"]
 ```
 
-The picture is the Synthesizer's pruning, in miniature. `anyComponent` and `anyFunction` are unions listing every component and function; they lose the branches to dropped entries. `CatalogComponentCommon`, the props every basic component shares, stays because a kept component still points at it. Refs into A2UI's shared `common_types.json` point outside the catalog, so the walk leaves them as they are.
+The picture is the Synthesizer's pruning, in miniature. `anyComponent` and `anyFunction` are unions listing every component and function; they lose the branches to dropped entries. `Weight`, the share of a row or column a basic component may take, stays because a kept component still points at it. Refs into A2UI's shared `common_types.json` point outside the catalog, so the walk leaves them as they are.
 
 Each node is visited once, so the walk is linear in the size of the catalog. Pruning also checks its input: a keep-set naming a component or function the catalog doesn't have is an error, not a silent no-op.
 

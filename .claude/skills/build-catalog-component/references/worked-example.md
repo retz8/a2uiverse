@@ -447,7 +447,7 @@ fixture; a gallery yields one `fullPage` PNG covering all its surfaces.
     "version": "1.0",
     "updateComponents": {
       "components": [
-        {"id": "label", "component": "Text", "text": "✅ Sent — server received submit"}
+        {"id": "label", "component": "Text", "text": "✅ Sent"}
       ]
     }
   }
@@ -469,7 +469,7 @@ _EVENT_FIXTURES = {"submit": "submit.json"}
 Amend the existing client event fixture in place: the root `Button` gains
 `disabled: {'@path': '/submitted'}`, and a trailing
 `{version: '1.0', updateDataModel: {path: '/', value: {submitted: false}}}` initializes the
-data model — so the server's `/submitted = true` write visibly disables the button.
+data model — so the agent's `/submitted = true` write visibly disables the button.
 
 ### Response-content test — `agent/tests/test_responses.py`
 
@@ -477,7 +477,7 @@ data model — so the server's `/submitted = true` write visibly disables the bu
 def test_submit_returns_data_model_then_components_with_surface_echoed():
     msgs = build_response({"name": "submit", "surfaceId": "button-event", "context": {}})
     assert msgs[0]["updateDataModel"] == {"surfaceId": "button-event", "path": "/submitted", "value": True}
-    assert msgs[1]["updateComponents"]["components"][0]["text"] == "✅ Sent — server received submit"
+    assert msgs[1]["updateComponents"]["components"][0]["text"] == "✅ Sent"
 ```
 
 Asserts `build_response(action)` returns the row's messages, in order, with the surfaceId echoed

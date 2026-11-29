@@ -6,7 +6,7 @@ One example runs through the whole guide: Gmail, an app from the `a2uiverse-apps
 
 ## Problem it solves
 
-A2UI is a list of small JSON **messages**: `createSurface`, `updateComponents`, `updateDataModel`, `deleteSurface` from an agent, and `action` or `error` from a client. A2A is the protocol that carries them between processes. A2A carries content in **parts**, and an A2UI message rides in a **data part**, a part whose content is JSON.
+A2UI is a list of small JSON **messages**: `createSurface`, `updateComponents`, `updateDataModel` and `deleteSurface` from an agent, and `action` or `error` from a renderer, beside v1.0's function calls, which either side may send and the other answers. A2A is the protocol that carries them between processes. A2A carries content in **parts**, and an A2UI message rides in a **data part**, a part whose content is JSON.
 
 That leaves four questions, and the sources do not give one answer to any of them.
 

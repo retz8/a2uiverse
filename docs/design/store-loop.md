@@ -68,6 +68,8 @@ flowchart TD
     E --> F["6. 0.3.0 published: needs an update,<br/>Update, the new look"]
 ```
 
+This walk was run on 2026-10-25, on A2UI v0.9.1, before Phase 21 moved A2UIVerse to v1.0. Its journal lines and published lines quote the catalog ids of that run, which end `catalogs/v0.9.1/catalog.json`; on v1.0 each catalog's id ends `catalogs/v1.0/catalog.json`, and the steps are the same.
+
 **1. The question, and the offer.** "Compare camera prices at Shop A and Shop B." The Router shortlists the one installed shop. The Planner calls `search_store` once, with the words `"Shop B"`, and the marketplace answers Shop B's entry: its name, its publisher `a2uiverse-apps`, its description and its skills. The plan, in 23.7 seconds:
 
 ```jsonc

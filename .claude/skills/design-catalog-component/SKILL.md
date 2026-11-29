@@ -234,7 +234,7 @@ core of the proposal stage. The `not sure` residue here is thin — mainly the
 ### Client-section format
 
 - A **fixture table**: `fixture | exercises (coverage axis) | component state / canned values | baselined?`.
-  Canned values live in-cell: literal strings; bound fixtures as `{path}` plus the data-model
+  Canned values live in-cell: literal strings; bound fixtures as `{"@path": ...}` plus the data-model
   value that resolves it; events as `{name, context}`; enum values spelled out. A gallery is
   one row noting "one surface per enum value."
 - A **prop-coverage map**: `adapter prop | covered by` — every carried adapter-table prop maps
@@ -263,21 +263,21 @@ Prop-coverage map (Button):
 | `accessibility` | render-test assertion (non-visual) |
 
 Text's content axis, in the same format: `text` (literal, `text: "Hello from Primer"`) and
-`text-bound` (bound, `text: {path: "/greeting"}` + data model `{greeting: "Bound hello"}`) —
+`text-bound` (bound, `text: {"@path": "/greeting"}` + data model `{greeting: "Bound hello"}`) —
 demonstrating the content-channel rule (literal + bound).
 
 ## Agent surface
 
 Produces the decision doc's **agent section**, derived from the adapter table's `event`-shaped
 `Action` rows, in the order they appear. The `functionCall` action shape runs locally
-client-side and never reaches the agent, so it produces no agent fixture; a component with no
+on the renderer and never reaches the agent, so it produces no agent fixture; a component with no
 event-shaped action gets no agent section (see Orchestration's skip rule).
 
 ### The design call
 
 Walk each `event`-shaped `Action` the component emits; for each event name, design the canned
 A2UI response the deterministic agent returns. The response is an **invented** design artifact
-— "what would a plausible server do in reaction to this event?" — not a derivation from
+— "what would a plausible agent do in reaction to this event?" — not a derivation from
 anything upstream. The doc-header official documentation URL is the plausibility reference: it
 grounds what a real reaction would sensibly look like without dictating one.
 
@@ -309,7 +309,7 @@ unknown-event fallback is infra behavior, not authored per component, so it gets
 
 | event | response messages | visibility coupling |
 |---|---|---|
-| `submit` | 1. `updateDataModel {path: '/submitted', value: true}` · 2. `updateComponents [{id: 'label', component: 'Text', text: '✅ Sent — server received submit'}]` (surfaceId echoed — stamped at runtime, not authored) | `button-event` · `disabled ← /submitted` · initial `/submitted = false` |
+| `submit` | 1. `updateDataModel {path: '/submitted', value: true}` · 2. `updateComponents [{id: 'label', component: 'Text', text: '✅ Sent'}]` (surfaceId echoed — stamped at runtime, not authored) | `button-event` · `disabled ← /submitted` · initial `/submitted = false` |
 
 The response exercises both mechanisms: the label swap is self-visible; the `/submitted` write
 is visible only through the `disabled ← /submitted` coupling, which is the half that proves

@@ -208,7 +208,7 @@ client fixture exactly — both fixed at design time; transcribe them.
 `_EVENT_FIXTURES`, keyed on the event name.
 
 **3. Coupling edit** — amend the paired `client/src/fixtures/<name>.ts` in place (not a new
-fixture): add the bound prop and an initial `updateDataModel`, so the server's write becomes
+fixture): add the bound prop and an initial `updateDataModel`, so the agent's write becomes
 visible through the bound prop.
 
 **Tests.** Author one response-content case in `agent/tests/test_responses.py` — assert
@@ -218,7 +218,7 @@ executor test (`test_executor.py`) is component-agnostic and untouched.
 
 ### Verification gate — the round-trip bless
 
-With the deterministic server running (`uv run python -m deterministic_agent`), the agent drives
+With the deterministic agent's A2A server running (`uv run python -m deterministic_agent`), the agent drives
 the browser at the tunnel URL, selects the paired fixture, triggers the event, and confirms the
 post-event render matches the designed response (label flipped, button disabled) — the round-trip
 analog of the client surface's static bless. Not tied to any committed artifact: the Phase-5

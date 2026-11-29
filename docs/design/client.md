@@ -37,7 +37,7 @@ The wire is A2A 1.0 over JSON-RPC, spoken through the A2A SDK (`@a2a-js/sdk`), a
 
 ### 2. Surfaces, slots and the stamp
 
-In A2UI, an agent answers by painting a **surface**: a tree of components from its catalog, plus a JSON **data model** those components bind to. An answer holds several surfaces at once:
+In A2UI, an agent answers by painting a **surface**: a tree of components from the catalogs it paints in, plus a JSON **data model** those components bind to. An answer holds several surfaces at once:
 
 - **`shell:main`**, the **layout**, painted by the orchestrator in the shell's own catalog. It holds a `Slot` for each app, and one for the merged view.
 - One surface per app, its **fragment**, painted by that app in its own catalog, which fills that app's slot.
