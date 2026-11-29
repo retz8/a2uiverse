@@ -54,11 +54,10 @@ Everything the kit needs from an app is on **one frozen dataclass**, `AgentAppCo
 CONFIG = AgentAppConfig(
     name=APP_NAME,                       # the agent card
     skills=SKILLS,
-    a2ui_versions=["v0.9"],              # the A2UI versions it speaks; both when left out
     default_port=11005,                  # JSON-RPC and HTTP+JSON
     default_grpc_port=11105,             # gRPC
     interfaces=[("HTTP+JSON", "0.3"), *(i for i in DEFAULT_INTERFACES if i != ("HTTP+JSON", "0.3"))],  # the card's paths, HTTP+JSON at A2A 0.3 first
-    catalog_path=_AGENT_DIR.parent / "linear-catalog" / "catalogs" / "v0.9.1" / "catalog.json",
+    catalog_path=_AGENT_DIR.parent / "linear-catalog" / "catalogs" / "v1.0" / "catalog.json",
     catalog_kind="custom",               # Linear's own catalog, in its design language
     role_description=prose.ROLE_DESCRIPTION,
     workflow_descriptions=(prose.WORKFLOW_DESCRIPTION, prose.SHELL_DESCRIPTION, prose.SCOPE_DESCRIPTION),
@@ -143,7 +142,7 @@ A2UI messages are sealed: the protocol's schema allows no extra fields, so an ag
 
 ```text
 <paint-title surface="assigned-issues">Assigned Issues</paint-title>
-<a2ui-json>[{"version": "v0.9", "createSurface": {"surfaceId": "assigned-issues", …}}, …]</a2ui-json>
+<a2ui-json>[{"version": "1.0", "createSurface": {"surfaceId": "assigned-issues", …}}, …]</a2ui-json>
 ```
 
 The kit strips the tag out of the prose and sends it as its own A2A data part, **`paintMeta`**, marked with the MIME type `application/a2ui-shell+json`, just ahead of the `createSurface` it names. A2UIVerse reads the part by its `paintMeta` key, whatever it is marked with, and marks its own with the same string ([`a2ui-on-a2a.md`](a2ui-on-a2a.md)):
@@ -177,7 +176,7 @@ flowchart TD
 
 **1. The request arrives.** The kit's server is the Python A2A SDK's request handler with the kit's executor behind it, served on six paths: JSON-RPC, HTTP+JSON and gRPC, each at A2A 1.0 and 0.3 ([Six paths, one handler](#six-paths-one-handler)). A2UIVerse sends a streaming request on the first path Linear's card lists that it speaks, HTTP+JSON at A2A 0.3, the path Linear's config puts first. It reaches `LlmAgentExecutor.execute`, which opens an A2A task for the answer.
 
-**2. The prompt is resolved.** Usually the message carries text: the Planner's request. When it carries a click instead (an A2UI action, like opening an issue), there's no text, so the kit frames one: _"The user activated the "open-issue" action on the current surface. Compose the next surface…"_, with the action's values listed. Either way, if the client sent its current data model (surfaces created with `sendDataModel: true` report it with every message, under `a2uiClientDataModel`), that's appended too, so the model sees edits the user made locally, like a checked box.
+**2. The prompt is resolved.** Usually the message carries text: the Planner's request. When it carries a click instead (an A2UI action, like opening an issue), there's no text, so the kit frames one: _"The user activated the "open-issue" action on the current surface. Compose the next surface…"_, with the action's values listed. Either way, if the renderer sent its current data model (surfaces created with `sendDataModel: true` report it with every message, under `a2uiRendererDataModel`), that's appended too, so the model sees edits the user made locally, like a checked box.
 
 **3. The model runs.** The responder wraps Google's Agent Development Kit (ADK): an `LlmAgent` with the assembled system prompt and the mode's tools. Conversations are kept **per A2A context**, so a follow-up ("Move it to In Progress.") continues the same model session. In `live` mode the tools are Linear's MCP server, with the inventory pinned to 10 of the server's tools: the issue, comment, team, status, label and user reads, plus the two writes.
 
@@ -193,7 +192,7 @@ flowchart TD
 
 ### Prompt: the app's prose, and three rules every app gets
 
-`prompt.py`'s `build_system_prompt` assembles the system prompt once, section by section, around three pieces the A2UI SDK writes: the base rules and the catalog's schema block from the prompt generator of its Direct JSON format, the base rules ending with the protocol's own schema block, and the examples its `load_examples` reads, each example file whole:
+`prompt.py`'s `build_system_prompt` assembles the system prompt once, section by section, around three pieces the A2UI SDK writes: the base rules and the catalog's schema block from the prompt generator of its Direct JSON format, the base rules ending with the protocol's own schema block, and the examples its `load_examples` reads, each example file whole. The protocol's schema block holds four messages, `createSurface`, `updateComponents`, `updateDataModel` and `deleteSurface`, and none of v1.0's others, the generator's `allowed_messages`:
 
 | Section | What goes in |
 | --- | --- |
@@ -313,12 +312,14 @@ A `<` that turns out not to start a tag is released as soon as the next characte
 
 `catalog.py`'s `CatalogContext.validate_surface` checks a finished surface in four passes, each aimed at a mistake models really make, with an error message that tells the model how to fix it, because the retry reads that message:
 
-0. **A binding on a literal prop.** Some props can only hold a fixed value, like an icon's name, which is an enum. A model that binds one to data (`{"path": "/status"}`) gets a message naming the prop, its allowed values, and the fix, before the generic schema error could bury it.
+0. **A binding on a literal prop.** Some props can only hold a fixed value, like an icon's name, which is an enum. A model that binds one to data (`{"@path": "/status"}`) gets a message naming the prop, its allowed values, and the fix, before the generic schema error could bury it.
 1. **Completeness.** There's a `createSurface`, it carries components, and one of them has id `root`.
-2. **Conformance and topology**, the A2UI SDK's `validate_payload`, which judges the answer as a renderer holding the catalog would: every component matches its catalog schema (known components, declared props, right types), and every component is reachable from the root, with no dangling children, no cycles and no orphans.
+2. **Conformance and topology**, the A2UI SDK's `validate_payload`, which judges the answer as a renderer holding the catalog would: every component matches its catalog schema (known components, each declared prop of its type; a v1.0 catalog leaves a component open to keys it doesn't declare, as upstream's v1 basic catalog does), and every component is reachable from the root, with no dangling children, no cycles and no orphans.
 3. **Bindings resolve.** The kit rebuilds the data model from the answer's own `updateDataModel` messages, then walks the tree from `root` and checks that every binding points at a value. Inside a list template it resolves against each list item, and when a model wrote an absolute path where a relative one was meant, the message says exactly that: use `'title'`, not `'/title'`.
 
-The catalog's **kind** changes how pass 0 reads a component's declared props. A **custom** catalog (GitHub's, built on Primer) declares them at the top of each component's schema. A **basic** catalog (the themed A2UI basic catalog, like the mock stores') composes each component's props from `allOf` branches, so they're flattened before pass 0 can read them.
+The catalog's **kind** changes how pass 0 reads a component's declared props. A **custom** catalog (GitHub's, built on Primer) declares them at the top of each component's schema. A **basic** catalog (the themed A2UI basic catalog, like the mock stores') composes each checkable component's props from `allOf` branches, `Checkable` and its own, so they're flattened before pass 0 can read them.
+
+Before the four passes, the model executor refuses a payload carrying any message but the four the prompt shows, naming what it carried, and the retry reads that as its correction. No check of the kit's names v0.9's forms: a binding written `{"path": …}`, a call written `call` or a message stamped `v0.9` is refused by the SDK's validator in its own words, which is the correction.
 
 An update-only turn goes through `validate_update` instead: passes 0 and 2, and 3 when the turn repaints components, but not pass 1. The `createSurface`, the `root` and reachability live on the client, so the agent can't check them for an update: the SDK's check judges a surface the answer doesn't create without its root or reachability.
 
@@ -384,13 +385,7 @@ The account comes from the upstream. In deterministic and stub mode that's a cho
 
 ### One card, every mode: the server
 
-`server.py` builds the agent card from the config. Its A2UI entries follow the app's version set, written as upstream's card helper `get_a2ui_agent_extension` writes them: once per version the app speaks, oldest first, each naming the catalog ids the app supports. A card takes one of three shapes:
-
-| `a2ui_versions` | The card's A2UI entries |
-| --- | --- |
-| `["v0.9"]` | one entry under `…/a2ui/v0.9`, its params flat, as upstream's helper writes them |
-| `["v0.9.1"]` | one entry under `…/a2ui/v0.9.1`, its params keyed under `v0.9.1` by the kit |
-| both | the v0.9 entry, then the v0.9.1 entry, both flat |
+`server.py` builds the agent card from the config. It lists one A2UI entry, under `https://a2ui.org/a2a-extension/a2ui/v1.0`, its params flat, holding `supportedCatalogIds` and nothing else: the catalog ids the app paints in, its current one and an old one beside it ([below](#an-old-catalog-line-beside-the-new-one)).
 
 The card is served by the Python A2A SDK's own card route, at `/.well-known/agent-card.json`: in A2A 1.0's shape, with A2A 0.3's fields merged in, since the card lists paths at A2A 0.3. Before the move to A2A 1.0 and after it, every app's card reads as the same card, how the agent is reached set aside: the platform's card package's `sameCard` says so of all seven.
 
@@ -415,7 +410,7 @@ The four HTTP paths share the app's HTTP port, and gRPC has a port of its own, f
 
 The card lists the six in the order `interfaces` on the config gives, A2A 1.0's three first by default (`bindings.py`). A client takes the first one it speaks, so the order is the publisher's way to put an app on one path. The list names all six, each once: a list that repeats a path, names another or leaves one out stops the app at startup.
 
-What rides each path is the same. An A2UI part is one A2UI message, marked by upstream's mapping, `application/json+a2ui` for a message stamped v0.9 and `application/a2ui+json` for one stamped v0.9.1, in the part's metadata `mimeType` and in its `media_type`, as upstream's pull request 3162 writes it on `a2a-sdk` 1.x. `paintMeta` is marked `application/a2ui-shell+json` in both fields, the string A2UIVerse writes for its own. The auth-required request is unmarked. On A2A 0.3 the SDK's 0.3 layer writes `media_type` nowhere, and toward an agent on A2A 0.3 over HTTP+JSON and gRPC the A2A SDK A2UIVerse dispatches with drops a part's metadata altogether (finding 9 in the [A2A findings file](../../_dev/a2a-findings.md)): a press from A2UIVerse reaches Shop B on gRPC at A2A 0.3 with no mark at all. So the kit reads a press by what its `data` holds and reads no mark ([A2UI versions, per request](#a2ui-versions-per-request)).
+What rides each path is the same. An A2UI part is one A2UI message, marked `application/a2ui+json` in the part's metadata `mimeType` and in its `media_type`, as upstream's pull request 3162 writes it on `a2a-sdk` 1.x. `paintMeta` is marked `application/a2ui-shell+json` in both fields, the string A2UIVerse writes for its own. The auth-required request is unmarked. On A2A 0.3 the SDK's 0.3 layer writes `media_type` nowhere, and toward an agent on A2A 0.3 over HTTP+JSON and gRPC the A2A SDK A2UIVerse dispatches with drops a part's metadata altogether (finding 9 in the [A2A findings file](../../_dev/a2a-findings.md)): a press from A2UIVerse reaches Shop B on gRPC at A2A 0.3 with no mark at all. So the kit reads a press by what its `data` holds and reads no mark ([A2UI v1.0 alone](#a2ui-v10-alone)).
 
 `wire.py` holds the kit's reading and writing of A2A parts and messages on the SDK's protobuf types. A part's `data` is a protobuf `Value`, which holds every number as a double; the kit reads a whole double back as an `int`, so an app's answer code and the model see a press's values as the client sent them.
 
@@ -440,38 +435,28 @@ The SDK serves the card with A2A 0.3's fields merged into the 1.0 form the signa
 
 `account_skills` on the config is a function from the signed-in account to that account's skills. Set, the card says it serves an extended card, `capabilities.extendedAgentCard`, and A2A's Get Extended Agent Card brings the account its own: the public card with those skills in place of the card's own, signed when signing is on. The call is an A2A call like any other, refused without the account's credential, on all six paths. An app that sets the function and has no sign-in stops at startup. Off by default.
 
-### A2UI versions, per request
+### A2UI v1.0 alone
 
-An app names the A2UI versions it speaks in `a2ui_versions`: `["v0.9"]`, `["v0.9.1"]`, or both, which is what leaving it out means. The kit checks the list when the config is built, against its one table of the versions it speaks and their extension URIs (`versions.py`), and holds it oldest first, whatever order it was written in. A version the kit doesn't speak, or an empty list, stops the app before it serves.
-
-Every app runs the same path on every request; a single-version app's choice always lands on its one version.
+The kit speaks A2UI v1.0 and no other version (`versions.py`), and an app names none. Every request is answered in v1.0, whatever A2A extensions it names in the extensions header or on the message: the kit reads neither, and chooses nothing.
 
 ```mermaid
 flowchart LR
-    REQ["A request<br/>the A2UI extensions it names"] --> CH["The choice<br/>as upstream's helper chooses,<br/>against the app's card"]
-    CH --> ACT["The actions taken<br/>stamps the version's schema admits"]
-    CH --> ENT["The entitlement<br/>read under the version's key first"]
-    CH --> ST["The stamp<br/>on every A2UI part sent"]
+    REQ["A request<br/>whatever extensions it names"] --> ACT["The action taken<br/>one stamped 1.0"]
+    REQ --> ENT["The catalog ids<br/>a2uiRendererCapabilities under 1.0,<br/>by upstream's reader"]
+    REQ --> DM["The data model<br/>a2uiRendererDataModel"]
+    ANS["Each A2UI message sent"] --> ST["The stamp<br/>1.0, application/a2ui+json"]
 ```
 
-1. **The choice.** Both executors choose once per request against the card the app serves, as upstream's helper `try_activate_a2ui_extension` chooses: the newest version the request names in its A2A extensions, in the extensions header or on the message, that the card advertises. A request naming none of the app's versions takes the app's newest. No response names the choice: `a2a-sdk` 1.x gives an executor no way to mark an extension activated, on any of the six paths, so the stamp on each A2UI message carries it.
-2. **The actions.** One extractor takes an action whose stamp the chosen version's client-to-server schema admits: v0.9's requires `v0.9`, and v0.9.1's admits `v0.9` and `v0.9.1`. It reads a part by what its `data` holds, one message or a bare list of messages, each entry judged on its own, and reads no mark. A list still wrapped as `{value: [...]}` isn't read. A data part stamped otherwise isn't an action, and the message falls through as one carrying nothing: the "Unhandled event" paint in deterministic mode, the apology with no model call in the model modes.
-3. **The entitlement.** The catalog ids the client renders are read from its `a2uiClientCapabilities` under the chosen version's key first, then under the other version's, then flat. The catalog line a turn is painted in is chosen from them ([below](#an-old-catalog-line-beside-the-new-one)).
-4. **The stamp.** `stamped_part` is the one place a message becomes an A2A part. It writes the chosen version over whatever the message carried: a fixture's `v0.9`, the model's own writing, and the kit's own deletes and unhandled-event paint, which carry none. The part is marked by upstream's mapping, in its metadata's `mimeType` and in its `media_type`: `application/json+a2ui` for v0.9, `application/a2ui+json` for v0.9.1. A2UIVerse reads no mark, so either is read. `paintMeta` parts are left as they are.
+1. **The actions.** One extractor takes an action stamped `"1.0"`. It reads a part by what its `data` holds, one message or a bare list of messages, each entry judged on its own, and reads no mark. A list still wrapped as `{value: [...]}` isn't read. A part stamped anything else isn't an action, nor is a `rendererFunctionResponse`, a `callAgentFunction` or an `error`, and the message falls through as one carrying nothing: the "Unhandled event" paint in deterministic mode, the apology with no model call in the model modes.
+2. **The catalog ids.** The ids the renderer renders are read from its `a2uiRendererCapabilities` by `a2ui-agent-sdk`'s own reader, `read_renderer_capabilities`, for `"1.0"`. Where the reader refuses what a request carries, the kit logs a warning with the reader's words and paints in the app's current catalog, as for a request carrying none. The reader refuses a `"1.0"` entry that carries a key beside `supportedCatalogIds` and `inlineCatalogs`, which v1.0's `renderer_capabilities.json` leaves open (finding 43 in the [A2UI findings file](../../_dev/a2ui-findings.md)). The catalog line a turn is painted in is chosen from the ids ([below](#an-old-catalog-line-beside-the-new-one)).
+3. **The data model.** A surface created with `sendDataModel: true` has the renderer report its data model on every message, read from `a2uiRendererDataModel` alone.
+4. **The stamp.** `stamped_part` is the one place a message becomes an A2A part. It writes `"1.0"` on a message that carries no version, the kit's own deletes and unhandled-event paint among them, keeps one stamped `"1.0"`, and raises on any other stamp, naming it, so a fixture stamped `v0.9` stops the turn in the kit. The part is marked `application/a2ui+json`, in its metadata's `mimeType` and in its `media_type`. `paintMeta` parts are left as they are. The model writes its own stamp, and one it writes otherwise is refused by the check at the end of the attempt ([Checking a surface](#checking-a-surface-four-passes)).
 
-Fixtures and recordings stay written in `v0.9`, the kit's `FIXTURE_VERSION`, and the recorder keeps a part in either version the kit speaks as it went out. The version a catalog is read at, and the protocol schemas the prompt shows the model, stay v0.9's.
+**A catalog document says its own version.** The kit asks for no version when it loads a catalog document (`catalog.py`): one declaring anything other than `"protocolVersion": "1.0"` stops the app before it serves, naming the document's path and the version it declared, for the current line and an old one alike. A document declaring none is refused by `a2ui-agent-sdk`, in its own words.
 
-Two requests to a both app, like Calendar:
+Fixtures and recordings are written in `"1.0"`, and the recorder keeps a part stamped `"1.0"` as it went out. A converted beat also carries `convertedFrom`, the versions the converter carried it from; a fresh recording never does, and no code reads it.
 
-| | The hub | An upstream v0.9 client |
-| --- | --- | --- |
-| The extensions it names | both URIs, on every request | the v0.9 URI alone |
-| The choice | v0.9.1, the newer of the two | v0.9 |
-| Its actions | stamped `v0.9`, which v0.9.1's schema admits | stamped `v0.9` |
-| The entitlement | read under its `v0.9.1` key; the hub writes each version's set under its key | under `v0.9` when it keys them, flat otherwise |
-| The answer | stamped `v0.9.1`, as `application/a2ui+json` | stamped `v0.9`, as `application/json+a2ui` |
-
-A v0.9-only app answers the hub in v0.9, the one version of the two it speaks. A v0.9.1-only app asked by a client naming v0.9 alone still answers in v0.9.1: the request names nothing it speaks.
+The kit takes none of v1.0's additions: the model is shown four messages and allowed four ([Prompt](#prompt-the-apps-prose-and-three-rules-every-app-gets)), and the kit sends no `callRendererFunction` and answers no `callAgentFunction`.
 
 ### An old catalog line beside the new one
 
@@ -551,7 +536,9 @@ The kit knows nothing about A2UIVerse. The connection is made from A2UIVerse's s
 | **Tool hooks at the lowest boundary** | One payload each way, never a second copy for the model to read | Re-classing ADK's tool objects relies on ADK's internals |
 | **Terminal tasks can't move** | A cancelled task stays cancelled | A store of the kit's own over the SDK's, refusing a write the SDK would make |
 | **An old catalog line beside the new one** | A breaking catalog change ships as a suggested update; installs on the old id keep getting answers in it | Two lines to keep until the old one retires: its catalog, examples, brand doc and deterministic answers |
-| **A version set per app, each request's version chosen as upstream's helper chooses and stamped at send** | An app speaks v0.9, v0.9.1 or both from one field; a both app answers each client in the version it asked for | Fixtures, the prompt and the catalog stay written to v0.9's schemas whatever the set, a v0.9.1 answer being that content restamped; no response names the choice |
+| **A2UI v1.0 alone, whatever a request names** | No version to set, choose or write over: one stamp, one mark, one capabilities key | An agent on the kit draws only on a renderer that reads v1.0; a request naming an older version is answered in v1.0 all the same |
+| **The renderer's capabilities read by upstream's reader** | The kit reads them as `a2ui-agent-sdk` does, with no reading of its own to keep | The reader's refusals are the kit's: a `"1.0"` entry carrying a key the schema leaves open is read as none sent (finding 43) |
+| **Four messages shown and allowed** | The model writes what the kit paints today, in v1.0's shapes; a `callRendererFunction` it writes is corrected, never sent | v1.0's renderer function call is out of the model's reach |
 | **The kit's own part-building in place of `a2ui-a2a`** | The kit on `a2a-sdk` 1.x ahead of upstream, writing what upstream's helper writes there | A few dozen lines of the kit's own to keep in step with upstream's mapping, until `a2ui-a2a` allows `a2a-sdk` 1.x |
 | **Six paths, in an order the publisher sets** | Any client of either A2A version reaches the agent on any standard binding, and the roster puts each path first on a real agent, as the [apps README's roster table](https://github.com/retz8/a2uiverse-apps#apps) shows | Two ports per app, and a gRPC server beside the HTTP app |
 | **One credential check over every call** | A credential means the same on every path, the extended card's call among them | The kit's own middleware and gRPC interceptor, since the SDK checks none |
@@ -591,7 +578,7 @@ In `a2uiverse-apps/agent-kit/src/a2ui_agent_kit/`:
 | `executor_llm.py`              | Streaming through the SDK's parser and the stream filter, validation at the end, the retry, cancel |
 | `executor_deterministic.py`, `responses.py` | The no-model executor; the fixture responder and stub fixture loader                |
 | `responder.py`                 | The responder protocol, and the ADK-backed implementation with a session per context          |
-| `catalog.py`, `versions.py`    | Catalog loading through the SDK's `CatalogConfig`, `validate_surface` and `validate_update` around its `validate_payload`; the versions the kit speaks and their extension URIs, an app's version set checked, each request's version chosen as upstream's helper chooses, the card's A2UI entries, the A2UI part and its mark, a press read by content, the stamp at send, the actions each version admits, the version fixtures are written in and the one a catalog is read at |
+| `catalog.py`, `versions.py`    | Catalog loading through the SDK's `CatalogConfig`, at the version the document declares, `validate_surface` and `validate_update` around its `validate_payload`; the version the kit speaks and its extension URI, the card's A2UI entry, the A2UI part and its mark, a press read by content, the stamp at send, and the four messages a model may send |
 | `prompt.py`, `knowledge.py`    | System prompt assembly around the SDK's base rules, schema blocks and examples: the three rules every app gets, the config's prose, domain doc and brand guide |
 | `paint_meta.py`                | The tag filter, the `paintMeta` part, the two question policies                                 |
 | `toolset.py`, `tool_shaping.py`| The MCP tool hooks; the annotation walker                                                       |
@@ -625,7 +612,7 @@ The scaffolder is `a2uiverse-apps/create-a2ui-agent/`: `src/cli.ts` (flags and t
 | **Mark** | The MIME type a data part carries, in its metadata's `mimeType` or its own `media_type` |
 | **Key set** | The public half of the card's signing key, served at `/.well-known/jwks.json` |
 | **Account's card** | The extended card an agent serves one signed-in account: the public card with that account's skills |
-| **Version set** | `a2ui_versions`: the A2UI versions an app speaks, `v0.9`, `v0.9.1` or both; it decides the card's entries, each request's version, its stamp and the actions taken |
+| **Stamp** | The `version` an A2UI message carries: `"1.0"` on every message the kit sends |
 | **Executor** | The A2A SDK's name for the object that answers a request |
 | **Responder** | The kit's wrapper that streams the model's text |
 | **Stream filter** | The kit's memory of what a turn has sent, so only what's new reaches the client and a retry patches in place |
