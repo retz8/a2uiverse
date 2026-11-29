@@ -78,6 +78,8 @@ flowchart TD
     F --> G["7. Unpublished:<br/>no longer in the Store"]
 ```
 
+This walk was run on 2026-10-25, on A2UI v0.9.1, before Phase 21 moved A2UIVerse to v1.0. Its summaries, listings and journal lines quote Shop B's catalog id of that run, which ends `catalogs/v0.9.1/catalog.json`; on v1.0 it ends `catalogs/v1.0/catalog.json`, and the steps are the same.
+
 **1. Claim a name.** Signed out, Publish shows two cards side by side: **Claim a publisher name** and **Sign in as a publisher**, over the line "Your secret stays with A2UIVerse on this computer and goes only to the Store." The name is checked before anything is sent: lowercase letters, numbers and hyphens.
 
 <p align="center">
@@ -222,6 +224,8 @@ A sample needs a `MessageProcessor` over the catalogs it paints in. `SampleFrame
 | The app unreached | "Shop B couldn't be reached," "so nothing was installed." |
 | The app's card listing no interface the platform speaks | "Shop B can't be installed." "It connects in a way A2UIVerse can't use, so nothing was installed.", with nothing to press; for an update, "Shop B can't be updated." "It connects in a way A2UIVerse can't use, so nothing changed." |
 | The app's card signed, with no signature that passes | "Shop B can't be installed." "Its details couldn't be confirmed, so nothing was installed.", with nothing to press; for an update, "Shop B can't be updated." "Its details couldn't be confirmed, so nothing changed." |
+| The app's card declaring A2UI only for versions before v1.0 | "Shop B can't be installed." "It's built in an older format A2UIVerse no longer supports, so nothing was installed.", with nothing to press; for an update, "Shop B can't be updated." "It's built in an older format A2UIVerse no longer supports, so nothing changed." |
+| The app's card declaring a newer A2UI version, and not v1.0 | "Shop B can't be installed." "It's built in a newer format than this A2UIVerse supports, so nothing was installed.", with nothing to press; for an update, "Shop B can't be updated." "It's built in a newer format than this A2UIVerse supports, so nothing changed." |
 | The checks failed | "Shop B can't be installed." "Its files didn't pass the checks on this computer, so nothing changed." |
 | The Store unreached | "The Store can't be reached right now," |
 | The app no longer in the Store | "Shop B isn't in the Store anymore," "so nothing was installed.", with nothing to press |

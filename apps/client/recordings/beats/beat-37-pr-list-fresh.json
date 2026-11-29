@@ -1,0 +1,1184 @@
+{
+  "name": "beat-37-pr-list-fresh",
+  "beat": 37,
+  "title": "PR list, recorded fresh",
+  "prompt": "Show me the open pull requests on a2ui-project/a2ui that need review.",
+  "model": "gemini-3.8-flash",
+  "recordedAt": "2026-11-29T03:18:51Z",
+  "contextId": "8d52e747-659d-4104-9e10-30f37796a033",
+  "chainedFrom": null,
+  "turns": [
+    {
+      "taskId": "a3b628da-7d6b-44fb-9235-e5865b5a259d",
+      "kind": "utterance",
+      "prompt": "Show me the open pull requests on a2ui-project/a2ui that need review.",
+      "action": null,
+      "batches": [
+        {
+          "offsetMs": 8727,
+          "messages": [
+            {
+              "paintMeta": {
+                "surfaceId": "shell:main",
+                "title": "Pull requests needing review"
+              }
+            },
+            {
+              "version": "1.0",
+              "createSurface": {
+                "surfaceId": "shell:main",
+                "catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v1.0/catalog.json"
+              }
+            },
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "shell:main",
+                "components": [
+                  {
+                    "id": "root",
+                    "component": "Column",
+                    "children": [
+                      "prs"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "shell",
+            "role": "shell"
+          }
+        },
+        {
+          "offsetMs": 8922,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "shell:main",
+                "components": [
+                  {
+                    "id": "root",
+                    "component": "Column",
+                    "children": [
+                      "attribution_prs"
+                    ]
+                  },
+                  {
+                    "id": "attribution_prs",
+                    "component": "Attribution",
+                    "displayName": "GitHub",
+                    "source": "github.1",
+                    "child": "prs"
+                  },
+                  {
+                    "id": "prs",
+                    "component": "Slot",
+                    "source": "github.1",
+                    "state": "pending",
+                    "label": "GitHub"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "shell",
+            "role": "shell"
+          }
+        },
+        {
+          "offsetMs": 9080,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "shell:main",
+                "components": [
+                  {
+                    "id": "root",
+                    "component": "Column",
+                    "children": [
+                      "attribution_prs"
+                    ]
+                  },
+                  {
+                    "id": "attribution_prs",
+                    "component": "Attribution",
+                    "displayName": "GitHub",
+                    "source": "github.1",
+                    "child": "prs"
+                  },
+                  {
+                    "id": "prs",
+                    "component": "Slot",
+                    "source": "github.1",
+                    "state": "pending",
+                    "label": "GitHub"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "shell",
+            "role": "shell"
+          }
+        },
+        {
+          "offsetMs": 24428,
+          "messages": [
+            {
+              "paintMeta": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "title": "Open PRs needing review — a2ui"
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment"
+          }
+        },
+        {
+          "offsetMs": 24983,
+          "messages": [
+            {
+              "version": "1.0",
+              "createSurface": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "sendDataModel": true,
+                "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json"
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 25643,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "children": [
+                      "header_stack",
+                      "list"
+                    ],
+                    "id": "root",
+                    "component": "Stack",
+                    "gap": "normal",
+                    "padding": "normal",
+                    "direction": "vertical"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 26134,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "children": [
+                      "header_left",
+                      "header_right"
+                    ],
+                    "justify": "space-between",
+                    "id": "header_stack",
+                    "component": "Stack",
+                    "align": "center",
+                    "direction": "horizontal"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 26795,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "children": [
+                      "repo_icon",
+                      "repo_link",
+                      "slash_text",
+                      "title",
+                      "count_label"
+                    ],
+                    "id": "header_left",
+                    "component": "Stack",
+                    "align": "center",
+                    "gap": "condensed",
+                    "direction": "horizontal"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 27089,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "id": "repo_icon",
+                    "component": "Icon",
+                    "name": "repo",
+                    "fill": "muted",
+                    "accessibility": {
+                      "label": "Repository"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 27591,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "href": "https://github.com/a2ui-project/a2ui",
+                    "id": "repo_link",
+                    "text": "a2ui-project/a2ui",
+                    "component": "Link"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 27816,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "id": "slash_text",
+                    "text": "/",
+                    "component": "Text"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 28178,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "as": "h1",
+                    "id": "title",
+                    "text": "Pull Requests",
+                    "component": "Heading",
+                    "variant": "small"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 28438,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "variant": "primary",
+                    "count": {
+                      "@path": "/prCount"
+                    },
+                    "id": "count_label",
+                    "component": "CounterLabel"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 28728,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "variant": "attention",
+                    "id": "header_right",
+                    "text": "Review requested",
+                    "component": "Label"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 29292,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "children": {
+                      "path": "/prs",
+                      "componentId": "pr_row"
+                    },
+                    "role": "listbox",
+                    "id": "list",
+                    "component": "ActionList",
+                    "showDividers": true
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 30078,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "children": [
+                      "row_lv",
+                      "row_content"
+                    ],
+                    "id": "pr_row",
+                    "component": "ActionListItem",
+                    "action": {
+                      "event": {
+                        "name": "open-pull-request",
+                        "context": {
+                          "number": {
+                            "@path": "number"
+                          },
+                          "repository": "a2ui-project/a2ui"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 30389,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "children": [
+                      "row_icon"
+                    ],
+                    "id": "row_lv",
+                    "component": "ActionListLeadingVisual"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 30858,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "id": "row_icon",
+                    "component": "Icon",
+                    "name": "git-pull-request",
+                    "fill": "open",
+                    "accessibility": {
+                      "label": "Open Pull Request"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 31181,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "children": [
+                      "row_top",
+                      "row_bottom"
+                    ],
+                    "id": "row_content",
+                    "component": "Stack",
+                    "gap": "tight",
+                    "direction": "vertical"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 31725,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "children": [
+                      "row_title",
+                      "row_number"
+                    ],
+                    "id": "row_top",
+                    "component": "Stack",
+                    "align": "center",
+                    "gap": "condensed",
+                    "direction": "horizontal"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 32014,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "id": "row_title",
+                    "component": "Text",
+                    "text": {
+                      "@path": "title"
+                    },
+                    "weight": "semibold"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 32278,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "id": "row_number",
+                    "component": "Text",
+                    "text": {
+                      "@path": "numberText"
+                    },
+                    "size": "small"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 33155,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "children": [
+                      "row_author_label",
+                      "row_author",
+                      "row_sep1",
+                      "row_review_badge",
+                      "row_sep2",
+                      "row_updated_label",
+                      "row_updated_time"
+                    ],
+                    "id": "row_bottom",
+                    "component": "Stack",
+                    "align": "center",
+                    "gap": "condensed",
+                    "wrap": "wrap",
+                    "direction": "horizontal"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 33447,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "id": "row_author_label",
+                    "component": "Text",
+                    "text": "by",
+                    "size": "small"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 33701,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "id": "row_author",
+                    "component": "Text",
+                    "text": {
+                      "@path": "author"
+                    },
+                    "size": "small",
+                    "weight": "medium"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 34058,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "id": "row_sep1",
+                    "component": "Text",
+                    "text": "•",
+                    "size": "small"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 34367,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "variant": "attention",
+                    "id": "row_review_badge",
+                    "text": {
+                      "@path": "reviewStatus"
+                    },
+                    "component": "Label",
+                    "size": "small"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 34640,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "id": "row_sep2",
+                    "component": "Text",
+                    "text": "•",
+                    "size": "small"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 34892,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "id": "row_updated_label",
+                    "component": "Text",
+                    "text": "updated",
+                    "size": "small"
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 35527,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateComponents": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "components": [
+                  {
+                    "year": "numeric",
+                    "component": "RelativeTime",
+                    "timeZoneName": "short",
+                    "minute": "2-digit",
+                    "format": "datetime",
+                    "hour": "2-digit",
+                    "day": "numeric",
+                    "month": "short",
+                    "id": "row_updated_time",
+                    "datetime": {
+                      "@path": "updatedAt"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 36368,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateDataModel": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "path": "/",
+                "value": {
+                  "prs": [
+                    {
+                      "author": "octo-maintainer",
+                      "number": 231,
+                      "title": "feat(catalog): add SplitPageLayout to the v0.9.1 catalog",
+                      "numberText": "#231"
+                    }
+                  ],
+                  "prCount": 3
+                }
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 36611,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateDataModel": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "path": "/",
+                "value": {
+                  "prs": [
+                    {
+                      "author": "octo-maintainer",
+                      "number": 231,
+                      "title": "feat(catalog): add SplitPageLayout to the v0.9.1 catalog",
+                      "numberText": "#231",
+                      "reviewStatus": "Review requested: review-bot",
+                      "updatedAt": "2026-07-20T14:03:10Z"
+                    },
+                    {}
+                  ],
+                  "prCount": 3
+                }
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 36898,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateDataModel": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "path": "/",
+                "value": {
+                  "prs": [
+                    {
+                      "author": "octo-maintainer",
+                      "number": 231,
+                      "title": "feat(catalog): add SplitPageLayout to the v0.9.1 catalog",
+                      "numberText": "#231",
+                      "reviewStatus": "Review requested: review-bot",
+                      "updatedAt": "2026-07-20T14:03:10Z"
+                    },
+                    {
+                      "number": 227,
+                      "title": "refactor(schema): replace the legacy component registry with catalog-driven lookup tables across every renderer target",
+                      "numberText": "#227"
+                    }
+                  ],
+                  "prCount": 3
+                }
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 37311,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateDataModel": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "path": "/",
+                "value": {
+                  "prs": [
+                    {
+                      "author": "octo-maintainer",
+                      "number": 231,
+                      "title": "feat(catalog): add SplitPageLayout to the v0.9.1 catalog",
+                      "numberText": "#231",
+                      "reviewStatus": "Review requested: review-bot",
+                      "updatedAt": "2026-07-20T14:03:10Z"
+                    },
+                    {
+                      "author": "schema-dev",
+                      "number": 227,
+                      "title": "refactor(schema): replace the legacy component registry with catalog-driven lookup tables across every renderer target",
+                      "numberText": "#227",
+                      "reviewStatus": "Review requested: octo-maintainer",
+                      "updatedAt": "2026-07-20T10:12:41Z"
+                    },
+                    {
+                      "number": 224
+                    }
+                  ],
+                  "prCount": 3
+                }
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 37441,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateDataModel": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "path": "/",
+                "value": {
+                  "prs": [
+                    {
+                      "author": "octo-maintainer",
+                      "number": 231,
+                      "title": "feat(catalog): add SplitPageLayout to the v0.9.1 catalog",
+                      "numberText": "#231",
+                      "reviewStatus": "Review requested: review-bot",
+                      "updatedAt": "2026-07-20T14:03:10Z"
+                    },
+                    {
+                      "author": "schema-dev",
+                      "number": 227,
+                      "title": "refactor(schema): replace the legacy component registry with catalog-driven lookup tables across every renderer target",
+                      "numberText": "#227",
+                      "reviewStatus": "Review requested: octo-maintainer",
+                      "updatedAt": "2026-07-20T10:12:41Z"
+                    },
+                    {
+                      "number": 224,
+                      "title": "docs: clarify updateDataModel binding semantics",
+                      "numberText": "#224"
+                    }
+                  ],
+                  "prCount": 3
+                }
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 37903,
+          "messages": [
+            {
+              "version": "1.0",
+              "updateDataModel": {
+                "surfaceId": "github.1:open-prs-needing-review",
+                "path": "/",
+                "value": {
+                  "prs": [
+                    {
+                      "author": "octo-maintainer",
+                      "number": 231,
+                      "title": "feat(catalog): add SplitPageLayout to the v0.9.1 catalog",
+                      "numberText": "#231",
+                      "reviewStatus": "Review requested: review-bot",
+                      "updatedAt": "2026-07-20T14:03:10Z"
+                    },
+                    {
+                      "author": "schema-dev",
+                      "number": 227,
+                      "title": "refactor(schema): replace the legacy component registry with catalog-driven lookup tables across every renderer target",
+                      "numberText": "#227",
+                      "reviewStatus": "Review requested: octo-maintainer",
+                      "updatedAt": "2026-07-20T10:12:41Z"
+                    },
+                    {
+                      "author": "docs-writer",
+                      "number": 224,
+                      "title": "docs: clarify updateDataModel binding semantics",
+                      "numberText": "#224",
+                      "reviewStatus": "Review requested: octo-maintainer",
+                      "updatedAt": "2026-07-18T16:44:12Z"
+                    }
+                  ],
+                  "prCount": 3
+                }
+              }
+            }
+          ],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "builds": {
+              "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"
+            }
+          }
+        },
+        {
+          "offsetMs": 38075,
+          "messages": [],
+          "texts": [],
+          "stamp": {
+            "source": "github.1",
+            "role": "fragment",
+            "settled": true
+          }
+        }
+      ],
+      "outcome": "completed",
+      "durationMs": 38076
+    }
+  ]
+}

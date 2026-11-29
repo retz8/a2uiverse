@@ -4,9 +4,9 @@
  * turn — one runner per canvas (task 9.6).
  */
 import {describe, it, expect, vi} from 'vitest';
-import {MessageProcessor} from '@a2ui/web_core/v0_9';
-import type {ReactCatalogComponent} from '@a2ui/react/v0_9';
-import type {A2uiMessage} from '@a2ui/web_core/v0_9';
+import {MessageProcessor} from '@a2ui/web_core/v1_0';
+import type {ReactCatalogComponent} from '@a2ui/react';
+import type {AgentToRendererMessage} from '@a2ui/web_core/v1_0';
 import {CATALOG_ID as SHELL_CATALOG_ID, createCatalog} from '@a2uiverse/shell-catalog';
 import type {CompositionStamp} from '@a2uiverse/sdk';
 import type {PaintCause} from './cause';
@@ -24,8 +24,11 @@ const {catalog: CATALOG, id: CATALOG_ID} = await snapshotCatalog('github-catalog
 
 const SHELL_CATALOG = createCatalog({onShellAction: () => {}});
 
-const msg = (m: Record<string, unknown>): A2uiMessage =>
-  ({version: 'v0.9', ...m}) as unknown as A2uiMessage;
+const msg = (m: Record<string, unknown>): AgentToRendererMessage =>
+  ({version: '1.0', ...m}) as unknown as AgentToRendererMessage;
+
+/** A slot's component id for its source: a UAX #31 identifier, a hyphen or a dot an underscore. */
+const idOf = (source: string) => source.replace(/[-.]/g, '_');
 
 /**
  * The hub's first paint of a turn, as the shell painter emits it (task-6.4 decision 3): the
@@ -40,16 +43,26 @@ const paintedLayout = (slots: Array<string | [source: string, displayName: strin
       updateComponents: {
         surfaceId: 'shell:main',
         components: [
-          {id: 'root', component: 'Column', children: leaves.map(([id]) => `attribution-${id}`)},
+          {
+            id: 'root',
+            component: 'Column',
+            children: leaves.map(([id]) => `attribution_${idOf(id)}`),
+          },
           ...leaves.flatMap(([source, displayName]) => [
             {
-              id: `attribution-${source}`,
+              id: `attribution_${idOf(source)}`,
               component: 'Attribution',
               source: source,
               displayName,
-              child: source,
+              child: idOf(source),
             },
-            {id: source, component: 'Slot', source: source, state: 'pending', label: displayName},
+            {
+              id: idOf(source),
+              component: 'Slot',
+              source: source,
+              state: 'pending',
+              label: displayName,
+            },
           ]),
         ],
       },
@@ -193,8 +206,8 @@ describe('the build a held paint is drawn in (task-15.6 decision 6)', () => {
       store: createCanvasStore(),
       createStaging: () => new BuildProcessor(catalogs, book),
     });
-    const drawnIn = (build: ResolvedCatalog, ...messages: A2uiMessage[]) => {
-      for (const message of messages) book.assign(message, build);
+    const drawnIn = (build: ResolvedCatalog, ...messages: AgentToRendererMessage[]) => {
+      for (const message of messages) book.assign(message, [build]);
       return messages;
     };
     paintStage(runner, 'old-stage', 'old content');
@@ -280,7 +293,7 @@ describe('staged mode (occupied stage): hold-and-swap', () => {
       msg({
         updateComponents: {
           surfaceId: 'stage',
-          components: [{id: 'root', component: 'Text', text: {path: '/title'}}],
+          components: [{id: 'root', component: 'Text', text: {'@path': '/title'}}],
         },
       }),
       dataUpdate('stage', {title: 'one'}),
@@ -433,7 +446,7 @@ describe('paint meta', () => {
     const {store, runner} = setup();
     const turn = runner.begin(utterance('replayed'));
     turn.apply([
-      {paintMeta: {surfaceId: 's', title: 'Replayed title'}} as unknown as A2uiMessage,
+      {paintMeta: {surfaceId: 's', title: 'Replayed title'}} as unknown as AgentToRendererMessage,
       create('s'),
       textRoot('s', 'body'),
     ]);
@@ -1003,7 +1016,7 @@ describe('streams beside the turn (task 8.5)', () => {
     msg({
       updateComponents: {
         surfaceId: 'shell:main',
-        components: props.map(p => ({id: p.source, component: 'Slot', ...p})),
+        components: props.map(p => ({id: idOf(String(p.source)), component: 'Slot', ...p})),
       },
     });
 
@@ -1245,7 +1258,7 @@ describe("the fragment's history (task 9.7)", () => {
     msg({
       updateComponents: {
         surfaceId: 'shell:main',
-        components: props.map(p => ({id: p.source, component: 'Slot', ...p})),
+        components: props.map(p => ({id: idOf(String(p.source)), component: 'Slot', ...p})),
       },
     });
 
@@ -1419,7 +1432,7 @@ describe("the fragment's history (task 9.7)", () => {
           updateComponents: {
             surfaceId: 'shell:main',
             components: [
-              {id: 'root', component: 'Column', children: ['attribution-github', 'gmail']},
+              {id: 'root', component: 'Column', children: ['attribution_github', 'gmail']},
               {id: 'gmail', component: 'Slot', source: 'gmail', state: 'pending'},
             ],
           },
@@ -1607,16 +1620,20 @@ describe('the words a source said without painting (task 19.8)', () => {
       updateComponents: {
         surfaceId: 'shell:main',
         components: [
-          {id: 'root', component: 'Column', children: slots.map(([id]) => `attribution-${id}`)},
+          {
+            id: 'root',
+            component: 'Column',
+            children: slots.map(([id]) => `attribution_${idOf(id)}`),
+          },
           ...slots.flatMap(([source, state]) => [
             {
-              id: `attribution-${source}`,
+              id: `attribution_${idOf(source)}`,
               component: 'Attribution',
               source,
               displayName: source,
-              child: source,
+              child: idOf(source),
             },
-            {id: source, component: 'Slot', source, state, label: source},
+            {id: idOf(source), component: 'Slot', source, state, label: source},
           ]),
         ],
       },

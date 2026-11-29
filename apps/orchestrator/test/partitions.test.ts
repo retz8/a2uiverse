@@ -51,8 +51,8 @@ describe('materialization', () => {
   test('a rootless updateDataModel replaces the whole model; a bare list of messages is read too', () => {
     const p = new Partitions();
     const event = carrying([
-      {version: 'v0.9', createSurface: {surfaceId: S, catalogId: 'cat'}},
-      {version: 'v0.9', updateDataModel: {surfaceId: S, value: {items, note: 'hi'}}},
+      {version: '1.0', createSurface: {surfaceId: S, catalogId: 'cat'}},
+      {version: '1.0', updateDataModel: {surfaceId: S, value: {items, note: 'hi'}}},
     ]);
     p.apply(event);
     expect(p.get(S)).toEqual({items, note: 'hi'});
@@ -62,8 +62,8 @@ describe('materialization', () => {
     const p = new Partitions();
     const event = carrying({
       messages: [
-        {version: 'v0.9', createSurface: {surfaceId: S, catalogId: 'cat'}},
-        {version: 'v0.9', updateDataModel: {surfaceId: S, value: {items}}},
+        {version: '1.0', createSurface: {surfaceId: S, catalogId: 'cat'}},
+        {version: '1.0', updateDataModel: {surfaceId: S, value: {items}}},
       ],
     });
     expect(p.apply(event)).toEqual([]);
@@ -114,12 +114,12 @@ describe('materialization', () => {
 describe('changes', () => {
   test('the client data model returning changed replaces the model; an unknown surface is ignored', () => {
     const p = fresh();
-    expect(p.applyClientDataModel({[S]: {items: [items[1], items[0]]}})).toEqual([S]);
+    expect(p.applyRendererDataModel({[S]: {items: [items[1], items[0]]}})).toEqual([S]);
     expect(p.resolve({surface: S, pointer: '/items[id="x100"]/price'})).toEqual({
       found: true,
       value: 899,
     });
-    expect(p.applyClientDataModel({['other:s']: {x: 1}})).toEqual([]);
+    expect(p.applyRendererDataModel({['other:s']: {x: 1}})).toEqual([]);
   });
 
   test('the partitions hold no generations', () => {

@@ -8,10 +8,10 @@
 import {afterEach, describe, expect, test, vi} from 'vitest';
 import {z} from 'zod';
 import {act, cleanup, render, waitFor} from '@testing-library/react';
-import {Catalog, DynamicStringSchema, MessageProcessor} from '@a2ui/web_core/v0_9';
-import type {A2uiMessage} from '@a2ui/web_core/v0_9';
-import {basicCatalog} from '@a2ui/web_core/v0_9/basic_catalog';
-import {createComponentImplementation, type ReactCatalogComponent} from '@a2ui/react/v0_9';
+import {Catalog, DynamicStringSchema, MessageProcessor} from '@a2ui/web_core/v1_0';
+import type {AgentToRendererMessage} from '@a2ui/web_core/v1_0';
+import {basicCatalog} from '@a2ui/web_core/catalogs/basic/v1';
+import {createComponentImplementation, type ReactCatalogComponent} from '@a2ui/react';
 import type {CellTarget} from '@a2uiverse/shell-catalog';
 import {CatalogProvider, SurfaceFrame} from '../../catalogs/CatalogContext';
 import {clientCatalogs, resolveCatalog} from '../../catalogs/clientCatalogs';
@@ -25,11 +25,16 @@ const PriceTag = createComponentImplementation(
   {name: 'PriceTag', schema: z.object({amount: DynamicStringSchema})},
   ({props}) => <strong className="price-tag">{String(props.amount)}</strong>,
 );
+/** A component holding a literal object: a `path` key in it is data, not a binding (v1.0). */
+const Note = createComponentImplementation(
+  {name: 'Note', schema: z.object({info: z.record(z.string(), z.unknown())})},
+  () => <em className="note">note</em>,
+);
 const SHOP_A = resolveCatalog(
   new Catalog<ReactCatalogComponent>(
     'urn:catalog:shop-a',
     basicCatalog.protocolVersion,
-    [...basicCatalog.components.values(), PriceTag],
+    [...basicCatalog.components.values(), PriceTag, Note],
     [...basicCatalog.functions.values()],
   ),
   undefined,
@@ -38,15 +43,15 @@ const SHOP_A = resolveCatalog(
 const CATALOGS = [...clientCatalogs(), SHOP_A];
 const SURFACE = 'shop-a:list';
 
-const msg = (m: Record<string, unknown>): A2uiMessage =>
-  ({version: 'v0.9', ...m}) as unknown as A2uiMessage;
+const msg = (m: Record<string, unknown>): AgentToRendererMessage =>
+  ({version: '1.0', ...m}) as unknown as AgentToRendererMessage;
 
 const ITEMS = [
   {id: 'lumen-x100', name: 'Lumen X100', price: 1299, stock: 4},
   {id: 'verity-a7', name: 'Verity A7', price: 1849, stock: 0},
 ];
 
-async function mountStorefront({boundary = true} = {}) {
+async function mountStorefront({boundary = true, note = false} = {}) {
   const processor = new MessageProcessor<ReactCatalogComponent>(CATALOGS.map(c => c.catalog));
   processor.processMessages([
     msg({createSurface: {surfaceId: SURFACE, catalogId: SHOP_A.id}}),
@@ -54,13 +59,14 @@ async function mountStorefront({boundary = true} = {}) {
       updateComponents: {
         surfaceId: SURFACE,
         components: [
-          {id: 'root', component: 'Column', children: ['h', 'list']},
+          {id: 'root', component: 'Column', children: note ? ['h', 'list', 'note'] : ['h', 'list']},
+          ...(note ? [{id: 'note', component: 'Note', info: {path: '/shop/name'}}] : []),
           {id: 'h', component: 'Text', text: 'Aperture & Co'},
           {id: 'list', component: 'Column', children: {path: '/items', componentId: 'row'}},
-          {id: 'row', component: 'Row', children: ['row-name', 'row-price', 'row-again']},
-          {id: 'row-name', component: 'Text', text: {path: 'name'}},
-          {id: 'row-price', component: 'PriceTag', amount: {path: 'price'}},
-          {id: 'row-again', component: 'Text', text: {path: 'name'}},
+          {id: 'row', component: 'Row', children: ['row_name', 'row_price', 'row_again']},
+          {id: 'row_name', component: 'Text', text: {'@path': 'name'}},
+          {id: 'row_price', component: 'PriceTag', amount: {'@path': 'price'}},
+          {id: 'row_again', component: 'Text', text: {'@path': 'name'}},
         ],
       },
     }),
@@ -139,6 +145,13 @@ describe('the binding index', () => {
     expect(landing?.element).toHaveAttribute('data-surface', SURFACE);
   });
 
+  test('a plain object holding a `path` key binds nothing: it is data in v1.0', async () => {
+    const {index, container} = await mountStorefront({note: true});
+    await waitFor(() => expect(container.querySelector('.note')).not.toBeNull());
+    const landing = resolveLanding(index, target('/shop/name'));
+    expect(landing?.kind).toBe('boundary');
+  });
+
   test('no fragment mounted lands on the source’s slot; no slot lands nowhere', async () => {
     const {index} = await mountStorefront({boundary: false});
     expect(resolveLanding(index, target('/items[id="verity-a7"]/name'))).toMatchObject({
@@ -214,7 +227,7 @@ describe('over the registry snapshot', () => {
           surfaceId: 'github:prs',
           components: [
             {id: 'root', component: 'Stack', children: {path: '/prs', componentId: 'pr'}},
-            {id: 'pr', component: 'Text', text: {path: 'title'}},
+            {id: 'pr', component: 'Text', text: {'@path': 'title'}},
           ],
         },
       }),
@@ -227,7 +240,7 @@ describe('over the registry snapshot', () => {
           surfaceId: SURFACE,
           components: [
             {id: 'root', component: 'Column', children: {path: '/items', componentId: 'row'}},
-            {id: 'row', component: 'Text', text: {path: 'name'}},
+            {id: 'row', component: 'Text', text: {'@path': 'name'}},
           ],
         },
       }),

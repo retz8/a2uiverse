@@ -32,7 +32,7 @@
  * make — the slot's Install through its consent card, Connect, Update — and answers the press they
  * make with it.
  */
-import type {A2uiClientAction} from '@a2ui/web_core/v0_9';
+import type {RendererAction} from '../a2a/messages';
 import type {CompositionOperation} from '@a2uiverse/sdk';
 import type {A2AMessageSender} from '../a2a/client';
 import {isBesideTurn, type BeatFixture, type BeatTurn} from '../beats/beatFixtures';
@@ -84,7 +84,7 @@ const sleep = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, m
 
 function causeOf(turn: BeatTurn): PaintCause {
   if (turn.kind === 'surface-action' && turn.action) {
-    return {kind: 'surface-action', payload: {action: turn.action as unknown as A2uiClientAction}};
+    return {kind: 'surface-action', payload: {action: turn.action as unknown as RendererAction}};
   }
   return {kind: 'utterance', payload: {text: turn.prompt}};
 }
@@ -200,8 +200,10 @@ function turnSteps(
       run: () => {
         // Fresh objects per batch, as a real stream delivers them: the processor stores a
         // data-model value by reference, so replaying a fixture's own objects would let a
-        // two-way edit or a later evaluation write back into the module-level fixture.
-        if (batch.messages.length)
+        // two-way edit or a later evaluation write back into the module-level fixture. What the
+        // live path applies is applied: messages, a source's settled marker, or a piece of the
+        // merged view streamed after its tree, which carries no message (task 17.10).
+        if (batch.messages.length || batch.stamp?.settled || batch.synthesis)
           handle!.apply(structuredClone(batch.messages), batch.stamp, batch.synthesis);
         // Same buffering as the live path: the batch's stamp says whose line the chunk joins.
         const source = batch.stamp?.role === 'fragment' ? batch.stamp.source : null;

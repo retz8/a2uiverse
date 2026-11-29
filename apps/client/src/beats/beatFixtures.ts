@@ -1,4 +1,4 @@
-import type {A2uiMessage} from '@a2ui/web_core/v0_9';
+import type {AgentToRendererMessage} from '@a2ui/web_core/v1_0';
 import type {CompositionOperation, CompositionStamp, SynthesisPayload} from '@a2uiverse/sdk';
 
 /**
@@ -8,7 +8,7 @@ import type {CompositionOperation, CompositionStamp, SynthesisPayload} from '@a2
 export interface BeatBatch {
   /** Milliseconds from the start of the turn — what makes a replay a stream and not a dump. */
   offsetMs: number;
-  messages: A2uiMessage[];
+  messages: AgentToRendererMessage[];
   texts: string[];
   /**
    * The event's composition stamp, when it came through a composing hub — without it a recorded
@@ -16,7 +16,11 @@ export interface BeatBatch {
    * fixtures, which replay as shell paints exactly as they always did.
    */
   stamp?: CompositionStamp;
-  /** The synthesis payload beside the stamp, on the one batch that paints the merged view. */
+  /**
+   * The synthesis payload beside the stamp: on the batch that paints the merged view and, for a
+   * merge streamed as it is written, on each batch after it that carries a piece or the document
+   * as accepted, those with no messages.
+   */
   synthesis?: SynthesisPayload;
 }
 
@@ -94,6 +98,8 @@ export interface BeatFixture {
   contextId: string;
   /** Set when the beat was recorded as a follow-up inside another beat's conversation. */
   chainedFrom: string | null;
+  /** Set on a beat the converter carried to A2UI v1.0: the versions its messages were stamped before. */
+  convertedFrom?: string[];
   /** Set when the recorder started the orchestrator itself, so it knows them. */
   deadlines?: BeatDeadlines;
   /** The AgentsPool's fault map the beat was recorded under (`A2UIVERSE_FAULTS`), when any. */
@@ -118,6 +124,6 @@ export function getBeatFixture(beat: number): BeatFixture | undefined {
 }
 
 /** Every A2UI message of a turn, flattened in arrival order — the turn as one batch. */
-export function messagesOf(turn: BeatTurn): A2uiMessage[] {
+export function messagesOf(turn: BeatTurn): AgentToRendererMessage[] {
   return turn.batches.flatMap(b => b.messages);
 }

@@ -6,7 +6,7 @@ One example runs through the whole guide: Gmail, an app from the `a2uiverse-apps
 
 ## Problem it solves
 
-A2UI is a list of small JSON **messages**: `createSurface`, `updateComponents`, `updateDataModel`, `deleteSurface` from an agent, and `action` or `error` from a client. A2A is the protocol that carries them between processes. A2A carries content in **parts**, and an A2UI message rides in a **data part**, a part whose content is JSON.
+A2UI is a list of small JSON **messages**: `createSurface`, `updateComponents`, `updateDataModel` and `deleteSurface` from an agent, and `action` or `error` from a renderer, beside v1.0's function calls, which either side may send and the other answers. A2A is the protocol that carries them between processes. A2A carries content in **parts**, and an A2UI message rides in a **data part**, a part whose content is JSON.
 
 That leaves four questions, and the sources do not give one answer to any of them.
 
@@ -36,7 +36,7 @@ An A2UI message is a JSON object with a `version` string. A data part is A2UI wh
 
 ### 2. `data` holds one message or a bare list
 
-`{"version": "v0.9", "createSurface": {…}}` is read, and so is `[{…}, {…}]`. Each entry of a list is judged on its own: an entry that is not a message is passed over and the others are taken. An object that wraps a list, `{"messages": [...]}`, is not read. No upstream source defines that form as a part. A list an A2A 0.3 layer wrapped to send it, `{"value": [...]}`, is read when it arrives still wrapped, an object holding `value` and nothing else; that happens on the two paths where the flag that says so is lost (below).
+`{"version": "1.0", "createSurface": {…}}` is read, and so is `[{…}, {…}]`. Each entry of a list is judged on its own: an entry that is not a message is passed over and the others are taken. An object that wraps a list, `{"messages": [...]}`, is not read. No upstream source defines that form as a part. A list an A2A 0.3 layer wrapped to send it, `{"value": [...]}`, is read when it arrives still wrapped, an object holding `value` and nothing else; that happens on the two paths where the flag that says so is lost (below).
 
 ### 3. A2UI rides a message, never an artifact
 
@@ -58,11 +58,11 @@ The orchestrator relays an agent's part to the client in the form the agent chos
 
 You asked "Show me one timeline of my week from Gmail, Google Calendar and GitHub", and Gmail's inbox is on the canvas. You press the first thread.
 
-1. The client builds the press. `buildActionMessageParams` wraps the A2UI `action` with the client's A2UI version and hands it to `a2uiPart`, which returns the part in the A2A SDK's in-memory shape:
+1. The client builds the press. `buildActionMessageParams` wraps the A2UI `action`, stamped `1.0`, and hands it to `a2uiPart`, which returns the part in the A2A SDK's in-memory shape:
 
    ```ts
    {
-     content: {$case: 'data', value: {version: 'v0.9', action: {name: 'open-thread', surfaceId: 'gmail.1:gmail-2', …}}},
+     content: {$case: 'data', value: {version: '1.0', action: {name: 'open-thread', surfaceId: 'gmail.1:gmail-2', …}}},
      metadata: {mimeType: 'application/a2ui+json'},
      filename: '',
      mediaType: 'application/a2ui+json',
@@ -76,7 +76,7 @@ You asked "Show me one timeline of my week from Gmail, Google Calendar and GitHu
 
    ```jsonc
    {
-     "data": {"version": "v0.9", "action": {"name": "open-thread", "surfaceId": "gmail-2", …}},
+     "data": {"version": "1.0", "action": {"name": "open-thread", "surfaceId": "gmail-2", …}},
      "metadata": {"mimeType": "application/a2ui+json"},
      "mediaType": "application/a2ui+json"
    }
@@ -87,7 +87,7 @@ You asked "Show me one timeline of my week from Gmail, Google Calendar and GitHu
    ```jsonc
    {
      "kind": "data",
-     "data": {"version": "v0.9", "action": {…}},
+     "data": {"version": "1.0", "action": {…}},
      "metadata": {"mimeType": "application/a2ui+json"}
    }
    ```
@@ -138,7 +138,7 @@ export function a2uiMessagesIn(data: unknown): A2uiMessage[] {
 
 `wrappedList` takes a list an A2A 0.3 layer wrapped as `{value: [...]}` and left wrapped. `a2uiMessagesIn` lives in the platform sdk and takes a part's `data`, not the part, so the sdk needs no A2A package. Three readers go through it:
 
-1. The client's `extractA2uiMessagesFromEvent`. It then keeps the messages whose `version` is one the platform speaks, `v0.9` or `v0.9.1`, and passes over the rest with nothing said, an entry of a list like a message alone.
+1. The client's `extractA2uiMessagesFromEvent`. It then keeps the messages stamped `1.0`, by the sdk's one reading of a stamp, and passes over the rest with nothing said, an entry of a list like a message alone.
 2. The orchestrator. Its dispatch reads an agent's event for the catalog check, the credential bar and whether the answer painted. Once an event is relayed, the same reading feeds the journal's list of surfaces touched, the copy of each surface's data model, and the count of paints.
 3. The smoke runner, for the marketplace's publish and Stellify's `preview`.
 
@@ -184,12 +184,13 @@ The builder is in the platform sdk beside the reading. It returns a plain object
 | Client | a press inside a fragment, an error report | `a2uiPart` |
 | Client | a press on the composition: Retry, Include, Try again, a step, Not now, the close, an account chosen, an app used | `shellPart` |
 | Orchestrator | a press sent on to its agent | `a2uiPart` |
+| Orchestrator | a renderer function's answer, or an error naming the call, sent on to the agent that called it | `a2uiPart` |
 | Orchestrator | the layout surface, the merged view, a surface taken down | `a2uiPart` |
 | Orchestrator | the canvas's title, as `paintMeta` | `shellPart` |
 
 The string is `application/a2ui+json` whatever A2UI version the message is stamped with. The marketplace and Stellify write no A2UI: the smoke request is one text part.
 
-Three things around the part do not change. The A2A SDK spells the extensions header for each A2A version, `A2A-Extensions` to an agent on A2A 1.0 and `X-A2A-Extensions` to one on 0.3. `a2uiClientCapabilities` and `a2uiClientDataModel` ride on message metadata. A message's `extensions` field stays empty.
+Three things around the part do not change. The A2A SDK spells the extensions header for each A2A version, `A2A-Extensions` to an agent on A2A 1.0 and `X-A2A-Extensions` to one on 0.3; the orchestrator names the one v1.0 A2UI extension in it. `a2uiRendererCapabilities`, `{"1.0": {"supportedCatalogIds": […]}}`, and `a2uiRendererDataModel` ride on message metadata. A message's `extensions` field stays empty.
 
 ### Where a part is read from
 
@@ -302,7 +303,7 @@ pnpm --filter @a2uiverse/sdk build
 cd packages/sdk/js
 node --input-type=module -e "
 import {a2uiMessagesIn, a2uiPart, readAuthRequired} from './dist/index.js';
-const create = {version: 'v0.9', createSurface: {surfaceId: 's', catalogId: 'c'}};
+const create = {version: '1.0', createSurface: {surfaceId: 's', catalogId: 'c'}};
 console.log(a2uiMessagesIn([create, {note: 1}]), a2uiMessagesIn({messages: [create]}));
 console.log(JSON.stringify(a2uiPart(create)));
 console.log(JSON.stringify(readAuthRequired({security: [{signIn: ['messages']}]})));
@@ -322,7 +323,7 @@ node scripts/capture-fixtures.mjs
 | --- | --- |
 | The reading, its rewriting counterpart, the builder, the two MIME strings | [`packages/sdk/js/src/a2uiPart.ts`](../../packages/sdk/js/src/a2uiPart.ts) |
 | `paintMeta`, the operation part, the auth-required request | [`packages/sdk/js/src/a2uiverse.ts`](../../packages/sdk/js/src/a2uiverse.ts) |
-| The contract's text for the three parts | [`packages/sdk/contracts/a2uiverse.v0.9.json`](../../packages/sdk/contracts/a2uiverse.v0.9.json) |
+| The contract's text for the three parts | [`packages/sdk/contracts/a2uiverse.v1.0.json`](../../packages/sdk/contracts/a2uiverse.v1.0.json) |
 | The client: its parts, and what it reads from an event | [`apps/client/src/a2a/messages.ts`](../../apps/client/src/a2a/messages.ts) |
 | The dispatch: the catalog check, the request, the ending | [`apps/orchestrator/src/agentsPool/agentsPool.ts`](../../apps/orchestrator/src/agentsPool/agentsPool.ts) |
 | The parts of an agent's event | [`apps/orchestrator/src/agentsPool/relay.ts`](../../apps/orchestrator/src/agentsPool/relay.ts) |

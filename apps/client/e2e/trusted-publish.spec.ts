@@ -295,14 +295,14 @@ test('P5 · your listings: each look at its build, a retired line, the ahead-of-
     'Shop B',
   ]);
   const shopA = listing(page, 'shop-a');
-  await expect(shopA).toContainText('Version 0.1.0 (card version)');
+  await expect(shopA).toContainText('Version 0.3.0 (card version)');
   // The build is the snapshot's, as the world lists it (task-16.10 decision 6).
   const shopALook = snapshotRow('/shop-a-catalog/');
   await expect(shopA.getByTestId('publish-look')).toContainText(
     `Its look (catalog) ${shopALook.catalogId} at build ${shopALook.artifact}`,
   );
   await expect(shopA.getByTestId('publish-ahead')).toHaveText(
-    'Your app is ahead of the Store (ahead of the Store). It now uses a look the Store doesn’t have (https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-a/shop-a-catalog/catalogs/v0.10.0/catalog.json), and it now says it’s version 0.2.0, which the Store doesn’t have, so no one new can install it until you publish an update.',
+    'Your app is ahead of the Store (ahead of the Store). It now uses a look the Store doesn’t have (https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-a/shop-a-catalog/catalogs/v0.10.0/catalog.json), and it now says it’s version 0.4.0, which the Store doesn’t have, so no one new can install it until you publish an update.',
   );
   const shopB = listing(page, 'shop-b');
   await expect(shopB.getByTestId('publish-retired')).toHaveText(
@@ -325,7 +325,7 @@ test('P6 · an update’s form: the id and the address filled in, the folder and
   );
   await expect(form.getByRole('list', {name: 'Packed folders'})).toContainText('5 files');
   await expect(form.getByRole('list', {name: 'Sample answer file'})).toContainText(
-    'captured Oct 25',
+    'captured Nov 29',
   );
   await expect(form).toContainText(
     'Needed because Linear asks people to sign in: the Store can’t ask it a question without your account.',

@@ -54,10 +54,11 @@ the same table, read four times. Dropped/deferred rows produce no artifact; they
 surface is provably complete.
 
 **1. Zod schema** — `src/components/<name>/<name>.schema.ts`. Translate each carried row to one
-`.object()` line, keyed on its A2UI type:
+`.object()` line, keyed on its A2UI type, with `CommonSchemas` from `@a2ui/web_core/v1_0`:
 
 - `Action` → `CommonSchemas.Action`; `ComponentId` → `CommonSchemas.ComponentId`;
-  `AccessibilityAttributes` → `CommonSchemas.AccessibilityAttributes`; `Dynamic*` →
+  `AccessibilityAttributes` → `CommonSchemas.AccessibilityAttributes`, a property of the
+  component's own named `accessibility`, apart from the envelope's `@accessibility`; `Dynamic*` →
   `CommonSchemas.Dynamic*`
 - an enum decision → a local `z.enum([...])` (there is no `DynamicEnum`)
 - a plain fixed-configuration type → `z.boolean()` / `z.string()` / `z.number()`
@@ -77,10 +78,10 @@ disabled: CommonSchemas.DynamicBoolean.optional(),
 Pair with `<name>.schema.test.ts`, cases derived from the same table: minimal-valid parse
 (required rows only); full-surface parse; one missing-required rejection per `carry (required)`
 row; one unknown-prop rejection (`.strict()`); one out-of-enum rejection per enum row; one
-data-binding acceptance per `Dynamic*` row.
+data-binding acceptance per `Dynamic*` row, the binding written `{'@path': ...}`.
 
 **2. Render** — `src/components/<name>/<name>.tsx`. A plain-props `View` plus the
-`createComponentImplementation` wiring. The `View`'s prop types are the schema's types **after
+`createComponentImplementation` wiring, from `@a2ui/react`. The `View`'s prop types are the schema's types **after
 binder resolution**: `Action` → `onClick: () => void`; `ComponentId` → dropped from the View's
 props, arrives as built `children`; `AccessibilityAttributes` → a local `Resolved*` plain-string
 shape mapped onto `aria-*`; `Dynamic*` → the resolved primitive; everything else passes through.
@@ -108,14 +109,20 @@ prop passthrough.
 **3. Folder barrel** — `src/components/<name>/index.ts`. Re-export the component implementation,
 its `Api`, and the inferred props type. `src/catalog.ts` imports from this barrel.
 
-**4. `catalog.json` entry** — `catalogs/<version>/catalog.json`. Add `components.<Name>` whose
-`properties` mirror the schema key-for-key: `Action`/`ComponentId`/`AccessibilityAttributes`/
-`Dynamic*` → `{"$ref": "<common_types base>#/$defs/<Type>"}`; an enum → `{"type": "string",
-"enum": [...]}`; a plain type → `{"type": "<string|boolean|number>"}`. Every `"description"`
-copied verbatim (see Orchestration); a `(default: X)` annotation adds `"default": X`. Add the
-`"component"` discriminator (`{"const": "<Name>"}`), set `"required"` to the `carry (required)`
-rows plus `"component"`, close with `"unevaluatedProperties": false`, and add
-`{"$ref": "#/components/<Name>"}` to `$defs.anyComponent.oneOf`.
+**4. `catalog.json` entry** — `catalogs/v1.0/catalog.json`, the document in A2UI v1.0's layout:
+it declares `"protocolVersion": "1.0"`, and its `catalogId` and `$id` are the catalog id, the
+document's own repo-path URL (`https://github.com/<owner>/<repo>/blob/main/<package path>/catalogs/v1.0/catalog.json`).
+Add `components.<Name>` whose `properties` mirror the schema key-for-key:
+`Action`/`ComponentId`/`AccessibilityAttributes`/`Dynamic*` →
+`{"$ref": "common_types.json#/$defs/<Type>"}`; an enum → `{"type": "string", "enum": [...]}`; a
+plain type → `{"type": "<string|boolean|number>"}`. Every `"description"` copied verbatim (see
+Orchestration); a `(default: X)` annotation adds `"default": X`. Add the `"component"`
+discriminator (`{"const": "<Name>"}`), set `"required"` to the `carry (required)` rows plus
+`"component"`, and add `{"$ref": "#/components/<Name>"}` to `$defs.anyComponent.oneOf`. The
+component's root carries no `allOf` over `ComponentCommon` and no `unevaluatedProperties`: the
+message envelope composes the common properties. The component's name and every property name
+are UAX #31 identifiers (no dot, no hyphen: `ActionListItem`, `ariaLabel`), and no component is
+named `Surface`, which the protocol reserves.
 
 **5. Registry** — `src/catalog.registry.ts`. Add `<Name>Api` to the `COMPONENTS` map — the
 single registry touch-point. Auto-covers (see Orchestration): the parity test's
@@ -134,9 +141,10 @@ Run only when the decision doc's functions list is non-empty. Per entry (`name`,
 the zod arg schema types the **resolved** value, the `catalog.json` wire form types the same arg
 as the corresponding `Dynamic*`; (2) pair a `<name>.test.ts` asserting the declared api, arg
 validation, and the effect on `execute`; (3) register it in the `new Catalog(...)` functions
-array; (4) add a `functions.<name>` entry to `catalog.json` (`call` const, `args` typed with the
-wire `Dynamic*`, `returnType` const, `unevaluatedProperties: false`, `$ref` into
-`$defs.anyFunction.oneOf`; descriptions verbatim); (5) add it to the `FUNCTIONS` map in
+array; (4) add a `functions.<name>` entry to `catalog.json` (a `returnType` beside `properties`,
+`validationResult` for a check; an `@call` const and `args` typed with the wire `Dynamic*` and
+closed by `unevaluatedProperties: false`, both required; `$ref` into `$defs.anyFunction.oneOf`;
+descriptions verbatim); (5) add it to the `FUNCTIONS` map in
 `src/catalog.registry.ts` (auto-covers — parity and smoke test). Full example in the
 reference.
 
@@ -148,9 +156,10 @@ fixed by the consumed infra: `functionCall` runs locally against the catalog's r
 function; `event` goes to the injected handler (no real transport). Walk the fixture table once:
 
 **1. Author fixtures** — `client/src/fixtures/<name>.ts`, one file per row, transcribing the
-row's canned state into an `A2uiMessage[]`: a `createSurface` (`CATALOG_ID`, `version: 'v0.9'`)
-then an `updateComponents` carrying a `root` component; a bound fixture adds an `updateDataModel`
-resolving the path. A gallery row (a visually-distinct enum) becomes one file emitting one
+row's canned state into an `AgentToRendererMessage[]`: a `createSurface` (`CATALOG_ID`,
+`version: '1.0'`) then an `updateComponents` carrying a `root` component; a bound fixture adds an
+`updateDataModel` resolving the path, and its prop is bound `{'@path': ...}`. Every component id is
+a UAX #31 identifier (`go_label`, never `go-label`). A gallery row (a visually-distinct enum) becomes one file emitting one
 surface per enum value.
 
 **2. Register in the barrel** — `client/src/fixtures/index.ts`. Add each fixture to `FIXTURES`
@@ -189,7 +198,8 @@ its mapping, the paired client fixture's coupling edit, and their tests. Walk th
 per event:
 
 **1. Author the response fixture** — `agent/deterministic_agent/fixtures/<event>.json`.
-Transcribe the row's ordered messages and canned values verbatim. `surfaceId` is **omitted**
+Transcribe the row's ordered messages and canned values verbatim, each stamped `"version": "1.0"`;
+every `updateDataModel` carries `value`, `null` to delete. `surfaceId` is **omitted**
 (stamped at runtime). The response is a partial update (`updateComponents`/`updateDataModel`)
 only, never a re-`createSurface`. Component `id`s and the data-model path must match the paired
 client fixture exactly — both fixed at design time; transcribe them.
@@ -198,7 +208,7 @@ client fixture exactly — both fixed at design time; transcribe them.
 `_EVENT_FIXTURES`, keyed on the event name.
 
 **3. Coupling edit** — amend the paired `client/src/fixtures/<name>.ts` in place (not a new
-fixture): add the bound prop and an initial `updateDataModel`, so the server's write becomes
+fixture): add the bound prop and an initial `updateDataModel`, so the agent's write becomes
 visible through the bound prop.
 
 **Tests.** Author one response-content case in `agent/tests/test_responses.py` — assert
@@ -208,7 +218,7 @@ executor test (`test_executor.py`) is component-agnostic and untouched.
 
 ### Verification gate — the round-trip bless
 
-With the deterministic server running (`uv run python -m deterministic_agent`), the agent drives
+With the deterministic agent's A2A server running (`uv run python -m deterministic_agent`), the agent drives
 the browser at the tunnel URL, selects the paired fixture, triggers the event, and confirms the
 post-event render matches the designed response (label flipped, button disabled) — the round-trip
 analog of the client surface's static bless. Not tied to any committed artifact: the Phase-5

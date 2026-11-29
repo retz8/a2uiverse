@@ -19,7 +19,7 @@ Many agents on one UI, an agent marketplace, and full apps composed from agents:
 
 ## Your A2UI agent, unchanged
 
-A2UI's [who-is-it-for page](https://a2ui.org/introduction/who-is-it-for/#3-platform-builders-sdk-creators) asks platform builders: "Do you ship your agent into other apps you don't necessarily control?" Upstream's own restaurant finder was shipped into this one with no change to its code, from its card's address alone. An agent on A2UI v0.9 or v0.9.1 joins the same way: upstream's Python restaurant finder, whose card declares v0.8 beside v0.9, was installed from its address too, its v0.9 entry read and its v0.8 one passed over. An agent on A2A 0.3 or 1.0, over JSON-RPC, HTTP+JSON or gRPC, joins the same way, by whichever its card lists first: [the Phase 20 sitting log](_dev/docs/phase-20-sitting-log.md) is the account of one app joining on each of the six.
+A2UI's [who-is-it-for page](https://a2ui.org/introduction/who-is-it-for/#3-platform-builders-sdk-creators) asks platform builders: "Do you ship your agent into other apps you don't necessarily control?" Upstream's own restaurant finder was shipped into this one with no change to its code. Any agent on A2UI v1.0 joins the same way, from its card's address alone. An agent built only for an older version is turned away at the door in plain words, with nothing installed, as upstream's Python restaurant finder, on v0.8 and v0.9, is. An agent on A2A 0.3 or 1.0, over JSON-RPC, HTTP+JSON or gRPC, joins the same way, by whichever its card lists first: [the Phase 20 sitting log](_dev/docs/phase-20-sitting-log.md) is the account of one app joining on each of the six.
 
 <p align="center">
   <img src="docs/images/ecosystem-run-question.gif" width="800" alt="The question asked with no restaurant app installed: Calendar's agenda in one slot, the Store's offer of Restaurant Agent in the other, Install through the consent card, and the slot filled with five Chinese restaurants in New York beside the agenda">
@@ -197,7 +197,7 @@ Each model and its effort is a default, set by a variable:
 
 ## Built on
 
-A2UIVerse speaks the A2UI protocol at v0.9 and v0.9.1 and the A2A protocol at 0.3 and 1.0, on the packages the two projects publish:
+A2UIVerse speaks the A2UI protocol at v1.0 and the A2A protocol at 0.3 and 1.0, on the packages the two projects publish:
 
 | Package          | Version | Used by                                                                                                      |
 | ---------------- | ------- | ------------------------------------------------------------------------------------------------------------ |
@@ -210,7 +210,6 @@ A2UIVerse speaks the A2UI protocol at v0.9 and v0.9.1 and the A2A protocol at 0.
 
 ## Where it's headed
 
-- **A2UI v1.0**: the move to upstream's first stable version, once `@a2ui/react` supports it stably, with v0.9 and v0.9.1 kept behind a switch at launch.
 - **A proposal to the A2UI community**: the deviations the [protocol delta register](SPEC.md#protocol-delta-register-seed) tags as upstream candidates, written up for upstream, with a guide to bringing your own agent.
 - **The apps' agents on Claude**, once the kit's three limits on it are fixed.
 

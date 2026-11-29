@@ -68,6 +68,8 @@ flowchart TD
     E --> F["6. 0.3.0 published: needs an update,<br/>Update, the new look"]
 ```
 
+This walk was run on 2026-10-25, on A2UI v0.9.1, before Phase 21 moved A2UIVerse to v1.0. Its journal lines and published lines quote the catalog ids of that run, which end `catalogs/v0.9.1/catalog.json`; on v1.0 each catalog's id ends `catalogs/v1.0/catalog.json`, and the steps are the same.
+
 **1. The question, and the offer.** "Compare camera prices at Shop A and Shop B." The Router shortlists the one installed shop. The Planner calls `search_store` once, with the words `"Shop B"`, and the marketplace answers Shop B's entry: its name, its publisher `a2uiverse-apps`, its description and its skills. The plan, in 23.7 seconds:
 
 ```jsonc
@@ -286,7 +288,7 @@ Update is the install by id over the held app, journaled `install-over`; landed,
 
 ### A paint in the build of its arrival
 
-Every event carrying A2UI is stamped with `builds`, the app's catalogs at the builds the registry holds when it's relayed (`Registry.builds`). The client's gate loads that build and assigns it to the message; the canvas's processor draws a create in it, and a change to an existing surface's components in a newer build moves the surface there. A copy the way back keeps carries its build and is restored in it. [`app-install.md`](app-install.md#loading-in-the-client) has the structures.
+Every event carrying A2UI is stamped with `builds`, the app's catalogs at the builds the registry holds when it's relayed (`Registry.builds`). The client's gate loads each build a message names and assigns it to the message; the canvas's processor draws a create in them, and a change to an existing surface's components in a newer build of any of its catalogs moves the surface there. A copy the way back keeps carries each catalog's build and is restored in them. [`app-install.md`](app-install.md#loading-in-the-client) has the structures.
 
 ### The kit's two catalog ids
 

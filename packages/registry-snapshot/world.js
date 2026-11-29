@@ -139,9 +139,14 @@ function declaring(card, ids) {
   return {...card, capabilities: {...card.capabilities, extensions}};
 }
 
-/** A card that asks no sign-in. */
+/** A card that asks no sign-in, in either A2A version's words: `securityRequirements` or `security`. */
 function askingNoSignIn(card) {
-  const {security: _security, securitySchemes: _schemes, ...rest} = card;
+  const {
+    securityRequirements: _requirements,
+    security: _security,
+    securitySchemes: _schemes,
+    ...rest
+  } = card;
   return rest;
 }
 
