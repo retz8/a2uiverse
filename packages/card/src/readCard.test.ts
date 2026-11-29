@@ -3,14 +3,34 @@ import {describe, expect, test} from 'vitest';
 import {parseLegacyAgentCard} from '@a2a-js/sdk/compat/v0_3/client';
 import {cardReadError, readCard} from './readCard.js';
 import {signInAlternatives} from './requirements.js';
-import {fixture, trackedLegacyCards} from './trackedCards.js';
+import {fixture, tracked1_0Cards, trackedLegacyCards} from './trackedCards.js';
+
+test('the twelve tracked cards are the ones read: the sdk’s five for A2A 0.3, the Store’s seven for 1.0', () => {
+  expect(trackedLegacyCards().map(([name]) => name)).toHaveLength(5);
+  expect(tracked1_0Cards().map(([name]) => name)).toHaveLength(7);
+});
+
+describe('a tracked card written for A2A 1.0', () => {
+  test.each(tracked1_0Cards())(
+    '%s reads, its interfaces the ones it lists, in its order',
+    (_name, raw) => {
+      const served = raw as {
+        name: string;
+        version: string;
+        supportedInterfaces: {url: string; protocolBinding: string; protocolVersion: string}[];
+      };
+      const card = readCard(served);
+      expect(card.name).toBe(served.name);
+      expect(card.version).toBe(served.version);
+      expect(
+        card.supportedInterfaces.map(i => [i.url, i.protocolBinding, i.protocolVersion]),
+      ).toEqual(served.supportedInterfaces.map(i => [i.url, i.protocolBinding, i.protocolVersion]));
+    },
+  );
+});
 
 describe('a card written for A2A 0.3', () => {
   const tracked = trackedLegacyCards();
-
-  test('the twelve tracked cards are the ones read', () => {
-    expect(tracked).toHaveLength(12);
-  });
 
   test.each(tracked)(
     '%s reads, its one interface JSON-RPC at its own A2A version',
