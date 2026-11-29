@@ -25,11 +25,16 @@ const PriceTag = createComponentImplementation(
   {name: 'PriceTag', schema: z.object({amount: DynamicStringSchema})},
   ({props}) => <strong className="price-tag">{String(props.amount)}</strong>,
 );
+/** A component holding a literal object: a `path` key in it is data, not a binding (v1.0). */
+const Note = createComponentImplementation(
+  {name: 'Note', schema: z.object({info: z.record(z.string(), z.unknown())})},
+  () => <em className="note">note</em>,
+);
 const SHOP_A = resolveCatalog(
   new Catalog<ReactCatalogComponent>(
     'urn:catalog:shop-a',
     basicCatalog.protocolVersion,
-    [...basicCatalog.components.values(), PriceTag],
+    [...basicCatalog.components.values(), PriceTag, Note],
     [...basicCatalog.functions.values()],
   ),
   undefined,
@@ -46,7 +51,7 @@ const ITEMS = [
   {id: 'verity-a7', name: 'Verity A7', price: 1849, stock: 0},
 ];
 
-async function mountStorefront({boundary = true} = {}) {
+async function mountStorefront({boundary = true, note = false} = {}) {
   const processor = new MessageProcessor<ReactCatalogComponent>(CATALOGS.map(c => c.catalog));
   processor.processMessages([
     msg({createSurface: {surfaceId: SURFACE, catalogId: SHOP_A.id}}),
@@ -54,7 +59,8 @@ async function mountStorefront({boundary = true} = {}) {
       updateComponents: {
         surfaceId: SURFACE,
         components: [
-          {id: 'root', component: 'Column', children: ['h', 'list']},
+          {id: 'root', component: 'Column', children: note ? ['h', 'list', 'note'] : ['h', 'list']},
+          ...(note ? [{id: 'note', component: 'Note', info: {path: '/shop/name'}}] : []),
           {id: 'h', component: 'Text', text: 'Aperture & Co'},
           {id: 'list', component: 'Column', children: {path: '/items', componentId: 'row'}},
           {id: 'row', component: 'Row', children: ['row_name', 'row_price', 'row_again']},
@@ -137,6 +143,13 @@ describe('the binding index', () => {
     const landing = resolveLanding(index, target('/shop/name'));
     expect(landing?.kind).toBe('boundary');
     expect(landing?.element).toHaveAttribute('data-surface', SURFACE);
+  });
+
+  test('a plain object holding a `path` key binds nothing: it is data in v1.0', async () => {
+    const {index, container} = await mountStorefront({note: true});
+    await waitFor(() => expect(container.querySelector('.note')).not.toBeNull());
+    const landing = resolveLanding(index, target('/shop/name'));
+    expect(landing?.kind).toBe('boundary');
   });
 
   test('no fragment mounted lands on the source’s slot; no slot lands nowhere', async () => {
