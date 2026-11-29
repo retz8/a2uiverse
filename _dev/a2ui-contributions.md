@@ -40,3 +40,4 @@ still open is described in `a2ui-findings.md` under the same number.
 | Finding | What | Target |
 | --- | --- | --- |
 | 5 | Dynamic prop types are unenforced claims; coerce at the binder boundary | evidence + implementation contributed to [#846](https://github.com/a2ui-project/a2ui/issues/846); fix design in `a2ui-findings.md` §5 |
+| 38 | `@a2ui/web_core` takes a v0.9 binding and a v0.9 call on a v1.0 surface, and draws them as literals | issue [#4346](https://github.com/a2ui-project/a2ui/issues/4346), filed 2026-11-21, open |

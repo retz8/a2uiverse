@@ -107,9 +107,7 @@ to raise a request's errors up front (`src/a2a/server/routes/jsonrpc_dispatcher.
 `f666ba3eb3`, lines 393–395). An extension activated after the first event still cannot reach
 the headers, which precede the body.
 
-On A2UIVerse the agent kit's agents answer the hub over `message/stream`, and a2ui-a2a's helper
-registers the A2UI version each request is answered in. The hub never receives that header. It
-reads the version from the `version` stamp on each A2UI part.
+On A2UIVerse the agent kit's agents are on `a2a-sdk` 1.3.0, which names no activated extension on any path (finding 2), and answer every request in A2UI v1.0, whatever it names. The hub reads the version from the `version` stamp on each A2UI message.
 
 ### Prior art
 
@@ -355,9 +353,9 @@ Settle whether a response names what was activated, in one of two directions:
 - **A response names them.** The specification defines the response side for each binding, including when a stream reports them, and the SDKs that do not report them add it.
 - **A response does not name them.** The topic drops step 3 and its example, and the SDKs' reporting becomes behaviour outside the protocol.
 
-A2UIVerse stands on A2A 0.3 (`SPEC.md` §14), so neither direction reaches it before its move to 1.0.
+A2UIVerse stands on A2A 1.0 (`SPEC.md` §14) and reads no response for the extensions activated, so neither direction changes what it does.
 
-On `a2a-sdk` 1.3.0 an executor has no way to mark an extension activated, and no response names one on any of the six paths, JSON-RPC, HTTP+JSON and gRPC at A2A 1.0 and 0.3 (run on 2026-11-14). The agent kit on it chooses each request's A2UI version as `a2ui-a2a`'s helper chooses and names the choice in each A2UI message's version stamp alone (`agent-kit/src/a2ui_agent_kit/versions.py` in `retz8/a2uiverse-apps`).
+On `a2a-sdk` 1.3.0 an executor has no way to mark an extension activated, and no response names one on any of the six paths, JSON-RPC, HTTP+JSON and gRPC at A2A 1.0 and 0.3 (run on 2026-11-14). The agent kit on it answers every request in A2UI v1.0, whatever the request names, and says so in each A2UI message's version stamp alone (`agent-kit/src/a2ui_agent_kit/versions.py` in `retz8/a2uiverse-apps`).
 
 ### Prior art
 
@@ -426,7 +424,7 @@ Run on 2026-11-13: `@a2a-js/sdk` 1.3.0 on Node 22.15.0.
 
 Keep the first interface the card lists for each binding that the client can speak, whatever its A2A version.
 
-A2UIVerse reads around it (task-20.3 decision 11): it chooses the interface itself, the first in the card's order that it speaks, and hands the client the card listing that one interface, which the client then dials. `_dev/TODO.md` carries the Backlog line to drop this at the release that follows the card's order.
+A2UIVerse reads around it (task-20.3 decision 11): it chooses the interface itself, walking those it speaks in the card's order, and hands the client the card listing the one interface taken, which the client then dials. `_dev/TODO.md` carries the Backlog line to drop this at the release that follows the card's order.
 
 ### Prior art
 
