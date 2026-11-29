@@ -11,7 +11,7 @@
  * A component is bound to a path when one of its properties binds exactly that path, a
  * `{"@path"}` inside a function call's arguments included; or it is the root of a template
  * instance whose base path is that path; or it owns a template child list over it, whose `path`
- * v1.0 writes plain. What a component binds is
+ * v1.0 writes plain; a plain `path` anywhere else is data, and binds nothing. What a component binds is
  * read from the surface's component model, by the node's component id, and resolved against the
  * node's data path, its base path (task-21.5 decision 6): the node's resolved props keep the path
  * of a property bound directly, and none inside a function call's arguments or of a template child
@@ -53,7 +53,8 @@ function propertyPaths({surface, node}: IndexedComponent): Set<string> {
     if (Array.isArray(value)) return value.forEach(visit);
     if (typeof value !== 'object' || value === null) return;
     const record = value as Record<string, unknown>;
-    const bound = record['@path'] ?? record.path;
+    // A bare `path` is a binding only on a template child list; elsewhere it is data (v1.0).
+    const bound = record['@path'] ?? ('componentId' in record ? record.path : undefined);
     if (typeof bound === 'string') paths.add(normalize(scope.resolvePath(bound)));
     Object.values(record).forEach(visit);
   };
