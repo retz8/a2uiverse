@@ -4,20 +4,81 @@
     "publisher": "a2uiverse-apps",
     "cardUrl": "http://localhost:12002/.well-known/agent-card.json",
     "card": {
+      "name": "Shop B",
+      "description": "Northlight Cameras, a high-volume online retailer listing current stock with live pricing and next-day dispatch.",
+      "supportedInterfaces": [
+        {
+          "url": "localhost:12102",
+          "protocolBinding": "GRPC",
+          "protocolVersion": "0.3"
+        },
+        {
+          "url": "http://localhost:12002",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "http://localhost:12002/rest",
+          "protocolBinding": "HTTP+JSON",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "localhost:12102",
+          "protocolBinding": "GRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "http://localhost:12002",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        },
+        {
+          "url": "http://localhost:12002/rest",
+          "protocolBinding": "HTTP+JSON",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "provider": {
+        "url": "https://northlight.example",
+        "organization": "Northlight"
+      },
+      "version": "0.3.0",
+      "documentationUrl": "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-b/agent/README.md",
       "capabilities": {
+        "streaming": true,
         "extensions": [
           {
+            "uri": "https://a2ui.org/a2a-extension/a2ui/v1.0",
             "description": "Provides agent driven UI using the A2UI JSON format.",
             "params": {
               "supportedCatalogIds": [
-                "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-b/shop-b-catalog/catalogs/v0.9.1/catalog.json"
+                "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-b/shop-b-catalog/catalogs/v1.0/catalog.json"
               ]
             },
-            "uri": "https://a2ui.org/a2a-extension/a2ui/v0.9.1"
+            "required": false
           }
-        ],
-        "streaming": true
+        ]
       },
+      "securitySchemes": {
+        "apiKey": {
+          "apiKeySecurityScheme": {
+            "description": "Your Northlight key. You'll find it on your Northlight account page.",
+            "location": "header",
+            "name": "X-Northlight-Key"
+          },
+          "description": "Your Northlight key. You'll find it on your Northlight account page.",
+          "in": "header",
+          "name": "X-Northlight-Key",
+          "type": "apiKey"
+        }
+      },
+      "securityRequirements": [
+        {
+          "schemes": {
+            "apiKey": {}
+          }
+        }
+      ],
       "defaultInputModes": [
         "text",
         "text/plain"
@@ -26,136 +87,129 @@
         "text",
         "text/plain"
       ],
-      "description": "Northlight Cameras, a high-volume online retailer listing current stock with live pricing and next-day dispatch.",
-      "documentationUrl": "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-b/agent/README.md",
-      "name": "Shop B",
-      "preferredTransport": "JSONRPC",
-      "protocolVersion": "0.3.0",
-      "provider": {
-        "organization": "Northlight",
-        "url": "https://northlight.example"
-      },
-      "security": [
-        {
-          "apiKey": []
-        }
-      ],
-      "securitySchemes": {
-        "apiKey": {
-          "description": "Your Northlight key. You'll find it on your Northlight account page.",
-          "in": "header",
-          "name": "X-Northlight-Key",
-          "type": "apiKey"
-        }
-      },
       "skills": [
         {
-          "description": "Lists everything Northlight has in stock right now with its live price and its customer rating, and opens any single line in full. Prices track supplier feeds, so the list is what the warehouse holds today rather than a curated selection.",
-          "examples": [
-            "What cameras do you have?",
-            "Show me your camera stock",
-            "How much is the Orbit GM3 at Northlight?",
-            "Which of your cameras is rated best?"
-          ],
           "id": "browse-cameras",
           "name": "Browse cameras",
+          "description": "Lists everything Northlight has in stock right now with its live price and its customer rating, and opens any single line in full. Prices track supplier feeds, so the list is what the warehouse holds today rather than a curated selection.",
           "tags": [
             "cameras",
             "shopping",
             "prices",
             "shop-b"
+          ],
+          "examples": [
+            "What cameras do you have?",
+            "Show me your camera stock",
+            "How much is the Orbit GM3 at Northlight?",
+            "Which of your cameras is rated best?"
           ]
         },
         {
-          "description": "Answers questions about Northlight's next-day dispatch cutoff, free delivery threshold, and the fourteen-day returns window for unopened stock.",
-          "examples": [
-            "What is your returns policy?",
-            "How fast do you ship?",
-            "Do your cameras come with a warranty?"
-          ],
           "id": "store-policy",
           "name": "Shipping and returns",
+          "description": "Answers questions about Northlight's next-day dispatch cutoff, free delivery threshold, and the fourteen-day returns window for unopened stock.",
           "tags": [
             "shipping",
             "returns",
             "warranty",
             "shop-b"
+          ],
+          "examples": [
+            "What is your returns policy?",
+            "How fast do you ship?",
+            "Do your cameras come with a warranty?"
           ]
         }
       ],
-      "url": "http://localhost:12002",
-      "version": "0.1.0"
+      "additionalInterfaces": [
+        {
+          "transport": "JSONRPC",
+          "url": "http://localhost:12002"
+        },
+        {
+          "transport": "HTTP+JSON",
+          "url": "http://localhost:12002/rest"
+        }
+      ],
+      "preferredTransport": "GRPC",
+      "protocolVersion": "0.3",
+      "security": [
+        {
+          "apiKey": []
+        }
+      ],
+      "url": "localhost:12102"
     },
     "catalogs": {
-      "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-b/shop-b-catalog/catalogs/v0.9.1/catalog.json": "sha256-_TCD3fq4YuIEIkQUXick5spwJggpnchxEq4Fx3I8GWE"
+      "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-b/shop-b-catalog/catalogs/v1.0/catalog.json": "sha256-RMLQKh2Pdki-njCAuwbBtEpZi8_yvkUsUUj3Yji9HIU"
     },
     "versions": [
-      "0.1.0"
+      "0.3.0"
     ],
-    "publishedAt": "2026-10-25T01:41:27.311Z",
+    "publishedAt": "2026-11-29T02:51:29.233Z",
     "retired": []
   },
   "preview": {
     "appId": "shop-b",
-    "version": "0.1.0",
+    "version": "0.3.0",
     "words": "What cameras do you have?",
     "messages": [
       {
-        "version": "v0.9",
+        "version": "1.0",
         "createSurface": {
+          "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-b/shop-b-catalog/catalogs/v1.0/catalog.json",
           "surfaceId": "list",
-          "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-b/shop-b-catalog/catalogs/v0.9.1/catalog.json",
           "sendDataModel": true
         }
       },
       {
-        "version": "v0.9",
+        "version": "1.0",
         "updateDataModel": {
-          "surfaceId": "list",
           "path": "/",
+          "surfaceId": "list",
           "value": {
             "items": [
               {
+                "rating": 4.7,
                 "id": "verity-a7",
                 "name": "Verity A7",
-                "price": 2249,
-                "rating": 4.7
+                "price": 2249
               },
               {
+                "rating": 4.5,
                 "id": "lumen-x100",
                 "name": "Lumen X100",
-                "price": 1379,
-                "rating": 4.5
+                "price": 1379
               },
               {
+                "rating": 4.2,
                 "id": "orbit-gm3",
                 "name": "Orbit GM3",
-                "price": 899,
-                "rating": 4.2
+                "price": 899
               },
               {
+                "rating": 4.3,
                 "id": "kestrel-r5",
                 "name": "Kestrel R5",
-                "price": 3149,
-                "rating": 4.3
+                "price": 3149
               }
             ]
           }
         }
       },
       {
-        "version": "v0.9",
+        "version": "1.0",
         "updateComponents": {
-          "surfaceId": "list",
           "components": [
             {
+              "child": "body",
               "id": "root",
-              "component": "Card",
-              "child": "body"
+              "component": "Card"
             },
             {
-              "id": "body",
               "component": "Column",
+              "id": "body",
               "children": [
                 "title",
                 "controls",
@@ -163,117 +217,117 @@
               ]
             },
             {
-              "id": "title",
               "component": "Text",
-              "variant": "h3",
-              "text": "Northlight"
+              "id": "title",
+              "text": "### Northlight"
             },
             {
-              "id": "controls",
               "component": "Row",
+              "id": "controls",
               "children": [
-                "sort-price",
-                "sort-rating"
+                "sort_price",
+                "sort_rating"
               ]
             },
             {
-              "id": "sort-price",
-              "component": "Button",
-              "variant": "borderless",
-              "child": "sort-price-label",
+              "child": "sort_price_label",
               "action": {
                 "event": {
-                  "name": "sort-by",
                   "context": {
                     "key": "price"
-                  }
+                  },
+                  "name": "sort-by"
                 }
-              }
+              },
+              "id": "sort_price",
+              "variant": "borderless",
+              "component": "Button"
             },
             {
-              "id": "sort-price-label",
               "component": "Text",
+              "id": "sort_price_label",
               "text": "Price"
             },
             {
-              "id": "sort-rating",
-              "component": "Button",
-              "variant": "borderless",
-              "child": "sort-rating-label",
+              "child": "sort_rating_label",
               "action": {
                 "event": {
-                  "name": "sort-by",
                   "context": {
                     "key": "rating"
-                  }
+                  },
+                  "name": "sort-by"
                 }
-              }
+              },
+              "id": "sort_rating",
+              "variant": "borderless",
+              "component": "Button"
             },
             {
-              "id": "sort-rating-label",
               "component": "Text",
+              "id": "sort_rating_label",
               "text": "Rating"
             },
             {
-              "id": "rows",
               "component": "List",
+              "id": "rows",
               "children": {
                 "path": "/items",
                 "componentId": "row"
               }
             },
             {
-              "id": "row",
-              "component": "Button",
-              "variant": "borderless",
-              "child": "row-body",
+              "child": "row_body",
               "action": {
                 "event": {
-                  "name": "open-camera",
                   "context": {
                     "cameraId": {
-                      "path": "id"
+                      "@path": "id"
                     }
-                  }
+                  },
+                  "name": "open-camera"
                 }
-              }
+              },
+              "id": "row",
+              "variant": "borderless",
+              "component": "Button"
             },
             {
-              "id": "row-body",
               "component": "Row",
+              "id": "row_body",
               "children": [
-                "row-name",
-                "row-price",
-                "row-rating"
+                "row_name",
+                "row_price",
+                "row_rating"
               ]
             },
             {
-              "id": "row-name",
               "component": "Text",
+              "id": "row_name",
               "text": {
-                "path": "name"
+                "@path": "name"
               }
             },
             {
-              "id": "row-price",
               "component": "Text",
+              "id": "row_price",
               "text": {
-                "path": "price"
+                "@path": "price"
               }
             },
             {
-              "id": "row-rating",
               "component": "Text",
+              "id": "row_rating",
               "variant": "caption",
               "text": {
-                "path": "rating"
+                "@path": "rating"
               }
             }
-          ]
+          ],
+          "surfaceId": "list"
         }
       }
     ],
     "capturedBy": "publisher",
-    "capturedAt": "2026-10-25T01:41:26.864Z"
+    "capturedAt": "2026-11-29T02:51:29.128Z"
   }
 }

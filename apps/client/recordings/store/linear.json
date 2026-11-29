@@ -4,46 +4,77 @@
     "publisher": "a2uiverse-apps",
     "cardUrl": "http://localhost:11005/.well-known/agent-card.json",
     "card": {
+      "name": "Linear",
+      "description": "Shows your Linear issues: what's assigned to you or in your team's queue, by status and priority; an issue's description, comments and linked pull requests. Creates an issue, updates its status, priority, assignee or labels, or comments on it once you confirm.",
+      "supportedInterfaces": [
+        {
+          "url": "http://localhost:11005/rest",
+          "protocolBinding": "HTTP+JSON",
+          "protocolVersion": "0.3"
+        },
+        {
+          "url": "http://localhost:11005",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "http://localhost:11005/rest",
+          "protocolBinding": "HTTP+JSON",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "localhost:11105",
+          "protocolBinding": "GRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "http://localhost:11005",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        },
+        {
+          "url": "localhost:11105",
+          "protocolBinding": "GRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "provider": {
+        "url": "https://linear.app",
+        "organization": "Linear"
+      },
+      "version": "0.3.0",
+      "documentationUrl": "https://github.com/retz8/a2uiverse-apps/blob/main/linear/agent/README.md",
       "capabilities": {
+        "streaming": true,
         "extensions": [
           {
+            "uri": "https://a2ui.org/a2a-extension/a2ui/v1.0",
             "description": "Provides agent driven UI using the A2UI JSON format.",
             "params": {
               "supportedCatalogIds": [
-                "https://github.com/retz8/a2uiverse-apps/blob/main/linear/linear-catalog/catalogs/v0.9.1/catalog.json"
+                "https://github.com/retz8/a2uiverse-apps/blob/main/linear/linear-catalog/catalogs/v1.0/catalog.json"
               ]
             },
-            "uri": "https://a2ui.org/a2a-extension/a2ui/v0.9.1"
+            "required": false
           }
-        ],
-        "streaming": true
+        ]
       },
-      "defaultInputModes": [
-        "text",
-        "text/plain"
-      ],
-      "defaultOutputModes": [
-        "text",
-        "text/plain"
-      ],
-      "description": "Shows your Linear issues: what's assigned to you or in your team's queue, by status and priority; an issue's description, comments and linked pull requests. Creates an issue, updates its status, priority, assignee or labels, or comments on it once you confirm.",
-      "documentationUrl": "https://github.com/retz8/a2uiverse-apps/blob/main/linear/agent/README.md",
-      "name": "Linear",
-      "preferredTransport": "JSONRPC",
-      "protocolVersion": "0.3.0",
-      "provider": {
-        "organization": "Linear",
-        "url": "https://linear.app"
-      },
-      "security": [
-        {
-          "signIn": [
-            "issues.read"
-          ]
-        }
-      ],
       "securitySchemes": {
         "signIn": {
+          "oauth2SecurityScheme": {
+            "flows": {
+              "authorizationCode": {
+                "authorizationUrl": "http://localhost:11005/oauth/authorize",
+                "tokenUrl": "http://localhost:11005/oauth/token",
+                "refreshUrl": "http://localhost:11005/oauth/token",
+                "scopes": {
+                  "issues.read": "See your issues",
+                  "issues.write": "Create, change and comment on your issues"
+                }
+              }
+            },
+            "oauth2MetadataUrl": "http://localhost:11005/.well-known/oauth-authorization-server"
+          },
           "flows": {
             "authorizationCode": {
               "authorizationUrl": "http://localhost:11005/oauth/authorize",
@@ -59,9 +90,37 @@
           "type": "oauth2"
         }
       },
+      "securityRequirements": [
+        {
+          "schemes": {
+            "signIn": {
+              "list": [
+                "issues.read"
+              ]
+            }
+          }
+        }
+      ],
+      "defaultInputModes": [
+        "text",
+        "text/plain"
+      ],
+      "defaultOutputModes": [
+        "text",
+        "text/plain"
+      ],
       "skills": [
         {
+          "id": "my_issues",
+          "name": "Issues",
           "description": "Lists your Linear issues or your team's, with each issue's identifier, title, status and priority — what's in progress, what's up next, what's urgent.",
+          "tags": [
+            "a2ui",
+            "linear",
+            "issues",
+            "tickets",
+            "tasks"
+          ],
           "examples": [
             "What's assigned to me in Linear?",
             "What am I working on?",
@@ -69,589 +128,651 @@
             "Anything urgent on my plate?",
             "What's in the team's backlog?",
             "Which issues are in progress?"
-          ],
-          "id": "my_issues",
-          "name": "Issues",
-          "tags": [
-            "a2ui",
-            "linear",
-            "issues",
-            "tickets",
-            "tasks"
           ]
         },
         {
-          "description": "Opens one issue: its description, status, priority, assignee and labels, its comments, and the pull requests and branch linked to it.",
-          "examples": [
-            "Open A2U-5",
-            "Show me the issue about the login bug",
-            "What's the discussion on that issue?",
-            "Is there a pull request for this issue?"
-          ],
           "id": "issue_detail",
           "name": "An issue's detail",
+          "description": "Opens one issue: its description, status, priority, assignee and labels, its comments, and the pull requests and branch linked to it.",
           "tags": [
             "a2ui",
             "linear",
             "issue",
             "comments"
+          ],
+          "examples": [
+            "Open A2U-5",
+            "Show me the issue about the login bug",
+            "What's the discussion on that issue?",
+            "Is there a pull request for this issue?"
           ]
         },
         {
-          "description": "Changes an issue's status, priority, assignee or labels, once you confirm.",
-          "examples": [
-            "Move A2U-5 to In Progress",
-            "Mark it done",
-            "Set its priority to high",
-            "Assign that issue to me"
-          ],
           "id": "issue_updates",
           "name": "Updating an issue",
+          "description": "Changes an issue's status, priority, assignee or labels, once you confirm.",
           "tags": [
             "a2ui",
             "linear",
             "status",
             "priority",
             "assign"
+          ],
+          "examples": [
+            "Move A2U-5 to In Progress",
+            "Mark it done",
+            "Set its priority to high",
+            "Assign that issue to me"
           ]
         },
         {
-          "description": "Files a new issue in a team, or adds a comment to an issue, once you confirm.",
-          "examples": [
-            "File an issue for the flaky test",
-            "Create a bug: the sort order is wrong",
-            "Comment on A2U-5 that the fix is up",
-            "Add a note to that issue"
-          ],
           "id": "create_and_comment",
           "name": "Filing an issue and commenting",
+          "description": "Files a new issue in a team, or adds a comment to an issue, once you confirm.",
           "tags": [
             "a2ui",
             "linear",
             "create",
             "comment"
+          ],
+          "examples": [
+            "File an issue for the flaky test",
+            "Create a bug: the sort order is wrong",
+            "Comment on A2U-5 that the fix is up",
+            "Add a note to that issue"
           ]
         }
       ],
-      "url": "http://localhost:11005",
-      "version": "0.1.0"
+      "additionalInterfaces": [
+        {
+          "transport": "JSONRPC",
+          "url": "http://localhost:11005"
+        },
+        {
+          "transport": "GRPC",
+          "url": "localhost:11105"
+        }
+      ],
+      "preferredTransport": "HTTP+JSON",
+      "protocolVersion": "0.3",
+      "security": [
+        {
+          "signIn": [
+            "issues.read"
+          ]
+        }
+      ],
+      "url": "http://localhost:11005/rest"
     },
     "catalogs": {
-      "https://github.com/retz8/a2uiverse-apps/blob/main/linear/linear-catalog/catalogs/v0.9.1/catalog.json": "sha256-yJ-B1XR3um7Rqd1QOxs1PirV19NHGJifhpCtjpzxNRg"
+      "https://github.com/retz8/a2uiverse-apps/blob/main/linear/linear-catalog/catalogs/v1.0/catalog.json": "sha256-s-qyb5rK70y--kFfuBJKrRVb3Z6XQLlcy-aV7V8fqes"
     },
     "versions": [
-      "0.1.0"
+      "0.3.0"
     ],
-    "publishedAt": "2026-10-25T01:41:27.602Z",
+    "publishedAt": "2026-11-29T02:51:29.594Z",
     "retired": []
   },
   "preview": {
     "appId": "linear",
-    "version": "0.1.0",
+    "version": "0.3.0",
     "words": "What's assigned to me in Linear?",
     "messages": [
       {
-        "version": "v0.9",
         "createSurface": {
+          "sendDataModel": true,
           "surfaceId": "linear-1",
-          "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/linear/linear-catalog/catalogs/v0.9.1/catalog.json",
-          "sendDataModel": true
-        }
+          "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/linear/linear-catalog/catalogs/v1.0/catalog.json"
+        },
+        "version": "1.0"
       },
       {
-        "version": "v0.9",
         "updateDataModel": {
-          "surfaceId": "linear-1",
-          "value": {
-            "team": "A2uiverse"
-          }
-        }
-      },
-      {
-        "version": "v0.9",
-        "updateDataModel": {
-          "surfaceId": "linear-1",
-          "value": {
-            "issues": [
-              {
-                "id": "A2U-5",
-                "title": "Say on the canvas when an utterance fails",
-                "status": "In Review",
-                "statusType": "started",
-                "priority": "High",
-                "labels": "Bug"
-              }
-            ]
-          }
-        }
-      },
-      {
-        "version": "v0.9",
-        "updateDataModel": {
-          "surfaceId": "linear-1",
-          "value": {
-            "issues": [
-              {
-                "id": "A2U-5",
-                "title": "Say on the canvas when an utterance fails",
-                "status": "In Review",
-                "statusType": "started",
-                "priority": "High",
-                "labels": "Bug",
-                "link": "#6"
-              }
-            ]
-          }
-        }
-      },
-      {
-        "version": "v0.9",
-        "updateDataModel": {
-          "surfaceId": "linear-1",
-          "value": {
-            "issues": [
-              {
-                "id": "A2U-5",
-                "title": "Say on the canvas when an utterance fails",
-                "status": "In Review",
-                "statusType": "started",
-                "priority": "High",
-                "labels": "Bug",
-                "link": "#6",
-                "updated": "Sep 19, 2026, 11:00 AM UTC"
-              },
-              {
-                "id": "A2U-7"
-              }
-            ]
-          }
-        }
-      },
-      {
-        "version": "v0.9",
-        "updateDataModel": {
-          "surfaceId": "linear-1",
-          "value": {
-            "issues": [
-              {
-                "id": "A2U-5",
-                "title": "Say on the canvas when an utterance fails",
-                "status": "In Review",
-                "statusType": "started",
-                "priority": "High",
-                "labels": "Bug",
-                "link": "#6",
-                "updated": "Sep 19, 2026, 11:00 AM UTC"
-              },
-              {
-                "id": "A2U-7",
-                "title": "Shell-action report hangs through the tunnel",
-                "status": "In Progress"
-              }
-            ]
-          }
-        }
-      },
-      {
-        "version": "v0.9",
-        "updateDataModel": {
-          "surfaceId": "linear-1",
-          "value": {
-            "issues": [
-              {
-                "id": "A2U-5",
-                "title": "Say on the canvas when an utterance fails",
-                "status": "In Review",
-                "statusType": "started",
-                "priority": "High",
-                "labels": "Bug",
-                "link": "#6",
-                "updated": "Sep 19, 2026, 11:00 AM UTC"
-              },
-              {
-                "id": "A2U-7",
-                "title": "Shell-action report hangs through the tunnel",
-                "status": "In Progress",
-                "statusType": "started",
-                "priority": "Low",
-                "labels": "Bug"
-              }
-            ]
-          }
-        }
-      },
-      {
-        "version": "v0.9",
-        "updateDataModel": {
-          "surfaceId": "linear-1",
-          "value": {
-            "issues": [
-              {
-                "id": "A2U-5",
-                "title": "Say on the canvas when an utterance fails",
-                "status": "In Review",
-                "statusType": "started",
-                "priority": "High",
-                "labels": "Bug",
-                "link": "#6",
-                "updated": "Sep 19, 2026, 11:00 AM UTC"
-              },
-              {
-                "id": "A2U-7",
-                "title": "Shell-action report hangs through the tunnel",
-                "status": "In Progress",
-                "statusType": "started",
-                "priority": "Low",
-                "labels": "Bug",
-                "link": "ekkicb71/a2u-7-shell-action-report-hangs-through-the-tunnel"
-              }
-            ]
-          }
-        }
-      },
-      {
-        "version": "v0.9",
-        "updateDataModel": {
-          "surfaceId": "linear-1",
-          "value": {
-            "issues": [
-              {
-                "id": "A2U-5",
-                "title": "Say on the canvas when an utterance fails",
-                "status": "In Review",
-                "statusType": "started",
-                "priority": "High",
-                "labels": "Bug",
-                "link": "#6",
-                "updated": "Sep 19, 2026, 11:00 AM UTC"
-              },
-              {
-                "id": "A2U-7",
-                "title": "Shell-action report hangs through the tunnel",
-                "status": "In Progress",
-                "statusType": "started",
-                "priority": "Low",
-                "labels": "Bug",
-                "link": "ekkicb71/a2u-7-shell-action-report-hangs-through-the-tunnel",
-                "updated": "Sep 19, 2026, 10:53 AM UTC"
-              }
-            ]
-          }
-        }
-      },
-      {
-        "version": "v0.9",
-        "updateDataModel": {
-          "surfaceId": "linear-1",
-          "value": {
-            "issues": [
-              {
-                "id": "A2U-5",
-                "title": "Say on the canvas when an utterance fails",
-                "status": "In Review",
-                "statusType": "started",
-                "priority": "High",
-                "labels": "Bug",
-                "link": "#6",
-                "updated": "Sep 19, 2026, 11:00 AM UTC"
-              },
-              {
-                "id": "A2U-7",
-                "title": "Shell-action report hangs through the tunnel",
-                "status": "In Progress",
-                "statusType": "started",
-                "priority": "Low",
-                "labels": "Bug",
-                "link": "ekkicb71/a2u-7-shell-action-report-hangs-through-the-tunnel",
-                "updated": "Sep 19, 2026, 10:53 AM UTC"
-              },
-              {
-                "id": "A2U-6"
-              }
-            ]
-          }
-        }
-      },
-      {
-        "version": "v0.9",
-        "updateDataModel": {
-          "surfaceId": "linear-1",
-          "value": {
-            "issues": [
-              {
-                "id": "A2U-5",
-                "title": "Say on the canvas when an utterance fails",
-                "status": "In Review",
-                "statusType": "started",
-                "priority": "High",
-                "labels": "Bug",
-                "link": "#6",
-                "updated": "Sep 19, 2026, 11:00 AM UTC"
-              },
-              {
-                "id": "A2U-7",
-                "title": "Shell-action report hangs through the tunnel",
-                "status": "In Progress",
-                "statusType": "started",
-                "priority": "Low",
-                "labels": "Bug",
-                "link": "ekkicb71/a2u-7-shell-action-report-hangs-through-the-tunnel",
-                "updated": "Sep 19, 2026, 10:53 AM UTC"
-              },
-              {
-                "id": "A2U-6",
-                "title": "Name the workflow, not its id, in the confirm status line",
-                "status": "In Progress",
-                "statusType": "started",
-                "priority": "Medium"
-              }
-            ]
-          }
-        }
-      },
-      {
-        "version": "v0.9",
-        "updateDataModel": {
-          "surfaceId": "linear-1",
-          "value": {
-            "issues": [
-              {
-                "id": "A2U-5",
-                "title": "Say on the canvas when an utterance fails",
-                "status": "In Review",
-                "statusType": "started",
-                "priority": "High",
-                "labels": "Bug",
-                "link": "#6",
-                "updated": "Sep 19, 2026, 11:00 AM UTC"
-              },
-              {
-                "id": "A2U-7",
-                "title": "Shell-action report hangs through the tunnel",
-                "status": "In Progress",
-                "statusType": "started",
-                "priority": "Low",
-                "labels": "Bug",
-                "link": "ekkicb71/a2u-7-shell-action-report-hangs-through-the-tunnel",
-                "updated": "Sep 19, 2026, 10:53 AM UTC"
-              },
-              {
-                "id": "A2U-6",
-                "title": "Name the workflow, not its id, in the confirm status line",
-                "status": "In Progress",
-                "statusType": "started",
-                "priority": "Medium",
-                "labels": "Improvement",
-                "link": "#7"
-              }
-            ]
-          }
-        }
-      },
-      {
-        "version": "v0.9",
-        "updateDataModel": {
-          "surfaceId": "linear-1",
-          "value": {
-            "issues": [
-              {
-                "id": "A2U-5",
-                "title": "Say on the canvas when an utterance fails",
-                "status": "In Review",
-                "statusType": "started",
-                "priority": "High",
-                "labels": "Bug",
-                "link": "#6",
-                "updated": "Sep 19, 2026, 11:00 AM UTC"
-              },
-              {
-                "id": "A2U-7",
-                "title": "Shell-action report hangs through the tunnel",
-                "status": "In Progress",
-                "statusType": "started",
-                "priority": "Low",
-                "labels": "Bug",
-                "link": "ekkicb71/a2u-7-shell-action-report-hangs-through-the-tunnel",
-                "updated": "Sep 19, 2026, 10:53 AM UTC"
-              },
-              {
-                "id": "A2U-6",
-                "title": "Name the workflow, not its id, in the confirm status line",
-                "status": "In Progress",
-                "statusType": "started",
-                "priority": "Medium",
-                "labels": "Improvement",
-                "link": "#7",
-                "updated": "Sep 18, 2026, 11:53 AM UTC"
-              }
-            ]
-          }
-        }
-      },
-      {
-        "version": "v0.9",
-        "updateDataModel": {
-          "surfaceId": "linear-1",
-          "path": "/",
           "value": {
             "team": "A2uiverse",
             "issues": [
               {
-                "id": "A2U-5",
-                "title": "Say on the canvas when an utterance fails",
                 "status": "In Review",
+                "id": "A2U-5",
                 "statusType": "started",
-                "priority": "High",
-                "labels": "Bug",
-                "link": "#6",
-                "updated": "Sep 19, 2026, 11:00 AM UTC"
-              },
-              {
-                "id": "A2U-7",
-                "title": "Shell-action report hangs through the tunnel",
-                "status": "In Progress",
-                "statusType": "started",
-                "priority": "Low",
-                "labels": "Bug",
-                "link": "ekkicb71/a2u-7-shell-action-report-hangs-through-the-tunnel",
-                "updated": "Sep 19, 2026, 10:53 AM UTC"
-              },
-              {
-                "id": "A2U-6",
-                "title": "Name the workflow, not its id, in the confirm status line",
-                "status": "In Progress",
-                "statusType": "started",
-                "priority": "Medium",
-                "labels": "Improvement",
-                "link": "#7",
-                "updated": "Sep 18, 2026, 11:53 AM UTC"
+                "title": "Say on the canvas when an utterance fails"
               }
             ]
-          }
-        }
+          },
+          "surfaceId": "linear-1",
+          "path": "/"
+        },
+        "version": "1.0"
       },
       {
-        "version": "v0.9",
+        "updateDataModel": {
+          "value": {
+            "team": "A2uiverse",
+            "issues": [
+              {
+                "linkText": "#6",
+                "priority": "High",
+                "updated": "Sep 19, 2026, 11:00 AM UTC",
+                "statusType": "started",
+                "title": "Say on the canvas when an utterance fails",
+                "linkIcon": "pull-request",
+                "status": "In Review",
+                "id": "A2U-5"
+              },
+              {
+                "linkText": "#7",
+                "priority": "Medium",
+                "updated": "Sep 18, 2026, 11:53 AM UTC",
+                "statusType": "started",
+                "title": "Name the workflow, not its id, in the confirm status line",
+                "linkIcon": "pull-request",
+                "status": "In Progress",
+                "id": "A2U-6"
+              },
+              {}
+            ]
+          },
+          "surfaceId": "linear-1",
+          "path": "/"
+        },
+        "version": "1.0"
+      },
+      {
+        "updateDataModel": {
+          "value": {
+            "team": "A2uiverse",
+            "issues": [
+              {
+                "linkText": "#6",
+                "priority": "High",
+                "updated": "Sep 19, 2026, 11:00 AM UTC",
+                "statusType": "started",
+                "title": "Say on the canvas when an utterance fails",
+                "linkIcon": "pull-request",
+                "status": "In Review",
+                "id": "A2U-5"
+              },
+              {
+                "linkText": "#7",
+                "priority": "Medium",
+                "updated": "Sep 18, 2026, 11:53 AM UTC",
+                "statusType": "started",
+                "title": "Name the workflow, not its id, in the confirm status line",
+                "linkIcon": "pull-request",
+                "status": "In Progress",
+                "id": "A2U-6"
+              },
+              {
+                "linkText": "ekkicb71/a2u-7-shell-action-report-hangs-through-the-tunnel",
+                "priority": "Low",
+                "status": "In Progress",
+                "id": "A2U-7",
+                "statusType": "started",
+                "title": "Shell-action report hangs through the tunnel",
+                "linkIcon": "branch"
+              }
+            ]
+          },
+          "surfaceId": "linear-1",
+          "path": "/"
+        },
+        "version": "1.0"
+      },
+      {
+        "updateDataModel": {
+          "value": {
+            "team": "A2uiverse",
+            "issues": [
+              {
+                "linkText": "#6",
+                "priority": "High",
+                "updated": "Sep 19, 2026, 11:00 AM UTC",
+                "statusType": "started",
+                "title": "Say on the canvas when an utterance fails",
+                "linkIcon": "pull-request",
+                "status": "In Review",
+                "id": "A2U-5"
+              },
+              {
+                "linkText": "#7",
+                "priority": "Medium",
+                "updated": "Sep 18, 2026, 11:53 AM UTC",
+                "statusType": "started",
+                "title": "Name the workflow, not its id, in the confirm status line",
+                "linkIcon": "pull-request",
+                "status": "In Progress",
+                "id": "A2U-6"
+              },
+              {
+                "linkText": "ekkicb71/a2u-7-shell-action-report-hangs-through-the-tunnel",
+                "priority": "Low",
+                "updated": "Sep 19, 2026, 10:53 AM UTC",
+                "statusType": "started",
+                "title": "Shell-action report hangs through the tunnel",
+                "linkIcon": "branch",
+                "status": "In Progress",
+                "id": "A2U-7"
+              }
+            ]
+          },
+          "surfaceId": "linear-1",
+          "path": "/"
+        },
+        "version": "1.0"
+      },
+      {
+        "updateDataModel": {
+          "value": {
+            "team": "A2uiverse",
+            "issue1": {
+              "id": "A2U-5",
+              "title": "Say on the canvas when an utterance fails"
+            }
+          },
+          "surfaceId": "linear-1",
+          "path": "/"
+        },
+        "version": "1.0"
+      },
+      {
+        "updateDataModel": {
+          "value": {
+            "team": "A2uiverse",
+            "issue2": {
+              "id": "A2U-6",
+              "title": "Name the workflow, not its id, in the confirm status line"
+            },
+            "issue1": {
+              "title": "Say on the canvas when an utterance fails",
+              "priority": "High",
+              "updated": "Sep 19, 2026, 11:00 AM UTC",
+              "id": "A2U-5",
+              "statusType": "started",
+              "pr": "#6",
+              "status": "In Review"
+            }
+          },
+          "surfaceId": "linear-1",
+          "path": "/"
+        },
+        "version": "1.0"
+      },
+      {
+        "updateDataModel": {
+          "value": {
+            "team": "A2uiverse",
+            "issue2": {
+              "title": "Name the workflow, not its id, in the confirm status line",
+              "priority": "Medium",
+              "updated": "Sep 18, 2026, 11:53 AM UTC",
+              "id": "A2U-6",
+              "statusType": "started",
+              "pr": "#7",
+              "status": "In Progress"
+            },
+            "issue3": {},
+            "issue1": {
+              "title": "Say on the canvas when an utterance fails",
+              "priority": "High",
+              "updated": "Sep 19, 2026, 11:00 AM UTC",
+              "id": "A2U-5",
+              "statusType": "started",
+              "pr": "#6",
+              "status": "In Review"
+            }
+          },
+          "surfaceId": "linear-1",
+          "path": "/"
+        },
+        "version": "1.0"
+      },
+      {
+        "updateDataModel": {
+          "value": {
+            "team": "A2uiverse",
+            "issue2": {
+              "title": "Name the workflow, not its id, in the confirm status line",
+              "priority": "Medium",
+              "updated": "Sep 18, 2026, 11:53 AM UTC",
+              "id": "A2U-6",
+              "statusType": "started",
+              "pr": "#7",
+              "status": "In Progress"
+            },
+            "issue3": {
+              "title": "Shell-action report hangs through the tunnel",
+              "priority": "Low",
+              "status": "In Progress",
+              "id": "A2U-7",
+              "statusType": "started",
+              "branch": "ekkicb71/a2u-7-shell-action-report-hangs-through-the-tunnel",
+              "updated": "Sep 19, 2026, 10:53 AM UTC"
+            },
+            "issue1": {
+              "title": "Say on the canvas when an utterance fails",
+              "priority": "High",
+              "updated": "Sep 19, 2026, 11:00 AM UTC",
+              "id": "A2U-5",
+              "statusType": "started",
+              "pr": "#6",
+              "status": "In Review"
+            }
+          },
+          "surfaceId": "linear-1",
+          "path": "/"
+        },
+        "version": "1.0"
+      },
+      {
         "updateComponents": {
           "components": [
             {
-              "id": "body",
-              "component": "Stack",
+              "child": "body",
+              "id": "root",
+              "component": "Panel",
+              "padding": "none"
+            },
+            {
               "gap": "none",
               "children": [
                 "header",
                 "list"
-              ]
+              ],
+              "id": "body",
+              "component": "Stack"
             },
             {
-              "id": "root",
-              "component": "Panel",
-              "padding": "none",
-              "child": "body"
-            },
-            {
-              "id": "header",
-              "component": "ViewHeader",
               "context": {
-                "path": "/team"
+                "@path": "/team"
               },
-              "title": "My issues"
+              "id": "header",
+              "title": "My issues",
+              "component": "ViewHeader"
             },
             {
+              "children": [
+                "row_1",
+                "row_2",
+                "row_3"
+              ],
               "id": "list",
-              "component": "List",
-              "children": {
-                "path": "/issues",
-                "componentId": "issue-row"
-              }
+              "component": "List"
             },
             {
-              "id": "issue-row",
-              "component": "ListItem",
-              "child": "row-title",
-              "leading": [
-                "row-priority",
-                "row-id",
-                "row-status"
-              ],
-              "trailing": [
-                "row-labels",
-                "row-link",
-                "row-when"
-              ],
+              "child": "r1_title",
               "action": {
                 "event": {
                   "name": "open-issue",
                   "context": {
                     "issueId": {
-                      "path": "id"
+                      "@path": "/issue1/id"
+                    }
+                  }
+                }
+              },
+              "leading": [
+                "r1_priority",
+                "r1_id",
+                "r1_status"
+              ],
+              "id": "row_1",
+              "component": "ListItem",
+              "trailing": [
+                "r1_link",
+                "r1_updated"
+              ]
+            },
+            {
+              "priority": {
+                "@path": "/issue1/priority"
+              },
+              "id": "r1_priority",
+              "component": "PriorityIcon"
+            },
+            {
+              "text": {
+                "@path": "/issue1/id"
+              },
+              "variant": "secondary",
+              "id": "r1_id",
+              "component": "Text"
+            },
+            {
+              "type": {
+                "@path": "/issue1/statusType"
+              },
+              "status": {
+                "@path": "/issue1/status"
+              },
+              "id": "r1_status",
+              "component": "StatusIcon"
+            },
+            {
+              "text": {
+                "@path": "/issue1/title"
+              },
+              "id": "r1_title",
+              "weight": "medium",
+              "component": "Text"
+            },
+            {
+              "gap": "xs",
+              "children": [
+                "r1_icon",
+                "r1_pr_text"
+              ],
+              "id": "r1_link",
+              "direction": "horizontal",
+              "component": "Stack",
+              "align": "center"
+            },
+            {
+              "name": "pull-request",
+              "id": "r1_icon",
+              "component": "Icon"
+            },
+            {
+              "text": {
+                "@path": "/issue1/pr"
+              },
+              "variant": "caption",
+              "id": "r1_pr_text",
+              "component": "Text"
+            },
+            {
+              "text": {
+                "@path": "/issue1/updated"
+              },
+              "variant": "caption",
+              "id": "r1_updated",
+              "component": "Text"
+            },
+            {
+              "child": "r2_title",
+              "trailing": [
+                "r2_link",
+                "r2_updated"
+              ],
+              "leading": [
+                "r2_priority",
+                "r2_id",
+                "r2_status"
+              ],
+              "id": "row_2",
+              "component": "ListItem",
+              "action": {
+                "event": {
+                  "name": "open-issue",
+                  "context": {
+                    "issueId": {
+                      "@path": "/issue2/id"
                     }
                   }
                 }
               }
             },
             {
-              "id": "row-priority",
-              "component": "PriorityIcon",
               "priority": {
-                "path": "priority"
-              }
+                "@path": "/issue2/priority"
+              },
+              "id": "r2_priority",
+              "component": "PriorityIcon"
             },
             {
-              "id": "row-id",
-              "component": "Text",
               "text": {
-                "path": "id"
+                "@path": "/issue2/id"
               },
-              "variant": "secondary"
+              "variant": "secondary",
+              "id": "r2_id",
+              "component": "Text"
             },
             {
-              "id": "row-status",
-              "component": "StatusIcon",
-              "status": {
-                "path": "status"
-              },
               "type": {
-                "path": "statusType"
-              }
-            },
-            {
-              "id": "row-title",
-              "component": "Text",
-              "text": {
-                "path": "title"
+                "@path": "/issue2/statusType"
               },
-              "weight": "medium"
-            },
-            {
-              "id": "row-labels",
-              "component": "Chip",
-              "label": {
-                "path": "labels"
-              }
-            },
-            {
-              "id": "row-link",
-              "component": "Text",
-              "text": {
-                "path": "link"
+              "status": {
+                "@path": "/issue2/status"
               },
-              "variant": "caption"
+              "id": "r2_status",
+              "component": "StatusIcon"
             },
             {
-              "id": "row-when",
-              "component": "Text",
               "text": {
-                "path": "updated"
+                "@path": "/issue2/title"
               },
-              "variant": "caption"
+              "id": "r2_title",
+              "weight": "medium",
+              "component": "Text"
+            },
+            {
+              "gap": "xs",
+              "children": [
+                "r2_icon",
+                "r2_pr_text"
+              ],
+              "id": "r2_link",
+              "direction": "horizontal",
+              "component": "Stack",
+              "align": "center"
+            },
+            {
+              "name": "pull-request",
+              "id": "r2_icon",
+              "component": "Icon"
+            },
+            {
+              "text": {
+                "@path": "/issue2/pr"
+              },
+              "variant": "caption",
+              "id": "r2_pr_text",
+              "component": "Text"
+            },
+            {
+              "text": {
+                "@path": "/issue2/updated"
+              },
+              "variant": "caption",
+              "id": "r2_updated",
+              "component": "Text"
+            },
+            {
+              "child": "r3_title",
+              "action": {
+                "event": {
+                  "name": "open-issue",
+                  "context": {
+                    "issueId": {
+                      "@path": "/issue3/id"
+                    }
+                  }
+                }
+              },
+              "leading": [
+                "r3_priority",
+                "r3_id",
+                "r3_status"
+              ],
+              "id": "row_3",
+              "component": "ListItem",
+              "trailing": [
+                "r3_link",
+                "r3_updated"
+              ]
+            },
+            {
+              "priority": {
+                "@path": "/issue3/priority"
+              },
+              "id": "r3_priority",
+              "component": "PriorityIcon"
+            },
+            {
+              "text": {
+                "@path": "/issue3/id"
+              },
+              "variant": "secondary",
+              "id": "r3_id",
+              "component": "Text"
+            },
+            {
+              "type": {
+                "@path": "/issue3/statusType"
+              },
+              "status": {
+                "@path": "/issue3/status"
+              },
+              "id": "r3_status",
+              "component": "StatusIcon"
+            },
+            {
+              "text": {
+                "@path": "/issue3/title"
+              },
+              "id": "r3_title",
+              "weight": "medium",
+              "component": "Text"
+            },
+            {
+              "gap": "xs",
+              "children": [
+                "r3_icon",
+                "r3_branch_text"
+              ],
+              "id": "r3_link",
+              "direction": "horizontal",
+              "component": "Stack",
+              "align": "center"
+            },
+            {
+              "name": "branch",
+              "id": "r3_icon",
+              "component": "Icon"
+            },
+            {
+              "truncate": true,
+              "text": {
+                "@path": "/issue3/branch"
+              },
+              "variant": "caption",
+              "id": "r3_branch_text",
+              "component": "Text"
+            },
+            {
+              "text": {
+                "@path": "/issue3/updated"
+              },
+              "variant": "caption",
+              "id": "r3_updated",
+              "component": "Text"
             }
           ],
           "surfaceId": "linear-1"
-        }
+        },
+        "version": "1.0"
       }
     ],
     "capturedBy": "publisher",
-    "capturedAt": "2026-10-25T01:41:26.925Z"
+    "capturedAt": "2026-11-29T02:51:29.191Z"
   }
 }

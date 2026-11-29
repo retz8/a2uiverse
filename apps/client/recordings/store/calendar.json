@@ -4,53 +4,84 @@
     "publisher": "a2uiverse-apps",
     "cardUrl": "http://localhost:11003/.well-known/agent-card.json",
     "card": {
+      "name": "Google Calendar",
+      "description": "Reads and acts on your Google Calendar: shows what's coming up and what's still unanswered, opens an event with its attendees, proposes a new event for you to confirm, and answers invitations for you.",
+      "supportedInterfaces": [
+        {
+          "url": "http://localhost:11003",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        },
+        {
+          "url": "http://localhost:11003",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "http://localhost:11003/rest",
+          "protocolBinding": "HTTP+JSON",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "localhost:11103",
+          "protocolBinding": "GRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "http://localhost:11003/rest",
+          "protocolBinding": "HTTP+JSON",
+          "protocolVersion": "0.3"
+        },
+        {
+          "url": "localhost:11103",
+          "protocolBinding": "GRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "provider": {
+        "url": "https://calendar.google.com",
+        "organization": "Google"
+      },
+      "version": "0.3.0",
+      "documentationUrl": "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/agent/README.md",
       "capabilities": {
+        "streaming": true,
         "extensions": [
           {
+            "uri": "https://a2ui.org/a2a-extension/a2ui/v1.0",
             "description": "Provides agent driven UI using the A2UI JSON format.",
             "params": {
               "supportedCatalogIds": [
-                "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/calendar-catalog/catalogs/v0.9.1/catalog.json"
+                "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/calendar-catalog/catalogs/v1.0/catalog.json"
               ]
             },
-            "uri": "https://a2ui.org/a2a-extension/a2ui/v0.9.1"
+            "required": false
           }
-        ],
-        "streaming": true
+        ]
       },
-      "defaultInputModes": [
-        "text",
-        "text/plain"
-      ],
-      "defaultOutputModes": [
-        "text",
-        "text/plain"
-      ],
-      "description": "Reads and acts on your Google Calendar: shows what's coming up and what's still unanswered, opens an event with its attendees, proposes a new event for you to confirm, and answers invitations for you.",
-      "documentationUrl": "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/agent/README.md",
-      "name": "Google Calendar",
-      "preferredTransport": "JSONRPC",
-      "protocolVersion": "0.3.0",
-      "provider": {
-        "organization": "Google",
-        "url": "https://calendar.google.com"
-      },
-      "security": [
-        {
-          "signIn": [
-            "calendar.read"
-          ]
-        }
-      ],
       "securitySchemes": {
         "signIn": {
+          "oauth2SecurityScheme": {
+            "flows": {
+              "authorizationCode": {
+                "authorizationUrl": "http://localhost:11003/oauth/authorize",
+                "tokenUrl": "http://localhost:11003/oauth/token",
+                "refreshUrl": "http://localhost:11003/oauth/token",
+                "scopes": {
+                  "calendar.write": "Add events and answer invitations on your calendar",
+                  "calendar.read": "See your calendar"
+                }
+              }
+            },
+            "oauth2MetadataUrl": "http://localhost:11003/.well-known/oauth-authorization-server"
+          },
           "flows": {
             "authorizationCode": {
               "authorizationUrl": "http://localhost:11003/oauth/authorize",
               "refreshUrl": "http://localhost:11003/oauth/token",
               "scopes": {
-                "calendar.read": "See your calendar",
-                "calendar.write": "Add events and answer invitations on your calendar"
+                "calendar.write": "Add events and answer invitations on your calendar",
+                "calendar.read": "See your calendar"
               },
               "tokenUrl": "http://localhost:11003/oauth/token"
             }
@@ -59,9 +90,37 @@
           "type": "oauth2"
         }
       },
+      "securityRequirements": [
+        {
+          "schemes": {
+            "signIn": {
+              "list": [
+                "calendar.read"
+              ]
+            }
+          }
+        }
+      ],
+      "defaultInputModes": [
+        "text",
+        "text/plain"
+      ],
+      "defaultOutputModes": [
+        "text",
+        "text/plain"
+      ],
       "skills": [
         {
+          "id": "agenda_triage",
+          "name": "What is coming up",
           "description": "Finds what your calendar needs from you: what's on today and next, invitations still waiting on your answer, and where your day is double-booked.",
+          "tags": [
+            "a2ui",
+            "calendar",
+            "schedule",
+            "agenda",
+            "triage"
+          ],
           "examples": [
             "What needs my attention today?",
             "What's on my plate?",
@@ -71,428 +130,437 @@
             "Do I have anything I haven't replied to?",
             "Am I double-booked at any point tomorrow?",
             "When is my next meeting?"
-          ],
-          "id": "agenda_triage",
-          "name": "What is coming up",
-          "tags": [
-            "a2ui",
-            "calendar",
-            "schedule",
-            "agenda",
-            "triage"
           ]
         },
         {
+          "id": "event_detail",
+          "name": "Looking at one event",
           "description": "Opens one event and shows what it is: when and where, who's invited, who has accepted, and the notes that came with it.",
+          "tags": [
+            "a2ui",
+            "calendar",
+            "event",
+            "attendees"
+          ],
           "examples": [
             "What's the standup about?",
             "Who's coming to the review?",
             "Where is that meeting?",
             "Show me the details of my 2pm",
             "Has anyone declined the planning session?"
-          ],
-          "id": "event_detail",
-          "name": "Looking at one event",
-          "tags": [
-            "a2ui",
-            "calendar",
-            "event",
-            "attendees"
           ]
         },
         {
-          "description": "Proposes a new event — time, title, attendees — and creates it once you confirm.",
-          "examples": [
-            "Put a half hour with the design team on Thursday",
-            "Block out Friday afternoon for writing",
-            "Schedule a call with them next week",
-            "Add lunch tomorrow at noon"
-          ],
           "id": "event_creation",
           "name": "Putting something on the calendar",
+          "description": "Proposes a new event — time, title, attendees — and creates it once you confirm.",
           "tags": [
             "a2ui",
             "calendar",
             "event",
             "scheduling",
             "create"
+          ],
+          "examples": [
+            "Put a half hour with the design team on Thursday",
+            "Block out Friday afternoon for writing",
+            "Schedule a call with them next week",
+            "Add lunch tomorrow at noon"
           ]
         },
         {
-          "description": "Answers an invitation for you: accept, decline, or mark it tentative.",
-          "examples": [
-            "Accept the invite for Thursday",
-            "Decline the all-hands",
-            "Mark me as tentative for that one",
-            "Say yes to the design review"
-          ],
           "id": "invitation_response",
           "name": "Answering an invitation",
+          "description": "Answers an invitation for you: accept, decline, or mark it tentative.",
           "tags": [
             "a2ui",
             "calendar",
             "rsvp",
             "invitation"
+          ],
+          "examples": [
+            "Accept the invite for Thursday",
+            "Decline the all-hands",
+            "Mark me as tentative for that one",
+            "Say yes to the design review"
           ]
         }
       ],
-      "url": "http://localhost:11003",
-      "version": "0.1.0"
+      "additionalInterfaces": [
+        {
+          "transport": "HTTP+JSON",
+          "url": "http://localhost:11003/rest"
+        },
+        {
+          "transport": "GRPC",
+          "url": "localhost:11103"
+        }
+      ],
+      "preferredTransport": "JSONRPC",
+      "protocolVersion": "0.3",
+      "security": [
+        {
+          "signIn": [
+            "calendar.read"
+          ]
+        }
+      ],
+      "url": "http://localhost:11003"
     },
     "catalogs": {
-      "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/calendar-catalog/catalogs/v0.9.1/catalog.json": "sha256-xrHATiBX9re_bkqn-jdAtimQzXrItqaHca_2Aoh3w2E"
+      "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/calendar-catalog/catalogs/v1.0/catalog.json": "sha256-CSRsW-EIU3oqO_dbA4g0AklWOFhgLZetHo4voXif_RM"
     },
     "versions": [
-      "0.1.0"
+      "0.3.0"
     ],
-    "publishedAt": "2026-10-25T01:41:27.445Z",
+    "publishedAt": "2026-11-29T02:51:29.357Z",
     "retired": []
   },
   "preview": {
     "appId": "calendar",
-    "version": "0.1.0",
+    "version": "0.3.0",
     "words": "What needs my attention today?",
     "messages": [
       {
-        "version": "v0.9",
         "createSurface": {
-          "surfaceId": "calendar-1",
-          "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/calendar-catalog/catalogs/v0.9.1/catalog.json",
-          "sendDataModel": true
-        }
+          "catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/calendar/calendar-catalog/catalogs/v1.0/catalog.json",
+          "sendDataModel": true,
+          "surfaceId": "calendar-1"
+        },
+        "version": "1.0"
       },
       {
-        "version": "v0.9",
         "updateDataModel": {
-          "surfaceId": "calendar-1",
           "value": {
             "waiting": [
               {
                 "id": "7nuujj9h9ru89blofii3m5otlo",
-                "when": "11:00 – 12:00",
-                "start": "2026-09-19T11:00:00Z",
+                "when": "11:00 – 12:00 UTC",
                 "end": "2026-09-19T12:00:00Z",
+                "start": "2026-09-19T11:00:00Z",
                 "summary": "Design review — agenda surface"
               }
             ]
-          }
-        }
+          },
+          "surfaceId": "calendar-1"
+        },
+        "version": "1.0"
       },
       {
-        "version": "v0.9",
         "updateDataModel": {
-          "surfaceId": "calendar-1",
           "value": {
             "waiting": [
               {
+                "note": "Unanswered invitation • Overlaps Budget sync • Walk through the three fragment layouts.",
                 "id": "7nuujj9h9ru89blofii3m5otlo",
-                "when": "11:00 – 12:00",
-                "start": "2026-09-19T11:00:00Z",
+                "when": "11:00 – 12:00 UTC",
                 "end": "2026-09-19T12:00:00Z",
-                "summary": "Design review — agenda surface",
-                "note": "Unanswered invitation • Overlaps Budget sync • Walk through the three fragment layouts."
+                "start": "2026-09-19T11:00:00Z",
+                "summary": "Design review — agenda surface"
               }
             ]
-          }
-        }
+          },
+          "surfaceId": "calendar-1"
+        },
+        "version": "1.0"
       },
       {
-        "version": "v0.9",
         "updateDataModel": {
-          "surfaceId": "calendar-1",
           "value": {
             "clashes": [
               {
                 "id": "ev1fmp1rmvhhb260fbebvd7o9o",
-                "when": "11:30 – 12:15",
-                "start": "2026-09-19T11:30:00Z",
+                "when": "11:30 – 12:15 UTC",
                 "end": "2026-09-19T12:15:00Z",
+                "start": "2026-09-19T11:30:00Z",
                 "summary": "Budget sync"
               }
             ]
-          }
-        }
+          },
+          "surfaceId": "calendar-1"
+        },
+        "version": "1.0"
       },
       {
-        "version": "v0.9",
         "updateDataModel": {
-          "surfaceId": "calendar-1",
           "value": {
             "clashes": [
               {
+                "note": "Overlaps Design review • Two line items still do not reconcile against the estimate.",
                 "id": "ev1fmp1rmvhhb260fbebvd7o9o",
-                "when": "11:30 – 12:15",
-                "start": "2026-09-19T11:30:00Z",
+                "when": "11:30 – 12:15 UTC",
                 "end": "2026-09-19T12:15:00Z",
-                "summary": "Budget sync",
-                "note": "Overlaps Design review • Two line items still do not reconcile against the estimate."
+                "start": "2026-09-19T11:30:00Z",
+                "summary": "Budget sync"
               }
             ]
-          }
-        }
+          },
+          "surfaceId": "calendar-1"
+        },
+        "version": "1.0"
       },
       {
-        "version": "v0.9",
         "updateDataModel": {
-          "surfaceId": "calendar-1",
           "path": "/",
           "value": {
             "waiting": [
               {
+                "note": "Unanswered invitation • Overlaps Budget sync • Walk through the three fragment layouts.",
                 "id": "7nuujj9h9ru89blofii3m5otlo",
-                "when": "11:00 – 12:00",
-                "start": "2026-09-19T11:00:00Z",
+                "when": "11:00 – 12:00 UTC",
                 "end": "2026-09-19T12:00:00Z",
-                "summary": "Design review — agenda surface",
-                "note": "Unanswered invitation • Overlaps Budget sync • Walk through the three fragment layouts."
+                "start": "2026-09-19T11:00:00Z",
+                "summary": "Design review — agenda surface"
               }
             ],
             "clashes": [
               {
+                "note": "Overlaps Design review • Two line items still do not reconcile against the estimate.",
                 "id": "ev1fmp1rmvhhb260fbebvd7o9o",
-                "when": "11:30 – 12:15",
-                "start": "2026-09-19T11:30:00Z",
+                "when": "11:30 – 12:15 UTC",
                 "end": "2026-09-19T12:15:00Z",
-                "summary": "Budget sync",
-                "note": "Overlaps Design review • Two line items still do not reconcile against the estimate."
+                "start": "2026-09-19T11:30:00Z",
+                "summary": "Budget sync"
               }
             ]
-          }
-        }
+          },
+          "surfaceId": "calendar-1"
+        },
+        "version": "1.0"
       },
       {
-        "version": "v0.9",
         "updateComponents": {
           "components": [
             {
-              "id": "root",
-              "component": "Surface",
               "child": "body",
               "container": "low",
               "shape": "large",
-              "padding": "small"
+              "component": "SurfaceContainer",
+              "padding": "small",
+              "id": "root"
             },
             {
-              "id": "body",
               "component": "Stack",
+              "id": "body",
+              "gap": "xs",
               "children": [
                 "header",
                 "sheet"
-              ],
-              "gap": "xs"
+              ]
             },
             {
-              "id": "header",
               "component": "Stack",
+              "id": "header",
+              "padding": "sm",
               "children": [
                 "heading"
-              ],
-              "padding": "sm"
+              ]
             },
             {
-              "id": "heading",
-              "component": "Text",
               "text": "Needs attention today",
+              "component": "Text",
+              "id": "heading",
               "variant": "titleLarge"
             },
             {
-              "id": "sheet",
-              "component": "Surface",
               "child": "sections",
               "container": "lowest",
               "shape": "large",
-              "padding": "none"
+              "component": "SurfaceContainer",
+              "padding": "none",
+              "id": "sheet"
             },
             {
+              "component": "Stack",
               "id": "sections",
-              "component": "Stack",
+              "gap": "none",
               "children": [
-                "waiting-label",
-                "waiting-list",
+                "waiting_label",
+                "waiting_list",
                 "divider",
-                "clash-label",
-                "clash-list"
-              ],
-              "gap": "none"
+                "clash_label",
+                "clash_list"
+              ]
             },
             {
-              "id": "waiting-label",
               "component": "Stack",
+              "id": "waiting_label",
+              "padding": "sm",
               "children": [
-                "waiting-title"
-              ],
-              "padding": "sm"
+                "waiting_title"
+              ]
             },
             {
-              "id": "waiting-title",
-              "component": "Text",
+              "color": "primary",
               "text": "Unanswered invitations",
-              "variant": "titleSmall",
-              "color": "primary"
+              "component": "Text",
+              "id": "waiting_title",
+              "variant": "titleSmall"
             },
             {
-              "id": "waiting-list",
+              "layout": "inline",
               "component": "List",
+              "id": "waiting_list",
               "children": {
                 "path": "/waiting",
-                "componentId": "waiting-row"
-              },
-              "layout": "inline"
+                "componentId": "waiting_row"
+              }
             },
             {
-              "id": "waiting-row",
-              "component": "ListItem",
-              "headline": "waiting-when",
-              "supporting": "waiting-body",
-              "leading": [
-                "waiting-swatch"
-              ],
               "action": {
                 "event": {
                   "name": "open-event",
                   "context": {
                     "eventId": {
-                      "path": "id"
+                      "@path": "id"
                     }
                   }
                 }
-              }
-            },
-            {
-              "id": "waiting-swatch",
-              "component": "ColorSwatch",
-              "color": "peacock",
-              "shape": "dot"
-            },
-            {
-              "id": "waiting-when",
-              "component": "Text",
-              "text": {
-                "path": "when"
               },
+              "headline": "waiting_when",
+              "component": "ListItem",
+              "leading": [
+                "waiting_swatch"
+              ],
+              "id": "waiting_row",
+              "supporting": "waiting_body"
+            },
+            {
+              "color": "peacock",
+              "component": "ColorSwatch",
+              "shape": "dot",
+              "id": "waiting_swatch"
+            },
+            {
+              "text": {
+                "@path": "when"
+              },
+              "component": "Text",
+              "id": "waiting_when",
               "variant": "labelLarge"
             },
             {
-              "id": "waiting-body",
               "component": "Stack",
+              "id": "waiting_body",
+              "gap": "none",
               "children": [
-                "waiting-summary",
-                "waiting-note"
-              ],
-              "gap": "none"
+                "waiting_summary",
+                "waiting_note"
+              ]
             },
             {
-              "id": "waiting-summary",
-              "component": "Text",
               "text": {
-                "path": "summary"
+                "@path": "summary"
               },
+              "component": "Text",
+              "id": "waiting_summary",
               "maxLines": 1
             },
             {
-              "id": "waiting-note",
-              "component": "Text",
-              "text": {
-                "path": "note"
-              },
-              "variant": "bodySmall",
               "color": "onSurfaceVariant",
-              "maxLines": 1
-            },
-            {
-              "id": "divider",
-              "component": "Divider"
-            },
-            {
-              "id": "clash-label",
-              "component": "Stack",
-              "children": [
-                "clash-title"
-              ],
-              "padding": "sm"
-            },
-            {
-              "id": "clash-title",
+              "text": {
+                "@path": "note"
+              },
               "component": "Text",
-              "text": "Double-booked today",
-              "variant": "titleSmall",
-              "color": "primary"
+              "id": "waiting_note",
+              "maxLines": 1,
+              "variant": "bodySmall"
             },
             {
-              "id": "clash-list",
+              "component": "Divider",
+              "id": "divider"
+            },
+            {
+              "component": "Stack",
+              "id": "clash_label",
+              "padding": "sm",
+              "children": [
+                "clash_title"
+              ]
+            },
+            {
+              "color": "primary",
+              "text": "Double-booked today",
+              "component": "Text",
+              "id": "clash_title",
+              "variant": "titleSmall"
+            },
+            {
+              "layout": "inline",
               "component": "List",
+              "id": "clash_list",
               "children": {
                 "path": "/clashes",
-                "componentId": "clash-row"
-              },
-              "layout": "inline"
+                "componentId": "clash_row"
+              }
             },
             {
-              "id": "clash-row",
-              "component": "ListItem",
-              "headline": "clash-when",
-              "supporting": "clash-body",
-              "leading": [
-                "clash-swatch"
-              ],
               "action": {
                 "event": {
                   "name": "open-event",
                   "context": {
                     "eventId": {
-                      "path": "id"
+                      "@path": "id"
                     }
                   }
                 }
-              }
-            },
-            {
-              "id": "clash-swatch",
-              "component": "ColorSwatch",
-              "color": "peacock",
-              "shape": "dot"
-            },
-            {
-              "id": "clash-when",
-              "component": "Text",
-              "text": {
-                "path": "when"
               },
+              "headline": "clash_when",
+              "component": "ListItem",
+              "leading": [
+                "clash_swatch"
+              ],
+              "id": "clash_row",
+              "supporting": "clash_body"
+            },
+            {
+              "color": "peacock",
+              "component": "ColorSwatch",
+              "shape": "dot",
+              "id": "clash_swatch"
+            },
+            {
+              "text": {
+                "@path": "when"
+              },
+              "component": "Text",
+              "id": "clash_when",
               "variant": "labelLarge"
             },
             {
-              "id": "clash-body",
               "component": "Stack",
+              "id": "clash_body",
+              "gap": "none",
               "children": [
-                "clash-summary",
-                "clash-note"
-              ],
-              "gap": "none"
+                "clash_summary",
+                "clash_note"
+              ]
             },
             {
-              "id": "clash-summary",
-              "component": "Text",
               "text": {
-                "path": "summary"
+                "@path": "summary"
               },
+              "component": "Text",
+              "id": "clash_summary",
               "maxLines": 1
             },
             {
-              "id": "clash-note",
-              "component": "Text",
-              "text": {
-                "path": "note"
-              },
-              "variant": "bodySmall",
               "color": "onSurfaceVariant",
-              "maxLines": 1
+              "text": {
+                "@path": "note"
+              },
+              "component": "Text",
+              "id": "clash_note",
+              "maxLines": 1,
+              "variant": "bodySmall"
             }
           ],
           "surfaceId": "calendar-1"
-        }
+        },
+        "version": "1.0"
       }
     ],
     "capturedBy": "publisher",
-    "capturedAt": "2026-10-25T01:41:26.890Z"
+    "capturedAt": "2026-11-29T02:51:29.160Z"
   }
 }
