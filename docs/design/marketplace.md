@@ -2,7 +2,7 @@
 
 This guide explains the **marketplace**: the process where a vendor publishes an app so that any A2UIVerse can find it and install it by name alone, and the checks that keep an installed app in step with what its publisher ships next. It's written for a frontend engineer meeting A2UIVerse for the first time. It starts with the ideas, follows one app from its publisher's machine into a running A2UIVerse, then opens up the algorithms and data structures, and ends with the design decisions and where the code lives.
 
-One example runs through the whole guide: **Shop A**, a mock camera dealer called Aperture & Co, published under the publisher name `a2uiverse-apps` and installed from the marketplace into an empty registry. It's a real publish: the deterministic apps launched with `--publish` into an empty marketplace and an empty registry, and every id, hash and line below is a real one. Where the guide reaches a state Shop A never showed, it borrows from **Linear**, which was pushed through the others in the marketplace's acceptance sitting. You can repeat all of it yourself (see [Trying it without a model](#trying-it-without-a-model)).
+One example runs through the whole guide: **Shop A**, a mock camera dealer called Aperture & Co, published under the publisher name `a2uiverse-apps` and installed from the marketplace into an empty registry. It's a real publish: the live apps launched with `--publish` on 2026-11-29 into a marketplace holding them at card `0.2.0` on A2UI v0.9.1, installed from there into an empty registry, and every id, hash and line below is a real one. Where the guide reaches a state Shop A never showed, it borrows from **Linear**, which was pushed through the others in the marketplace's acceptance sitting. You can repeat all of it yourself (see [Trying it without a model](#trying-it-without-a-model)).
 
 [`app-install.md`](app-install.md) is the chapter before this one: what a catalog artifact is, how Stellify packs it, and every check the orchestrator's **install** runs over a card and an artifact handed from disk. This guide assumes that and adds what comes after: who may publish what, how an app is checked before anyone sees it, how a registry installs it by id, and what "update" means when a catalog id is a version. [`trusted-page.md`](trusted-page.md) is the chapter after: the Store, the App Library and Publish, the page where a person finds and looks after apps, and where a publisher who uses A2UIVerse publishes them.
 
@@ -12,7 +12,7 @@ After `app-install.md`, an operator can install an app on their own machine: pac
 
 1. **Someone other than the operator puts the app somewhere, and no one else can replace it there.** A2UIVerse knows an app by its **app id** (`shop-a`) and its catalogs by their **catalog ids**. If anyone could publish anything under `shop-a`, or hand a new build for the catalog Shop A paints in, installing by name would mean nothing.
 2. **The app is checked before it's listed, by behaviour as well as by files.** The install gate proves everything the files can prove and nothing about what the agent does: whether it answers, whether its first screen is in the catalog it declares, whether it paints a password box. Install can't run the agent — it isn't the operator's. Something at publish has to.
-3. **"Update" has to mean something.** A2UI versions a catalog by its id and nothing else: `…/catalogs/v0.9.1/catalog.json` is the whole version. Yet a publisher fixes a colour, adds a component, changes what the agent asks for at sign-in, and the installed copy is silently behind. And the card lives at the agent's URL, so it changes with no one told: there are three copies of it — live, in the marketplace, in each registry — and only the live one says what the agent does now.
+3. **"Update" has to mean something.** A2UI versions a catalog by its id and nothing else: `…/catalogs/v1.0/catalog.json` is the whole version. Yet a publisher fixes a colour, adds a component, changes what the agent asks for at sign-in, and the installed copy is silently behind. And the card lives at the agent's URL, so it changes with no one told: there are three copies of it — live, in the marketplace, in each registry — and only the live one says what the agent does now.
 
 A2UIVerse answers with one more local process and a handful of rules:
 
@@ -67,10 +67,11 @@ From then on every publish carries that token as a bearer token, and the marketp
     {
       "name": "a2uiverse-apps",
       "tokenHash": "sha256-…",
-      "claimedAt": "2026-10-25T09:13:45.657Z",
-      "apps": ["shop-a", "gmail", "calendar", "shop-b", "linear", "circleci", "github"],
+      "claimedAt": "2026-10-25T07:57:16.168Z",
+      "apps": ["shop-a", "shop-b", "calendar", "gmail", "circleci", "github", "linear"],
       "catalogs": [
-        "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-a/shop-a-catalog/catalogs/v0.9.1/catalog.json"
+        "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-a/shop-a-catalog/catalogs/v0.9.1/catalog.json",
+        "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-a/shop-a-catalog/catalogs/v1.0/catalog.json"
         // …one per catalog this publisher first published an artifact for
       ]
     }
@@ -99,18 +100,18 @@ The marketplace serves one **entry** per published app, and lists them all in `i
     "name": "Shop A",
     "description": "Aperture & Co, a boutique camera dealer stocking hand-picked bodies with condition notes and staff ratings.",
     "supportedInterfaces": [{"url": "http://localhost:12001", "protocolBinding": "JSONRPC", "protocolVersion": "1.0"}, "…"],
-    "version": "0.2.0",
-    "capabilities": {"extensions": [{"uri": "https://a2ui.org/a2a-extension/a2ui/v0.9",
-      "params": {"supportedCatalogIds": ["https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-a/shop-a-catalog/catalogs/v0.9.1/catalog.json"]}}]},
+    "version": "0.3.0",
+    "capabilities": {"extensions": [{"uri": "https://a2ui.org/a2a-extension/a2ui/v1.0",
+      "params": {"supportedCatalogIds": ["https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-a/shop-a-catalog/catalogs/v1.0/catalog.json"]}, "…": "…"}]},
     "skills": [{"id": "browse-cameras", "name": "Browse cameras", "examples": ["What cameras do you have?", "…"]}, {"id": "store-policy", "…": "…"}],
     "…": "the rest of the card, as its agent served it"
   },
   "catalogs": {
-    "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-a/shop-a-catalog/catalogs/v0.9.1/catalog.json": "sha256-0AAJt2HiWapVKUvdNI3vVwb5CV6zbKHJm88cBZB6sZM"
+    "https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-a/shop-a-catalog/catalogs/v1.0/catalog.json": "sha256-Pb8tPxTq5aFJZgN6b4zAEHks1CF7qEjrWO2MiFImzbs"
   },
-  "versions": ["0.1.0", "0.2.0"],
-  "publishedAt": "2026-11-14T09:10:09.129Z",
-  "retired": []
+  "versions": ["0.1.0", "0.2.0", "0.3.0"],
+  "publishedAt": "2026-11-29T05:10:08.692Z",
+  "retired": ["https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-a/shop-a-catalog/catalogs/v0.9.1/catalog.json"]
 }
 ```
 
@@ -129,12 +130,12 @@ Beside the entry sits the app's **preview**, `apps/shop-a/preview.json`, and und
 A2UI has one version for a catalog: its id. A2UIVerse keeps that and adds a level underneath:
 
 ```
-catalog id      https://…/shop-a-catalog/catalogs/v0.9.1/catalog.json      the catalog's only version
-  └ build       sha256-0AAJt2Hi…                                           one artifact for that id
-card version    0.2.0                                                       the agent's version, on the card
+catalog id      https://…/shop-a-catalog/catalogs/v1.0/catalog.json        the catalog's only version
+  └ build       sha256-Pb8tPxTq…                                           one artifact for that id
+card version    0.3.0                                                       the agent's version, on the card
 ```
 
-- **A build is an artifact for a held id.** Shop A's publisher packed its catalog again, got a new artifact id, and published it under the same catalog id: the build above. The marketplace accepts the new build only when its schema is an **additive evolution** of the one held — nothing removed, no type changed, no constraint tightened. Removing a component is not a new build; it's a new catalog id. (The descriptor's `package.version`, `0.2.2` here, is shown and never enforced.)
+- **A build is an artifact for a held id.** Shop A's publisher packed its catalog again, got a new artifact id, and published it under the same catalog id: the build above. The marketplace accepts the new build only when its schema is an **additive evolution** of the one held — nothing removed, no type changed, no constraint tightened. Removing a component is not a new build; it's a new catalog id. (The descriptor's `package.version`, `0.4.0` here, is shown and never enforced.)
 - **The card's `version` is the agent's version.** A publish that changes the card must carry a version this app id has never published. Two cards are the same card when they are equal as read, how the agent is reached set aside: its interfaces and its signatures. A publish at a version already published must hand the same card, and builds may still move; the entry then stores the live card as served. A version published before and moved past is refused.
 - **An app's version, as the index and a registry see it,** is the card's version plus each catalog id at its build. That's what the update check compares.
 
@@ -154,19 +155,21 @@ Then it judges the answer as the hub judges a paint: the answer ended, and not a
 // GET /apps/shop-a/preview.json (trimmed)
 {
   "appId": "shop-a",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "words": "What cameras do you have?",
   "messages": [
-    {"version": "v0.9", "createSurface": {"surfaceId": "list", "catalogId": "https://…/shop-a-catalog/catalogs/v0.9.1/catalog.json", "sendDataModel": true}},
-    {"version": "v0.9", "updateDataModel": {"surfaceId": "list", "path": "/", "value": {"items": [
-      {"id": "lumen-z6", "name": "Lumen Z6", "price": 1899, "rating": 4.4},
-      {"id": "kestrel-r5", "name": "Kestrel R5", "price": 3299, "rating": 4.9},
-      {"id": "lumen-x100", "name": "Lumen X100", "price": 1449, "rating": 4.8},
-      {"id": "verity-a7", "name": "Verity A7", "price": 2199, "rating": 4.6}]}}},
-    {"version": "v0.9", "updateComponents": {"surfaceId": "list", "components": [{"id": "root", "component": "Card", "child": "body"}, "…"]}}
+    {"version": "1.0", "createSurface": {"surfaceId": "list", "catalogId": "https://…/shop-a-catalog/catalogs/v1.0/catalog.json", "sendDataModel": true}},
+    {"version": "1.0", "updateDataModel": {"path": "/", "surfaceId": "list", "value": {"items": []}}},
+    "…four more updateDataModel messages, the list growing as the agent streamed it…",
+    {"version": "1.0", "updateDataModel": {"path": "/", "surfaceId": "list", "value": {"items": [
+      {"price": 1899, "name": "Lumen Z6", "id": "lumen-z6", "rating": 4.4},
+      {"price": 3299, "name": "Kestrel R5", "id": "kestrel-r5", "rating": 4.9},
+      {"price": 1449, "name": "Lumen X100", "id": "lumen-x100", "rating": 4.8},
+      {"price": 2199, "name": "Verity A7", "id": "verity-a7", "rating": 4.6}]}}},
+    {"updateComponents": {"surfaceId": "list", "components": [{"id": "root", "child": "body", "component": "Card"}, "…"]}, "version": "1.0"}
   ],
   "capturedBy": "marketplace",
-  "capturedAt": "2026-11-14T09:10:09.110Z"
+  "capturedAt": "2026-11-29T05:10:08.672Z"
 }
 ```
 
@@ -180,7 +183,7 @@ The orchestrator's install takes a card URL and packed folders, or **the app id 
 
 ```bash
 pnpm --filter @a2uiverse/orchestrator registry install shop-a
-# installed shop-a · card 0.2.0 · catalog sha256-0AAJt2Hi…
+# installed shop-a · card 0.3.0 · catalog sha256-Pb8tPxTq…
 ```
 
 With the id alone the registry reads Shop A's entry from the marketplace, fetches the **live card** from the URL the entry names, reads each artifact's descriptor from the marketplace and fetches **only the files it doesn't already hold** — a file whose hash a held artifact lists is copied from disk. Then the ordinary install core runs: the same gate, the same coverage check, the same record, with one more field:
@@ -190,9 +193,9 @@ With the id alone the registry reads Shop A's entry from the marketplace, fetche
 {
   "id": "shop-a",
   "cardUrl": "http://localhost:12001/.well-known/agent-card.json",
-  "card": {"name": "Shop A", "supportedInterfaces": [{"url": "http://localhost:12001", "protocolBinding": "JSONRPC", "protocolVersion": "1.0"}, "…"], "version": "0.2.0", "…": "…"},
-  "catalogs": {"https://…/shop-a-catalog/catalogs/v0.9.1/catalog.json": "sha256-0AAJt2HiWapVKUvdNI3vVwb5CV6zbKHJm88cBZB6sZM"},
-  "entitlement": ["https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json", "https://…/shop-a-catalog/catalogs/v0.9.1/catalog.json"],
+  "card": {"name": "Shop A", "supportedInterfaces": [{"url": "http://localhost:12001", "protocolBinding": "JSONRPC", "protocolVersion": "1.0"}, "…"], "version": "0.3.0", "…": "…"},
+  "catalogs": {"https://…/shop-a-catalog/catalogs/v1.0/catalog.json": "sha256-Pb8tPxTq5aFJZgN6b4zAEHks1CF7qEjrWO2MiFImzbs"},
+  "entitlement": ["https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "https://…/shop-a-catalog/catalogs/v1.0/catalog.json"],
   "installedAt": "…",
   "source": "marketplace"
 }
@@ -239,32 +242,32 @@ flowchart TD
     Q --> U["7. The update check: up to date,<br/>until the publisher ships again"]
 ```
 
-This is Shop A's first publish, from the launch of 2026-10-25, at card `0.1.0` and the build of that day. [The entry above](#2-index-entry-one-per-app-id) is where its latest publish left it.
+This is Shop A's publish in the launch of 2026-11-29, which took it from card `0.2.0` on A2UI v0.9.1 to card `0.3.0` on v1.0, and its install by id into an empty registry. [The entry above](#2-index-entry-one-per-app-id) is what that publish left.
 
-**1. The publisher claims a name.** Once per marketplace. In the launch the launcher did it for the roster — `dev:agents — claimed a2uiverse-apps at http://localhost:10002` — and the marketplace's log said `claimed a2uiverse-apps`. The token went into the launcher's own publisher file; a person's would go into `~/.config/stellify/publisher.json`.
+**1. The publisher claims a name.** Once per marketplace. In the launch of 2026-10-25 the launcher did it for the roster — `dev:agents — claimed a2uiverse-apps at http://localhost:10002` — and the marketplace's log said `claimed a2uiverse-apps`. The token went into the launcher's own publisher file; a person's would go into `~/.config/stellify/publisher.json`.
 
-**2. The publisher packs the catalog**, as in `app-install.md`: in `shop-a-catalog`, `pnpm build` then `stellify pack`, which writes `dist/artifact/` — the descriptor over `catalog.json`, `dist/theme.css` and `index.js`, whose id is `sha256-g_rV6uea…`.
+**2. The publisher packs the catalog**, as in `app-install.md`: in `shop-a-catalog`, `pnpm build` then `stellify pack`, which writes `dist/artifact/` — the descriptor over `catalog.json`, `dist/theme.css` and `index.js`, whose id is `sha256-Pb8tPxTq…`.
 
 **3. Publish.** With Shop A's agent running on port 12001:
 
 ```bash
 stellify publish shop-a http://localhost:12001/.well-known/agent-card.json ../shop-a-catalog/dist/artifact
-# published shop-a · card 0.1.0 · catalog sha256-g_rV6uea…
+# republished shop-a · card 0.2.0 → 0.3.0 · catalog …/v0.9.1/catalog.json gone · catalog …/v1.0/catalog.json new at sha256-Pb8tPxTq…
 ```
 
 Stellify posts `{appId, cardUrl, catalogs: [{files}]}` to `POST /publish` with the token — the same body the registry's install takes, each file as base64. The marketplace, in order:
 
 1. Looks up the publisher by the token's hash; refuses 401 when none matches.
-2. Checks **who owns `shop-a`**: no one yet, so on. Another publisher's id would be refused here, alone, before anything is fetched.
+2. Checks **who owns `shop-a`**: `a2uiverse-apps`, the token's own publisher, so on. Another publisher's token would be refused here, alone, before anything is fetched.
 3. **Fetches the live card** from the URL given (10 seconds), reads it through the card's one reading, reads its A2UI declaration for v1.0, and requires on it a `version`, a `description` and an interface the platform speaks.
-4. Reads the catalog ids the card declares and checks **who owns each**. Shop A's is unclaimed, so on.
+4. Reads the catalog ids the card declares and checks **who owns each**. Shop A's v1.0 id is unclaimed, so on.
 5. Runs the **static gate** over the artifact — descriptor, every file at its hash, host interface `0.16.1-v1.0`, the schema an A2UI v1.0 catalog document under its own id — and checks **coverage both ways**: every declared id handed, public, or already held by the marketplace for this publisher at a build packed for `0.16.1-v1.0`; every artifact handed for a declared id.
-6. Applies the **version rule**: a first publish, nothing to compare.
+6. Applies the **version rule**: `0.3.0` is a version `shop-a` has never published, so the changed card may land.
 7. Applies the **preview rule**: Shop A's card requires no sign-in, so no preview may be handed — the marketplace will capture it.
 8. Runs the **smoke test**: one request, _"What cameras do you have?"_, advertising `[basic, shop-a's catalog]`. The agent answers with the `list` surface above and completes. Every check over the paint passes.
-9. **Commits**: the artifact written under its id; the ledger gaining `shop-a` and its catalog id for `a2uiverse-apps`; the entry and the preview written; the card **embedded** for search; `index.json` regenerated.
+9. **Commits**: the artifact written under its id; the ledger gaining Shop A's v1.0 catalog id for `a2uiverse-apps`; the v0.9.1 id, which the card no longer names, retired for `shop-a`; the entry and the preview written; the card **embedded** for search; `index.json` regenerated.
 
-It answers with the summary line and the **notes** the commit produced — here `app id "shop-a" is now a2uiverse-apps's` and `catalog "…/shop-a-catalog/catalogs/v0.9.1/catalog.json" is now a2uiverse-apps's`. Stellify prints each under the summary as `note: …`, word for word. The marketplace's log has two lines for it, each opening with its instant as `Date#toISOString` writes it: `the hello-fragment smoke test of shop-a took <n> ms: ended TASK_STATE_COMPLETED` once the smoke request settles, then `published shop-a · card 0.1.0 · catalog sha256-g_rV6uea… (by a2uiverse-apps)`.
+It answers with the summary line and the **notes** the commit produced — here `catalog "…/shop-a-catalog/catalogs/v1.0/catalog.json" is now a2uiverse-apps's` and `catalog "…/shop-a-catalog/catalogs/v0.9.1/catalog.json" retired for shop-a`. Stellify prints each under the summary as `note: …`, word for word. The marketplace's log has two lines for it, each opening with its instant as `Date#toISOString` writes it: `the hello-fragment smoke test of shop-a took <n> ms: ended TASK_STATE_COMPLETED` once the smoke request settles, then `republished shop-a · card 0.2.0 → 0.3.0 · catalog …/v0.9.1/catalog.json gone · catalog …/v1.0/catalog.json new at sha256-Pb8tPxTq… (by a2uiverse-apps)`.
 
 Every finding after step 4 is collected and answered together, as install answers, so a publisher sees everything to fix in one go; a refusal prints `refused shop-a:` and each finding indented, and exits 1.
 
@@ -272,8 +275,8 @@ Every finding after step 4 is collected and answered together, as install answer
 
 ```bash
 pnpm --filter @a2uiverse/marketplace marketplace search "camera prices"
-# shop-b  Shop B  0.411
-# shop-a  Shop A  0.379
+# shop-b  Shop B  0.408
+# shop-a  Shop A  0.399
 ```
 
 The apps that match come back with their scores, an app the words name first. The Store calls this route through the orchestrator ([`trusted-page.md`](trusted-page.md#search-and-the-lists-the-store-holds)), and so does the Planner's search ([Store loop](#store-loop-the-planners-search) below).
@@ -282,20 +285,20 @@ The apps that match come back with their scores, an app the words name first. Th
 
 ```bash
 pnpm --filter @a2uiverse/orchestrator registry install shop-a
-# installed shop-a · card 0.1.0 · catalog sha256-g_rV6uea…
+# installed shop-a · card 0.3.0 · catalog sha256-Pb8tPxTq…
 ```
 
 The command posts `{appId: "shop-a"}` and nothing else to `POST /registry/install` with the write token. The registry reads the entry, fetches the live card from `http://localhost:12001/.well-known/agent-card.json`, finds no drift between the two, fetches the artifact's descriptor and then each of its three files — none held yet in an empty registry — and runs the install core with `source: "marketplace"`. The journal gets its line:
 
 ```json
-{"kind":"registry","at":"2026-10-25T09:13:46.281Z","operation":"install","appId":"shop-a","cardUrl":"http://localhost:12001/.well-known/agent-card.json","catalogs":[{"catalogId":"https://…/shop-a-catalog/catalogs/v0.9.1/catalog.json","artifact":"sha256-g_rV6uea03i4FKcmkaZxY89apVKhxZHHrzX5Fmor8cs"}],"outcome":"installed","source":"marketplace","by":"token"}
+{"kind":"registry","at":"2026-11-29T05:10:08.917Z","operation":"install","appId":"shop-a","cardUrl":"http://localhost:12001/.well-known/agent-card.json","catalogs":[{"catalogId":"https://…/shop-a-catalog/catalogs/v1.0/catalog.json","artifact":"sha256-Pb8tPxTq5aFJZgN6b4zAEHks1CF7qEjrWO2MiFImzbs"}],"outcome":"installed","source":"marketplace","by":"token"}
 ```
 
 Every byte of the artifact in the registry is identical to the marketplace's: the same hash tree, checked at both ends.
 
-**6. Composed.** _"Compare camera prices across both shops"_ dispatches to Shop A and Shop B, each paints in its own catalog, and the merged view joins them — Lumen Z6 Shop A's alone, Orbit GM3 Shop B's alone, the rest matched across both. Nothing about composition knows where an app was installed from; that's the phase's invariant, and the sitting checked it on all three compositions.
+**6. Composed.** _"Compare camera prices at Shop A and Shop B."_ dispatches to Shop A and Shop B, each paints in its own catalog, and the merged view joins them — Lumen Z6 Shop A's alone, Orbit GM3 Shop B's alone, the rest matched across both. Nothing about composition knows where an app was installed from; that's the phase's invariant, and the sitting checked it on all three compositions.
 
-**7. Kept current.** `registry updates` runs the check and prints `shop-a  up to date  0.1.0`. The next time the publisher ships, the line changes — the states and what moves by itself are idea 6, and [Update check](#update-check-eight-states-one-operation) below has the algorithm.
+**7. Kept current.** `registry updates` runs the check and prints `shop-a  up to date  0.3.0`. The next time the publisher ships, the line changes — the states and what moves by itself are idea 6, and [Update check](#update-check-eight-states-one-operation) below has the algorithm.
 
 ## Inside the machinery
 
@@ -431,7 +434,7 @@ STATE_DIR/
     index.json                      every entry, regenerated after each write
     apps/shop-a/entry.json
     apps/shop-a/preview.json
-    artifacts/sha256-0AAJt2Hi…/     artifact.json, index.js, catalog.json, dist/theme.css
+    artifacts/sha256-Pb8tPxTq…/     artifact.json, index.js, catalog.json, dist/theme.css
   publishers.json                   the ledger, owner-only, never served
   models/                           the embedding model's cache
 ```
