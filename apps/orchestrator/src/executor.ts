@@ -916,7 +916,7 @@ export class OrchestratorExecutor implements AgentExecutor {
     const owner = parsed.source;
     const composition = this.#compositions.get(ctx.contextId);
     // Two-way edits reach the partitions through the returning client data model.
-    composition?.partitions.applyClientDataModel(clientSurfaces(ctx.userMessage.metadata));
+    composition?.partitions.applyRendererDataModel(rendererSurfaces(ctx.userMessage.metadata));
     const sink: Sink = {ctx, bus, turn};
     // One press at a time into a fragment (task-12.13 decision 46): a second press while the
     // first — Allow's resume of it, or a Retry — still runs would send the same write twice.
@@ -1010,7 +1010,7 @@ export class OrchestratorExecutor implements AgentExecutor {
     if (!parsed) throw new Error(`a function's answer names no source: ${answer.callId}`);
     const owner = parsed.source;
     const composition = this.#compositions.get(ctx.contextId);
-    composition?.partitions.applyClientDataModel(clientSurfaces(ctx.userMessage.metadata));
+    composition?.partitions.applyRendererDataModel(rendererSurfaces(ctx.userMessage.metadata));
     const sink: Sink = {ctx, bus, turn};
     const message: Message = {
       ...ctx.userMessage,
@@ -1143,7 +1143,7 @@ export class OrchestratorExecutor implements AgentExecutor {
         const index = operation.step ?? 0;
         if (index >= paints.count) return refuse(`${name} has no paint ${index}.`);
         const surfaces = Object.fromEntries(
-          Object.entries(clientSurfaces(ctx.userMessage.metadata)).filter(
+          Object.entries(rendererSurfaces(ctx.userMessage.metadata)).filter(
             ([surface]) => parseSurfaceId(surface)?.source === source,
           ),
         );
@@ -2477,7 +2477,7 @@ function touchedAny(touches: SurfaceTouches): boolean {
 }
 
 /** The client's returned data model, keyed by namespaced surface id; empty when absent. */
-function clientSurfaces(metadata: Message['metadata']): Record<string, unknown> {
+function rendererSurfaces(metadata: Message['metadata']): Record<string, unknown> {
   const model = metadata?.[A2UI_RENDERER_DATA_MODEL_KEY];
   const surfaces = (model as {surfaces?: unknown} | undefined)?.surfaces;
   return typeof surfaces === 'object' && surfaces !== null

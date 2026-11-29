@@ -31,7 +31,7 @@ export class Partitions {
   }
 
   /** The client's returned view of its surfaces (two-way edits); returns the known surfaces that changed. */
-  applyClientDataModel(surfaces: Record<string, unknown>): string[] {
+  applyRendererDataModel(surfaces: Record<string, unknown>): string[] {
     const changed: string[] = [];
     for (const [surface, model] of Object.entries(surfaces)) {
       if (!this.#models.has(surface) || typeof model !== 'object' || model === null) continue;

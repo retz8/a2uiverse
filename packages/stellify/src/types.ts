@@ -67,7 +67,7 @@ export interface PreviewDocument {
   /** The request text the agent was sent. */
   words: string;
   /**
-   * The A2UI server-to-client messages in order, settled as the sdk's check judged them: each
+   * The A2UI agent-to-renderer messages in order, settled as the sdk's check judged them: each
    * surface's component updates one, each component at its last copy; surface ids as the agent wrote
    * them.
    */
