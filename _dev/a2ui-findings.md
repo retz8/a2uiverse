@@ -1515,19 +1515,21 @@ Pull request [#4044](https://github.com/a2ui-project/a2ui/pull/4044) (merged 202
 
 ---
 
-## 39. `@a2ui/web_core`'s `MessageProcessor` applies a v0.9 `updateComponents` to a surface created at `1.0` (web_core)
+## 39. `@a2ui/web_core`'s `MessageProcessor` applies a message to a surface created at another protocol version (web_core)
 
-**Component:** at `7a776e7a4`, the commit `@a2ui/web_core` 0.16.1 was released from: `MessageProcessor.validateTargetVersion` (line 955) and `processUpdateComponentsOp` (line 1750) in `typescript/core/web_core/src/processing/message-processor.ts`.
+**Component:** at `7a776e7a4`, the commit `@a2ui/web_core` 0.16.1 was released from: `MessageProcessor.validateTargetVersion` (line 955) and `processUpdateComponentsOp` (line 1750) in `typescript/core/web_core/src/processing/message-processor.ts`, and beside it `processUpdateDataModelOp` and `processDeleteSurfaceOp`. On `main` @ `36725eee0` they are at lines 1016, 1811, 1839 and 1349.
 
-**Severity:** a renderer applies messages of two protocol versions to one surface. The v0.9 update is judged and drawn by the v1.0 surface's rules, and nothing says that the agent changed versions.
+**Severity:** a renderer applies messages of two protocol versions to one surface. A v0.9 message on a `1.0` surface is judged and drawn by the v1.0 rules, a `1.0` message on a `v0.9` surface by the v0.9 rules, and nothing says that the agent changed versions.
 
-**Reported:** not filed.
+**Reported:** `a2ui-project/a2ui` issue
+[#4451](https://github.com/a2ui-project/a2ui/issues/4451), PR
+[#4452](https://github.com/a2ui-project/a2ui/pull/4452) (in review).
 
 ### Issue
 
-A surface takes its protocol version from its `createSurface`. The evolution guide asks renderers to inspect "the `version` property (e.g., `"1.0"`) to route payloads to version-specific controllers", and v1.0 requires every catalog mixed on a surface to use the same specification version.
+A surface takes its protocol version from its `createSurface`. No spec sentence says that every later message for a surface must carry that version. Two come close. The evolution guide asks renderers to support "simultaneous version handling during session initialization by inspecting the `version` property (e.g., `"1.0"`) to route payloads to version-specific controllers" (`evolution_guide.md` line 187). And "All catalogs mixed within a surface must use the same A2UI specification version" (line 181, `a2ui_protocol.md` line 513), a rule for catalogs, not for messages.
 
-The processor checks a message's `version` against nothing but `ValidationConfig.targetVersion`. Without it, even under `STRICT_VALIDATION`, an `updateComponents` stamped `v0.9` for a surface created at `1.0` is applied to that surface.
+The processor checks a message's `version` against nothing but `ValidationConfig.targetVersion`. Without it, even under `STRICT_VALIDATION`, an `updateComponents`, `updateDataModel` or `deleteSurface` stamped `v0.9` for a surface created at `1.0` is applied to that surface, and a `1.0` one for a `v0.9` surface. `createSurface` alone compares the message's version, with its catalog's.
 
 ### Reproduction
 
@@ -1539,15 +1541,21 @@ The processor checks a message's `version` against nothing but `ValidationConfig
 | `STRICT_VALIDATION`                             | applied, the surface still at `1.0`                                                 |
 | `STRICT_VALIDATION` with `targetVersion: '1.0'` | refused: `Message version 'v0.9' does not match expected target version '1.0'`      |
 
+Run again on `main` @ `36725eee0` on 2026-11-30: a `v0.9` `updateDataModel` and `deleteSurface` are applied the same way, and so is a `1.0` `updateComponents` on a `v0.9` surface. On the `1.0` surface the v0.9 update is judged by the v1.0 rules: the id `go-label`, accepted on a `v0.9` surface, is refused as not a UAX #31 identifier, and the binding `{"path": "/name"}` is drawn as a literal. #4451 has the script and its output.
+
 ### Fix
 
 Refuse a message for an existing surface whose `version` is not the surface's own, whatever the validation config. `targetVersion` would still state the one version a processor accepts at all.
 
 A2UIVerse's validator sets `targetVersion` to `1.0`, so every message stamped otherwise is a finding (task-21.10 decision 8).
 
+PR #4452 does this in `processUpdateComponentsOp`, `processUpdateDataModelOp` and `processDeleteSurfaceOp`, judging compatibility with the `isCatalogVersionCompatible` check `createSurface` uses, so v0.9 and v0.9.1 still mix. It also stamps an operation only with the version its message names, no longer with `MessageProcessorOptions.version`, so a v0.8 message, which names none, is not refused on its own v0.8 surface by a processor defaulting to v0.9. A message that names no version is not checked. An error raised while such a message is applied now reports its surface's version.
+
 ### Prior art
 
-Pull request [#2997](https://github.com/a2ui-project/a2ui/pull/2997) (merged) added a version adapter registry to the Dart core. No issue or pull request reports a message applied to a surface of another version (searched "targetVersion", "version mismatch surface", "v0.9 message on v1.0 surface", "mixed version surface", "protocolVersion surface message version", "message version differs surface", on 2026-11-28).
+Pull request [#2997](https://github.com/a2ui-project/a2ui/pull/2997) (merged) added a version adapter registry to the Dart core. [#4077](https://github.com/a2ui-project/a2ui/pull/4077) (merged) made `SurfaceModel.protocolVersion` record the `createSurface` message's version.
+
+The Python core has the same gap, run on 2026-11-30: a `v0.9` message sent in its own `process_messages` call to a `1.0` surface is applied, with or without a `ValidationConfig`, which has no `target_version`. It takes one adapter per call from the call's first message, so a batch mixing versions is refused. Dart's `_updateComponents` does not compare the versions either (read, not run). #4451 names both; #4452 changes web_core only. No issue or pull request reports a message applied to a surface of another version (searched "targetVersion", "version mismatch surface", "v0.9 message on v1.0 surface", "mixed version surface", "protocolVersion surface message version", "message version differs surface", on 2026-11-28).
 
 ## 40. The v1.0 evolution guide names the identifier rule for catalog entity names, and a component's `id` must follow it too (spec)
 

@@ -24,6 +24,7 @@ still open is described in `a2ui-findings.md` under the same number.
 
 | Finding | What | Issue | PR |
 | --- | --- | --- | --- |
+| 39 | `@a2ui/web_core`'s `MessageProcessor` applies a message to a surface created at another protocol version | [#4451](https://github.com/a2ui-project/a2ui/issues/4451) | [#4452](https://github.com/a2ui-project/a2ui/pull/4452) — opened 2026-11-30, awaiting review |
 
 ## Closed
 
