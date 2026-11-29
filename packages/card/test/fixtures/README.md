@@ -1,6 +1,6 @@
 # Card fixtures
 
-Agent cards captured from two real servers on 2026-11-13 by `scripts/capture-fixtures.mjs`, in A2A 1.0's shape but for the three named below as in A2A 0.3's: each card fetched over HTTP and written as served. None is written by hand. The other cards written for A2A 0.3 that the reading is tested against are tracked elsewhere: the platform sdk's four card fixtures and the seven Store recordings.
+Agent cards captured from two real servers on 2026-11-13 by `scripts/capture-fixtures.mjs`, in A2A 1.0's shape but for the three named below as in A2A 0.3's: each card fetched over HTTP and written as served. None is written by hand. The other cards the reading is tested against are tracked elsewhere: the platform sdk's five card fixtures, written for A2A 0.3, and the seven Store recordings, for A2A 1.0.
 
 From the card handler of the `@a2a-js/sdk` 1.3.0 server:
 

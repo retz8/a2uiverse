@@ -39,6 +39,9 @@
  * tests hold fragments that reached the hub on gRPC and HTTP+JSON at A2A 1.0 and on JSON-RPC and
  * HTTP+JSON at A2A 0.3.
  *
+ * Beats 37–39 are task-21.20's: beat 1's, beat 5's and beat 9's questions recorded fresh on A2UI
+ * v1.0 through the daily orchestrator as beats 1–9 are, beside the converted beats.
+ *
  * Every orchestrator a beat runs through is signed in first, through the real flow (task-12.12
  * decision 5): a canvas opened with a question about the platform, then each app that asks sign-in
  * signed in from it as the fake accounts the beat names, or as its one account. The orchestrator
