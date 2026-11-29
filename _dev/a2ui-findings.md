@@ -1557,3 +1557,34 @@ Give a web component the seam a React view has: `renderA2uiNode`, or `A2uiLitEle
 ### Prior art
 
 None reports either behaviour (searched "buildChild web component", "mixed catalogs nested", "renderA2uiNode child", "catalog scope nested web component", "theme tokens leak nested catalog", "multiple catalogs one surface styles", "renderA2uiNode", "multiple catalogs", "injectBasicCatalogStyles", "a2ui-dark", on 2026-11-29). Related: issue [#4279](https://github.com/a2ui-project/a2ui/issues/4279) (open) reports that the basic catalog always adopts its default stylesheet onto `document`, and suggests moving `color-scheme` to a scoped selector such as `.a2ui-light` or `.a2ui-dark`; issue [#3508](https://github.com/a2ui-project/a2ui/issues/3508) (closed) asked for a guide to registering and drawing several catalogs on one v1.0 surface with `@a2ui/react`.
+
+## 43. `read_renderer_capabilities` refuses a `"1.0"` capabilities entry with a key the v1.0 `renderer_capabilities.json` leaves open (a2ui-agent-sdk)
+
+**Component:** at `7a776e7a4`, the commit `a2ui-agent-sdk` 0.12.1 was released from: `read_renderer_capabilities` in `python/a2ui_agent/src/a2ui/utils/renderer_capabilities.py` (line 98), which validates the entry with `V10Capabilities` in `python/a2ui_core/src/a2ui/core/schema/v1_0/renderer_capabilities.py` (line 29), a `StrictBaseModel`, `extra="forbid"` (`python/a2ui_core/src/a2ui/core/schema/common_types.py`, line 101). On `upstream/main` at `36725eee0` (2026-11-25) the check has moved into `_validated_entry` in the same file (line 122) and is unchanged. The module blueprint, `blueprints/modules/a2ui_agent.blueprint.md`, has the helper raise "when the version entry contains unrecognized keys outside `supportedCatalogIds` and `inlineCatalogs`", and the conformance suite's case "entry with unknown property raises CatalogError" (`conformance/agent/renderer_capabilities.yaml`, line 224) holds it to that.
+
+**Severity:** a renderer whose capabilities are valid by the v1.0 schema is read by an agent on the SDK as malformed. An agent that calls the helper as its blueprint shows gets an error for the turn, and A2UI is off for it unless the agent catches the error itself.
+
+**Reported:** not filed.
+
+### Issue
+
+The v1.0 `renderer_capabilities.json` declares the `"1.0"` entry as an object with `supportedCatalogIds`, required, and `inlineCatalogs`, and no `additionalProperties`: by JSON Schema, any other key is allowed. The SDK, its blueprint and the conformance suite close the entry to those two keys. The schema and the agent SDK disagree on what a renderer may send.
+
+### Reproduction
+
+`a2ui-agent-sdk` 0.12.1 on Python 3.14.3, run on 2026-11-29, against `specification/v1_0/json/renderer_capabilities.json` at `upstream/main` `36725eee0`, validated with `jsonschema`'s `Draft202012Validator`:
+
+| `a2uiRendererCapabilities` | The schema | `read_renderer_capabilities(metadata, "1.0")` |
+| --- | --- | --- |
+| `{"1.0": {"supportedCatalogIds": ["https://example.org/catalogs/basic.json"]}}` | valid | returns it |
+| the same with `"acceptsThemes": true` beside `supportedCatalogIds` | valid | raises `A2uiCatalogError: Invalid '1.0' renderer capabilities under 'a2uiRendererCapabilities': 1 validation error for V10Capabilities acceptsThemes Extra inputs are not permitted` |
+
+### Fix
+
+Make the two say the same thing. Either the schema closes the entry, `"additionalProperties": false` on `properties["1.0"]` of `renderer_capabilities.json`, which keeps the SDK and the conformance case as they are, or the reader accepts a key it doesn't know and returns the entry without it, with the conformance case changed to say so.
+
+A2UIVerse's agent kit reads the capabilities with this helper and, where it raises, logs a warning with its words and paints in the app's current catalog, as for a request carrying no capabilities (task-21.16 decision 4).
+
+### Prior art
+
+None reports it (searched "read_renderer_capabilities", "renderer capabilities extra", "V10Capabilities", "capabilities additionalProperties", "rendererCapabilities unknown key", "extra forbid capabilities", issues and pull requests, on 2026-11-29). Related: pull request [#4013](https://github.com/a2ui-project/a2ui/pull/4013) (merged) added the helper and its conformance suite, the case above among them; issue [#3134](https://github.com/a2ui-project/a2ui/issues/3134) (closed) was the v0.9.1 capabilities keyed `"v0.9"` by the schemas and the Python SDK and `"v0.9.1"` by the guide and `web_core`.
