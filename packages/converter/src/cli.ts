@@ -63,13 +63,21 @@ const verdicts = JSON.parse(
 
 /**
  * The surfaces whose verdict changes on v1.0 by decision: beat 31's `shell:main`, refused before for
- * what the v1.0 shell catalog now declares on `Slot` (task-21.12 decision 3).
+ * what the v1.0 shell catalog now declares on `Slot` (task-21.12 decision 3); Linear's beat 1
+ * `assigned-in-progress`, refused before for `issue-row`'s dangling `row-priority` and accepted on
+ * v1.0, the sdk's validator taking out of the tree a component a later copy of its parent stopped
+ * referencing (task-21.10, `topologyOf`; task-21.17 decision 7).
  */
 const PARITY_EXCEPTIONS: {repo: Repo; path: string; surface: string}[] = [
   {
     repo: 'a2uiverse',
     path: 'apps/client/recordings/beats/beat-31-shop-b-offered.json',
     surface: 'shell:main',
+  },
+  {
+    repo: 'a2uiverse-apps',
+    path: 'linear/agent/recordings/beats/beat-1-my-issues.json',
+    surface: 'assigned-in-progress',
   },
 ];
 const isException = (file: RecordedFile, surface: string) =>
