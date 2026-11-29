@@ -114,12 +114,12 @@ describe('materialization', () => {
 describe('changes', () => {
   test('the client data model returning changed replaces the model; an unknown surface is ignored', () => {
     const p = fresh();
-    expect(p.applyClientDataModel({[S]: {items: [items[1], items[0]]}})).toEqual([S]);
+    expect(p.applyRendererDataModel({[S]: {items: [items[1], items[0]]}})).toEqual([S]);
     expect(p.resolve({surface: S, pointer: '/items[id="x100"]/price'})).toEqual({
       found: true,
       value: 899,
     });
-    expect(p.applyClientDataModel({['other:s']: {x: 1}})).toEqual([]);
+    expect(p.applyRendererDataModel({['other:s']: {x: 1}})).toEqual([]);
   });
 
   test('the partitions hold no generations', () => {

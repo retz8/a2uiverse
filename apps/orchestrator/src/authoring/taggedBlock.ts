@@ -1,6 +1,6 @@
 /**
  * The one tagged-block extractor the orchestrator's authors share (task-6.3 decision 10): a model
- * that authors UI answers inside one tag of its own — never `<a2ui-json>`, whose client-side
+ * that authors UI answers inside one tag of its own — never `<a2ui-json>`, whose renderer-side
  * extractor must never take this content — and the author reads that boundary back.
  */
 
