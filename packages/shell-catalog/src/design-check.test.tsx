@@ -30,4 +30,6 @@ test('every tree the design-check page paints is in the v1.0 schema’s form', a
   // The sweep alone paints one tree per sample, in each of the page's three columns.
   expect(painted.length).toBeGreaterThan(100);
   for (const messages of painted) holdToSchemaForm(messages);
-});
+  // The whole page rendered and every paint held takes some 6 s beside the package's other test
+  // files, past vitest's 5 s default (task-21.20).
+}, 60_000);
