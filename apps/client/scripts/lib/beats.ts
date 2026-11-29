@@ -868,4 +868,26 @@ export const BEATS: BeatSpec[] = [
     title: 'Temporal merge on the spread fleet',
     prompt: TODAY,
   },
+  {
+    // Beat 1's question recorded fresh, through the daily orchestrator as beats 1–9 are, beside
+    // the converted beats (task-21.20 decision 1).
+    beat: 37,
+    slug: 'pr-list-fresh',
+    title: 'PR list, recorded fresh',
+    prompt: 'Show me the open pull requests on a2ui-project/a2ui that need review.',
+  },
+  {
+    // Beat 5's question recorded fresh: the temporal merge (task-21.20 decision 1).
+    beat: 38,
+    slug: 'temporal-merge-fresh',
+    title: 'Temporal merge, recorded fresh',
+    prompt: TODAY,
+  },
+  {
+    // Beat 9's question recorded fresh: the entity join (task-21.20 decision 1).
+    beat: 39,
+    slug: 'entity-join-fresh',
+    title: 'Entity join, recorded fresh',
+    prompt: WORKING_ON,
+  },
 ];
