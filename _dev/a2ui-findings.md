@@ -2100,3 +2100,34 @@ A2UIVerse's validator judges a surface's tree once, where the payload leaves it,
 2. Pull request [#4438](https://github.com/a2ui-project/a2ui/pull/4438) (open, 2026-11-28) specifies the default graph checks for streamed surfaces in the core blueprint.
 
 None reports a reference refused in a component the tree no longer reaches, or the gap between the specification text and the strict rules. I searched "dangling reference agent", "dangling reference placeholder", "orphan component strict", "allowDanglingReferences", "skipping invalid references", "not reachable from root" and "validate_payload dangling", issues and pull requests, on 2026-11-29.
+
+## 53. The Python agent guide reads a renderer's capabilities under v0.9's key, `a2uiClientCapabilities`, so a v1.0 renderer's `a2uiRendererCapabilities` is never found (python/a2ui_agent docs)
+
+**Component:** at `7a776e7a4`, the commit `a2ui-agent-sdk` 0.12.1 was released from, and still so on `upstream/main` at `780bb6f08` (2026-11-30), from line 489 on two lines lower: `python/a2ui_agent/agent_development.md`. It names the key in prose (line 63) and in the section on calling remote A2A agents (line 663), and reads or writes `A2UI_CLIENT_CAPABILITIES_KEY` in five snippets: "4b. A2UI Extension Version Negotiation" (lines 240 and 247), and the snippets at lines 489 to 502, 619, 673 to 689 and 712 to 726.
+
+**Severity:** documentation. An agent built from the guide for a v1.0 renderer finds no capabilities on any request and cannot create a processor. The SDK itself is right: `read_renderer_capabilities` reads `a2uiRendererCapabilities` for v1.0 and `a2uiClientCapabilities` for v0.8 and v0.9 (`python/a2ui_agent/src/a2ui/utils/renderer_capabilities.py`), and `a2ui-a2a`'s `renderer_capabilities_from_message` goes through it.
+
+**Reported:** not filed.
+
+### Issue
+
+v1.0 renamed the metadata key a renderer sends its capabilities under: `a2uiRendererCapabilities` (`specification/v1_0/json/renderer_capabilities.json`, and the v1.0 A2A extension specification). `a2ui.constants` holds both, `A2UI_CLIENT_CAPABILITIES_KEY` for v0.8 and v0.9 and `A2UI_RENDERER_CAPABILITIES_KEY` for v1.0. The guide says the client sends its capabilities "under `a2uiClientCapabilities`" with no version named, and every snippet reads that key straight off the message metadata. Its examples are written for v0.9, but nothing tells a v1.0 reader to use the other key or the helper that picks it.
+
+Upstream's site guide gets it right: "read `metadata.a2uiRendererCapabilities` (or `metadata.a2uiClientCapabilities` for `v0.9.1` clients)" (`docs/site/src/content/docs/guides/agent-integration.mdx`, section "Negotiate client capabilities").
+
+### Reproduction
+
+`a2ui-agent-sdk` 0.12.1, `a2ui-a2a` 0.4.0 and `a2a-sdk` 0.3.26 on Python 3.14.3, run on 2026-12-01. An A2A message carries `metadata = {"a2uiRendererCapabilities": {"1.0": {"supportedCatalogIds": ["https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"]}}}`, as a v1.0 renderer sends it. The generator holds the v1.0 basic catalog.
+
+1. The guide's step 4b, `(context.message.metadata or {}).get(A2UI_CLIENT_CAPABILITIES_KEY)`, gives `None`, and `generator.create_processor(None)` raises `A2uiCatalogError: Renderer capabilities are required to create a request processor.`
+2. `renderer_capabilities_from_message(message, ProtocolVersion.V1_0)` gives `{"1.0": {"supportedCatalogIds": [...]}}`, and the processor is created.
+
+### Fix
+
+In `agent_development.md`, name both keys by version where line 63 names one, and read the capabilities with `renderer_capabilities_from_message(context.message, version)` in the snippets, as `a2ui-a2a` provides it, so the key follows the activated version. The remote-agent section writes the key for the version the sub-agent speaks: `A2UI_RENDERER_CAPABILITIES_KEY` for v1.0.
+
+Weathervane, A2UIVerse's agent on LangGraph (`a2uiverse-apps/long-tail/weather/agent/`), reads them with `renderer_capabilities_from_message`.
+
+### Prior art
+
+Pull request [#4425](https://github.com/a2ui-project/a2ui/pull/4425) (open, 2026-11-27) aligns the `a2uiClientCapabilities` examples of the v0.9 and v0.9.1 protocol documents and the site's guides with the version-keyed schemas, and does not touch `python/a2ui_agent/agent_development.md`. Issue [#3494](https://github.com/a2ui-project/a2ui/issues/3494) (closed) reported the site's renderer guide naming `a2uiClientCapabilities` on its v1.0 tab. Issue [#2476](https://github.com/a2ui-project/a2ui/issues/2476) (open) is about the v0.9 format. None reports the Python agent guide. I searched "a2uiClientCapabilities" and "a2uiRendererCapabilities", issues and pull requests, on 2026-12-01.
