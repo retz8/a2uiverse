@@ -61,9 +61,13 @@ The agent sits at `long-tail/weather/agent/`, in a new group folder `long-tail/`
 
 The agent uses `a2ui-a2a` 0.4.0 for A2UI on A2A, with `a2a-sdk` 0.3.26, and so answers A2A 0.3. Decision 7 of the phase spec (the latest release at each agent's start) is read as the latest release of each package that installs together: `a2a-sdk` is held at 0.3.26 by `a2ui-a2a` 0.4.0's own requirement.
 
+Amended by task 22.2 decisions 7 and 8: the agent is on `a2ui-a2a` 0.5.0 and `a2a-sdk` 1.4.0, with `a2ui-agent-sdk` 0.13.0 and `a2ui-core` 0.8.0, and answers A2A 1.0, the compatibility mode for A2A 0.3 off.
+
 ### 5. JSON-RPC alone
 
 The agent serves one binding, JSON-RPC, on its port. It has no gRPC port and serves no HTTP+JSON.
+
+Amended by task 22.2 decision 8: that binding is JSON-RPC at A2A 1.0.
 
 ### 6. Nothing of CopilotKit's
 
@@ -104,6 +108,8 @@ The card names the agent "Weathervane", and its app id is `weather`. It has one 
 
 The first example names a place, since it is the request the publish step and Stellify's preview send. The card carries the A2UI v1.0 entry written by `a2ui-a2a`'s own helper, naming the public basic catalog's id, has streaming on, lists one JSON-RPC interface at A2A 0.3 and declares no sign-in scheme. Its version starts at `0.1.0`.
 
+Amended by task 22.2 decision 7: the card lists one JSON-RPC interface at A2A 1.0, and its version is `0.2.0`.
+
 ### 13. What the agent does when something fails
 
 The answer is streamed, and nothing is retried. Every sentence the agent says in a failure is plain to a person outside tech.
@@ -126,6 +132,8 @@ The agent's environment is managed by `uv`, every direct dependency pinned at an
 4. A caller offering no A2UI: the forecast arrives in plain text with the credit, and no A2UI part is sent.
 5. A rejected block: the task ends as failed with the plain sentence.
 6. A place not found, and Open-Meteo unreachable: each is answered in words.
+
+Amended by task 22.2 decision 8: the tests speak A2A 1.0 over JSON-RPC, and a seventh holds a request on A2A 0.3 refused.
 
 ### 15. The Open-Meteo credit
 
@@ -156,6 +164,8 @@ In `a2uiverse`:
 The two `a2a-sdk` releases the check read, 1.3.1 and 1.4.0, are no event: the kit's requirement is a range that both satisfy, and the kit is not changed by this phase (phase invariant 3). A Backlog line in `_dev/TODO.md` carries the rest: the kit and its seven agents relocked on `a2a-sdk` 1.4.0, and `a2a-sdk` added to what the upstream check reads.
 
 For Weathervane's own packages the check follows one thing, the `a2ui-a2a` release that carries pull request 4418. That release lets the agent move to `a2a-sdk` 1.x and A2A 1.0, and whether it moves is then a question for the user. LangGraph's and LangChain's releases are not followed.
+
+Amended by task 22.2: `a2ui-a2a` 0.5.0 of 2026-12-01 carries pull request 4418, and the agent moved to `a2a-sdk` 1.4.0 and A2A 1.0 inside 22.2 (its decision 7); the relock of the kit and its agents on `a2a-sdk` 1.4.0 closed with it (its decision 11).
 
 ### 19. How the agent is started and configured
 

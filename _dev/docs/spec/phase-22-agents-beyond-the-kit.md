@@ -32,8 +32,8 @@ Read on 2026-12-01, the facts these decisions rest on.
 4. A notes file of what joining A2UIVerse took beyond upstream's documentation.
 5. The proof: one live sitting.
 6. The writing: the READMEs, section 9.4 of `SPEC.md`, the launcher's README, the tunnel environment document, the two findings files and `_dev/TODO.md`.
-7. The pin moved to upstream's releases of 2026-12-01, in both repos.
-8. Out: AG-UI and CopilotKit; an agent on the JVM or on .NET; sign-in on the two new agents; a merged view; a recording; the guide of Phase 24 itself; any change to Shop C or to the kit; the Node restaurant finder in the launcher or in the sitting; covering A2A versions or bindings.
+7. The pin moved to upstream's releases of 2026-12-01, in both repos, with what they unblock: Weathervane on A2A 1.0, and the kit returned to `a2ui-a2a` and relocked on `a2a-sdk` 1.4.0.
+8. Out: AG-UI and CopilotKit; an agent on the JVM or on .NET; sign-in on the two new agents; a merged view; a recording; the guide of Phase 24 itself; any change to Shop C, or to the kit beyond the pin move's; the Node restaurant finder in the launcher or in the sitting; covering A2A versions or bindings.
 
 ## Locked decisions
 
@@ -125,7 +125,7 @@ A notes file in `_dev/docs/` is kept while the two agents are built. It records 
 ### 15. The sub-tasks and their order
 
 1. The LangGraph agent, in `a2uiverse-apps`.
-2. The pin moved to upstream's releases of 2026-12-01, in both repos, after the LangGraph agent.
+2. The pin moved to upstream's releases of 2026-12-01, in both repos, after the LangGraph agent, with Weathervane moved to A2A 1.0 and the kit returned to `a2ui-a2a` and relocked.
 3. The launcher taking an agent that is not a kit agent, in `a2uiverse`, in parallel with the pin move and with the Genkit agent. It starts against Shop C, and each new agent's roster entry is added by whichever lands second, the agent's sub-task or the launcher's.
 4. The Genkit agent with its catalog, in `a2uiverse-apps`, after the pin move.
 5. Acceptance, after the other four.
@@ -136,7 +136,7 @@ A platform finding becomes a sub-task of its own when it is found, and lands bef
 
 1. An existing A2UI agent composes with zero changes (section 14 of `SPEC.md`). The two new agents compose knowing nothing of A2UIVerse.
 2. Neither new agent depends on the kit or copies from it.
-3. Shop C and the kit are not changed by this phase.
+3. Shop C and the kit are not changed by this phase, except the kit's return to `a2ui-a2a` and its relock on `a2a-sdk` 1.4.0 in the pin move (task-22.2 decisions 9 to 11).
 4. Every run of the sitting is live.
 
 ## Open items

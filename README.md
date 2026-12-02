@@ -201,12 +201,13 @@ A2UIVerse speaks the A2UI protocol at v1.0 and the A2A protocol at 0.3 and 1.0, 
 
 | Package          | Version | Used by                                                                                                      |
 | ---------------- | ------- | ------------------------------------------------------------------------------------------------------------ |
-| `@a2ui/web_core` | 0.16.1  | the client, the orchestrator, the sdk, Stellify and the shell catalog; lent to the apps' catalogs at runtime |
-| `@a2ui/react`    | 0.16.1  | the client and the shell catalog; lent to the apps' catalogs at runtime                                      |
-| `a2ui-agent-sdk` | 0.12.1  | the agent kit in `a2uiverse-apps`                                                                            |
-| `a2ui-core`      | 0.7.1   | the agent kit                                                                                                |
+| `@a2ui/web_core` | 0.17.0  | the client, the orchestrator, the sdk, Stellify and the shell catalog; lent to the apps' catalogs at runtime |
+| `@a2ui/react`    | 0.17.0  | the client and the shell catalog; lent to the apps' catalogs at runtime                                      |
+| `a2ui-agent-sdk` | 0.13.0  | the agent kit in `a2uiverse-apps`                                                                            |
+| `a2ui-core`      | 0.8.0   | the agent kit                                                                                                |
+| `a2ui-a2a`       | 0.5.0   | the agent kit                                                                                                |
 | `@a2a-js/sdk`    | 1.3.0   | the client, the orchestrator, the marketplace and Stellify                                                   |
-| `a2a-sdk`        | 1.3.0   | the agent kit, which takes any 1.x from 1.3.0                                                                |
+| `a2a-sdk`        | 1.4.0   | the agent kit                                                                                                |
 
 ## Where it's headed
 

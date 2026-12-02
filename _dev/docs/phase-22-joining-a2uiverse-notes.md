@@ -36,3 +36,15 @@ Run on 2026-12-01 on `claude-sonnet-5-5` at effort `medium`, against an orchestr
 4. A press on Thursday 3 December painted that day's hours in place, eight rows, with the credit. Weathervane answered in 7.0 s, over two model calls: the action's own place and coordinates went straight to `get_forecast`.
 5. None of the three answers had a block rejected, and every surface carried the credit's address.
 6. The orchestrator reads each installed app's card at its start. Started before Weathervane answered, it held the app unroutable for that run ("no card from weather — unroutable this run"), and a question about the weather went to the Store instead. Restarted after Weathervane was up, it routed the question to it.
+
+### The move to A2A 1.0 (22.2)
+
+Weathervane moved to `a2ui-a2a` 0.5.0 on `a2a-sdk` 1.4.0, with `a2ui-agent-sdk` 0.13.0 and `a2ui-core` 0.8.0, and answers A2A 1.0 over JSON-RPC alone ([task spec](spec/task-22.2-the-pin-move.md)).
+
+1. The A2A project's own LangGraph sample, in [`a2aproject/a2a-samples`](https://github.com/a2aproject/a2a-samples/tree/main/samples/python/agents/langgraph), requires `a2a-sdk` from 0.3.0 and uses the 0.3 server, `A2AStarletteApplication`, which `a2a-sdk` 1.x does not have. On 1.x the server is assembled from route factories: `create_agent_card_routes` and `create_jsonrpc_routes` in a Starlette app, the request handler given the card.
+2. On 1.x a card lists its interfaces in `supported_interfaces`, each a URL, a binding and an A2A version, in place of `url`, `preferredTransport` and `protocolVersion`.
+3. A part is a protobuf message: text in `text`, data in `data`, no `root`. `a2ui-a2a`'s helpers build and read both generations; `get_a2ui_data` reads a data part's A2UI message as a dict.
+4. The task is opened from the request context's own task and context ids, with `new_task` from `a2a.helpers`, and its states are `TASK_STATE_*`.
+5. The caller names the extension in the `A2A-Extensions` header, no longer `X-A2A-Extensions`. `a2a-sdk` 1.x keeps no record of an activated extension, so `try_activate_a2ui_extension` returns the version it would activate and records nothing; the version it returns is the activation.
+6. The compatibility mode for A2A 0.3 is off unless switched on: a request on A2A 0.3 is answered with the JSON-RPC error -32601.
+7. The card changed only in how the agent is reached; its version is 0.2.0.
