@@ -16,6 +16,43 @@ import {parseArgs} from 'node:util';
 export const MODES = ['deterministic', 'stub', 'live'];
 
 /**
+ * How a kit agent starts: the default of a roster entry's `start` (task-22.3 decision 2). `command`
+ * always runs; `publicUrl` is added when the launch has a public address pattern, `stateDir` when it
+ * names a folder for the agents' state. The slots are `{host}`, `{port}`, `{publicUrl}` and
+ * `{stateDir}`, and `{mode}`, which the launch's mode fills for a kit agent alone (decision 8).
+ */
+export const KIT_START = {
+  command: [
+    'uv',
+    'run',
+    'python',
+    '-m',
+    'app',
+    '--mode',
+    '{mode}',
+    '--host',
+    '{host}',
+    '--port',
+    '{port}',
+  ],
+  publicUrl: ['--public-url', '{publicUrl}'],
+  stateDir: ['--state-dir', '{stateDir}'],
+};
+
+/** A kit agent is an entry that says nothing of how it starts (task-22.3 decision 2). */
+export const isKitAgent = entry => !entry.start;
+
+/** Each `{slot}` of each word filled from `values`; a slot with no value is the roster's mistake. */
+function fill(words, values, owner) {
+  return words.map(word =>
+    word.replace(/\{(\w+)\}/g, (slot, name) => {
+      if (!(name in values)) throw new Error(`${owner}'s command leaves ${slot} unfilled`);
+      return values[name];
+    }),
+  );
+}
+
+/**
  * The launcher's command line: its options, or the error that stops it. `--no-install` starts the
  * agents and neither packs nor installs them, the registry left as it is (task-11.8 decision 5).
  * `--publish` publishes each app to the marketplace and installs it from there by id (task-13.6
@@ -86,33 +123,45 @@ const idsOf = list =>
     : null;
 
 /**
- * The command that starts one agent on its roster port: `publicUrl`, when set, is where the browser
- * reaches its sign-in pages; `agentState`, when set, the folder holding each agent's sign-in store,
- * the agent's own under it by its id (task-12.13 decision 55).
+ * The command that starts one agent on `localhost` and its roster port, the program first: its
+ * entry's `start`, the kit's by default (task-22.3 decisions 2 and 6). `publicUrl`, when set, is
+ * where the browser reaches its sign-in pages; `agentState`, when set, the folder holding each
+ * agent's sign-in store, the agent's own under it by its id (task-12.13 decision 55). Each is passed
+ * to an agent whose `start` takes it, and the mode to a kit agent alone (task-22.3 decision 8).
  */
 export function agentCommand(entry, mode, {publicUrl, agentState} = {}) {
-  return [
-    'run',
-    'python',
-    '-m',
-    'app',
-    '--mode',
-    mode,
-    '--host',
-    'localhost',
-    '--port',
-    String(entry.port),
-    ...(publicUrl ? ['--public-url', publicUrl] : []),
-    ...(agentState ? ['--state-dir', join(agentState, entry.id)] : []),
-  ];
+  const start = entry.start ?? KIT_START;
+  const values = {
+    host: 'localhost',
+    port: String(entry.port),
+    ...(isKitAgent(entry) ? {mode} : {}),
+    ...(publicUrl ? {publicUrl} : {}),
+    ...(agentState ? {stateDir: join(agentState, entry.id)} : {}),
+  };
+  return fill(
+    [
+      ...start.command,
+      ...(publicUrl ? (start.publicUrl ?? []) : []),
+      ...(agentState ? (start.stateDir ?? []) : []),
+    ],
+    values,
+    entry.id,
+  );
 }
 
 /**
- * Under `--mode live --publish`, the command that starts a sign-in app's preview instance (task-13.7
- * decision 8): the same checkout in deterministic mode on `port`, gRPC on `grpcPort`, its sign-in
- * store in `stateDir`, and no public address, since no browser reaches it. Both ports are its own,
- * apart from the live agent's beside it (task 20.9). The fake accounts sign in there, and one card
- * serves every mode, so its paint is at the live card's version.
+ * The command that prints the preview credential of a sign-in app that is not a kit agent, run in
+ * its agent's folder against the agent the launcher started (task-22.3 decision 9).
+ */
+export const previewCommandOf = entry =>
+  fill(entry.previewCommand, {host: 'localhost', port: String(entry.port)}, entry.id);
+
+/**
+ * Under `--mode live --publish`, the command that starts a kit sign-in app's preview instance
+ * (task-13.7 decision 8): the same checkout in deterministic mode on `port`, gRPC on `grpcPort`, its
+ * sign-in store in `stateDir`, and no public address, since no browser reaches it. Both ports are
+ * its own, apart from the live agent's beside it (task 20.9). The fake accounts sign in there, and
+ * one card serves every mode, so its paint is at the live card's version.
  */
 export function previewInstanceCommand(port, grpcPort, stateDir) {
   return [
@@ -122,6 +171,26 @@ export function previewInstanceCommand(port, grpcPort, stateDir) {
     '--state-dir',
     stateDir,
   ];
+}
+
+/**
+ * What an app runs under the launch's mode (task-22.3 decision 8): a kit agent the mode itself; an
+ * agent that is not one is started the same way under every mode, and one that calls a model on
+ * every question says so on its entry.
+ */
+export function runsWords(entry, mode) {
+  if (isKitAgent(entry)) return mode;
+  return entry.alwaysLive ? 'live whatever the mode' : 'the same under every mode';
+}
+
+/** The launch line: the kit agents in the launch's mode, then each other app with what it runs. */
+export function launchLine(selected, mode, tier) {
+  const kit = selected.filter(isKitAgent);
+  const parts = [
+    ...(kit.length ? [`${kit.map(e => e.id).join(', ')} in ${mode} mode`] : []),
+    ...selected.filter(e => !isKitAgent(e)).map(e => `${e.id} ${runsWords(e, mode)}`),
+  ];
+  return `${parts.join(' · ')} (${tier} tier)`;
 }
 
 /** Where the apps checkout is, and which source said so — echoed on every run and every listing. */
@@ -154,14 +223,24 @@ export const cardUrlOf = port => `http://localhost:${port}/.well-known/agent-car
 export const tiersOf = roster => [...new Set(roster.map(entry => entry.tier))];
 
 /**
+ * An entry's catalog package, a folder of its app folder named as the package (task-22.3 decision
+ * 3): a kit agent's `<id>-catalog` by the scaffolder's convention; another agent's the one its
+ * `catalog` names, or none.
+ */
+const catalogPackageOf = entry =>
+  isKitAgent(entry) ? `${entry.id}-catalog` : (entry.catalog ?? null);
+
+/**
  * One roster entry against the checkout: where its agent and its catalog package are, or why it
- * cannot launch. `exists` answers for a path, so the plan reads nothing itself.
+ * cannot launch. `exists` answers for a path, so the plan reads nothing itself. A kit agent needs
+ * its agent's project file; another agent only its agent folder, a toolchain it needs left to its
+ * start (task-22.3 decision 7).
  */
 function placeEntry(entry, agentsDir, exists) {
   const dir = join(agentsDir, entry.folder);
   const agentDir = join(dir, 'agent');
-  const catalogPackage = `${entry.id}-catalog`;
-  const catalogDir = join(dir, catalogPackage);
+  const catalogPackage = catalogPackageOf(entry);
+  const catalogDir = catalogPackage ? join(dir, catalogPackage) : null;
   const placed = {
     ...entry,
     dir,
@@ -171,10 +250,13 @@ function placeEntry(entry, agentsDir, exists) {
     cardUrl: cardUrlOf(entry.port),
   };
   if (!exists(dir)) return {...placed, ok: false, reason: `no ${entry.folder}/ in the checkout`};
-  if (!exists(join(agentDir, 'pyproject.toml'))) {
+  if (isKitAgent(entry) && !exists(join(agentDir, 'pyproject.toml'))) {
     return {...placed, ok: false, reason: `no ${entry.folder}/agent/pyproject.toml`};
   }
-  if (!exists(join(catalogDir, 'package.json'))) {
+  if (!isKitAgent(entry) && !exists(agentDir)) {
+    return {...placed, ok: false, reason: `no ${entry.folder}/agent/ in the checkout`};
+  }
+  if (catalogPackage && !exists(join(catalogDir, 'package.json'))) {
     return {...placed, ok: false, reason: `no ${entry.folder}/${catalogPackage}/package.json`};
   }
   return {...placed, ok: true};

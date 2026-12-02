@@ -1,19 +1,30 @@
 /**
  * The launcher's dev roster (task-11.6 decisions 1 to 3): every app the launcher starts from the
  * apps checkout — its id, its folder in the checkout, its tier and its port. A launch runs one tier,
- * or several joined by commas.
- * The port is fixed here, the number the agent's own `default_port` carries, so the card URL the
- * registry stores stays right across restarts; a new app's author picks it at scaffold time and
- * adds the app here. The platform assigns no port: an app installed from outside the checkout is
- * reached at its own card URL.
+ * or several joined by commas. An app's tier is the group folder it sits in, `default` for an app at
+ * the top of the checkout (task-22.3 decision 4); `long-tail` is in no launch that does not name it.
+ * The port is fixed here, the number the agent's own default carries, so the card URL the registry
+ * stores stays right across restarts; a new app's author picks it at scaffold time and adds the app
+ * here. The platform assigns no port: an app installed from outside the checkout is reached at its
+ * own card URL.
  *
  * By the scaffolder's convention an app's folder holds its agent in `agent/` and its catalog package
  * in `<id>-catalog/`, the package named after the folder.
  *
+ * An entry that says nothing more is a kit agent, started by the kit's command (`KIT_START` in
+ * `launch-plan.mjs`). An agent that is not a kit agent names its own (task-22.3 decision 2): `start`
+ * holds its `command`, and, where it takes them, the arguments for a public address (`publicUrl`)
+ * and a state directory (`stateDir`), each word's `{host}`, `{port}`, `{publicUrl}` and `{stateDir}`
+ * filled by the launcher; it runs in `agent/` all the same. Its `catalog` names its catalog package,
+ * when it has one (decision 3); `alwaysLive` says it calls a model on every question (decision 8).
+ *
  * Under `--publish` an app whose card requires sign-in is previewed with a credential of the
  * launcher's own (task-13.6 decision 8): `previewAs` names the fake account the kit's
  * non-interactive entry signs the preview in as, the account the platform's recorder signs that app
- * in as; `previewKey` is the demo key of an app on an API key, its README's.
+ * in as; `previewKey` is the demo key of an app on an API key, its README's; `previewCommand` is the
+ * command, run in `agent/`, that prints the credential of a sign-in app that is not a kit agent
+ * (task-22.3 decision 9). `store` says where an agent that is not a kit agent keeps its sign-in
+ * store, under its folder, for the secret sweep: its key files and its sign-in file (decision 10).
  */
 export const DEFAULT_TIER = 'default';
 
@@ -30,5 +41,35 @@ export const ROSTER = [
     tier: 'mocks',
     port: 12002,
     previewKey: 'northlight-demo-key-4f7c2a',
+  },
+  {
+    id: 'shop-c',
+    folder: 'mocks/shop-c',
+    tier: 'mocks',
+    port: 12003,
+    start: {
+      command: ['go', 'run', '.', '--host', '{host}', '--port', '{port}'],
+      publicUrl: ['--public-url', '{publicUrl}'],
+      stateDir: ['--state-dir', '{stateDir}'],
+    },
+    previewCommand: [
+      'go',
+      'run',
+      '.',
+      'token',
+      '--member',
+      'mara',
+      '--url',
+      'http://{host}:{port}',
+    ],
+    store: {dir: 'agent/.state', keys: ['card-key.pem', 'id-token-key.pem'], signIn: 'signin.json'},
+  },
+  {
+    id: 'weather',
+    folder: 'long-tail/weather',
+    tier: 'long-tail',
+    port: 13001,
+    start: {command: ['uv', 'run', 'weathervane', '--host', '{host}', '--port', '{port}']},
+    alwaysLive: true,
   },
 ];

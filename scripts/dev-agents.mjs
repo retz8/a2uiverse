@@ -14,14 +14,18 @@
  * otherwise (task-11.6 decisions 1 to 4), or several joined by commas (task-13.8 decision 21).
  *
  * A launch starts every agent — and, under `--then` (what `dev:all` uses), the platform — at once,
- * builds the catalog packages through the checkout's own turbo, and packs each with this repo's
- * Stellify. Once the orchestrator answers, each app is installed through its install operation as
+ * each agent by its roster entry's command, the kit's unless the entry names its own (task-22.3
+ * decision 2), in a process group of its own that stopping the launch stops whole. It builds the
+ * catalog packages through the checkout's own turbo, and packs each with this repo's Stellify; an
+ * app with no catalog package is installed from its card URL alone (task-22.3 decision 3). Once the
+ * orchestrator answers, each app is installed through its install operation as
  * soon as its own card answers; then the roster apps this launch did not install — another tier's,
  * those `--only` left out, those that failed — are uninstalled, so the registry holds what runs
  * (decisions 5 to 9). With no orchestrator answering, the agents run, not installed. Stopping
  * uninstalls nothing: the next launch reconciles (decision 10). Under `--no-install` the agents run
  * and nothing is built, packed, installed or uninstalled: the apps are installed by hand through the
- * registry command (task-11.8 decision 5).
+ * registry command (task-11.8 decision 5). The mode reaches kit agents alone; the launch line and the
+ * listing say what each other app runs (task-22.3 decision 8).
  *
  * Under `--publish` each app goes through the marketplace the orchestrator installs from (task-13.6):
  * the dev publisher `a2uiverse-apps` is established once, kept in the launcher's own file
@@ -31,10 +35,12 @@
  * installed from the marketplace. `--publisher-file` keeps the dev publisher in that file instead
  * (task-14.10 decision 4). `--leave-uninstalled` names apps published and left uninstalled — in the
  * Store, not on the canvas, for the store loop to offer (task-15.10 decision 2); the reconcile takes
- * out an install of one an earlier launch left. Under `--mode live`, whose agents refuse the fake accounts, each
- * sign-in app's preview is taken from a deterministic instance of the same checkout on free ports,
+ * out an install of one an earlier launch left. Under `--mode live`, whose kit agents refuse the fake accounts, each
+ * kit sign-in app's preview is taken from a deterministic instance of the same checkout on free ports,
  * its sign-in store in a temporary folder, stopped once the preview is captured; the app is then
- * published against the live agent's card (task-13.7 decision 8). A marketplace that does not
+ * published against the live agent's card (task-13.7 decision 8). A sign-in app that is not a kit
+ * agent is previewed from the launched agent under every mode (task-22.3 decision 9). An app with
+ * no catalog package is previewed and published with nothing packed. A marketplace that does not
  * answer, or a publisher that cannot be established, installs nothing, as an orchestrator that does
  * not answer; a refused preview,
  * publish or install leaves that app out, as any failure does. The reconcile stays the registry's:
@@ -73,11 +79,13 @@ import {DEFAULT_TIER, ROSTER} from './dev-roster.mjs';
 import {
   agentCommand,
   appsToUninstall,
+  launchLine,
   parseLaunchArgs,
   planLaunch,
   previewInstanceCommand,
   publicUrlsOf,
   resolveAgentsDir,
+  runsWords,
 } from './launch-plan.mjs';
 import {
   DEV_PUBLISHER,
@@ -127,6 +135,24 @@ const log = message => console.error(`dev:agents — ${message}`);
 /** The preview instances running under `--mode live --publish`, stopped with the launch. */
 const previewInstances = new Set();
 
+/**
+ * Start an agent's command in a process group of its own, so that stopping it stops whatever it
+ * started: `go run` keeps the program it built running when only `go` is signalled.
+ */
+function spawnAgent([program, ...args], cwd) {
+  return spawn(program, args, {cwd, stdio: ['ignore', 'pipe', 'pipe'], detached: true});
+}
+
+/** Signal an agent's whole process group; one that never started has none. */
+function stopGroup(child, signal = 'SIGINT') {
+  if (child.pid === undefined) return;
+  try {
+    process.kill(-child.pid, signal);
+  } catch {
+    // The group is gone already.
+  }
+}
+
 function fail(message) {
   log(message);
   process.exit(2);
@@ -166,16 +192,15 @@ async function waitFor(check, ms, gone = () => null) {
 }
 
 /**
- * Start one agent on its roster port, and begin waiting for its card. `ready` resolves to null once
- * the card answers, or to the reason it never came up. `publicUrl`, when set, is where the browser
- * reaches the agent's sign-in pages; its card and the rest stay on `localhost`. `agentState`, when
- * set, holds the agent's sign-in store in place of its own (task-12.13 decision 55).
+ * Start one agent on its roster port, by its entry's command (task-22.3 decision 2), and begin
+ * waiting for its card. `ready` resolves to null once the card answers, or to the reason it never
+ * came up — a toolchain missing from the machine among them (decision 7). `publicUrl`, when set, is
+ * where the browser reaches the agent's sign-in pages; its card and the rest stay on `localhost`.
+ * `agentState`, when set, holds the agent's sign-in store in place of its own (task-12.13 decision
+ * 55). Each reaches an agent whose command takes it.
  */
 function start(entry, mode, color, publicUrl, agentState) {
-  const child = spawn('uv', agentCommand(entry, mode, {publicUrl, agentState}), {
-    cwd: entry.agentDir,
-    stdio: ['ignore', 'pipe', 'pipe'],
-  });
+  const child = spawnAgent(agentCommand(entry, mode, {publicUrl, agentState}), entry.agentDir);
   const prefix = `${color}[${entry.id}]${RESET}`;
   pipe(child.stdout, prefix, process.stdout);
   pipe(child.stderr, prefix, process.stderr);
@@ -288,10 +313,7 @@ async function startPreviewInstance(entry) {
   const grpcPort = await freePort();
   const stateDir = await mkdtemp(join(tmpdir(), `a2uiverse-preview-${entry.id}-`));
   const cardUrl = `http://localhost:${port}/.well-known/agent-card.json`;
-  const child = spawn('uv', previewInstanceCommand(port, grpcPort, stateDir), {
-    cwd: entry.agentDir,
-    stdio: ['ignore', 'pipe', 'pipe'],
-  });
+  const child = spawnAgent(previewInstanceCommand(port, grpcPort, stateDir), entry.agentDir);
   const prefix = `${DIM}[${entry.id} preview]${RESET}`;
   pipe(child.stdout, prefix, process.stdout);
   pipe(child.stderr, prefix, process.stderr);
@@ -309,7 +331,7 @@ async function startPreviewInstance(entry) {
   const instance = {child, exited, stateDir};
   previewInstances.add(instance);
   const stop = async () => {
-    child.kill('SIGINT');
+    stopGroup(child);
     await exited;
     previewInstances.delete(instance);
     await rm(stateDir, {recursive: true, force: true});
@@ -343,11 +365,12 @@ async function readLiveCard(cardUrl) {
 
 /**
  * The preview of `entry`, whose live `card` requires sign-in: its document, or the reason it was
- * not captured. Under `--mode live` it is taken from a preview instance and the credential obtained
- * there; otherwise from the launched agent.
+ * not captured. Under `--mode live` a kit agent's is taken from a preview instance and the
+ * credential obtained there; otherwise from the launched agent. `files` is its catalog's, or null
+ * for an app with none, previewed with nothing packed.
  */
 async function capturePreview(entry, card, files, {marketplace, publisher}, mode) {
-  const instance = previewsFromInstance(mode, card)
+  const instance = previewsFromInstance(mode, card, entry)
     ? await startPreviewInstance(entry)
     : {card, cardUrl: entry.cardUrl, stop: async () => {}};
   if (instance.reason) return {reason: instance.reason};
@@ -357,7 +380,7 @@ async function capturePreview(entry, card, files, {marketplace, publisher}, mode
     const result = await preview({
       appId: entry.id,
       cardUrl: instance.cardUrl,
-      catalogs: [files],
+      catalogs: catalogsOf(files),
       credential,
       marketplace,
       publisher,
@@ -370,12 +393,15 @@ async function capturePreview(entry, card, files, {marketplace, publisher}, mode
   }
 }
 
+/** The catalogs a preview or a publish hands: the packed one's files, or none (task-22.3 decision 3). */
+const catalogsOf = files => (files ? [files] : []);
+
 /**
  * Preview, then publish, one app under `--publish` (task-13.6 decisions 7 to 9): the reason it is
  * left out, or null once the marketplace took it. The preview runs only for a card that requires
  * sign-in, with the credential `previewCredential` obtains, its document held in memory and handed
  * to publish; for any other card the marketplace captures the preview itself. The publish always
- * names the launched agent's card.
+ * names the launched agent's card, and hands its catalog's files, or nothing packed.
  */
 async function publishApp(entry, files, {marketplace, publisher, token}, mode) {
   let card;
@@ -401,7 +427,7 @@ async function publishApp(entry, files, {marketplace, publisher, token}, mode) {
     token,
     appId: entry.id,
     cardUrl: entry.cardUrl,
-    catalogs: [files],
+    catalogs: catalogsOf(files),
     ...(captured ? {preview: captured} : {}),
   });
   if (!answer.ok) return `the marketplace refused it:${indented(answer.findings)}`;
@@ -434,10 +460,12 @@ async function devPublisher(marketplace, publisherFile) {
 }
 
 /**
- * Build, pack, install and reconcile (decisions 5 to 9). Every failure is reported by name with its
- * reason and leaves that app out; the reconcile then takes out any install of it an earlier launch
- * left behind. `marketplace`, under `--publish`, is where each app is published before it is
- * installed from there by id (task-13.6), as the dev publisher held in `publisherFile`.
+ * Build, pack, install and reconcile (decisions 5 to 9). Only the apps with a catalog package are
+ * built and packed; the others are installed from their card URL alone (task-22.3 decision 3).
+ * Every failure is reported by name with its reason and leaves that app out; the reconcile then
+ * takes out any install of it an earlier launch left behind. `marketplace`, under `--publish`, is
+ * where each app is published before it is installed from there by id (task-13.6), as the dev
+ * publisher held in `publisherFile`.
  */
 async function installLaunch(
   selected,
@@ -461,10 +489,18 @@ async function installLaunch(
   const marketplaceUp =
     marketplace && waitFor(() => cardAnswers(`${marketplace}/index.json`), ORCHESTRATOR_TIMEOUT_MS);
 
-  log(`building ${selected.map(e => e.catalogPackage).join(', ')}…`);
-  for (const [id, reason] of await buildCatalogs(agentsDir, selected)) report(id, reason);
+  const withCatalog = selected.filter(e => e.catalogPackage);
+  if (withCatalog.length) {
+    log(`building ${withCatalog.map(e => e.catalogPackage).join(', ')}…`);
+    for (const [id, reason] of await buildCatalogs(agentsDir, withCatalog)) report(id, reason);
+  }
+  /** Each app still in the launch, with its packed catalog's files, or null when it has none. */
   const packed = new Map();
   for (const entry of selected.filter(e => !failed.has(e.id))) {
+    if (!entry.catalogPackage) {
+      packed.set(entry.id, null);
+      continue;
+    }
     const {files, reason} = await packCatalog(entry);
     if (reason) report(entry.id, reason);
     else packed.set(entry.id, files);
@@ -570,10 +606,11 @@ async function installLaunch(
 }
 
 /**
- * The listing (decision 11). Under `--publish` it also names the marketplace, the dev publisher's
- * file as it stands, and what each sign-in app's preview signs in with — read from disk, nothing
- * contacted, the exit code unchanged (task-13.6 decision 13) — and, under `--mode live`, that it
- * does so on a deterministic instance (task-13.7 decision 8).
+ * The listing (decision 11), each app with what it runs under the mode (task-22.3 decision 8). Under
+ * `--publish` it also names the marketplace, the dev publisher's file as it stands, and what each
+ * sign-in app's preview signs in with — read from disk, nothing contacted, the exit code unchanged
+ * (task-13.6 decision 13) — and, under `--mode live`, that a kit agent does so on a deterministic
+ * instance (task-13.7 decision 8).
  */
 function printListing({dir, source}, {tier, entries, fatal}, publishing, mode) {
   console.log(`agents dir: ${dir} (${source})`);
@@ -588,6 +625,7 @@ function printListing({dir, source}, {tier, entries, fatal}, publishing, mode) {
     e.id,
     e.folder,
     String(e.port),
+    runsWords(e, mode),
     ...(publishing ? [previewWords(e, mode)] : []),
     e.ok ? 'ok' : `skipped: ${e.reason}`,
   ]);
@@ -663,7 +701,7 @@ async function main() {
   const {selected} = plan;
   if (!selected.length) fail(`no launchable apps in the ${tier} tier`);
 
-  log(`${selected.map(e => e.id).join(', ')} in ${mode} mode (${tier} tier)`);
+  log(launchLine(selected, mode, tier));
   if (publicUrls.pattern) log(`sign-in pages at ${publicUrls.pattern} (A2UIVERSE_PUBLIC_URL)`);
   if (agentState) log(`sign-in stores under ${agentState} (--agent-state)`);
   if (marketplace)
@@ -679,14 +717,18 @@ async function main() {
     ]),
   );
 
-  /** Ctrl-C tears the whole group down — the agents, and the platform if we started it. */
+  /**
+   * Ctrl-C tears the whole launch down — each agent's process group, and the platform if we
+   * started it. Each agent runs in a group of its own, apart from the terminal's, so the launcher
+   * stops every group itself, and again as it exits, whatever ends it.
+   */
   let platform = null;
   let stopping = false;
   const stop = async () => {
     if (stopping) return;
     stopping = true;
     const instances = [...previewInstances];
-    for (const {child} of [...running.values(), ...instances]) child.kill('SIGINT');
+    for (const {child} of [...running.values(), ...instances]) stopGroup(child);
     platform?.kill('SIGINT');
     await Promise.all([...running.values(), ...instances].map(r => r.exited));
     await Promise.all(instances.map(i => rm(i.stateDir, {recursive: true, force: true})));
@@ -694,6 +736,10 @@ async function main() {
   };
   process.on('SIGINT', stop);
   process.on('SIGTERM', stop);
+  process.on('SIGHUP', stop);
+  process.on('exit', () => {
+    for (const {child} of [...running.values(), ...previewInstances]) stopGroup(child);
+  });
 
   if (then) {
     platform = spawn(then, {cwd: REPO_ROOT, shell: true, stdio: 'inherit'});

@@ -49,8 +49,12 @@ export async function cardAnswers(cardUrl) {
   }
 }
 
-/** The install request's body: one catalog's files, base64, as the install route reads them. */
+/**
+ * The install request's body: one catalog's files, base64, as the install route reads them, or no
+ * catalog for an app with none, installed from its card URL alone (task-22.3 decision 3).
+ */
 export function installBody(appId, cardUrl, files) {
+  if (!files) return {appId, cardUrl, catalogs: []};
   const encoded = {};
   for (const [path, bytes] of files) encoded[path] = Buffer.from(bytes).toString('base64');
   return {appId, cardUrl, catalogs: [{files: encoded}]};

@@ -3,7 +3,7 @@ import {test} from 'node:test';
 
 import {asksSignIn, readCard} from '@a2uiverse/card';
 import {ROSTER} from './dev-roster.mjs';
-import {previewCredential, previewsFromInstance} from './launch-preview.mjs';
+import {previewCredential, previewsFromInstance, runPreviewCommand} from './launch-preview.mjs';
 
 /** A card as a kit agent serves it for A2A 0.3, carrying `signIn`, read as the launcher reads one. */
 const cardWith = (signIn = {}) =>
@@ -133,22 +133,110 @@ test('a roster entry naming no preview credential, or a scheme the launcher cann
   assert.match((await previewCredential(basic, {id: 'x'})).reason, /cannot sign a preview in/);
 });
 
-test('under live mode every sign-in app previews from a deterministic instance, a key app among them; otherwise none does (task-13.7 decisions 8 and 9)', () => {
+test('under live mode every kit sign-in app previews from a deterministic instance, a key app among them; otherwise none does (task-13.7 decisions 8 and 9)', () => {
   const open = cardWith({securitySchemes: {}, security: []});
-  assert.equal(previewsFromInstance('live', OAUTH_CARD), true);
-  assert.equal(previewsFromInstance('live', KEY_CARD), true);
-  assert.equal(previewsFromInstance('live', open), false);
+  const kit = {id: 'github', previewAs: 'retz8'};
+  assert.equal(previewsFromInstance('live', OAUTH_CARD, kit), true);
+  assert.equal(previewsFromInstance('live', KEY_CARD, kit), true);
+  assert.equal(previewsFromInstance('live', open, kit), false);
   for (const mode of ['deterministic', 'stub']) {
-    assert.equal(previewsFromInstance(mode, OAUTH_CARD), false);
-    assert.equal(previewsFromInstance(mode, KEY_CARD), false);
+    assert.equal(previewsFromInstance(mode, OAUTH_CARD, kit), false);
+    assert.equal(previewsFromInstance(mode, KEY_CARD, kit), false);
   }
 });
 
-test('every roster preview credential names one account or one key', () => {
+const SHOP_C = {
+  ...ROSTER.find(entry => entry.id === 'shop-c'),
+  agentDir: '/apps/mocks/shop-c/agent',
+};
+
+/** A preview command's run, scripted: what it answers, and each command it was handed. */
+function scripted(answer) {
+  const seen = [];
+  const run = async (argv, options) => {
+    seen.push({argv, options});
+    return answer;
+  };
+  return {seen, run};
+}
+
+test('the preview of an app that is not a kit agent is taken from the launched agent under every mode (task-22.3 decision 9)', () => {
+  for (const mode of ['deterministic', 'stub', 'live']) {
+    assert.equal(previewsFromInstance(mode, OAUTH_CARD, SHOP_C), false);
+  }
+});
+
+test("a command's preview credential is what it prints, run in the agent's folder against the launched agent (task-22.3 decision 9)", async () => {
+  const command = scripted({code: 0, stdout: 'shop-c-token-0123456789\n', stderr: ''});
+  assert.deepEqual(await previewCredential(OAUTH_CARD, SHOP_C, {run: command.run}), {
+    credential: 'shop-c-token-0123456789',
+  });
+  assert.deepEqual(command.seen, [
+    {
+      argv: ['go', 'run', '.', 'token', '--member', 'mara', '--url', 'http://localhost:12003'],
+      options: {cwd: '/apps/mocks/shop-c/agent', timeoutMs: 90_000},
+    },
+  ]);
+});
+
+test('a preview command that fails leaves the app out, its reason quoting the command and its last error line, never what it printed', async () => {
+  const shown = '`go run . token --member mara --url http://localhost:12003`';
+  const cases = [
+    [
+      {code: 1, stdout: 'half-a-token-0123456789', stderr: 'go: downloading\ntoken: refused\n'},
+      `its preview command ${shown} exited (1): token: refused`,
+    ],
+    [{code: 0, stdout: '\n', stderr: ''}, `its preview command ${shown} printed nothing`],
+    [
+      {code: 0, stdout: 'line-one-0123456789\nline-two-0123456789\n', stderr: ''},
+      `its preview command ${shown} printed more than one line`,
+    ],
+    [
+      {timedOut: true, stdout: 'late-0123456789', stderr: ''},
+      `its preview command ${shown} did not finish in 90 s`,
+    ],
+    [{error: 'spawn go ENOENT'}, `its preview command ${shown} could not start: spawn go ENOENT`],
+  ];
+  for (const [answer, reason] of cases) {
+    const got = await previewCredential(OAUTH_CARD, SHOP_C, {run: scripted(answer).run});
+    assert.deepEqual(got, {reason});
+  }
+});
+
+test('a sign-in app that is not a kit agent and names no preview command is a reason', async () => {
+  const {previewCommand: _, ...silent} = SHOP_C;
+  assert.match((await previewCredential(OAUTH_CARD, silent)).reason, /names no previewCommand/);
+});
+
+test('the preview command runner hands back what the command printed, and stops one that outlives its time', async () => {
+  const printed = await runPreviewCommand(
+    [process.execPath, '-e', "process.stdout.write('a-token\\n'); console.error('a note')"],
+    {cwd: process.cwd(), timeoutMs: 10_000},
+  );
+  assert.deepEqual(printed, {code: 0, stdout: 'a-token\n', stderr: 'a note\n'});
+  const slow = await runPreviewCommand([process.execPath, '-e', 'setTimeout(() => {}, 30_000)'], {
+    cwd: process.cwd(),
+    timeoutMs: 200,
+  });
+  assert.equal(slow.timedOut, true);
+  assert.deepEqual(
+    await runPreviewCommand(['a2uiverse-no-such-program'], {cwd: process.cwd(), timeoutMs: 1_000}),
+    {
+      error: 'spawn a2uiverse-no-such-program ENOENT',
+    },
+  );
+});
+
+test('every roster preview credential names one account, one key or one command', () => {
+  const fields = ['previewAs', 'previewKey', 'previewCommand'];
   for (const entry of ROSTER) {
-    assert.ok(!(entry.previewAs && entry.previewKey), `${entry.id} names both`);
+    assert.ok(
+      fields.filter(field => field in entry).length <= 1,
+      `${entry.id} names more than one`,
+    );
     for (const field of ['previewAs', 'previewKey']) {
       if (field in entry) assert.equal(typeof entry[field], 'string');
     }
+    if ('previewCommand' in entry) assert.ok(Array.isArray(entry.previewCommand));
   }
 });

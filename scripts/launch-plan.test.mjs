@@ -4,15 +4,20 @@ import {test} from 'node:test';
 
 import {DEFAULT_TIER, ROSTER} from './dev-roster.mjs';
 import {
+  KIT_START,
   MODES,
   agentCommand,
   appsToUninstall,
   cardUrlOf,
+  isKitAgent,
+  launchLine,
   parseLaunchArgs,
   planLaunch,
+  previewCommandOf,
   previewInstanceCommand,
   publicUrlsOf,
   resolveAgentsDir,
+  runsWords,
   tiersOf,
 } from './launch-plan.mjs';
 
@@ -49,8 +54,8 @@ test('resolveAgentsDir prefers the flag, then the env, then the sibling default'
   });
 });
 
-test('the roster: the five vendor apps in the default tier, the two stores in the mock tier', () => {
-  assert.deepEqual(tiersOf(ROSTER), ['default', 'mocks']);
+test('the roster: the five vendor apps in the default tier, the three stores in the mock tier, Weathervane in the long-tail tier', () => {
+  assert.deepEqual(tiersOf(ROSTER), ['default', 'mocks', 'long-tail']);
   assert.deepEqual(ids(ROSTER.filter(e => e.tier === 'default')), [
     'github',
     'gmail',
@@ -58,12 +63,58 @@ test('the roster: the five vendor apps in the default tier, the two stores in th
     'circleci',
     'linear',
   ]);
-  assert.deepEqual(ids(ROSTER.filter(e => e.tier === 'mocks')), ['shop-a', 'shop-b']);
+  assert.deepEqual(ids(ROSTER.filter(e => e.tier === 'mocks')), ['shop-a', 'shop-b', 'shop-c']);
+  assert.deepEqual(ids(ROSTER.filter(e => e.tier === 'long-tail')), ['weather']);
 });
 
 test('the roster: one id per app and one port per app, across every tier', () => {
   assert.equal(new Set(ids(ROSTER)).size, ROSTER.length);
   assert.equal(new Set(ROSTER.map(e => e.port)).size, ROSTER.length);
+});
+
+test("the roster: an app's tier is the group folder it sits in, default at the top (task-22.3 decision 4)", () => {
+  for (const {id, folder, tier} of ROSTER) {
+    const [group, ...rest] = folder.split('/');
+    assert.equal(tier, rest.length ? group : DEFAULT_TIER, id);
+  }
+});
+
+test('the roster: the seven kit agents say nothing of how they start; Shop C and Weathervane name their commands (task-22.3 decisions 2 and 5)', () => {
+  assert.deepEqual(ids(ROSTER.filter(isKitAgent)), [
+    'github',
+    'gmail',
+    'calendar',
+    'circleci',
+    'linear',
+    'shop-a',
+    'shop-b',
+  ]);
+  assert.deepEqual(
+    ROSTER.filter(entry => !isKitAgent(entry)).map(({id, folder, tier, port}) => ({
+      id,
+      folder,
+      tier,
+      port,
+    })),
+    [
+      {id: 'shop-c', folder: 'mocks/shop-c', tier: 'mocks', port: 12003},
+      {id: 'weather', folder: 'long-tail/weather', tier: 'long-tail', port: 13001},
+    ],
+  );
+});
+
+test('every roster command fills every slot, under every mode, with and without the options', () => {
+  const options = [{}, {publicUrl: 'https://tunnel.example', agentState: '/tmp/agents'}];
+  for (const entry of ROSTER) {
+    for (const mode of MODES) {
+      for (const option of options) {
+        for (const word of agentCommand(entry, mode, option)) assert.doesNotMatch(word, /[{}]/);
+      }
+    }
+    if (entry.previewCommand) {
+      for (const word of previewCommandOf(entry)) assert.doesNotMatch(word, /[{}]/);
+    }
+  }
 });
 
 test('every roster tier launches whole from a whole checkout', () => {
@@ -74,9 +125,10 @@ test('every roster tier launches whole from a whole checkout', () => {
   }
 });
 
-test('the default tier runs the vendor apps alone; the mock tier the two stores alone', () => {
+test('the default tier runs the vendor apps alone; the mock tier the three stores alone; the long-tail tier Weathervane alone', () => {
   assert.deepEqual(ids(plan().selected), ['github', 'gmail', 'calendar', 'circleci', 'linear']);
-  assert.deepEqual(ids(plan({tier: 'mocks'}).selected), ['shop-a', 'shop-b']);
+  assert.deepEqual(ids(plan({tier: 'mocks'}).selected), ['shop-a', 'shop-b', 'shop-c']);
+  assert.deepEqual(ids(plan({tier: 'long-tail'}).selected), ['weather']);
 });
 
 test('an entry is placed by the convention: its agent, its catalog package, its card URL', () => {
@@ -86,6 +138,155 @@ test('an entry is placed by the convention: its agent, its catalog package, its 
   assert.equal(shopA.catalogPackage, 'shop-a-catalog');
   assert.equal(shopA.cardUrl, 'http://localhost:12001/.well-known/agent-card.json');
   assert.equal(cardUrlOf(11001), 'http://localhost:11001/.well-known/agent-card.json');
+});
+
+test('an entry that is not a kit agent is placed in its agent folder, with no catalog unless it names one (task-22.3 decisions 3 and 7)', () => {
+  const shopC = plan({tier: 'mocks'}).selected.find(e => e.id === 'shop-c');
+  assert.equal(shopC.agentDir, '/apps/mocks/shop-c/agent');
+  assert.equal(shopC.catalogPackage, null);
+  assert.equal(shopC.catalogDir, null);
+  assert.equal(shopC.cardUrl, 'http://localhost:12003/.well-known/agent-card.json');
+  const roster = [
+    {
+      id: 'genkit',
+      folder: 'long-tail/genkit',
+      tier: 'long-tail',
+      port: 13002,
+      catalog: 'x-catalog',
+    },
+  ].map(entry => ({...entry, start: {command: ['node', 'agent.js', '--port', '{port}']}}));
+  const [named] = plan({roster, tier: 'long-tail'}).selected;
+  assert.equal(named.catalogPackage, 'x-catalog');
+  assert.equal(named.catalogDir, '/apps/long-tail/genkit/x-catalog');
+});
+
+test('an entry that is not a kit agent launches with no project file of the kit; its folder, its agent folder and a catalog it names are checked (task-22.3 decision 7)', () => {
+  const noProject = path => path.startsWith(CHECKOUT) && !path.endsWith('pyproject.toml');
+  const {selected} = planLaunch({
+    roster: ROSTER,
+    tier: 'mocks',
+    agentsDir: CHECKOUT,
+    exists: noProject,
+  });
+  assert.deepEqual(ids(selected), ['shop-c']);
+  const cases = [
+    ['mocks/shop-c', 'no mocks/shop-c/ in the checkout'],
+    ['mocks/shop-c/agent', 'no mocks/shop-c/agent/ in the checkout'],
+  ];
+  for (const [missing, reason] of cases) {
+    const shopC = plan({tier: 'mocks', missing: [missing]}).entries.find(e => e.id === 'shop-c');
+    assert.equal(shopC.ok, false);
+    assert.equal(shopC.reason, reason);
+  }
+  const roster = [
+    {
+      id: 'genkit',
+      folder: 'long-tail/genkit',
+      tier: 'long-tail',
+      port: 13002,
+      catalog: 'x-catalog',
+      start: {command: ['node', 'agent.js']},
+    },
+  ];
+  const [genkit] = plan({
+    roster,
+    tier: 'long-tail',
+    missing: ['long-tail/genkit/x-catalog'],
+  }).entries;
+  assert.equal(genkit.reason, 'no long-tail/genkit/x-catalog/package.json');
+});
+
+test("an entry's start command is filled: Shop C takes its public address and state directory when the launch has them, Weathervane nothing more, neither the mode (task-22.3 decisions 2, 6 and 8)", () => {
+  const [shopC, weather] = ROSTER.filter(entry => !isKitAgent(entry));
+  for (const mode of MODES) {
+    assert.deepEqual(agentCommand(shopC, mode), [
+      'go',
+      'run',
+      '.',
+      '--host',
+      'localhost',
+      '--port',
+      '12003',
+    ]);
+    assert.deepEqual(
+      agentCommand(shopC, mode, {
+        publicUrl: 'https://tunnel-12003.example',
+        agentState: '/tmp/agents',
+      }),
+      [
+        'go',
+        'run',
+        '.',
+        '--host',
+        'localhost',
+        '--port',
+        '12003',
+        '--public-url',
+        'https://tunnel-12003.example',
+        '--state-dir',
+        join('/tmp/agents', 'shop-c'),
+      ],
+    );
+    assert.deepEqual(
+      agentCommand(weather, mode, {
+        publicUrl: 'https://tunnel-13001.example',
+        agentState: '/tmp/agents',
+      }),
+      ['uv', 'run', 'weathervane', '--host', 'localhost', '--port', '13001'],
+    );
+  }
+});
+
+test("the kit's command is the default of the same mechanism, the mode filled for a kit agent alone", () => {
+  assert.deepEqual(KIT_START.command, [
+    'uv',
+    'run',
+    'python',
+    '-m',
+    'app',
+    '--mode',
+    '{mode}',
+    '--host',
+    '{host}',
+    '--port',
+    '{port}',
+  ]);
+  const naming = {id: 'x', port: 13009, start: {command: ['x', '--mode', '{mode}']}};
+  assert.throws(() => agentCommand(naming, 'live'), /x's command leaves \{mode\} unfilled/);
+});
+
+test("Shop C's preview credential is its store's token command as the trade member, against the store the launcher started (task-22.3 decision 9)", () => {
+  const shopC = ROSTER.find(entry => entry.id === 'shop-c');
+  assert.deepEqual(previewCommandOf(shopC), [
+    'go',
+    'run',
+    '.',
+    'token',
+    '--member',
+    'mara',
+    '--url',
+    'http://localhost:12003',
+  ]);
+});
+
+test('what each app runs: a kit agent the launch mode, Weathervane live whatever the mode, Shop C the same under every mode (task-22.3 decision 8)', () => {
+  const byId = id => ROSTER.find(entry => entry.id === id);
+  assert.equal(runsWords(byId('shop-a'), 'stub'), 'stub');
+  assert.equal(runsWords(byId('weather'), 'deterministic'), 'live whatever the mode');
+  assert.equal(runsWords(byId('shop-c'), 'live'), 'the same under every mode');
+  const selected = plan({tier: 'mocks,long-tail'}).selected;
+  assert.equal(
+    launchLine(selected, 'deterministic', 'mocks,long-tail'),
+    'shop-a, shop-b in deterministic mode · shop-c the same under every mode · weather live whatever the mode (mocks,long-tail tier)',
+  );
+  assert.equal(
+    launchLine(plan({tier: 'long-tail'}).selected, 'stub', 'long-tail'),
+    'weather live whatever the mode (long-tail tier)',
+  );
+  assert.equal(
+    launchLine(plan().selected, 'live', 'default'),
+    'github, gmail, calendar, circleci, linear in live mode (default tier)',
+  );
 });
 
 test('several tiers joined by commas launch together, --only narrowing across them', () => {
@@ -99,6 +300,7 @@ test('several tiers joined by commas launch together, --only narrowing across th
     'linear',
     'shop-a',
     'shop-b',
+    'shop-c',
   ]);
   assert.deepEqual(ids(plan({tier: 'mocks, default', only: ['linear', 'shop-a']}).selected), [
     'linear',
@@ -108,12 +310,12 @@ test('several tiers joined by commas launch together, --only narrowing across th
 
 test('an unknown tier stops the launch, naming the tiers there are', () => {
   const unknown =
-    "unknown --tier 'staging' (expected default | mocks, or several joined by commas)";
+    "unknown --tier 'staging' (expected default | mocks | long-tail, or several joined by commas)";
   const {fatal, selected} = plan({tier: 'staging'});
   assert.deepEqual(selected, []);
   assert.deepEqual(fatal, [unknown]);
   assert.deepEqual(plan({tier: 'default,staging'}).fatal, [
-    "unknown --tier 'default,staging' (expected default | mocks, or several joined by commas)",
+    "unknown --tier 'default,staging' (expected default | mocks | long-tail, or several joined by commas)",
   ]);
 });
 
@@ -187,6 +389,17 @@ test('the reconcile takes out the other tier, what --only left out, and what fai
   );
 });
 
+test('the reconcile takes out Shop C and Weathervane from a launch that does not run them, an install by hand included (task-22.3 decision 11)', () => {
+  assert.deepEqual(
+    appsToUninstall({
+      installedIds: ['github', 'shop-c', 'weather'],
+      roster: ROSTER,
+      launchedIds: ['github'],
+    }),
+    ['shop-c', 'weather'],
+  );
+});
+
 test('the reconcile leaves alone an installed app the roster does not name', () => {
   assert.deepEqual(
     appsToUninstall({
@@ -240,6 +453,7 @@ test('--publish is a usage error beside --no-install (task-13.6 decision 1)', ()
 
 test('a preview instance is the checkout in deterministic mode on its own ports and store, with no public address (task-13.7 decision 8, task 20.9)', () => {
   assert.deepEqual(previewInstanceCommand(53117, 53118, '/tmp/a2uiverse-preview-github-x'), [
+    'uv',
     'run',
     'python',
     '-m',
@@ -287,6 +501,7 @@ test('--agent-state gives each agent a sign-in store of its own under the folder
   assert.equal(parseLaunchArgs([], {defaultTier: DEFAULT_TIER}).agentState, undefined);
   const github = {id: 'github', port: 11001};
   assert.deepEqual(agentCommand(github, 'deterministic', {agentState: '/tmp/agents'}), [
+    'uv',
     'run',
     'python',
     '-m',
@@ -301,6 +516,7 @@ test('--agent-state gives each agent a sign-in store of its own under the folder
     join('/tmp/agents', 'github'),
   ]);
   assert.deepEqual(agentCommand(github, 'live', {publicUrl: 'https://tunnel-11001.example'}), [
+    'uv',
     'run',
     'python',
     '-m',

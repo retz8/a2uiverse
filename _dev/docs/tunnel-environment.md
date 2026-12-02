@@ -52,8 +52,8 @@ Platform processes are `1000x`; vendor agents are `11001+` and mock agents `1200
 | shell-catalog fixture (dev-only) | 5174 locally; 5173 through the tunnel, while the client is down | on 5173 | `a2uiverse` |
 | vendor agents | 11001–11005 | sign-in pages | `a2uiverse-apps` (table there) |
 | vendor agents' gRPC | 11101–11105 | no | `a2uiverse-apps` |
-| mock agents | 12001–12002 | no | `a2uiverse-apps` (`mocks/`, the launcher's mock tier) |
-| Shop C, started by hand | 12003 | its sign-in page | `a2uiverse-apps` (`mocks/shop-c/`) |
+| Shop A and Shop B | 12001–12002 | no | `a2uiverse-apps` (`mocks/`, the launcher's mock tier) |
+| Shop C | 12003 | its sign-in page | `a2uiverse-apps` (`mocks/shop-c/`, the launcher's mock tier) |
 | mock agents' gRPC | 12101+ | no | `a2uiverse-apps` |
 | upstream restaurant finder | 11006 | no | `../a2ui-upstream/`, a worktree of the A2UI fork at `upstream/main` |
 
@@ -123,19 +123,13 @@ A2UI_RECORD_DIR=<scratch dir> pnpm dev:all --mode live   # live MCP; the variabl
 The mock tier (synthesis acceptance) runs in place of the real roster:
 
 ```bash
-pnpm dev:all --tier mocks              # shop-a 12001 · shop-b 12002, deterministic
-pnpm dev:all --tier mocks --mode live  # the same, live
-pnpm dev:all --tier default,mocks      # the five apps and the two stores in one launch
+pnpm dev:all --tier mocks              # shop-a 12001 · shop-b 12002 deterministic · shop-c 12003
+pnpm dev:all --tier mocks --mode live  # the same, Shop A and Shop B live
+pnpm dev:all --tier default,mocks      # the five apps and the three stores in one launch
+pnpm dev:all --tier mocks --only shop-a,shop-b   # the two kit stores alone
 ```
 
-Shop C is not in the launcher's roster. It is started by hand beside the mock tier, its sign-in page on the tunnel through port 12003 and everything else on `localhost`, then installed from its card URL alone or published with Stellify by hand (its agent's README in `a2uiverse-apps`):
-
-```bash
-# in ../a2uiverse-apps/mocks/shop-c/agent
-go run . --public-url https://<tunnel-id>-12003.asse.devtunnels.ms --state-dir <scratch dir>
-# here, once it answers
-pnpm --filter @a2uiverse/orchestrator registry install shop-c http://localhost:12003/.well-known/agent-card.json
-```
+Shop C, written by hand in Go, starts with `go run .` in its agent's folder and runs the same under every mode. With `A2UIVERSE_PUBLIC_URL` set the launcher gives it `--public-url` on 12003's tunnel address, where the browser opens its sign-in page, and everything else stays on `localhost`. It keeps its keys, its registered clients and its tokens in its own `agent/.state`, or under `--agent-state`. It has no catalog package, so it is installed from its card URL alone, and under `--publish` it is previewed as its trade member with the token its own `go run . token --member mara` prints.
 
 Live sign-in returns to each agent's finish address, so GitHub's OAuth App and the Google client register the tunnel finish address beside the `localhost` one (each agent's README). CircleCI's sign-in server takes only a loopback return address, so CircleCI runs with `A2UIVERSE_PUBLIC_URL` unset — a launcher of its own, `--only circleci --no-install`, beside one for the other apps, and the orchestrator restarted after to read its card — and a return the remote browser cannot reach is carried by hand: in the sign-in window, `http://localhost:<port>` is replaced by the port's tunnel URL, the rest kept, once for the agent's sign-in page and once for CircleCI's return to it. The beat driver's return to its `127.0.0.1` address is delivered on the Mac: the address the window ends on, run as `curl '<address>'` in a terminal there.
 

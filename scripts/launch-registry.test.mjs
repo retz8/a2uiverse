@@ -84,3 +84,14 @@ test('the install body: the app, its card URL, one catalog of base64 files', () 
     },
   );
 });
+
+test('an app with no catalog is installed from its card URL with an empty list of catalogs (task-22.3 decision 3)', () => {
+  assert.deepEqual(
+    installBody('weather', 'http://localhost:13001/.well-known/agent-card.json', null),
+    {
+      appId: 'weather',
+      cardUrl: 'http://localhost:13001/.well-known/agent-card.json',
+      catalogs: [],
+    },
+  );
+});

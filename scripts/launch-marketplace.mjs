@@ -16,6 +16,8 @@
 import {mkdir, readFile, rename, writeFile} from 'node:fs/promises';
 import {dirname, join} from 'node:path';
 
+import {previewCommandOf} from './launch-plan.mjs';
+
 /** The dev publisher's name (decision 3): what the Store shows as the roster apps' publisher. */
 export const DEV_PUBLISHER = 'a2uiverse-apps';
 
@@ -184,9 +186,11 @@ export function publisherLine(known, path) {
 
 /**
  * What a roster entry's preview signs in with, for the listing: its account or its demo key — under
- * `--mode live`, on a deterministic instance (task-13.7 decision 8).
+ * `--mode live`, on a deterministic instance (task-13.7 decision 8) — or what its command prints,
+ * from the launched agent under every mode (task-22.3 decision 9).
  */
 export function previewWords(entry, mode) {
+  if (entry.previewCommand) return `previews with \`${previewCommandOf(entry).join(' ')}\``;
   const on = mode === 'live' ? ' on a deterministic instance' : '';
   if (entry.previewAs) return `previews as ${entry.previewAs}${on}`;
   if (entry.previewKey) return `previews with its demo key${on}`;

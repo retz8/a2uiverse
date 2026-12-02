@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
+import {generateKeyPairSync} from 'node:crypto';
 import {mkdirSync, mkdtempSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -10,7 +11,9 @@ import {
   marketplaceFiles,
   marketplaceStateOf,
   secretsOfAgentStore,
+  secretsOfKeyFile,
   secretsOfPublisherFile,
+  secretsOfSignInFile,
   secretsOfVault,
   sweep,
 } from './sweep-secrets.mjs';
@@ -57,6 +60,47 @@ test("the vault's secrets: each account's token or key and its refresh token, no
 
 test("an agent store's secrets: the signing key's private part, the vendor's tokens, its own registration's secret", () => {
   assert.deepEqual(secretsOfAgentStore(store).sort(), [SIGNING, UPSTREAM, VENDOR].sort());
+});
+
+/** A P-256 key as Shop C keeps it: an `EC PRIVATE KEY` PEM, with its private part as a JWK. */
+function ecKey() {
+  const {privateKey} = generateKeyPairSync('ec', {namedCurve: 'P-256'});
+  return {
+    pem: privateKey.export({type: 'sec1', format: 'pem'}),
+    d: privateKey.export({format: 'jwk'}).d,
+  };
+}
+
+/** Shop C's sign-in file: clients with no secret, tokens by hash alone. */
+const SHOP_C_SIGN_IN = {
+  clients: {'client-0123456789abcdef': {name: 'A2UIVerse', grants: ['device_code'], issued: 't'}},
+  access: {
+    ['h'.repeat(43)]: {
+      clientId: 'client-0123456789abcdef',
+      subject: 'mara',
+      refresh: 'r'.repeat(43),
+    },
+  },
+  refresh: {['r'.repeat(43)]: {clientId: 'client-0123456789abcdef', subject: 'mara'}},
+};
+
+test("a key file's secrets: each line of its PEM body, and its private part as a JSON Web Key writes it (task-22.3 decision 10)", () => {
+  const key = ecKey();
+  const lines = key.pem.trim().split('\n').slice(1, -1);
+  assert.equal(lines.length, 3);
+  assert.deepEqual(secretsOfKeyFile(key.pem).sort(), [...lines, key.d].sort());
+});
+
+test("a sign-in file's secrets: every string under a key ending in token or secret, in any case; Shop C's holds none", () => {
+  assert.deepEqual(secretsOfSignInFile(SHOP_C_SIGN_IN), []);
+  assert.deepEqual(
+    secretsOfSignInFile({
+      clients: {c: {clientSecret: 'a-client-secret-0123456789'}},
+      grants: [{access_token: 'an-access-token-0123456789', note: 'not-a-secret-0123456789'}],
+      refreshToken: 'a-refresh-token-0123456789',
+    }).sort(),
+    ['a-client-secret-0123456789', 'a-refresh-token-0123456789', 'an-access-token-0123456789'],
+  );
 });
 
 test('the sweep counts the secrets each file holds', () => {
@@ -185,6 +229,34 @@ test('a clean sitting: every file clean, exit 0', () => {
   assert.match(result.stdout, /the publisher file .*dev-publisher\.json: 1 secrets/);
   assert.match(result.stdout, /the publisher file .*other-publisher\.json: 1 secrets/);
   assert.match(result.stdout, /no secret in 5 files/);
+});
+
+/** Shop C's store where its roster entry says it is, under the sitting's apps checkout. */
+function withShopC(at, {leak}) {
+  const store = join(at.agentsDir, 'mocks', 'shop-c', 'agent', '.state');
+  mkdirSync(store, {recursive: true});
+  const card = ecKey();
+  const id = ecKey();
+  writeFileSync(join(store, 'card-key.pem'), card.pem);
+  writeFileSync(join(store, 'id-token-key.pem'), id.pem);
+  writeFileSync(join(store, 'signin.json'), JSON.stringify(SHOP_C_SIGN_IN));
+  writeFileSync(join(at.logs, 'shop-c.log'), leak ? `[shop-c] ${id.pem}` : 'ok\n');
+  return {...at, secrets: [card.d, id.d, card.pem, id.pem]};
+}
+
+test("Shop C's store, where its roster entry says: its two keys searched for, a leaked key found (task-22.3 decision 10)", () => {
+  const clean = run(withShopC(sitting({leak: false}), {leak: false}));
+  assert.equal(clean.status, 0, clean.stderr);
+  assert.match(clean.stdout, /shop-c's sign-in store: 8 secrets/);
+  assert.match(clean.stdout, /no secret in 6 files/);
+  const leaky = withShopC(sitting({leak: false}), {leak: true});
+  const found = run(leaky);
+  assert.equal(found.status, 1);
+  assert.match(found.stdout, /FOUND {2}3 of 16 {2}.*shop-c\.log/);
+  for (const secret of leaky.secrets.flatMap(s => s.trim().split('\n'))) {
+    if (secret.startsWith('-----')) continue;
+    assert.ok(!found.stdout.includes(secret) && !found.stderr.includes(secret));
+  }
 });
 
 test('a leak: the file named with its count, exit 1, and no secret printed', () => {

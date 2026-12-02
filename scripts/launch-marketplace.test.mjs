@@ -251,3 +251,17 @@ test('the listing names the publisher file as it stands, and what each preview s
   );
   assert.equal(previewWords({}, 'live'), '');
 });
+
+test("the listing says a command's preview as the command, filled, taken from the launched agent under every mode (task-22.3 decision 9)", () => {
+  const entry = {
+    id: 'store',
+    port: 12009,
+    previewCommand: ['go', 'run', '.', 'token', '--url', 'http://{host}:{port}'],
+  };
+  for (const mode of ['deterministic', 'live']) {
+    assert.equal(
+      previewWords(entry, mode),
+      'previews with `go run . token --url http://localhost:12009`',
+    );
+  }
+});

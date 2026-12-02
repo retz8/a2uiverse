@@ -1,7 +1,9 @@
 /**
  * The secret sweep (task-12.13 decision 6): every secret a sitting created — the vault file's
- * tokens and keys, what each agent's sign-in store keeps: its ID-token signing key, the vendor's
- * tokens, its own registration's secret at its vendor — and each publisher's token (task-13.8
+ * tokens and keys, what each kit agent's sign-in store keeps: its ID-token signing key, the vendor's
+ * tokens, its own registration's secret at its vendor — what the store of an agent that is not a kit
+ * agent keeps, where its roster entry says: its private keys and every token or secret of its
+ * sign-in file (task-22.3 decision 10) — and each publisher's token (task-13.8
  * decision 7), the one the orchestrator holds for Publish among them (task 14.4), searched for in the journal, in every file of the marketplace's state but its
  * embedding model, and in every file of the captured process output. It reports how many secrets
  * each searched file holds, never a secret, and exits non-zero when any file holds one. What
@@ -16,6 +18,7 @@
  * launcher's dev publisher's, at its own place unless given, and each one given — a second
  * publisher's, the person's own.
  */
+import {createPrivateKey} from 'node:crypto';
 import {existsSync, readdirSync, readFileSync, statSync} from 'node:fs';
 import {join, relative, resolve, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -23,7 +26,7 @@ import {parseArgs, parseEnv} from 'node:util';
 
 import {ROSTER} from './dev-roster.mjs';
 import {publisherFileOf} from './launch-marketplace.mjs';
-import {resolveAgentsDir} from './launch-plan.mjs';
+import {isKitAgent, resolveAgentsDir} from './launch-plan.mjs';
 import {orchestratorOf} from './launch-registry.mjs';
 
 const VAULT_FILE = join('vault', 'vault.json');
@@ -37,8 +40,23 @@ const MARKETPLACE_MODELS = 'models';
 /** Shorter strings are not secrets the stores hold, and would match by chance. */
 const MIN_LENGTH = 16;
 
-/** A key naming a secret value in an agent's store: a token, a client secret. */
+/** A key naming a secret value in a kit agent's store: a token, a client secret. */
 const SECRET_KEY = /(^|_)(token|secret)$/;
+
+/** A key naming a secret value in the sign-in file of an agent that is not a kit agent, in any case. */
+const ANY_SECRET_KEY = /(token|secret)$/i;
+
+/** Every string under a key `pattern` matches, anywhere inside `value`. */
+function stringsUnder(value, pattern, found = []) {
+  if (Array.isArray(value)) value.forEach(inner => stringsUnder(inner, pattern, found));
+  else if (value !== null && typeof value === 'object') {
+    for (const [key, inner] of Object.entries(value)) {
+      if (typeof inner === 'string' && pattern.test(key)) found.push(inner);
+      else stringsUnder(inner, pattern, found);
+    }
+  }
+  return found;
+}
 
 /** The vault's secrets: each account's token or key, and its refresh token. */
 export function secretsOfVault(data) {
@@ -57,19 +75,51 @@ export function secretsOfVault(data) {
  * The tables of issued tokens are keyed by hash and hold none.
  */
 export function secretsOfAgentStore(data) {
-  const found = [data?.signing_key?.d];
-  const walk = value => {
-    if (Array.isArray(value)) value.forEach(walk);
-    else if (value !== null && typeof value === 'object') {
-      for (const [key, inner] of Object.entries(value)) {
-        if (typeof inner === 'string' && SECRET_KEY.test(key)) found.push(inner);
-        else walk(inner);
-      }
-    }
-  };
-  walk(data?.accounts);
-  walk(data?.upstream);
-  walk(data?.clients);
+  return keep([
+    data?.signing_key?.d,
+    ...stringsUnder(data?.accounts, SECRET_KEY),
+    ...stringsUnder(data?.upstream, SECRET_KEY),
+    ...stringsUnder(data?.clients, SECRET_KEY),
+  ]);
+}
+
+/**
+ * A private key file's secrets (task-22.3 decision 10): each line of its PEM body, as the file
+ * holds it, and its private part as a JSON Web Key writes it, as a kit agent's store holds its own.
+ */
+export function secretsOfKeyFile(pem) {
+  const lines = pem
+    .split('\n')
+    .map(line => line.trim())
+    .filter(line => line && !line.startsWith('-----'));
+  let d;
+  try {
+    d = createPrivateKey(pem).export({format: 'jwk'}).d;
+  } catch {
+    // Not a key Node reads: its lines are still searched for.
+  }
+  return keep([...lines, d]);
+}
+
+/** The sign-in file of an agent that is not a kit agent: every string under a key naming a token or a secret. */
+export function secretsOfSignInFile(data) {
+  return keep(stringsUnder(data, ANY_SECRET_KEY));
+}
+
+/**
+ * The secrets of the store an agent that is not a kit agent keeps, where its roster entry's `store`
+ * says, under its folder in the checkout: null when nothing of it is there.
+ */
+function secretsOfStore(agentsDir, {folder, store}) {
+  const dir = join(agentsDir, folder, store.dir);
+  if (!existsSync(dir)) return null;
+  const found = [];
+  for (const file of store.keys) {
+    const path = join(dir, file);
+    if (existsSync(path)) found.push(...secretsOfKeyFile(readFileSync(path, 'utf8')));
+  }
+  const signIn = readJson(join(dir, store.signIn));
+  if (signIn) found.push(...secretsOfSignInFile(signIn));
   return keep(found);
 }
 
@@ -158,9 +208,15 @@ function main(argv) {
   const sources = [];
   const vault = readJson(join(stateDir, VAULT_FILE));
   sources.push({name: 'the vault', secrets: vault ? secretsOfVault(vault) : []});
-  for (const {id, folder} of ROSTER) {
-    const store = readJson(join(agentsDir, folder, AGENT_STORE));
-    if (store) sources.push({name: `${id}'s sign-in store`, secrets: secretsOfAgentStore(store)});
+  for (const entry of ROSTER) {
+    const name = `${entry.id}'s sign-in store`;
+    if (entry.store) {
+      const secrets = secretsOfStore(agentsDir, entry);
+      if (secrets) sources.push({name, secrets});
+    } else if (isKitAgent(entry)) {
+      const store = readJson(join(agentsDir, entry.folder, AGENT_STORE));
+      if (store) sources.push({name, secrets: secretsOfAgentStore(store)});
+    }
   }
   for (const path of publisherFiles) {
     const file = readJson(path);

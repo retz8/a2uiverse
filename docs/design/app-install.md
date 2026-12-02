@@ -509,7 +509,7 @@ Two browser behaviours shape the third column:
 
 ### Dev harness: the launcher and the snapshot
 
-**The launcher** (`scripts/dev-agents.mjs`) installs through the same operation as the command. Its roster, `scripts/dev-roster.mjs`, names each app it starts from the apps checkout, each on the port its agent was scaffolded with:
+**The launcher** (`scripts/dev-agents.mjs`) installs through the same operation as the command. Its roster, `scripts/dev-roster.mjs`, names each app it starts from the apps checkout, each on the port its agent listens on by default. An app's tier is the group folder it sits in, `default` at the top of the checkout:
 
 | App id | Folder | Tier | Port |
 | --- | --- | --- | --- |
@@ -520,8 +520,27 @@ Two browser behaviours shape the third column:
 | `linear` | `linear` | default | 11005 |
 | `shop-a` | `mocks/shop-a` | mocks | 12001 |
 | `shop-b` | `mocks/shop-b` | mocks | 12002 |
+| `shop-c` | `mocks/shop-c` | mocks | 12003 |
+| `weather` | `long-tail/weather` | long-tail | 13001 |
 
-`pnpm dev:all` starts the default tier's agents and the platform. It builds each app's catalog package in the checkout, packs it in memory with Stellify's programmatic API (`stellify()`, then `artifactFiles()`), and installs each app once the orchestrator and the app's own card both answer, printing the install's line. Then it uninstalls every roster app it didn't launch, and leaves alone any app the roster doesn't name. An app that fails to build, pack, come up or install is named with its reason and left out; the rest run. `--tier mocks` runs the two mock shops instead, and `--no-install` starts the agents and nothing else, for installing by hand with the command. `--agent-state <dir>` starts each agent with `--state-dir <dir>/<app>`, so every agent keeps its sign-in store in that folder instead of in its own checkout; the client's live sign-in test passes a scratch folder it clears at its start, and the checkout's stores are never written. With `A2UIVERSE_PUBLIC_URL` set, a pattern with a `{port}` slot such as a tunnel address, the launcher gives each agent its `--public-url`: where the browser reaches its sign-in pages, its card and the rest staying on `localhost`. `--publish` sends every roster app through the marketplace instead — claimed, previewed where its card requires sign-in, published, and installed by id ([`marketplace.md`](marketplace.md#dev-harness-the-launcher-under---publish)). The orchestrator knows nothing about the apps checkout: only the launcher reads it.
+`pnpm dev:all` starts the default tier's agents and the platform. It builds each app's catalog package in the checkout, packs it in memory with Stellify's programmatic API (`stellify()`, then `artifactFiles()`), and installs each app once the orchestrator and the app's own card both answer, printing the install's line. Then it uninstalls every roster app it didn't launch, one installed by hand included, and leaves alone any app the roster doesn't name. An app that fails to build, pack, come up or install is named with its reason and left out; the rest run. `--tier mocks` runs the three mock shops instead, `--tier long-tail` runs Weathervane, a tier no launch runs unless it names it, and `--no-install` starts the agents and nothing else, for installing by hand with the command.
+
+**An app built without the agent kit.** The seven kit apps' entries say nothing of how they start: each runs the kit's command, `KIT_START` in `scripts/launch-plan.mjs`, `uv run python -m app --mode {mode} --host {host} --port {port}`. Shop C, in Go, and Weathervane, on LangGraph, carry a `start` of their own, the command as data with the same slots, so the launcher holds no code for a language or an agent framework and the agents hold nothing written for it:
+
+```js
+// scripts/dev-roster.mjs, Shop C's entry (its preview command left out)
+{
+  id: 'shop-c', folder: 'mocks/shop-c', tier: 'mocks', port: 12003,
+  start: {
+    command: ['go', 'run', '.', '--host', '{host}', '--port', '{port}'],
+    publicUrl: ['--public-url', '{publicUrl}'],   // added when A2UIVERSE_PUBLIC_URL is set
+    stateDir: ['--state-dir', '{stateDir}'],       // added under --agent-state
+  },
+  store: {dir: 'agent/.state', keys: ['card-key.pem', 'id-token-key.pem'], signIn: 'signin.json'},
+}
+```
+
+The launch's mode fills `{mode}`, which only the kit's command has: Shop C runs the same under every mode, and Weathervane, whose entry says `alwaysLive`, calls Claude on every question, so the launch line and the listing say so beside the kit apps' mode. A catalog is apart from how an app starts. A kit app's package is `<id>-catalog`; another app's is the one its `catalog` names, and Shop C and Weathervane name none, so each is installed from its card URL with an empty list of catalogs, as the command installs one by hand. Each agent runs in a process group of its own, which stopping the launcher signals whole: `go run` keeps the store it compiled running when only `go` is signalled. An app whose toolchain is missing fails to start and is named and left out like any other. `--agent-state <dir>` starts each agent with `--state-dir <dir>/<app>`, so every agent keeps its sign-in store in that folder instead of in its own checkout; the client's live sign-in test passes a scratch folder it clears at its start, and the checkout's stores are never written. With `A2UIVERSE_PUBLIC_URL` set, a pattern with a `{port}` slot such as a tunnel address, the launcher gives each agent its `--public-url`: where the browser reaches its sign-in pages, its card and the rest staying on `localhost`. `--publish` sends every roster app through the marketplace instead — claimed, previewed where its card requires sign-in, published, and installed by id ([`marketplace.md`](marketplace.md#dev-harness-the-launcher-under---publish)). The orchestrator knows nothing about the apps checkout: only the launcher reads it.
 
 **The registry snapshot** (`packages/registry-snapshot`) is the table and the packed artifacts of all seven catalog packages, for the tests and for replays with no orchestrator:
 
