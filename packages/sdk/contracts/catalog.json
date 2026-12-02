@@ -19,7 +19,7 @@
     "rule": "A catalog package's entry exports CATALOG, a Catalog from @a2ui/web_core built for @a2ui/react's React catalog model; its id is the catalog id. Provider, when exported, is a React component taking children — the one Provider of SPEC §9.2, wrapping every fragment of the catalog; absent, a passthrough wraps them. Every other export is ignored."
   },
   "hostInterfaces": {
-    "0.16.1-v1.0": {
+    "0.17.0-v1.0": {
       "global": "__a2uiverse_host__",
       "specifiers": [
         "react",
@@ -32,7 +32,7 @@
         "@a2ui/web_core/catalogs/basic/v1"
       ],
       "stylesheetLoader": "loadStylesheet",
-      "rule": "The client registers one object under the global before any artifact loads: its version, the module namespace of each specifier — the client's own instances — and loadStylesheet, which loads a stylesheet by URL once. An artifact reaches the host singletons only through it: Stellify, the pack tool, rewrites each import of a specifier to a read from the interface and each stylesheet import to a load through it, and refuses any other specifier under a host package. Named by the A2UI runtime release the host lends, the release of @a2ui/react and @a2ui/web_core, and the A2UI version its entry points speak; an artifact built against an interface the platform does not supply, one named 0.16.1 among them, is refused by name at publish, at install and at load. A catalog importing from the @a2ui/web_core root or from @a2ui/web_core/universal is refused at pack."
+      "rule": "The client registers one object under the global before any artifact loads: its version, the module namespace of each specifier — the client's own instances — and loadStylesheet, which loads a stylesheet by URL once. An artifact reaches the host singletons only through it: Stellify, the pack tool, rewrites each import of a specifier to a read from the interface and each stylesheet import to a load through it, and refuses any other specifier under a host package. Named by the A2UI runtime release the host lends, the release of @a2ui/react and @a2ui/web_core, and the A2UI version its entry points speak; an artifact built against an interface the platform does not supply, one named 0.16.1-v1.0 among them, is refused by name at publish, at install and at load. A catalog importing from the @a2ui/web_core root or from @a2ui/web_core/universal is refused at pack."
     }
   },
   "artifact": {

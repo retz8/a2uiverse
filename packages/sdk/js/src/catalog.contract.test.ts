@@ -82,7 +82,7 @@ test('the export contract: CATALOG required, Provider optional', () => {
 test('the host-module interfaces named by the release and the A2UI version: one today, the global, eight specifiers, the loader', () => {
   expect(Object.keys(contract.hostInterfaces)).toEqual([HOST_INTERFACE_VERSION]);
   expect(Object.keys(contract.hostInterfaces)).toEqual([...SUPPORTED_HOST_INTERFACES]);
-  expect(HOST_INTERFACE_VERSION).toBe('0.16.1-v1.0');
+  expect(HOST_INTERFACE_VERSION).toBe('0.17.0-v1.0');
   const lent = contract.hostInterfaces[HOST_INTERFACE_VERSION];
   expect(lent.global).toBe(HOST_INTERFACE_GLOBAL);
   expect(lent.specifiers).toEqual([...HOST_SPECIFIERS]);

@@ -1,6 +1,6 @@
 {
   "repository": "a2ui-project/a2ui",
-  "commit": "7a776e7a476b61215ec68c6511f3b8f1921d6e24",
+  "commit": "f30d0c1bf36cdb69e6ed3ed412c17737b7b8575f",
   "files": [
     "specification/v1_0/json/common_types.json",
     "specification/v1_0/json/agent_to_renderer.json",

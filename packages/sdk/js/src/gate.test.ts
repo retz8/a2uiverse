@@ -102,11 +102,20 @@ describe('gateArtifact', () => {
     ]);
   });
 
-  test('an artifact packed for host interface 0.16.1 is refused by name, the platform supplying 0.16.1-v1.0 (task-21.10 decision 11)', async () => {
+  test('an artifact packed for host interface 0.16.1-v1.0 is refused by name, the platform supplying 0.17.0-v1.0 (task-22.2 decision 3)', async () => {
+    const files = await artifact(GMAIL, {hostInterface: '0.16.1-v1.0'});
+    const result = await gateArtifact(files, 0);
+    expect(result.findings).toEqual([
+      `catalog artifact 1 (${GMAIL}): host interface "0.16.1-v1.0" is not one the platform supplies (it supplies "0.17.0-v1.0")`,
+    ]);
+    expect(result.artifact).toBeUndefined();
+  });
+
+  test('an artifact packed for host interface 0.16.1 is refused by name (task-21.10 decision 11)', async () => {
     const files = await artifact(GMAIL, {hostInterface: '0.16.1'});
     const result = await gateArtifact(files, 0);
     expect(result.findings).toEqual([
-      `catalog artifact 1 (${GMAIL}): host interface "0.16.1" is not one the platform supplies (it supplies "0.16.1-v1.0")`,
+      `catalog artifact 1 (${GMAIL}): host interface "0.16.1" is not one the platform supplies (it supplies "0.17.0-v1.0")`,
     ]);
     expect(result.artifact).toBeUndefined();
   });

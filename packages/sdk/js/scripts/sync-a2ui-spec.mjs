@@ -18,8 +18,8 @@ import {parse} from 'yaml';
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = process.env.A2UI_REPO ?? resolve(here, '../../../../../A2UI');
 const target = resolve(here, '../../a2ui-spec');
-/** The commit `@a2ui/web_core` 0.16.1 was released from. */
-const PINNED_COMMIT = '7a776e7a476b61215ec68c6511f3b8f1921d6e24';
+/** The commit `@a2ui/web_core` 0.17.0 was released from (task-22.2 decision 2). */
+const PINNED_COMMIT = 'f30d0c1bf36cdb69e6ed3ed412c17737b7b8575f';
 const REF = process.env.A2UI_REF ?? PINNED_COMMIT;
 
 const SPEC_FILES = [

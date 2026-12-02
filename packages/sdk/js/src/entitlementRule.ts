@@ -5,7 +5,7 @@
  *
  * 1. `createSurface.catalogId`, the surface's default;
  * 2. a component's `@catalogId`;
- * 3. a component's bare `catalogId`, which `@a2ui/web_core` 0.16.1 reads as the component's catalog
+ * 3. a component's bare `catalogId`, which `@a2ui/web_core` 0.17.0 reads as the component's catalog
  *    when the component's schema, in the surface's default catalog, declares no property of that
  *    name;
  * 4. a function call's `catalogId`: in a component's property, in an action's `functionCall`, or
