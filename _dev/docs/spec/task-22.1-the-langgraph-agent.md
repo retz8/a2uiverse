@@ -41,7 +41,7 @@ Read on 2026-12-01, the facts these decisions rest on. An item marked run was ru
 1. Weathervane, in `a2uiverse-apps`: the agent, its card, its tests and its gates.
 2. One live run of it against the platform, by hand.
 3. Its two READMEs, the notes file started, the findings it produces, and a Backlog line in `_dev/TODO.md`.
-4. Out: the launcher's roster entry, which the launcher's sub-task (22.3) adds unless it lands first (phase decision 15); the publish through the marketplace, the offer in a slot and the canvas beside an existing app, which are acceptance's (22.4); the apps repo's root README, section 9.4 of `SPEC.md`, the launcher's README and the tunnel environment document, which are acceptance's too; any change to the kit; sign-in; a catalog of its own; a recording.
+4. Out: the launcher's roster entry, which the launcher's sub-task (22.3) adds unless it lands first (phase decision 15); the publish through the marketplace, the offer in a slot and the canvas beside an existing app, which are acceptance's (22.5); the apps repo's root README, section 9.4 of `SPEC.md`, the launcher's README and the tunnel environment document, which are acceptance's too; any change to the kit; sign-in; a catalog of its own; a recording.
 
 ## Locked decisions
 

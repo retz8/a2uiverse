@@ -32,7 +32,8 @@ Read on 2026-12-01, the facts these decisions rest on.
 4. A notes file of what joining A2UIVerse took beyond upstream's documentation.
 5. The proof: one live sitting.
 6. The writing: the READMEs, section 9.4 of `SPEC.md`, the launcher's README, the tunnel environment document, the two findings files and `_dev/TODO.md`.
-7. Out: AG-UI and CopilotKit; an agent on the JVM or on .NET; sign-in on the two new agents; a merged view; a recording; the guide of Phase 24 itself; any change to Shop C or to the kit; the Node restaurant finder in the launcher or in the sitting; covering A2A versions or bindings.
+7. The pin moved to upstream's releases of 2026-12-01, in both repos.
+8. Out: AG-UI and CopilotKit; an agent on the JVM or on .NET; sign-in on the two new agents; a merged view; a recording; the guide of Phase 24 itself; any change to Shop C or to the kit; the Node restaurant finder in the launcher or in the sitting; covering A2A versions or bindings.
 
 ## Locked decisions
 
@@ -77,7 +78,7 @@ Each new agent installs the latest release of each package on the day its sub-ta
 
 ### 8. The upstream check keeps going until we release
 
-The upstream check runs at the start of every sub-task of this phase, and keeps going after the phase until we release. A release that moves the pin is absorbed by the sub-task that starts.
+The upstream check runs at the start of every sub-task of this phase, and keeps going after the phase until we release. A release that moves the pin is absorbed by the sub-task that starts. The releases of 2026-12-01, found by the check of 2026-12-02 at the start of the launcher's sub-task, are absorbed by a sub-task of their own.
 
 ### 9. The platform gives way
 
@@ -124,9 +125,10 @@ A notes file in `_dev/docs/` is kept while the two agents are built. It records 
 ### 15. The sub-tasks and their order
 
 1. The LangGraph agent, in `a2uiverse-apps`.
-2. The Genkit agent with its catalog, in `a2uiverse-apps`, after the LangGraph agent.
-3. The launcher taking an agent that is not a kit agent, in `a2uiverse`, in parallel with either agent. It starts against Shop C, and each new agent's roster entry is added by whichever lands second, the agent's sub-task or the launcher's.
-4. Acceptance, after the other three.
+2. The pin moved to upstream's releases of 2026-12-01, in both repos, after the LangGraph agent.
+3. The launcher taking an agent that is not a kit agent, in `a2uiverse`, in parallel with the pin move and with the Genkit agent. It starts against Shop C, and each new agent's roster entry is added by whichever lands second, the agent's sub-task or the launcher's.
+4. The Genkit agent with its catalog, in `a2uiverse-apps`, after the pin move.
+5. Acceptance, after the other four.
 
 A platform finding becomes a sub-task of its own when it is found, and lands before the acceptance sitting.
 
