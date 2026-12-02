@@ -439,6 +439,8 @@ Only the latest step owns the merge line: a later step ends the "working" an ear
 
 **An app's dialog opens over its own slot.** A design system may fix a dialog and its backdrop over the viewport, as Primer's `Dialog` does. The boundary carries `contain: layout`, CSS layout containment, which makes it the **containing block** of whatever the app positions `fixed`: the backdrop and the dialog cover that app's slot alone, and several apps can each hold one open at once. Layout containment clips nothing, so a menu still reaches past the slot's edge. The slot you're working in (`:focus-within`) paints above its neighbours, so a menu or a dialog it opens isn't drawn under the next slot.
 
+This holds for a dialog the app positions `fixed`. The basic catalog's `Modal` is not one. `@a2ui/web_core` 0.17.0 opens it in a native `<dialog>` through `showModal()`, in the page's **top layer**, which no containing block holds. An open `Modal` covers the whole page. A click outside it closes it and reaches nothing, and focus stays inside it. While it is open the other apps and the shell are inert, so two apps never hold one open at once ([finding 54](../../_dev/a2ui-findings.md)).
+
 **Each catalog brings one Provider and one CSS setup**, both scoped to the boundary. The loader takes each artifact's catalog and its Provider, and the client wraps that catalog's components only (`catalogs/CatalogContext.tsx`, `catalogs/catalogFrame.tsx`). It registers nothing at the app root and does no per-vendor CSS setup of its own, so installing an app is a table entry, not a shell change.
 
 **A surface that mixes catalogs gets a frame at every change of catalog.** A component whose catalog differs from the one around it is drawn inside its own catalog's Provider, in a box-less mark naming the catalog, `data-catalog-frame`, and its build when it has one; the basic catalog takes the mark and no Provider. The enclosing catalog's stylesheet stops at that mark, and a run of components from one catalog shares one frame. Here is a Gmail surface with a basic catalog `Column` holding a Calendar card that holds a Gmail label:
@@ -526,7 +528,7 @@ The merged view is explained end to end in [`synthesis.md`](synthesis.md). The c
 | **A real element as the fragment boundary, and nothing drawn** | Scoping, portals and the detector have an anchor; the page reads as one screen, not tiles | Separation comes from attribution and white space alone |
 | **Questions declared, never inferred** | The shell holds no vendor component names; any design system can ask | An app that doesn't declare a question paints an ordinary surface |
 | **A question drawn like any other paint** | No app can block a screen it shares; a question reads in its app's own design | A question stands out only by the progress line's words and the app's own pixels |
-| **The fragment boundary contains what an app fixes** | An app's dialog covers its own slot alone; several can be open at once; nothing is clipped | Anything an app pins to the window, a toast in a corner say, is pinned to its slot instead |
+| **The fragment boundary contains what an app fixes** | An app's dialog covers its own slot alone; several can be open at once; nothing is clipped | Anything an app pins to the window, a toast in a corner say, is pinned to its slot instead; the basic catalog's `Modal`, in the page's top layer, isn't held |
 | **One press at a time into a fragment** | A second click never sends a write twice | A click made while another runs is held back, and has to be made again |
 | **Progress in the client's words** | Every sentence is computed from what the client holds, so it can't claim what didn't happen | The phrasing is the client's, not the app's |
 | **A partial payload evaluated like the final one, never filed** | A streamed row lands sorted and live at once, through the one evaluator; the history holds only wiring that was accepted | Every row re-evaluates the whole view; a step during the stream finds nothing filed for it |
@@ -536,6 +538,7 @@ The merged view is explained end to end in [`synthesis.md`](synthesis.md). The c
 ## Known limits
 
 - **A vendor's dialog can still declare `aria-modal`.** Its backdrop covers only its own slot, but a dialog that declares itself modal hides the rest of the canvas from assistive technology.
+- **The basic catalog's `Modal` is modal to the page.** It opens in the page's top layer through `showModal()`, over every app and the shell, which it makes inert until it closes. The client has no way to scope it to its slot ([finding 54](../../_dev/a2ui-findings.md)).
 - **Test setup is shaped around Primer.** `setupTests.ts` shims exist because `github-catalog`'s Primer components need them under jsdom.
 - **A message in a version the client doesn't speak is dropped.** A relayed message stamped anything but `1.0` is passed over with nothing said, and its slot is left as the rest of the answer leaves it.
 - **A component's agent function call fails.** The client sends a `callAgentFunction` on as the release emits it, the orchestrator doesn't route it, and the call fails in the component at the release's own timeout.

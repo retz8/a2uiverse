@@ -90,6 +90,8 @@ SPEC is amended wherever a decision changes it. The delta register and the two f
 
 Each sub-task starts with the upstream check: the releases on npm and PyPI of the packages A2UIVerse uses, beside the versions it pins, and the upstream pull requests it waits on. The sub-task's spec opens with what the check read: `upstream/main`'s commit and date, and the event it found, or that it found none. Two events move a pin: a new release of a package A2UIVerse uses, and a release carrying the fix for something A2UIVerse is held by, a local patch or a finding. The sub-task that starts absorbs the move, the packages already moved to the older release among it, in both repos.
 
+Amended by task 22.2 decision 11: the check's script, `scripts/upstream-readings.mjs`, reads the platform's npm manifests; the packages on PyPI are read by hand: `a2ui-core`, `a2ui-agent-sdk`, `a2ui-a2a` and `a2a-sdk`.
+
 ## Invariants
 
 - Step 1 changes no behaviour of A2UIVerse.
