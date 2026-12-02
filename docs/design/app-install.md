@@ -92,7 +92,7 @@ The catalog is installed beside the app, not inside it, and the two meet only th
   {"catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "provided": "client"},
   {"catalogId": "https://github.com/retz8/a2uiverse/blob/main/packages/shell-catalog/catalogs/v1.0/catalog.json", "provided": "client"},
   {"catalogId": "https://github.com/retz8/a2uiverse-apps/blob/main/github/github-catalog/catalogs/v1.0/catalog.json",
-   "artifact": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8", "entry": "index.js"}
+   "artifact": "sha256-CJfg0fDfrwjrFauC7jrrtrEZwGhGp4v0AmML5hSq-To", "entry": "index.js"}
 ]
 ```
 
@@ -100,7 +100,7 @@ Two rows are always there: the standard **basic catalog**, which every A2UI rend
 
 ### 3. Catalog artifact: a folder under one URL
 
-Stellify packs `github-catalog` into a **catalog artifact**, a folder the orchestrator serves under one base URL, `/registry/artifacts/sha256-c72bAzna…/`:
+Stellify packs `github-catalog` into a **catalog artifact**, a folder the orchestrator serves under one base URL, `/registry/artifacts/sha256-CJfg0fDf…/`:
 
 ```
 artifact.json                                    the descriptor: every other file and its hash
@@ -135,7 +135,7 @@ The **descriptor**, `artifact.json`, names everything:
 }
 ```
 
-Every file is listed with its **hash**, so a file that's missing, changed or extra is caught. The **artifact id**, `sha256-c72bAzna…`, is the hash of `artifact.json` itself. Because the descriptor lists every other file's hash, that one id covers all 102 files: change one byte of one stylesheet and the id changes. So what's at an artifact's URL never changes. The orchestrator serves it as immutable content, and nothing downstream ever asks whether it's stale.
+Every file is listed with its **hash**, so a file that's missing, changed or extra is caught. The **artifact id**, `sha256-CJfg0fDf…`, is the hash of `artifact.json` itself. Because the descriptor lists every other file's hash, that one id covers all 102 files: change one byte of one stylesheet and the id changes. So what's at an artifact's URL never changes. The orchestrator serves it as immutable content, and nothing downstream ever asks whether it's stale.
 
 ### 4. Host-module interface: one React for the whole page
 
@@ -206,7 +206,7 @@ Stellify bundles the built entry, copies every stylesheet the code reaches, runs
 pnpm --filter @a2uiverse/orchestrator registry install github \
   http://localhost:11001/.well-known/agent-card.json \
   ../a2uiverse-apps/github/github-catalog/dist/artifact
-# installed github · card 0.3.0 · catalog sha256-c72bAzna…
+# installed github · card 0.3.0 · catalog sha256-CJfg0fDf…
 ```
 
 The command reads the artifact folder, base64-encodes every file, and posts `{appId, cardUrl, catalogs: [{files}]}` to `POST /registry/install` with the write token. The files travel in the request: the orchestrator never reads a path it's handed. It fetches the card, then checks the app, collecting every finding before it answers and refusing the whole app on any:
@@ -220,21 +220,21 @@ The command reads the artifact folder, base64-encodes every file, and posts `{ap
 
 [Checking an app at install](#checking-an-app-at-install) has the details.
 
-**4. Stored, and live.** The card is embedded for routing, the artifact is written under `artifacts/sha256-c72bAzna…/`, and the record goes into `registry.json`. Here is GitHub's record as a registry holds it on 2026-11-29, where the same card and artifact came by the Store:
+**4. Stored, and live.** The card is embedded for routing, the artifact is written under `artifacts/sha256-CJfg0fDf…/`, and the record goes into `registry.json`. Here is GitHub's record as a registry holds it on 2026-12-02, where the same card and artifact came by the Store:
 
 ```jsonc
 {
   "id": "github",
   "cardUrl": "http://localhost:11001/.well-known/agent-card.json",
   "card": {"name": "GitHub", "supportedInterfaces": [{"url": "localhost:11101", "protocolBinding": "GRPC", "protocolVersion": "1.0"}, "…"], "version": "0.3.0", "…": "the card as fetched, verbatim"},
-  "catalogs": {"https://github.com/…/github-catalog/catalogs/v1.0/catalog.json": "sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8"},
+  "catalogs": {"https://github.com/…/github-catalog/catalogs/v1.0/catalog.json": "sha256-CJfg0fDfrwjrFauC7jrrtrEZwGhGp4v0AmML5hSq-To"},
   "entitlement": ["https://a2ui.org/…/basic/catalog.json", "https://github.com/…/github-catalog/catalogs/v1.0/catalog.json"],
-  "installedAt": "2026-11-29T06:25:12.318Z",
+  "installedAt": "2026-12-02T11:13:32.050Z",
   "source": "marketplace"
 }
 ```
 
-`source` says where the install came by: `local` for a pack handed from disk, as in this walk, `marketplace` for an install by id, as in the record above. Install answers with one line saying what changed, `installed github · card 0.3.0 · catalog sha256-c72bAzna…`, and the journal gets a line of kind `registry`. Nothing restarts: the Router ranks GitHub on the very next question, and the Planner's `installed_apps` reader lists it.
+`source` says where the install came by: `local` for a pack handed from disk, as in this walk, `marketplace` for an install by id, as in the record above. Install answers with one line saying what changed, `installed github · card 0.3.0 · catalog sha256-CJfg0fDf…`, and the journal gets a line of kind `registry`. Nothing restarts: the Router ranks GitHub on the very next question, and the Planner's `installed_apps` reader lists it.
 
 **5. A question routes to GitHub.** You ask _"What pull requests need my review?"_. The Router ranks GitHub's card against it (one of its skills' examples is that very question), and the Planner dispatches to it. The AgentsPool reads GitHub's record once, as the dispatch starts, and sends the Planner's request with GitHub's entitlement as the message's `a2uiRendererCapabilities`, under v1.0's key:
 
@@ -252,7 +252,7 @@ That's A2UI's own handshake: a renderer says which catalogs it can render, and t
 
 1. finds no row for GitHub's catalog in the table it read at boot, so it reads the table again, past the browser's cache, and finds it;
 2. reads `artifact.json`, and checks that it's for this catalog and built against an interface version the client lends;
-3. imports `index.js` from its served URL, `…/registry/artifacts/sha256-c72bAzna…/index.js`. As it evaluates, the entry reads React and the rest from the host interface and starts 82 stylesheet loads at once, each a sheet the host adopts in import order, scoped to the surfaces of this build. The import settles once all 82 have loaded;
+3. imports `index.js` from its served URL, `…/registry/artifacts/sha256-CJfg0fDf…/index.js`. As it evaluates, the entry reads React and the rest from the host interface and starts 82 stylesheet loads at once, each a sheet the host adopts in import order, scoped to the surfaces of this build. The import settles once all 82 have loaded;
 4. checks the module: it exports `CATALOG`, a catalog whose id is GitHub's, and its `Provider` is a component;
 5. keeps the build by its artifact id, with its Provider for its surfaces.
 
@@ -312,7 +312,7 @@ await Promise.all(loads.early);
 loads.done = true;
 ```
 
-The entry finishes once the slowest sheet has loaded. A sheet the package imports only later, like the five GitHub's Provider loads lazily (Primer's light and dark tokens and its own three sheets), is started there too: Stellify finds each sheet a module imports dynamically and has the entry import it after its own, so it lands in `loads.early` with the rest. The Provider's own import then finds the sheet loaded. The host takes each sheet's place synchronously as it's called — an empty adopted sheet, filled when the text arrives — so the cascade follows import order whatever order the sheets arrive in. Each sheet's rules are wrapped, as written, in `@scope ([data-catalog-build="sha256-c72bAzna…"])`, the mark `SurfaceFrame` puts around each surface of that build, so GitHub's reset (`*{box-sizing:border-box}`) reaches GitHub's surfaces and nothing else, and a newer build's sheets never restyle a canvas still showing the older one. A font face, keyframes and a rule aimed at `body` stay page-wide. The sheet is wrapped as text, not parsed and written back: Chromium writes back a `border` shorthand holding a variable without its width.
+The entry finishes once the slowest sheet has loaded. A sheet the package imports only later, like the five GitHub's Provider loads lazily (Primer's light and dark tokens and its own three sheets), is started there too: Stellify finds each sheet a module imports dynamically and has the entry import it after its own, so it lands in `loads.early` with the rest. The Provider's own import then finds the sheet loaded. The host takes each sheet's place synchronously as it's called — an empty adopted sheet, filled when the text arrives — so the cascade follows import order whatever order the sheets arrive in. Each sheet's rules are wrapped, as written, in `@scope ([data-catalog-build="sha256-CJfg0fDf…"])`, the mark `SurfaceFrame` puts around each surface of that build, so GitHub's reset (`*{box-sizing:border-box}`) reaches GitHub's surfaces and nothing else, and a newer build's sheets never restyle a canvas still showing the older one. A font face, keyframes and a rule aimed at `body` stay page-wide. The sheet is wrapped as text, not parsed and written back: Chromium writes back a `border` shorthand holding a variable without its width.
 
 **Where each file goes.** The artifact mirrors the package, so a relative `url()` inside a copied sheet keeps resolving and Stellify rewrites no CSS; the host makes each relative address whole against the sheet's own URL as it loads it, since a font face in an adopted sheet resolves against the page:
 
@@ -327,7 +327,7 @@ The entry finishes once the slowest sheet has loaded. A sheet the package import
 `packages/sdk/js/src/artifact.ts` holds both:
 
 - **A file's hash** is SHA-256 in standard base64: `sha256-Oh2nkmMl…CQ6PQCTX6Ta8rkWBIxcLQ=`. It's computed with Web Crypto, so Stellify and the orchestrator in Node and the client in the browser run one function.
-- **The artifact id** is the hash of `artifact.json`'s exact bytes, spelled URL-safe because it's a path segment (`+` becomes `-`, `/` becomes `_`, no padding): `sha256-c72bAzna2AM8RWSQZQ63pQS3OcRKbo9Jte3uchbt8B8`.
+- **The artifact id** is the hash of `artifact.json`'s exact bytes, spelled URL-safe because it's a path segment (`+` becomes `-`, `/` becomes `_`, no padding): `sha256-CJfg0fDfrwjrFauC7jrrtrEZwGhGp4v0AmML5hSq-To`.
 
 It's a **hash tree** one level deep, like a Merkle tree: the id is a hash over the descriptor, and the descriptor holds a hash for every file. Checking an artifact is checking each file against the descriptor. The id is always computed from the descriptor's bytes, never taken from whoever handed it.
 
@@ -370,7 +370,7 @@ Install doesn't look for credential inputs in a catalog. The orchestrator checks
 ```
 .state/registry/
   registry.json                  {"apps": [...]}: every installed app's record, sorted by id
-  artifacts/sha256-c72bAzna…/    one folder per artifact: artifact.json, index.js, catalog.json, its stylesheets
+  artifacts/sha256-CJfg0fDf…/    one folder per artifact: artifact.json, index.js, catalog.json, its stylesheets
   write-token                    this run's write token, readable by the owner only
 ```
 
@@ -389,10 +389,10 @@ The card on disk changes only by install-over, and a refreshed card never grows 
 `installSummary` in `registry.ts` writes the line the command and the launcher print:
 
 ```
-installed github · card 0.1.0 · catalog sha256-c72bAzna…
-updated github · card 0.1.0 · catalog sha256-c72bAzna… → sha256-bYxc_jOA…
-reinstalled github · nothing changed · card 0.1.0 · catalog sha256-c72bAzna…
-updated github · card 0.1.0 · catalog …/catalogs/v1.0/catalog.json sha256-c72bAzna… gone · catalog …/v2/catalogs/v1.0/catalog.json sha256-A9ZrhYLo… new
+installed github · card 0.1.0 · catalog sha256-CJfg0fDf…
+updated github · card 0.1.0 · catalog sha256-CJfg0fDf… → sha256-bYxc_jOA…
+reinstalled github · nothing changed · card 0.1.0 · catalog sha256-CJfg0fDf…
+updated github · card 0.1.0 · catalog …/catalogs/v1.0/catalog.json sha256-CJfg0fDf… gone · catalog …/v2/catalogs/v1.0/catalog.json sha256-A9ZrhYLo… new
 updated linear · card 0.1.0 · catalog sha256-JvcQSoor… → sha256-zJbZyJNl… · linear-admin followed
 ```
 

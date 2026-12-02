@@ -48,3 +48,10 @@ Weathervane moved to `a2ui-a2a` 0.5.0 on `a2a-sdk` 1.4.0, with `a2ui-agent-sdk` 
 5. The caller names the extension in the `A2A-Extensions` header, no longer `X-A2A-Extensions`. `a2a-sdk` 1.x keeps no record of an activated extension, so `try_activate_a2ui_extension` returns the version it would activate and records nothing; the version it returns is the activation.
 6. The compatibility mode for A2A 0.3 is off unless switched on: a request on A2A 0.3 is answered with the JSON-RPC error -32601.
 7. The card changed only in how the agent is reached; its version is 0.2.0.
+
+Run on 2026-12-02 on `claude-sonnet-5-5`, against an orchestrator and a marketplace on scratch state, started by the launcher with `--publish`, through the tunnel:
+
+1. Published through the marketplace at card 0.2.0 with nothing packed, its publish check answered live, and installed from the marketplace by its id.
+2. Stellify's preview passed from the card URL alone in 12 s, one surface painted.
+3. "What's the weather in Seoul this week?" painted the forecast live in its slot: the place, a headline, the conditions now, seven days and the credit. Weathervane answered in 9.7 s.
+4. A press on Thursday 3 December painted that day's hours in place, eight rows, with the credit, in 4.7 s.
