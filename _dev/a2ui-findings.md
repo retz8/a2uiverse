@@ -2094,6 +2094,8 @@ A seam the host supplies that scopes a `Modal` to the surface it belongs to: the
 surface, the host deciding what draws over what. A host that shows one surface supplies nothing and keeps
 today's page-wide modal.
 
+A2UIVerse takes the basic `Modal` as 0.17.0 releases it, modal to the whole canvas (task-22.2 decision 6).
+
 ### Prior art
 
 Issue [#3807](https://github.com/a2ui-project/a2ui/issues/3807) and pull request

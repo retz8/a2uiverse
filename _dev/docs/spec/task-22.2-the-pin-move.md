@@ -73,6 +73,8 @@ The target for a dialog an app opens on a shared canvas is a dialog modal to its
 
 22.2 carries no patch and no override of the basic `Modal`. It records a new finding in `_dev/a2ui-findings.md`, with the measurement on both releases: the basic `Modal` is modal to the page, and a host that shows several surfaces has no way to scope it. It corrects `docs/design/client.md` and decision 42 of the task 12.13 spec, which hold for a dialog sized to its containing block and not for the basic `Modal`. It looks at an open basic `Modal` in the real client on 0.17.0. What is fixed is decided when it is seen live, not now. The modal-scope design and its upstream issue become one Backlog line, picked up after the live look.
 
+Amended after the live look of 2026-12-02: the basic `Modal`, open beside Shop A in the real client, covering the whole page and closing on a click outside, was accepted as 0.17.0 releases it. Nothing is fixed, the target of decision 5 is not pursued, and the Backlog line is dropped. Finding 54 stays in `_dev/a2ui-findings.md`.
+
 ### 7. Weathervane moves to A2A 1.0 in this sub-task
 
 Weathervane moves to `a2a-sdk` 1.4.0 and A2A 1.0 on `a2ui-a2a` 0.5.0, with `a2ui-agent-sdk` 0.13.0 and `a2ui-core` 0.8.0, inside 22.2. A LangGraph agent on A2A 1.0 is the better proof at release.

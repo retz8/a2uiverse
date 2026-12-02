@@ -538,7 +538,7 @@ The merged view is explained end to end in [`synthesis.md`](synthesis.md). The c
 ## Known limits
 
 - **A vendor's dialog can still declare `aria-modal`.** Its backdrop covers only its own slot, but a dialog that declares itself modal hides the rest of the canvas from assistive technology.
-- **The basic catalog's `Modal` is modal to the page.** It opens in the page's top layer through `showModal()`, over every app and the shell, which it makes inert until it closes. The client has no way to scope it to its slot ([finding 54](../../_dev/a2ui-findings.md)).
+- **The basic catalog's `Modal` is modal to the page.** It opens in the page's top layer through `showModal()`, over every app and the shell, which it makes inert until it closes. The client takes it as the release has it, with no way to scope it to its slot ([finding 54](../../_dev/a2ui-findings.md); task-22.2 decision 6).
 - **Test setup is shaped around Primer.** `setupTests.ts` shims exist because `github-catalog`'s Primer components need them under jsdom.
 - **A message in a version the client doesn't speak is dropped.** A relayed message stamped anything but `1.0` is passed over with nothing said, and its slot is left as the rest of the answer leaves it.
 - **A component's agent function call fails.** The client sends a `callAgentFunction` on as the release emits it, the orchestrator doesn't route it, and the call fails in the component at the release's own timeout.
