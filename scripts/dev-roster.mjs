@@ -72,4 +72,13 @@ export const ROSTER = [
     start: {command: ['uv', 'run', 'weathervane', '--host', '{host}', '--port', '{port}']},
     alwaysLive: true,
   },
+  {
+    id: 'books',
+    folder: 'long-tail/books',
+    tier: 'long-tail',
+    port: 13002,
+    start: {command: ['pnpm', 'start', '--host', '{host}', '--port', '{port}']},
+    catalog: 'books-catalog',
+    alwaysLive: true,
+  },
 ];

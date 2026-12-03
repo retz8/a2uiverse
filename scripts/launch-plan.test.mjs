@@ -54,7 +54,7 @@ test('resolveAgentsDir prefers the flag, then the env, then the sibling default'
   });
 });
 
-test('the roster: the five vendor apps in the default tier, the three stores in the mock tier, Weathervane in the long-tail tier', () => {
+test('the roster: the five vendor apps in the default tier, the three stores in the mock tier, Weathervane and Shelfmark in the long-tail tier', () => {
   assert.deepEqual(tiersOf(ROSTER), ['default', 'mocks', 'long-tail']);
   assert.deepEqual(ids(ROSTER.filter(e => e.tier === 'default')), [
     'github',
@@ -64,7 +64,7 @@ test('the roster: the five vendor apps in the default tier, the three stores in 
     'linear',
   ]);
   assert.deepEqual(ids(ROSTER.filter(e => e.tier === 'mocks')), ['shop-a', 'shop-b', 'shop-c']);
-  assert.deepEqual(ids(ROSTER.filter(e => e.tier === 'long-tail')), ['weather']);
+  assert.deepEqual(ids(ROSTER.filter(e => e.tier === 'long-tail')), ['weather', 'books']);
 });
 
 test('the roster: one id per app and one port per app, across every tier', () => {
@@ -79,7 +79,7 @@ test("the roster: an app's tier is the group folder it sits in, default at the t
   }
 });
 
-test('the roster: the seven kit agents say nothing of how they start; Shop C and Weathervane name their commands (task-22.3 decisions 2 and 5)', () => {
+test('the roster: the seven kit agents say nothing of how they start; Shop C, Weathervane and Shelfmark name their commands (task-22.3 decisions 2 and 5)', () => {
   assert.deepEqual(ids(ROSTER.filter(isKitAgent)), [
     'github',
     'gmail',
@@ -99,6 +99,7 @@ test('the roster: the seven kit agents say nothing of how they start; Shop C and
     [
       {id: 'shop-c', folder: 'mocks/shop-c', tier: 'mocks', port: 12003},
       {id: 'weather', folder: 'long-tail/weather', tier: 'long-tail', port: 13001},
+      {id: 'books', folder: 'long-tail/books', tier: 'long-tail', port: 13002},
     ],
   );
 });
@@ -125,10 +126,10 @@ test('every roster tier launches whole from a whole checkout', () => {
   }
 });
 
-test('the default tier runs the vendor apps alone; the mock tier the three stores alone; the long-tail tier Weathervane alone', () => {
+test('the default tier runs the vendor apps alone; the mock tier the three stores alone; the long-tail tier Weathervane and Shelfmark alone', () => {
   assert.deepEqual(ids(plan().selected), ['github', 'gmail', 'calendar', 'circleci', 'linear']);
   assert.deepEqual(ids(plan({tier: 'mocks'}).selected), ['shop-a', 'shop-b', 'shop-c']);
-  assert.deepEqual(ids(plan({tier: 'long-tail'}).selected), ['weather']);
+  assert.deepEqual(ids(plan({tier: 'long-tail'}).selected), ['weather', 'books']);
 });
 
 test('an entry is placed by the convention: its agent, its catalog package, its card URL', () => {
@@ -146,18 +147,11 @@ test('an entry that is not a kit agent is placed in its agent folder, with no ca
   assert.equal(shopC.catalogPackage, null);
   assert.equal(shopC.catalogDir, null);
   assert.equal(shopC.cardUrl, 'http://localhost:12003/.well-known/agent-card.json');
-  const roster = [
-    {
-      id: 'genkit',
-      folder: 'long-tail/genkit',
-      tier: 'long-tail',
-      port: 13002,
-      catalog: 'x-catalog',
-    },
-  ].map(entry => ({...entry, start: {command: ['node', 'agent.js', '--port', '{port}']}}));
-  const [named] = plan({roster, tier: 'long-tail'}).selected;
-  assert.equal(named.catalogPackage, 'x-catalog');
-  assert.equal(named.catalogDir, '/apps/long-tail/genkit/x-catalog');
+  const books = plan({tier: 'long-tail'}).selected.find(e => e.id === 'books');
+  assert.equal(books.agentDir, '/apps/long-tail/books/agent');
+  assert.equal(books.catalogPackage, 'books-catalog');
+  assert.equal(books.catalogDir, '/apps/long-tail/books/books-catalog');
+  assert.equal(books.cardUrl, 'http://localhost:13002/.well-known/agent-card.json');
 });
 
 test('an entry that is not a kit agent launches with no project file of the kit; its folder, its agent folder and a catalog it names are checked (task-22.3 decision 7)', () => {
@@ -178,26 +172,15 @@ test('an entry that is not a kit agent launches with no project file of the kit;
     assert.equal(shopC.ok, false);
     assert.equal(shopC.reason, reason);
   }
-  const roster = [
-    {
-      id: 'genkit',
-      folder: 'long-tail/genkit',
-      tier: 'long-tail',
-      port: 13002,
-      catalog: 'x-catalog',
-      start: {command: ['node', 'agent.js']},
-    },
-  ];
-  const [genkit] = plan({
-    roster,
-    tier: 'long-tail',
-    missing: ['long-tail/genkit/x-catalog'],
-  }).entries;
-  assert.equal(genkit.reason, 'no long-tail/genkit/x-catalog/package.json');
+  const books = plan({tier: 'long-tail', missing: ['long-tail/books/books-catalog']}).entries.find(
+    e => e.id === 'books',
+  );
+  assert.equal(books.ok, false);
+  assert.equal(books.reason, 'no long-tail/books/books-catalog/package.json');
 });
 
-test("an entry's start command is filled: Shop C takes its public address and state directory when the launch has them, Weathervane nothing more, neither the mode (task-22.3 decisions 2, 6 and 8)", () => {
-  const [shopC, weather] = ROSTER.filter(entry => !isKitAgent(entry));
+test("an entry's start command is filled: Shop C takes its public address and state directory when the launch has them, Weathervane and Shelfmark nothing more, none the mode (task-22.3 decisions 2, 6 and 8)", () => {
+  const [shopC, weather, books] = ROSTER.filter(entry => !isKitAgent(entry));
   for (const mode of MODES) {
     assert.deepEqual(agentCommand(shopC, mode), [
       'go',
@@ -234,6 +217,13 @@ test("an entry's start command is filled: Shop C takes its public address and st
       }),
       ['uv', 'run', 'weathervane', '--host', 'localhost', '--port', '13001'],
     );
+    assert.deepEqual(
+      agentCommand(books, mode, {
+        publicUrl: 'https://tunnel-13002.example',
+        agentState: '/tmp/agents',
+      }),
+      ['pnpm', 'start', '--host', 'localhost', '--port', '13002'],
+    );
   }
 });
 
@@ -269,19 +259,20 @@ test("Shop C's preview credential is its store's token command as the trade memb
   ]);
 });
 
-test('what each app runs: a kit agent the launch mode, Weathervane live whatever the mode, Shop C the same under every mode (task-22.3 decision 8)', () => {
+test('what each app runs: a kit agent the launch mode, Weathervane and Shelfmark live whatever the mode, Shop C the same under every mode (task-22.3 decision 8)', () => {
   const byId = id => ROSTER.find(entry => entry.id === id);
   assert.equal(runsWords(byId('shop-a'), 'stub'), 'stub');
   assert.equal(runsWords(byId('weather'), 'deterministic'), 'live whatever the mode');
+  assert.equal(runsWords(byId('books'), 'live'), 'live whatever the mode');
   assert.equal(runsWords(byId('shop-c'), 'live'), 'the same under every mode');
   const selected = plan({tier: 'mocks,long-tail'}).selected;
   assert.equal(
     launchLine(selected, 'deterministic', 'mocks,long-tail'),
-    'shop-a, shop-b in deterministic mode · shop-c the same under every mode · weather live whatever the mode (mocks,long-tail tier)',
+    'shop-a, shop-b in deterministic mode · shop-c the same under every mode · weather live whatever the mode · books live whatever the mode (mocks,long-tail tier)',
   );
   assert.equal(
     launchLine(plan({tier: 'long-tail'}).selected, 'stub', 'long-tail'),
-    'weather live whatever the mode (long-tail tier)',
+    'weather live whatever the mode · books live whatever the mode (long-tail tier)',
   );
   assert.equal(
     launchLine(plan().selected, 'live', 'default'),
@@ -389,14 +380,14 @@ test('the reconcile takes out the other tier, what --only left out, and what fai
   );
 });
 
-test('the reconcile takes out Shop C and Weathervane from a launch that does not run them, an install by hand included (task-22.3 decision 11)', () => {
+test('the reconcile takes out Shop C, Weathervane and Shelfmark from a launch that does not run them, an install by hand included (task-22.3 decision 11)', () => {
   assert.deepEqual(
     appsToUninstall({
-      installedIds: ['github', 'shop-c', 'weather'],
+      installedIds: ['github', 'shop-c', 'weather', 'books'],
       roster: ROSTER,
       launchedIds: ['github'],
     }),
-    ['shop-c', 'weather'],
+    ['shop-c', 'weather', 'books'],
   );
 });
 
