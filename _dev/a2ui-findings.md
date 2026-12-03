@@ -2102,3 +2102,34 @@ Issue [#3807](https://github.com/a2ui-project/a2ui/issues/3807) and pull request
 [#3808](https://github.com/a2ui-project/a2ui/pull/3808) (merged as `524e4ea7a`) moved the overlay into the top
 layer for the case of one surface under a host's layout. No issue or pull request names a host that shows
 several surfaces.
+
+---
+
+## 55. The agent SDKs' comments spell a v1.0 message's version, and a capabilities key, `v1.0`, where their code takes `1.0` alone (typescript/agents/a2ui_agent, python/a2ui_agent)
+
+**Component:** at `f30d0c1bf`, the commit `@a2ui/agent` 0.3.0 and `a2ui-agent-sdk` 0.13.0 were released from. In TypeScript, under `typescript/agents/a2ui_agent/src/utils/`: the doc comment of `validatePayload` in `validation.ts` (line 66), of `resolveCatalogs` in `catalog-resolver.ts` (line 254) and of `validateEnvelope` in `envelope-validation.ts` (line 106). In Python, `python/a2ui_agent/src/a2ui/utils/renderer_state.py`, lines 244 and 1063. Unchanged on `upstream/main` at `9c3b32bc9` (2026-12-03).
+
+**Severity:** documentation. A message or a capabilities object written as the comments say is refused.
+
+**Reported:** not filed.
+
+### Issue
+
+The v1.0 schemas spell the version `1.0`: a message's `version` and the key of `a2uiRendererCapabilities` (`specification/v1_0/json/agent_to_renderer.json`, `renderer_capabilities.json`). The SDKs write and read it so: `toWireProtocolVersion` in `typescript/agents/a2ui_agent/src/utils/protocol-version.ts` says "1.0+ protocol messages, capability objects, and catalogs all use bare semantic version strings (`1.0`)". Five comments say otherwise. `validatePayload`'s says each message must "state a `version` ... spelled as the specification spells it: `v0.9` or `v0.9.1` for v0.9 and v0.9.1, and `v1.0` for v1.0", and the Python `RendererState`'s two say the same. `resolveCatalogs`'s gives the capabilities as `{"v1.0": {"supportedCatalogIds": [...]}}`. `validateEnvelope`'s names `'v1.0'` as a wire version.
+
+### Reproduction
+
+`@a2ui/agent` 0.3.0 and `@a2ui/web_core` 0.17.0 on Node 22.23.5, and `a2ui-agent-sdk` 0.13.0 on Python 3.14.3, run on 2026-12-03, against the v1.0 basic catalog:
+
+1. `validatePayload([basicCatalog], message)`, the message a `createSurface` with `"version": "1.0"`, accepts it. With `"version": "v1.0"` it throws `Message 0 states version 'v1.0', but the catalogs target 1.0, whose messages state '1.0'.` Python's `validate_payload` answers the same.
+2. `resolveCatalogs([new CatalogConfig(basicCatalog)], {"1.0": {supportedCatalogIds: [basicCatalog.id]}})` gives one catalog. With the key `"v1.0"` it throws `The renderer capabilities have no '1.0' entry, which the registered catalogs read.`
+
+### Fix
+
+Spell the version `1.0` in the five comments, as `toWireProtocolVersion`'s does: "`v0.9` or `v0.9.1` for v0.9 and v0.9.1, and `1.0` for v1.0", and `{"1.0": {"supportedCatalogIds": [...]}}`.
+
+Shelfmark, A2UIVerse's agent on Genkit (`a2uiverse-apps/long-tail/books/agent/`), reads the capabilities with `readRendererCapabilities(metadata, '1.0')`, which takes the right key.
+
+### Prior art
+
+Searched "validatePayload v1.0 version comment" and "a2ui_agent v1.0 spelled" in issues and pull requests on 2026-12-03: nothing reports the comments.

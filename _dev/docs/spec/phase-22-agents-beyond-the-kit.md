@@ -52,6 +52,8 @@ Shop C and the Node restaurant finder already compose without the kit and count 
 | New in this phase          | Python     | LangGraph       | Claude | the public basic catalog     |
 | New in this phase          | TypeScript | Genkit          | Gemini | a themed basic catalog of its own |
 
+Amended by task 22.4 decision 4: the Genkit agent runs Claude.
+
 ### 3. LangGraph in Python, Genkit in TypeScript
 
 The Python agent is built on LangGraph and the TypeScript agent on Genkit.
@@ -63,6 +65,8 @@ Each new agent is a long-tail agent: small, with a real purpose, over a public s
 ### 5. Claude on the LangGraph agent, a catalog of its own on the Genkit agent
 
 The LangGraph agent runs Claude and paints in the public basic catalog, with nothing packed. The Genkit agent runs Gemini and brings a themed basic catalog of its own, packed by Stellify.
+
+Amended by task 22.4 decision 4: the Genkit agent runs Claude, through Genkit's Anthropic plugin.
 
 ### 6. Built by upstream's book
 

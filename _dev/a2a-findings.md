@@ -1730,3 +1730,61 @@ A2UIVerse checks a signature over @a2a-js/sdk's form (task-20.7 decision 5), so 
 ### Prior art
 
 Issue 445 on `a2aproject/a2a-go`, open, reports that the two SDKs' signatures do not cross-verify and reads rule 1 as backing @a2a-js/sdk's projection. Issue 627 on `a2aproject/a2a-js`, open, reports that `canonicalizeAgentCard` drops required fields at their default. Issue 2122 on `a2aproject/A2A`, open, calls section 8.4.1 under-determined; pull request 2319 there, merged, rewrote the section's worked example, which now separates the two SDKs on `"extensions": []` alone. Nothing ties a skill's `"tags": null` to a signature, searched on 2026-11-15. Issue [#369](https://github.com/a2aproject/a2a-go/issues/369) on `a2aproject/a2a-go`, closed, reported a card's `skills`, `defaultInputModes` and `defaultOutputModes` served as `null`, fixed for those three by pull request [#372](https://github.com/a2aproject/a2a-go/pull/372), merged on 2026-07-16.
+
+---
+
+## 29. A streamed answer never names the extensions the agent activated (a2a-js 1.3.0, JSON-RPC)
+
+**Component:** `@a2a-js/sdk` 1.3.0, `jsonRpcHandler` in `src/server/express/json_rpc_handler.ts`: it sets the `A2A-Extensions` response header right after `JsonRpcTransportHandler.handle` returns, which for `SendStreamingMessage` is an async iterator the agent's executor has not started on.
+
+**Severity:** spec conformance, as finding 1. An agent that activates an extension on a `SendStreamingMessage` request never names it back, so a streaming caller cannot learn from the response which extension the agent answered under. Finding 1 took the fix for granted; it is in no release of `@a2a-js/sdk`.
+
+**Reported:** `a2aproject/a2a-js` issue [#710](https://github.com/a2aproject/a2a-js/issues/710), closed, fixed by pull request [#762](https://github.com/a2aproject/a2a-js/pull/762), merged on 2026-10-14, and the same for gRPC by pull request [#791](https://github.com/a2aproject/a2a-js/pull/791), merged on 2026-11-13. Neither is in a release on 2026-12-03; release pull request [#785](https://github.com/a2aproject/a2a-js/pull/785), for 1.4.0, is open.
+
+### Issue
+
+An executor activates an extension the caller asked for with `requestContext.context.addActivatedExtension(uri)`, as the SDK's own extensions sample (`src/samples/extensions/extensions.ts`) does. For `SendMessage` the handler awaits the whole answer before it writes the header, so the activation is in it. For `SendStreamingMessage` it writes the header before the executor runs.
+
+### Reproduction
+
+`@a2a-js/sdk` 1.3.0 and `express` 5.3.0 on Node 22.23.5, run on 2026-12-03. An agent whose card declares an optional extension, and whose executor activates it when asked and publishes one task:
+
+1. `SendMessage` with `A2A-Version: 1.0` and `A2A-Extensions: <uri>`: the answer carries `A2A-Extensions: <uri>`.
+2. `SendStreamingMessage` with the same headers: the stream carries no `A2A-Extensions` header.
+
+### Fix
+
+Pull request 762's: the handler takes the stream's first event before it writes the header, so an extension activated before the first event is named. An agent activates the extension before it publishes that event: Shelfmark (`a2uiverse-apps/long-tail/books/agent/`) chooses its catalog and activates the A2UI extension first, and is named on the stream once 1.4.0 is released. Finding 1 is the same fault in `a2a-python` 0.3.
+
+### Prior art
+
+Issue 710 and pull requests 762 and 791, above.
+
+---
+
+## 30. The SDK's v0.3 compatibility guide says JSON-RPC tells a request on A2A 0.3 by its method name, where the handler goes by the `A2A-Version` header (a2a-js 1.3.0)
+
+**Component:** `@a2a-js/sdk` 1.3.0, `docs/compatibility-v0_3.md`, the table "How v0.3 is detected", row JSON-RPC; `jsonRpcHandler` in `src/server/express/json_rpc_handler.ts`. Unchanged on `main` on 2026-12-03, where the handler reads the header through `isLegacyVersion`.
+
+**Severity:** documentation. A server author who switches the compatibility layer on is told the wrong rule for which dispatcher answers.
+
+**Reported:** not filed.
+
+### Issue
+
+The guide says: "The handler inspects the JSON-RPC `method` name. v1.0 PascalCase names matching `isV1JsonRpcMethod` (`SendMessage`, `GetTask`, `ListTasks`, …) route to the v1.0 dispatcher; everything else ... routes to the v0.3 dispatcher". Since pull request [#747](https://github.com/a2aproject/a2a-js/pull/747), "return JSON-RPC errors as HTTP 200 and dispatch on A2A-Version", merged on 2026-09-23 before 1.3.0, the handler takes the v0.3 dispatcher when the `A2A-Version` header is absent or `0.3`, whatever the method.
+
+### Reproduction
+
+`@a2a-js/sdk` 1.3.0 on Node 22.23.5, run on 2026-12-03, a `jsonRpcHandler` with `legacyCompat: {enabled: true}` and a card listing one JSON-RPC interface at A2A 1.0:
+
+1. `message/send` with `A2A-Version: 1.0` reaches the v1.0 dispatcher and is answered `-32601`, "Invalid method.". By the guide it reaches the v0.3 dispatcher.
+2. `SendMessage` with no `A2A-Version` header is taken as A2A 0.3 and answered `-32009`, the version not supported. By the guide it reaches the v1.0 dispatcher.
+
+### Fix
+
+Rewrite the JSON-RPC row: the handler reads the `A2A-Version` header, absent counting as `0.3`, as the agent card row already says.
+
+### Prior art
+
+Pull request 747, above, changed the code. Searched "compatibility v0.3 method name version header" and "legacyCompat A2A-Version" in issues, and "compatibility-v0_3.md" in pull requests, on 2026-12-03: nothing reports the guide.

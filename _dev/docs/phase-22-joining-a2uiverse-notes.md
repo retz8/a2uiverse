@@ -55,3 +55,43 @@ Run on 2026-12-02 on `claude-sonnet-5-5`, against an orchestrator and a marketpl
 2. Stellify's preview passed from the card URL alone in 12 s, one surface painted.
 3. "What's the weather in Seoul this week?" painted the forecast live in its slot: the place, a headline, the conditions now, seven days and the credit. Weathervane answered in 9.7 s.
 4. A press on Thursday 3 December painted that day's hours in place, eight rows, with the credit, in 4.7 s.
+
+## Shelfmark, the Genkit agent (22.4)
+
+Shelfmark is a book finder over Open Library, in TypeScript on Genkit, running Claude through Genkit's Anthropic plugin, with a themed basic catalog of its own, in `a2uiverse-apps/long-tail/books/` ([task spec](spec/task-22.4-the-genkit-agent.md)).
+
+### What was read before building
+
+1. Genkit's documentation leads to an A2UI plugin of its own, [`@genkit-ai/a2ui`](https://genkit.dev/docs/agents/a2ui/) 0.7.0, whose type file declares A2UI v0.9 and v0.9.1 alone and which carries A2UI over Genkit's own HTTP protocol.
+2. Genkit has no released A2A integration: a [draft pull request](https://github.com/genkit-ai/genkit/pull/5607) adds one on `@a2a-js/sdk` 0.3. No published example of a Genkit agent sending A2UI over A2A was found.
+3. Upstream has no TypeScript counterpart of `a2ui-a2a`. `@a2ui/agent` 0.3.0 builds no A2UI part, writes no card entry and activates no extension; its only transport helper, `readRendererCapabilities`, reads a renderer's capabilities from a message's metadata. npm has no package under `@a2ui/a2a`, `@a2ui/agent-a2a`, `@a2ui/a2ui-a2a` or `a2ui-a2a`.
+4. Upstream's guide shows one TypeScript transport, a bare Server-Sent Events endpoint, and its section on A2A is Python only.
+5. The A2A JavaScript SDK's own Genkit sample, [`movie-agent`](https://github.com/a2aproject/a2a-js/tree/v1.3.0/src/samples/agents/movie-agent), sends its reply as an artifact. A2UIVerse reads A2UI from messages alone, never from an artifact.
+6. `@a2ui/agent`'s comments spell a v1.0 message's version and a capabilities key `v1.0`, where its code takes `1.0` alone (finding 55 of `_dev/a2ui-findings.md`).
+
+### What building it took
+
+1. The scaffolder cannot generate a catalog alone. The catalog package came from `create-a2ui-agent long-tail/books --id books --catalog basic`, and the kit agent and app README it wrote beside the catalog were deleted. The pnpm workspace of `a2uiverse-apps` took `long-tail/*/*-catalog` and `long-tail/*/agent`, so the launcher builds the catalog by its package name and `pnpm verify` builds, typechecks and tests the agent.
+2. The card is written by hand on `@a2a-js/sdk`'s A2A 1.0 types, every field present. Its A2UI entry is the v1.0 extension's URI with `supportedCatalogIds` naming Shelfmark's catalog first and the public basic catalog second, in the description `a2ui-a2a`'s helper writes in Python. One interface, JSON-RPC at A2A 1.0, and a first skill whose first example is a whole request.
+3. `@a2ui/agent` activates every catalog the caller names, in the caller's order, so the model would read about whichever the caller lists first. To paint in its own catalog whenever the caller offers it, Shelfmark hands the generator capabilities naming the one catalog it chose. The SDK's prompt snippet is the same for both catalogs, since they hold the same components and the snippet names no catalog id.
+4. Activating the A2UI extension is optional in the v1.0 extension specification: the capabilities in the message's metadata are the negotiation. Shelfmark draws A2UI on the capabilities alone, and activates the extension when the caller names it in `A2A-Extensions`. `@a2a-js/sdk` 1.3.0 writes a streamed answer's headers before the executor runs, so the activation is never named on `SendStreamingMessage` (finding 29 of `_dev/a2a-findings.md`); the fix, in no release yet, counts what the executor activates before its first event, and Shelfmark activates first.
+5. A part on `@a2a-js/sdk` 1.x is a ts-proto message: `{content: {$case: 'data', value}, metadata, filename: '', mediaType}`, written on the wire as `{"data": ..., "mediaType": ..., "metadata": {...}}`. Each A2UI message goes in a part of its own, marked `application/a2ui+json` in `metadata.mimeType` and in `mediaType`, in the message of a status update. The executor publishes the task before any status update, as the SDK requires.
+6. Each answer paints a new surface, so Shelfmark checks the model's A2UI against an empty renderer state each turn, as the guide's chat case has it ("If each chat turn creates an independent surface instead, omit the session state"), and the SDK never refuses a surface id from an earlier turn.
+7. Through `@genkit-ai/anthropic` 0.7.0 nothing is sent that Claude Sonnet 5.5 refuses: no `temperature`, no `thinking`, no forced tool choice. Its default `max_tokens` is 4,096, which adaptive thinking shares with the screen, so Shelfmark sets `maxOutputTokens` to 16,000; `output_config: {effort: 'medium'}` passes through its config. It makes its own Anthropic client for each call, with the client's default of two retries, and has no setting for it. A refusal arrives as Genkit's finish reason `other`. Thinking blocks come back as `reasoning` parts holding their signature in `metadata.thoughtSignature`, and go back unchanged in the next turn's history, which is kept as Genkit's `response.messages` under the system prompt the conversation started with.
+8. Genkit's stream tells one model call from the next by each chunk's `index`; the text either side of a tool call is not one run for the SDK's parser.
+9. Genkit 1.44.0 installs `firebase-admin` and Google Cloud's OpenTelemetry exporters through `@genkit-ai/core`. pnpm 11 held the install until `@firebase/util`'s install script was denied, and reports unmet peers of `@opentelemetry/api` inside Genkit's own tree.
+10. A request on A2A 0.3 is refused with the JSON-RPC error -32009, `VERSION_NOT_SUPPORTED`; Weathervane's Python SDK answers -32601. A2UIVerse's walk over a card's interfaces takes both as the interface not being there.
+11. The tests use Genkit's own `mockModel` from `genkit/testing` as the scripted model; it warns that it does not support tools unless its `info.supports.tools` is set.
+12. Open Library's books with no cover get Open Library's own no-cover picture, so every row of a list drawn from one template has an image. Its subjects carry machine tags such as `award:hugo_award=1970`, and its descriptions Markdown links and quotes, which the basic `Text` does not draw; the tool leaves the tags out and turns the links to their words.
+
+### The first live runs
+
+Run on 2026-12-03 on `claude-sonnet-5-5` at effort `medium`, against an orchestrator on scratch state, started by the launcher with `--tier long-tail`, through the tunnel.
+
+1. The launcher started Shelfmark with `pnpm start` from its roster entry, built and packed `books-catalog` and installed the app with it: "installed books · card 0.1.0 · catalog sha256-5yfvp-5L…".
+2. Stellify's preview passed with the catalog's artifact in 9 s, one surface painted in Shelfmark's catalog: eight books by Ursula K. Le Guin and the credit.
+3. "What are some good books about the history of mathematics?" painted a list of eight books in Shelfmark's catalog; Shelfmark answered in 7.6 s. A press on a book painted it in place in 3.7 s: its cover, its author and year, its subjects, its page on Open Library and the credit.
+4. On that first look the borderless buttons drew their text in the browser's own button font, which no token reaches, and nothing drew the paper tone, since no component of the screen paints a surface. The catalog's scoped sheet took the button's font from the page, its text from the start, and the prompt asked for each screen in one Card: "updated books · card 0.1.0 · catalog sha256-5yfvp-5L… → sha256-Uy9z7jCR…". Asked again, the list painted in 8.5 s and a press in 5.7 s, the whole screen on the paper tone in the serif.
+5. None of the five answers, the preview's among them, had a block rejected, and every surface carried the credit's address.
+6. Open Library lists one author twice on one of its records, and the tool keeps a name once.
+7. The client's development server drew a blank page through the tunnel, its module requests stalling, and was served as a production build on 5173, as the tunnel environment document has it.
