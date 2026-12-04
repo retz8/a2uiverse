@@ -102,12 +102,15 @@ describe('slot mounting', () => {
     expect(boundary!.textContent).toContain('Pull requests');
   });
 
-  it('names the region for its source without repeating the attribution marker', () => {
-    renderComposed(composedProcessor(), PLACED);
-    expect(screen.getByRole('group', {name: 'github'})).toBeInTheDocument();
-    // The orchestrator-painted marker is a sibling of the slot, outside the fragment's reach —
-    // and says something different, so the two do not read as a stutter.
-    expect(screen.getByLabelText('GitHub')).toBeInTheDocument();
+  it("the app's region is named by its marker's words, and the boundary inside it names nothing", () => {
+    const {container} = renderComposed(composedProcessor(), PLACED);
+    const region = screen.getByRole('region', {name: 'GitHub'});
+    const boundary = container.querySelector(`[${FRAGMENT_BOUNDARY_ATTR}="github"]`)!;
+    expect(region).toContainElement(boundary as HTMLElement);
+    // The source id is never read aloud: the boundary has no role and no name of its own.
+    expect(boundary).not.toHaveAttribute('role');
+    expect(boundary).not.toHaveAttribute('aria-label');
+    expect(screen.queryByRole('group')).toBeNull();
   });
 
   it('an unclaimed slot renders its own pending state and no boundary', () => {
@@ -132,7 +135,7 @@ describe('slot mounting', () => {
     expect(slot!.textContent).toContain('I could not compose that view.');
     // It is the shell quoting the source, not a fragment: no boundary, no vendor provider.
     expect(container.querySelector(`[${FRAGMENT_BOUNDARY_ATTR}]`)).toBeNull();
-    expect(screen.getByLabelText('GitHub')).toBeInTheDocument();
+    expect(screen.getByRole('region', {name: 'GitHub'})).toBeInTheDocument();
   });
 
   it('a collapsed slot with nothing to rest on renders nothing at all', () => {

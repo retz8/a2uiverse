@@ -9,9 +9,9 @@
  *
  * The visible attribution marker is not here — the orchestrator paints it into the shell's own
  * surface as the slot's sibling, where the fragment cannot address it. What the boundary carries
- * is the machine-readable half: the source, and a region name. The marker announces the app's
- * display name and its account when one is in play; the region names itself by the source id,
- * so a screen reader gets one region and one provenance statement rather than a sentence twice.
+ * is the machine-readable half, the source, and no role or name of its own: the attribution
+ * wrapper around the marker's row and this slot is the app's region, named by the marker's
+ * words, so a screen reader hears the app's name and never its source id (SPEC §4.3).
  *
  * It is also where navigation reads a fragment's components from: while mounted it is registered
  * in the canvas's binding index under its surface (task-16.7 decision 3).
@@ -46,8 +46,6 @@ export function FragmentBoundary({source, surface, children}: FragmentBoundaryPr
     <div
       ref={boundary}
       className="fragment-boundary"
-      role="group"
-      aria-label={source}
       data-surface={surface.id}
       {...{[FRAGMENT_BOUNDARY_ATTR]: source}}
     >

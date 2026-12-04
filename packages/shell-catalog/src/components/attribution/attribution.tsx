@@ -81,9 +81,16 @@ import {AttributionApi, type AttributionProps} from './attribution.schema.js';
  * never shrinks below what it holds (task-13.8 decision 22): in a `Column`, a region taller than
  * its share keeps its height and its neighbours take the rest, instead of running over them.
  *
+ * For assistive technology the wrapper is the app's region (SPEC §4.3): `role="region"`, named
+ * through `aria-labelledby` by the marker's own words, so a screen reader announces the app's
+ * name, and the account's label where the app has more than one, and can move from one app to
+ * the next. The marker carries no `aria-label` of its own: WAI-ARIA 1.2 lets no plain span be
+ * named, and its text says the same.
+ *
  * While the slot still shows the offer its app was installed from (`fromOffer`) and nothing of the
  * app's has arrived in it, the marker waits: the region is the offer alone, and the marker comes
  * with the app's first answer or its sign-in tile, the slot changing once (task-15.8 decision 2).
+ * With no marker to name it, the wrapper is no region until then: the offer is the shell's own.
  */
 export function AttributionView({
   displayName,
@@ -117,6 +124,7 @@ export function AttributionView({
   const signingIn = useContext(SignInContext);
   const resolveContent = useContext(SlotContentContext);
   const detail = sourceName(displayName, account);
+  const labelId = useId();
   // A request answered at the press: a sent `retry` (Allow, signed in) or `dismiss` (Not now)
   // hides it before the repaint drops it (task-12.3 decision 10).
   const answered =
@@ -155,7 +163,6 @@ export function AttributionView({
       size="1"
       color="gray"
       tabIndex={0}
-      aria-label={detail}
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
       onFocus={() => setOpen(true)}
@@ -176,7 +183,7 @@ export function AttributionView({
       }}
     >
       <InfoCircledIcon width={12} height={12} aria-hidden="true" style={{flex: 'none'}} />
-      <span title={detail} style={truncateStyle}>
+      <span id={labelId} title={detail} style={truncateStyle}>
         {detail}
       </span>
     </Text>
@@ -240,6 +247,7 @@ export function AttributionView({
   return (
     <Flex
       data-attribution={displayName}
+      {...(waits ? {} : {role: 'region', 'aria-labelledby': labelId})}
       direction="column"
       gap="2"
       style={{minWidth: 0, ...weightStyle(weight ?? 1), minHeight: 'auto'}}

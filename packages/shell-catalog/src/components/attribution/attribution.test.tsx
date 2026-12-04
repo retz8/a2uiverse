@@ -6,27 +6,38 @@ import {SlotContentContext} from '../../slot-content';
 import {AttributionView} from './attribution';
 import {AttributionApi} from './attribution.schema';
 
+/** The marker: the focusable span holding the app's words, found by them. */
+function markerOf(words: string): HTMLElement {
+  const marker = screen.getByTitle(words).closest<HTMLElement>('[tabindex="0"]');
+  if (!marker) throw new Error(`no marker reading "${words}"`);
+  return marker;
+}
+
 test('an app with more than one account names it at rest, truncated, the whole label on hover and in the accessible name (task-12.3 decision 6)', () => {
-  render(<AttributionView displayName="Gmail" account="me@example.com" />);
-  const marker = screen.getByLabelText('Gmail · me@example.com');
-  expect(marker).toHaveTextContent('Gmail · me@example.com');
-  expect(marker).not.toHaveTextContent('Painted by');
+  render(
+    <AttributionView displayName="Gmail" account="me@example.com">
+      <p>Inbox</p>
+    </AttributionView>,
+  );
   const label = screen.getByTitle('Gmail · me@example.com');
+  expect(label).toHaveTextContent('Gmail · me@example.com');
+  expect(label).not.toHaveTextContent('Painted by');
   expect(label).toHaveStyle({textOverflow: 'ellipsis', whiteSpace: 'nowrap', overflow: 'hidden'});
+  expect(screen.getByRole('region', {name: 'Gmail · me@example.com'})).toBeInTheDocument();
 });
 
 test('keyboard focus brightens the marker and keeps the same words', async () => {
   const user = userEvent.setup();
   render(<AttributionView displayName="Gmail" account="work" />);
   await user.tab();
-  const marker = screen.getByLabelText('Gmail · work');
+  const marker = markerOf('Gmail · work');
   expect(marker).toHaveFocus();
   expect(marker).toHaveTextContent('Gmail · work');
 });
 
 test('single-account apps omit the account clause', () => {
   render(<AttributionView displayName="GitHub" account={null} />);
-  expect(screen.getByLabelText('GitHub')).toBeInTheDocument();
+  expect(screen.getByTitle('GitHub')).toHaveTextContent(/^GitHub$/);
 });
 
 test('schema accepts the painted shape and rejects extras', () => {
@@ -71,7 +82,7 @@ test('wraps its child under the marker and carries the weight as its own flex sh
   );
   const wrapper = container.querySelector('[data-attribution]') as HTMLElement;
   expect(wrapper.style.flex).toBe('2 1 0%');
-  const marker = screen.getByLabelText('Gmail');
+  const marker = markerOf('Gmail');
   const child = container.querySelector('[data-child="gmail-slot"]')!;
   expect(wrapper.contains(marker)).toBe(true);
   expect(wrapper.contains(child)).toBe(true);
@@ -101,10 +112,35 @@ test('the wrapper never shrinks below what it holds: a region taller than its sh
   expect(wrapper.style.minWidth).toBe('0px');
 });
 
+test("with a child, the marker's row and the child are one region, named by the marker's own words (SPEC §4.3)", () => {
+  render(
+    <AttributionView displayName="Gmail" account="me@example.com" source="gmail.2">
+      <p>Inbox</p>
+    </AttributionView>,
+  );
+  const region = screen.getByRole('region', {name: 'Gmail · me@example.com'});
+  expect(within(region).getByText('Inbox')).toBeInTheDocument();
+  expect(within(region).getByTitle('Gmail · me@example.com')).toHaveTextContent(
+    'Gmail · me@example.com',
+  );
+  expect(screen.getAllByRole('region')).toHaveLength(1);
+});
+
+test("the marker carries no aria-label of its own: a plain span can't be named, and its text says the same", () => {
+  render(
+    <AttributionView displayName="GitHub" account={null}>
+      <p>Pull requests</p>
+    </AttributionView>,
+  );
+  const marker = markerOf('GitHub');
+  expect(marker).not.toHaveAttribute('aria-label');
+  expect(marker).toHaveTextContent('GitHub');
+});
+
 test('without a child it is the bare marker, no wrapper box', () => {
   const {container} = render(<AttributionView displayName="Gmail" />);
   expect(container.querySelector('[data-attribution]')).toBeNull();
-  expect(screen.getByLabelText('Gmail')).toBeInTheDocument();
+  expect(markerOf('Gmail')).toBeInTheDocument();
 });
 
 /* ── The way back inside a fragment (task 9.5) ──────────────────────────────── */
@@ -157,7 +193,7 @@ test('a back arrow when there is a step back, named "Back to" the previous paint
     'Forward to PR #42',
   ]);
   // The arrows follow the marker on its row: the marker reads first.
-  const marker = screen.getByLabelText('GitHub');
+  const marker = markerOf('GitHub');
   expect(
     marker.compareDocumentPosition(buttons[0]!) & Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy();
@@ -180,7 +216,7 @@ test("the arrows sit at the right edge of the marker's row, icons alone, soft ac
     expect(arrow).not.toHaveAttribute('data-accent-color', 'gray');
   }
   // The row spans its region, the marker at its start and the arrows grouped at its end.
-  const row = screen.getByLabelText('GitHub').parentElement!;
+  const row = markerOf('GitHub').parentElement!;
   expect(row).toHaveStyle({width: '100%'});
   expect(row).toHaveClass('rt-r-jc-space-between');
   expect(back.parentElement).toBe(forward.parentElement);
@@ -228,7 +264,7 @@ test('without a press handler no arrow is drawn, whatever the history says', () 
     />,
   );
   expect(screen.queryByRole('button')).toBeNull();
-  expect(screen.getByLabelText('GitHub')).toBeInTheDocument();
+  expect(markerOf('GitHub')).toBeInTheDocument();
 });
 
 test('the arrows follow the press state: disabled where no press can be made (task-9.5 decision 5)', () => {
@@ -286,7 +322,7 @@ test('through the catalog: a source the host knows nothing about draws no arrow'
     onPress: () => {},
   });
   expect(screen.queryByRole('button')).toBeNull();
-  expect(screen.getByLabelText('Gmail')).toBeInTheDocument();
+  expect(markerOf('Gmail')).toBeInTheDocument();
 });
 
 test('an arrow pressed from the keyboard hands focus on when it leaves the row: to the other arrow, else the marker', async () => {
@@ -317,7 +353,7 @@ test('an arrow pressed from the keyboard hands focus on when it leaves the row: 
   rerender(
     <AttributionView displayName="GitHub" source="github" history={{}} onPress={() => {}} />,
   );
-  expect(screen.getByLabelText('GitHub')).toHaveFocus();
+  expect(markerOf('GitHub')).toHaveFocus();
 });
 
 /* ── The escalation on the attribution row (task 12.3) ──────────────────────── */
@@ -587,7 +623,9 @@ test('while its slot still shows the offer, the marker waits; it is drawn once t
   );
   const {rerender} = render(view(null));
   expect(screen.getByText('the slot')).toBeInTheDocument();
-  expect(screen.queryByLabelText('Shop B')).not.toBeInTheDocument();
+  expect(screen.queryByTitle('Shop B')).not.toBeInTheDocument();
+  // No marker to name it, so no region: the offer is the shell's own words.
+  expect(screen.queryByRole('region')).not.toBeInTheDocument();
   rerender(view(<em>Shop B’s answer</em>));
-  expect(screen.getByLabelText('Shop B')).toBeInTheDocument();
+  expect(screen.getByRole('region', {name: 'Shop B'})).toHaveTextContent('the slot');
 });
