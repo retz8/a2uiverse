@@ -36,14 +36,15 @@ The `<clone>` is a clone of `a2ui-project/a2ui`; the workflow makes one with `gi
 | `--publisher-file <path>`          | Keeps the dev publisher in this file instead of `scripts/.state/stellify/publisher.json`                                                       |
 | `--agent-state <dir>`              | Keeps each agent's sign-in store in `<dir>/<app id>` instead of its own `.state/`                                                              |
 
-| Flag of `sweep:secrets`     | What it searches                                                          |
-| --------------------------- | ------------------------------------------------------------------------- |
-| `--state-dir <dir>`         | The orchestrator's state directory: its journal, its vault, its publisher |
-| `--agents-dir <dir>`        | The apps checkout, for each agent's sign-in store                         |
-| `--marketplace-state <dir>` | The marketplace's state, all of it but the embedding model                |
-| `--dev-publisher <file>`    | The launcher's dev publisher, when not at its own place                   |
-| `--publisher <file>`        | Another publisher's file, a person's own; repeatable                      |
-| `--logs <dir>`              | A folder of captured process output; repeatable                           |
+| Flag of `sweep:secrets`     | What it searches                                                                                           |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `--state-dir <dir>`         | The orchestrator's state directory: its journal, its vault, its publisher                                  |
+| `--agents-dir <dir>`        | The apps checkout, for each agent's sign-in store                                                          |
+| `--agent-state <dir>`       | The launcher's `--agent-state`: each agent's sign-in store in `<dir>/<app id>`, in place of the checkout's |
+| `--marketplace-state <dir>` | The marketplace's state, all of it but the embedding model                                                 |
+| `--dev-publisher <file>`    | The launcher's dev publisher, when not at its own place                                                    |
+| `--publisher <file>`        | Another publisher's file, a person's own; repeatable                                                       |
+| `--logs <dir>`              | A folder of captured process output; repeatable                                                            |
 
 | Variable                                | What it does                                                                                                                                                      |
 | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |

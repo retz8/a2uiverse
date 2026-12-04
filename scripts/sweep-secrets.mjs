@@ -9,11 +9,14 @@
  * each searched file holds, never a secret, and exits non-zero when any file holds one. What
  * reaches the browser is not searched.
  *
- *   pnpm sweep:secrets [--state-dir <dir>] [--agents-dir <dir>] [--marketplace-state <dir>]
- *                      [--dev-publisher <file>] [--publisher <file>]... [--logs <dir>]... [<file>]...
+ *   pnpm sweep:secrets [--state-dir <dir>] [--agents-dir <dir>] [--agent-state <dir>]
+ *                      [--marketplace-state <dir>] [--dev-publisher <file>] [--publisher <file>]...
+ *                      [--logs <dir>]... [<file>]...
  *
  * The orchestrator's state directory resolves as its `registry` command resolves it; the apps
- * checkout as the launcher resolves it; the marketplace's state directory as the marketplace
+ * checkout as the launcher resolves it, each agent's sign-in store read in its folder there, or in
+ * `<dir>/<app id>` when the sitting's launcher kept them under `--agent-state <dir>`, the checkout's
+ * own then left out; the marketplace's state directory as the marketplace
  * resolves its own. The publisher files are the orchestrator's, in its state directory, the
  * launcher's dev publisher's, at its own place unless given, and each one given — a second
  * publisher's, the person's own.
@@ -33,7 +36,9 @@ const VAULT_FILE = join('vault', 'vault.json');
 /** The publisher the orchestrator holds for Publish (task 14.4). */
 const ORCHESTRATOR_PUBLISHER_FILE = join('publisher', 'publisher.json');
 const JOURNAL_FILE = 'intent-journal.jsonl';
-const AGENT_STORE = join('agent', '.state', 'sign-in.json');
+/** A kit agent's sign-in store, in the folder its `--state-dir` names, its own `.state/` by default. */
+const AGENT_STORE_FILE = 'sign-in.json';
+const AGENT_STORE = join('agent', '.state', AGENT_STORE_FILE);
 /** The marketplace's embedding model cache: no file the marketplace writes. */
 const MARKETPLACE_MODELS = 'models';
 
@@ -107,11 +112,10 @@ export function secretsOfSignInFile(data) {
 }
 
 /**
- * The secrets of the store an agent that is not a kit agent keeps, where its roster entry's `store`
- * says, under its folder in the checkout: null when nothing of it is there.
+ * The secrets of the store an agent that is not a kit agent keeps in `dir`, its files as its
+ * roster entry's `store` names them: null when nothing of it is there.
  */
-function secretsOfStore(agentsDir, {folder, store}) {
-  const dir = join(agentsDir, folder, store.dir);
+function secretsOfStore(dir, {store}) {
   if (!existsSync(dir)) return null;
   const found = [];
   for (const file of store.keys) {
@@ -177,6 +181,7 @@ function main(argv) {
     options: {
       'state-dir': {type: 'string'},
       'agents-dir': {type: 'string'},
+      'agent-state': {type: 'string'},
       'marketplace-state': {type: 'string'},
       'dev-publisher': {type: 'string'},
       publisher: {type: 'string', multiple: true, default: []},
@@ -208,13 +213,21 @@ function main(argv) {
   const sources = [];
   const vault = readJson(join(stateDir, VAULT_FILE));
   sources.push({name: 'the vault', secrets: vault ? secretsOfVault(vault) : []});
+  const agentState = values['agent-state'] ? resolve(values['agent-state']) : null;
   for (const entry of ROSTER) {
     const name = `${entry.id}'s sign-in store`;
     if (entry.store) {
-      const secrets = secretsOfStore(agentsDir, entry);
+      const dir = agentState
+        ? join(agentState, entry.id)
+        : join(agentsDir, entry.folder, entry.store.dir);
+      const secrets = secretsOfStore(dir, entry);
       if (secrets) sources.push({name, secrets});
     } else if (isKitAgent(entry)) {
-      const store = readJson(join(agentsDir, entry.folder, AGENT_STORE));
+      const store = readJson(
+        agentState
+          ? join(agentState, entry.id, AGENT_STORE_FILE)
+          : join(agentsDir, entry.folder, AGENT_STORE),
+      );
       if (store) sources.push({name, secrets: secretsOfAgentStore(store)});
     }
   }

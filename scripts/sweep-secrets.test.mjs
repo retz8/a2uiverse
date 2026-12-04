@@ -199,7 +199,15 @@ function sitting({leak}) {
   };
 }
 
-function run({stateDir, agentsDir, logs, marketplaceState, devPublisher, otherPublisher}) {
+function run({
+  stateDir,
+  agentsDir,
+  agentState,
+  logs,
+  marketplaceState,
+  devPublisher,
+  otherPublisher,
+}) {
   return spawnSync(
     process.execPath,
     [
@@ -208,6 +216,7 @@ function run({stateDir, agentsDir, logs, marketplaceState, devPublisher, otherPu
       stateDir,
       '--agents-dir',
       agentsDir,
+      ...(agentState ? ['--agent-state', agentState] : []),
       '--marketplace-state',
       marketplaceState,
       '--dev-publisher',
@@ -257,6 +266,51 @@ test("Shop C's store, where its roster entry says: its two keys searched for, a 
     if (secret.startsWith('-----')) continue;
     assert.ok(!found.stdout.includes(secret) && !found.stderr.includes(secret));
   }
+});
+
+/**
+ * The sign-in stores as the launcher keeps them under `--agent-state <dir>`: each agent's in
+ * `<dir>/<app id>`, the folder its `--state-dir` names — GitHub's a kit agent's store, Shop C's its
+ * two keys and its sign-in file. The checkout's own stores, from an earlier sitting, stay where they were.
+ */
+function withAgentState(at, {leak}) {
+  const agentState = join(at.agentsDir, '..', 'agent-state');
+  const github = join(agentState, 'github');
+  mkdirSync(github, {recursive: true});
+  const signing = 'agent-state-signing-key-d-0123456789';
+  writeFileSync(
+    join(github, 'sign-in.json'),
+    JSON.stringify({...store, signing_key: {...store.signing_key, d: signing}}),
+  );
+  const shopC = join(agentState, 'shop-c');
+  mkdirSync(shopC, {recursive: true});
+  const card = ecKey();
+  const id = ecKey();
+  writeFileSync(join(shopC, 'card-key.pem'), card.pem);
+  writeFileSync(join(shopC, 'id-token-key.pem'), id.pem);
+  writeFileSync(join(shopC, 'signin.json'), JSON.stringify(SHOP_C_SIGN_IN));
+  writeFileSync(join(at.logs, 'github.log'), leak ? `signing with ${signing}\n` : 'ok\n');
+  writeFileSync(join(at.logs, 'shop-c.log'), leak ? `[shop-c] ${id.d}\n` : 'ok\n');
+  return {...at, agentState};
+}
+
+test("--agent-state: each agent's sign-in store read in <dir>/<app id>, where the launcher keeps it, a leaked one found", () => {
+  const clean = run(withAgentState(sitting({leak: false}), {leak: false}));
+  assert.equal(clean.status, 0, clean.stderr);
+  assert.match(clean.stdout, /github's sign-in store: 3 secrets/);
+  assert.match(clean.stdout, /shop-c's sign-in store: 8 secrets/);
+  const found = run(withAgentState(sitting({leak: false}), {leak: true}));
+  assert.equal(found.status, 1);
+  assert.match(found.stdout, /FOUND {2}1 of \d+ {2}.*github\.log/);
+  assert.match(found.stdout, /FOUND {2}1 of \d+ {2}.*shop-c\.log/);
+});
+
+test("--agent-state: the checkout's own stores, from another sitting, are not searched for", () => {
+  const at = withAgentState(sitting({leak: false}), {leak: false});
+  writeFileSync(join(at.logs, 'old.log'), `an earlier sitting's key ${SIGNING}\n`);
+  const result = run(at);
+  assert.equal(result.status, 0, result.stdout);
+  assert.match(result.stdout, /clean {2}0 of \d+ {2}.*old\.log/);
 });
 
 test('a leak: the file named with its count, exit 1, and no secret printed', () => {
