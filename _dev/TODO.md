@@ -1,6 +1,6 @@
 # A2UIVerse — Dev TODO
 
-## Done — Phases 0–21
+## Done — Phases 0–22
 Each phase's full section, its sub-tasks and what landed, as it closed: `_dev/TODO-done.md`.
 
 - **Phase 0 — Scaffold** · done 2026-08-22 · spec `_dev/docs/spec/phase-0-scaffold.md`
@@ -25,18 +25,7 @@ Each phase's full section, its sub-tasks and what landed, as it closed: `_dev/TO
 - **Phase 19 — v0.9 beside v0.9.1** · done 2026-11-06 · spec `_dev/docs/spec/phase-19-v09-beside-v091.md`
 - **Phase 20 — A2A 1.0** · done 2026-11-15 · spec `_dev/docs/spec/phase-20-a2a-1-0.md`
 - **Phase 21 — v1.0 migration** · done 2026-11-29 · spec `_dev/docs/spec/phase-21-v1-0-migration.md`
-
-## Phase 22 — Agents beyond the kit [WIP]
-A few small agents in `a2uiverse-apps` built in different ways, none from the agent kit — one on another agent framework among them, beside the one hand-written with no A2UI libraries, speaking A2A 1.0, built in Phase 20 (20.10) — proving A2UIVerse is for any agent on A2UI + A2A. After Phase 20 and Phase 21, before Phase 24.
-Spec: `_dev/docs/spec/phase-22-agents-beyond-the-kit.md`.
-
-- [x] **22.1** `[apps]` The LangGraph agent — a long-tail agent in Python on LangGraph, running Claude, painting in the public basic catalog with nothing packed, asking no sign-in; built by upstream's book from released packages, the latest on the day it starts, nothing copied from the kit and nothing sent for A2UIVerse alone; the notes file for Phase 24's guide started (spec decisions 4 to 7, 14) (first; parallel with 22.3)
-- [x] **22.2** The pin moves to upstream's releases of 2026-12-01 — `@a2ui/web_core` and `@a2ui/react` 0.17.0, `@a2ui/agent` 0.3.0, `a2ui-core` 0.8.0, `a2ui-agent-sdk` 0.13.0 and `a2ui-a2a` 0.5.0, found by the upstream check of 2026-12-02 at the launcher's start; absorbed in both repos, the commit `CLAUDE.md` section 2 names moving with it (spec decision 8) (after 22.1; parallel with 22.3)
-- [x] **22.3** The launcher takes an agent that is not a kit agent — Shop C and the two new agents started, installed and published by the launcher, in its roster; the Backlog line for it closed; started against Shop C, each new agent's roster entry added by whichever lands second, its own sub-task or this one (spec decision 10) (parallel with 22.2 and 22.4)
-- [x] **22.4** `[apps]` The Genkit agent — a long-tail agent in TypeScript on Genkit, running Claude through Genkit's Anthropic plugin, with a themed basic catalog of its own packed by Stellify, asking no sign-in; built by upstream's book as 22.1 is; the notes file carried on (spec decisions 4 to 7, 14) (after 22.2; parallel with 22.3)
-- [x] **22.5** Acceptance — the gates in both repos; Stellify's preview and publish of each new agent; one live sitting through the tunnel on scratch state, started by the launcher, each new agent published, discovered from a question through the offer in its slot, installed, answering live, pressed inside its fragment and standing beside an existing app, the Genkit agent in its own catalog, Shop C started by the launcher; every finding closed or filed; the documents of spec decision 13 (spec decisions 12, 13) (after 22.1 to 22.4 and every platform finding's sub-task)
-
-A platform finding, a new agent built by upstream's book that does not compose, becomes a sub-task of its own when it is found and lands before 22.5 (spec decision 9). Every sub-task starts with the upstream check (spec decision 8).
+- **Phase 22 — Agents beyond the kit** · done 2026-12-04 · spec `_dev/docs/spec/phase-22-agents-beyond-the-kit.md`
 
 ## Phase 23 — Universal catalogs
 A few small vendor catalogs implemented as custom elements — upstream's universal contract — each built in a different UI framework, Angular among them, packed, installed and painted beside the React ones; which other frameworks, the phase's spec decides; findings 24–26 in `_dev/a2ui-findings.md` are where it starts. Before Phase 24 when time allows, after it otherwise.
