@@ -95,3 +95,19 @@ Run on 2026-12-03 on `claude-sonnet-5-5` at effort `medium`, against an orchestr
 5. None of the five answers, the preview's among them, had a block rejected, and every surface carried the credit's address.
 6. Open Library lists one author twice on one of its records, and the tool keeps a name once.
 7. The client's development server drew a blank page through the tunnel, its module requests stalling, and was served as a production build on 5173, as the tunnel environment document has it.
+
+## Acceptance (22.5)
+
+Both agents published, found in the Store from a question and installed in the slot that offered them, each beside Shop A ([task spec](spec/task-22.5-acceptance.md)). Run on 2026-12-04 against an orchestrator and a marketplace on scratch state, started by the launcher with `--publish`, through the tunnel; the Planner, Weathervane and Shelfmark on `claude-sonnet-5-5`, Shop A on `gemini-3.8-flash`.
+
+### What being published, offered and installed took
+
+1. Publishing took the card and nothing else written for A2UIVerse. The launcher published both as its dev publisher and left them uninstalled: Weathervane at card 0.2.0 with nothing packed, Shelfmark at card 0.1.0 with its catalog's build `sha256-Uy9z7jCR…`. Neither card asks sign-in, so the marketplace's publish check sent each agent its first skill's first example itself.
+2. Stellify's preview, run by hand on each card as it stood, passed: Weathervane's from its card URL alone in 12.9 s, Shelfmark's with its packed catalog in 8.1 s, one surface each, Shelfmark's in its own catalog.
+3. The offer is drawn from the card. Each question named Shop A and not the new agent; the Planner searched the Store, "weather forecast" and "books history of photography", and the slot offered the agent by the card's name, the publisher's name and the card's description: "Weathervane by a2uiverse-apps. The weather for any place you name, now and for the week ahead." and "Shelfmark by a2uiverse-apps. Books by title, author or subject, from Open Library.", with Install.
+4. Installing took Install, then Install on a consent card saying the app doesn't ask you to sign in. The slot then filled with the agent's answer to the request the Planner had written, with no second plan: "Show the weather in Seoul for this week: the forecast for each day with temperatures and conditions." in 10.6 s, and "Find books about the history of photography, with their covers, titles and authors." in 6.8 s. Shelfmark's catalog came from the Store with the app, and its list was drawn in that build, in its printed-page theme, beside Shop A's own.
+5. A press inside each answered in place: Saturday 5 December in Weathervane, its eight hours in 5.4 s; a book in Shelfmark, "The Power of Photography" with its cover, description and subjects, in 6.7 s. Each source's credit was on screen.
+
+### What failed first
+
+Nothing. Both questions passed on the first ask, no answer was refused and no block was rejected. Shop A, beside them, took 50.4 s and 37.3 s to answer.

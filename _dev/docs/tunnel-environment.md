@@ -42,7 +42,7 @@ working with this repo.
 
 ## Ports
 
-Platform processes are `1000x`; vendor agents are `11001+` and mock agents `12001+`, one port per app regardless of run mode, for JSON-RPC and HTTP+JSON. Each agent answers gRPC on a second port, 100 above it: `11101+` and `12101+`, never through the tunnel. The browser talks to the orchestrator, and opens the vendor agents' sign-in pages; the orchestrator reaches the agents on `localhost`. Shop A and Shop B need no tunnel: shop-b's key is entered on the orchestrator's own page. Shop C, the mock store written by hand in Go, signs in by device code on a sign-in page of its own, which the browser opens, so that page needs a tunnel address; its gRPC port, 12103, needs none. The tunnel's eight ports are held by the client, the orchestrator, the five vendor agents and Shop C, on 12003, which serves its own sign-in page there with `--public-url` on 12003's tunnel address.
+Platform processes are `1000x`; vendor agents are `11001+` and mock agents `12001+`, one port per app regardless of run mode, for JSON-RPC and HTTP+JSON. Each agent answers gRPC on a second port, 100 above it: `11101+` and `12101+`, never through the tunnel. The browser talks to the orchestrator, and opens the vendor agents' sign-in pages; the orchestrator reaches the agents on `localhost`. Shop A and Shop B need no tunnel: shop-b's key is entered on the orchestrator's own page. Shop C, the mock store written by hand in Go, signs in by device code on a sign-in page of its own, which the browser opens, so that page needs a tunnel address; its gRPC port, 12103, needs none. The tunnel's eight ports are held by the client, the orchestrator, the five vendor agents and Shop C, on 12003, which serves its own sign-in page there with `--public-url` on 12003's tunnel address. The long-tail agents, the launcher's long-tail tier, are `13001+`, Weathervane on 13001 and Shelfmark on 13002: each asks no sign-in and answers JSON-RPC alone, with no gRPC port, so neither needs the tunnel.
 
 | Process | Port | Tunnel | Repo |
 |---|---|---|---|
@@ -55,6 +55,7 @@ Platform processes are `1000x`; vendor agents are `11001+` and mock agents `1200
 | Shop A and Shop B | 12001–12002 | no | `a2uiverse-apps` (`mocks/`, the launcher's mock tier) |
 | Shop C | 12003 | its sign-in page | `a2uiverse-apps` (`mocks/shop-c/`, the launcher's mock tier) |
 | mock agents' gRPC | 12101+ | no | `a2uiverse-apps` |
+| Weathervane and Shelfmark | 13001–13002 | no | `a2uiverse-apps` (`long-tail/`, the launcher's long-tail tier) |
 | upstream restaurant finder | 11006 | no | `../a2ui-upstream/`, a worktree of the A2UI fork at `upstream/main` |
 
 ## Run commands
