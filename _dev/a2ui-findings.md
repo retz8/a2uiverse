@@ -2133,3 +2133,63 @@ Shelfmark, A2UIVerse's agent on Genkit (`a2uiverse-apps/long-tail/books/agent/`)
 ### Prior art
 
 Searched "validatePayload v1.0 version comment" and "a2ui_agent v1.0 spelled" in issues and pull requests on 2026-12-03: nothing reports the comments.
+
+## 56. The universal contract fixes an entry's tag page-wide, so a host cannot draw two catalogs that give one tag (typescript/core/web_core/src/universal)
+
+**Component:** at `f30d0c1bf`, the commit `@a2ui/web_core` and `@a2ui/react` 0.17.0 were released from: `registerUniversalElement` in `typescript/core/web_core/src/universal/register_universal_element.ts`, which `WebComponentNode` in `typescript/renderers/react/src/web_component_node.tsx` and `renderA2uiNode` in `typescript/core/web_core/src/universal/render-a2ui-node.ts` call before they create an entry's `tagName`. Unchanged on `upstream/main` at `53a931343` (2026-12-04).
+
+**Severity:** a second catalog's surface is not drawn. Any host whose surfaces can name more than one catalog meets it: a surface holds a default catalog and other available catalogs, and two catalogs, or two versions of one catalog, can give the same tag.
+
+**Reported:** not filed.
+
+### Issue
+
+A `WebComponentImplementation` pairs a component's schema with a `tagName` and an `element` class, and the host defines the element under that tag on the page's one custom element registry when it first draws it. `registerUniversalElement` defines a free tag, does nothing when the same class or a subclass of it holds the tag, and throws `Custom element tag name collision` when another class holds it. Nothing in the contract lets a host define an entry's element under a tag of its own choosing and have the catalog make its children by it: the guide to universal components (`docs/site/src/content/docs/guides/authoring-universal-components.mdx`) has a container create each child by `impl.tagName`, and gives no advice on choosing a tag that no other catalog gives. Two catalogs that each give `a2ui-stat-card`, or two builds of one catalog each evaluated as its own module, cannot both be drawn on one page.
+
+### Reproduction
+
+`@a2ui/web_core` 0.17.0 on Node 22.23.5 in jsdom 29.1.1, run on 2026-12-06:
+
+```js
+import {registerUniversalElement} from '@a2ui/web_core/v1_0';
+class VendorAStatCard extends HTMLElement {}
+class VendorBStatCard extends HTMLElement {}
+registerUniversalElement({name: 'StatCard', tagName: 'a2ui-stat-card', element: VendorAStatCard});
+registerUniversalElement({name: 'StatCard', tagName: 'a2ui-stat-card', element: VendorBStatCard});
+```
+
+The first call defines the tag. The second throws `Custom element tag name collision for "a2ui-stat-card": attempted to register VendorBStatCard, but tag name is already registered with VendorAStatCard.` `@a2ui/react` 0.17.0 makes the same call in `WebComponentNode` as it draws each entry, so the second catalog's surface throws as it is drawn.
+
+### Fix
+
+Let the host name the tag. A catalog gives each entry a tag and defines nothing; the host defines each entry's element under a tag of its own when it adds the catalog, and writes that tag on the entry; whatever makes an entry's element, the host or a container of the catalog, makes it by the tag the entry carries. A2UIVerse does this in its client (SPEC section 10; `apps/client/src/catalogs/buildTags.ts`): the tag the entry gave, a hyphen and eight hex characters of the build's digest. A2UIVerse's own reason is two builds of one catalog on one page, a canvas open across an update.
+
+### Prior art
+
+Searched "tag name collision", "scoped custom element registry" and "customElements.define tag name" in issues and pull requests on 2026-12-05: nothing reports it. Pull request 4601 (merged 2026-12-05) adds to the guide that `registerUniversalElement` throws `Custom element tag name collision` for unrelated classes, and proposes no way around it.
+
+## 57. The no-Lit example of the guide to universal components waits for a `context` that `@a2ui/react` never assigns (docs/site, authoring-universal-components.mdx)
+
+**Component:** at `f30d0c1bf`, `docs/site/src/content/docs/guides/authoring-universal-components.mdx`, its section on writing a universal component without Lit: `StatBadgeElement` has a `context` setter and no `node`. `@a2ui/react` 0.17.0's `WebComponentNode` (`typescript/renderers/react/src/web_component_node.tsx`) assigns `element.node = node` alone, and `A2uiWebComponentElement` in `@a2ui/web_core` marks `context` deprecated.
+
+**Severity:** documentation. An element written as the example is drawn empty under `@a2ui/react`, though the guide says it "works across Lit, React, and Angular".
+
+**Reported:** fixed upstream by pull request 4601, merged 2026-12-05 after the pin: the example takes `node`. Nothing to file.
+
+### Issue
+
+The example binds when its `context` setter is called, and `@a2ui/react` 0.17.0 never calls it: it assigns `node`, which carries the context. The element is created and connected, and its binder is never made.
+
+### Reproduction
+
+`apps/client/src/catalogs/universalCatalog.test.tsx`, "finding 57", in A2UIVerse, run on 2026-12-06: the example's element as the guide writes it, its schema cut to a label and a value, in a catalog drawn by `@a2ui/react` 0.17.0's `A2uiSurface` in jsdom 29.1.1. The element is assigned `node` and never `context`, and its text stays empty.
+
+### Fix
+
+The example takes the context from `node` too, as pull request 4601 has it. A2UIVerse's tag fixture (`packages/registry-snapshot/fixtures/tag-catalog/`) adds a `node` setter that hands the node's context to the guide's `context` setter.
+
+### Prior art
+
+Pull request 4601, "docs(web): update universal Web Components guide and React host docs", found on 2026-12-06 by searching "StatBadgeElement": its brief says the example "implemented only the deprecated `context` setter, which Lit, React, and Angular do not assign when mounting a `ComponentNode`". Its new example imports from `@a2ui/web_core/universal/host`, a subpath no release carries.
+
+---
