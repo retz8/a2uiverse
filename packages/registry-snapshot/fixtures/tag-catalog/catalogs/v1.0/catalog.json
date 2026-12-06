@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/a2uiverse/tag-catalog/v1.0/catalog.json",
+  "protocolVersion": "1.0",
+  "catalogId": "https://example.com/a2uiverse/tag-catalog/v1.0/catalog.json",
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [{"$ref": "#/components/Stat"}, {"$ref": "#/components/Stack"}]
+    },
+    "anyFunction": false
+  },
+  "components": {
+    "Stat": {
+      "type": "object",
+      "description": "One figure with its label.",
+      "properties": {
+        "component": {"const": "Stat"},
+        "label": {"$ref": "common_types.json#/$defs/DynamicString"},
+        "value": {"$ref": "common_types.json#/$defs/DynamicString"}
+      },
+      "required": ["component", "label", "value"]
+    },
+    "Stack": {
+      "type": "object",
+      "description": "Its children, one under another.",
+      "properties": {
+        "component": {"const": "Stack"},
+        "children": {"$ref": "common_types.json#/$defs/ChildList"}
+      },
+      "required": ["component", "children"]
+    }
+  }
+}

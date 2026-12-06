@@ -125,6 +125,48 @@ const ACCENTS = [
   );
   console.log(`✓ ${SECOND}, a second build → ${second}`);
 }
+
+// The tag fixture (task-23.1 decision 10): a catalog of plain `HTMLElement` entries in this repo,
+// packed at two builds — the second its accent changed — and once more under a second catalog id
+// that gives the same tags; none in the table, each filed under its id, the three in
+// `tag-builds.json` for the replay suite's test of the tags the client names for each build.
+const TAG_FIXTURE = join(root, 'fixtures', 'tag-catalog');
+const TAG_ACCENT = [`const ACCENT = '#1f7a4d';`, `const ACCENT = '#7a1f5c';`];
+const TWIN_ID = [
+  'https://example.com/a2uiverse/tag-catalog/v1.0/catalog.json',
+  'https://example.com/a2uiverse/tag-twin/v1.0/catalog.json',
+];
+/** The fixture packed from a copy with each of `changes` made in `files`. */
+async function packTagFixture(name, changes) {
+  const copy = join(staging, name, 'package');
+  cpSync(TAG_FIXTURE, copy, {recursive: true});
+  for (const [file, [from, to]] of changes) {
+    const path = join(copy, file);
+    const source = readFileSync(path, 'utf8');
+    if (!source.includes(from))
+      throw new Error(`the tag fixture's ${file} no longer holds ${from}`);
+    writeFileSync(path, source.replaceAll(from, to));
+  }
+  const result = await stellify(copy, {outDir: join(staging, `${name}-out`)});
+  if (result.findings.length > 0) {
+    const findings = result.findings.map(f => `  ${f.file}: ${f.reason}`).join('\n');
+    throw new Error(`the tag fixture (${name}) does not pack:\n${findings}`);
+  }
+  return {catalogId: result.descriptor.catalogId, build: await fileArtifact(result)};
+}
+{
+  const first = await packTagFixture('tag-first', []);
+  const second = await packTagFixture('tag-second', [['lib/index.js', TAG_ACCENT]]);
+  const twin = await packTagFixture('tag-twin', [
+    ['lib/index.js', TWIN_ID],
+    ['catalogs/v1.0/catalog.json', TWIN_ID],
+  ]);
+  writeFileSync(
+    join(out, 'tag-builds.json'),
+    `${JSON.stringify({catalogId: first.catalogId, first: first.build, second: second.build, twin}, null, 2)}\n`,
+  );
+  console.log(`✓ the tag fixture → ${first.build}, ${second.build}; its twin → ${twin.build}`);
+}
 rmSync(staging, {recursive: true, force: true});
 
 const table = [

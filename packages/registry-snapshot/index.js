@@ -18,3 +18,6 @@ export const REGISTRY_SNAPSHOT_DIR = join(
 
 /** Shop A's two builds — the table's and the second, packed beside it (task-15.10 decision 11). */
 export const SECOND_BUILD_FILE = join(REGISTRY_SNAPSHOT_DIR, 'second-build.json');
+
+/** The tag fixture's two builds and its twin under a second catalog id (task-23.1 decision 10). */
+export const TAG_BUILDS_FILE = join(REGISTRY_SNAPSHOT_DIR, 'tag-builds.json');

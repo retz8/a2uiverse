@@ -13,6 +13,10 @@
  * - Per-paint builds: two questions about Shop A, the first painted in one build and the second in
  *   another, the builds named on the hub's stamp as the test names them — `per-paint-builds:<first
  *   artifact id>:<second artifact id>` — so a canvas stands open across the move.
+ * - The build's tags (task-23.1 decision 12): the tag fixture, a catalog of custom elements of its
+ *   own, painted in three slots of one canvas — its first build, its second, and its twin under a
+ *   second catalog id that gives the same tags — named as the test names them, `tag-builds:<first>:
+ *   <second>:<twin>`.
  *
  * Replayed for the reader's hand (`&byhand`), each press the reader makes is answered by the beat's.
  */
@@ -20,7 +24,7 @@ import type {AgentToRendererMessage} from '@a2ui/web_core/v1_0';
 import {A2UI_VERSION} from '@a2uiverse/sdk';
 import {CATALOG_ID as SHELL_CATALOG_ID} from '@a2uiverse/shell-catalog/id';
 import {getBeatFixture, type BeatBatch, type BeatFixture, type BeatTurn} from './beatFixtures';
-import {SHOP_A_CATALOG_ID} from './catalogIds';
+import {SHOP_A_CATALOG_ID, TAG_CATALOG_ID, TAG_TWIN_CATALOG_ID} from './catalogIds';
 
 const msg = (m: Record<string, unknown>): AgentToRendererMessage =>
   ({version: A2UI_VERSION, ...m}) as unknown as AgentToRendererMessage;
@@ -377,6 +381,87 @@ function perPaintBuildsBeat(first: string, second: string): BeatFixture | undefi
   };
 }
 
+/** The tag fixture's three fragments: each its source, its slot's component id, its name, its catalog, and the rate it binds. */
+const TAG_FRAGMENTS = [
+  {
+    source: 'tags-first',
+    id: 'first',
+    name: 'Rates, first build',
+    catalogId: TAG_CATALOG_ID,
+    rate: '161.2',
+  },
+  {
+    source: 'tags-second',
+    id: 'second',
+    name: 'Rates, second build',
+    catalogId: TAG_CATALOG_ID,
+    rate: '161.4',
+  },
+  {
+    source: 'tags-twin',
+    id: 'twin',
+    name: 'Rates, twin',
+    catalogId: TAG_TWIN_CATALOG_ID,
+    rate: '161.6',
+  },
+] as const;
+
+/**
+ * The build's tags (task-23.1 decision 12): one canvas holding the tag fixture three times — two
+ * builds of its catalog, and its twin under a second catalog id that gives the same tags — each
+ * fragment two figures in a stack, the second bound to its data model.
+ */
+function tagBuildsBeat(builds: readonly [string, string, string]): BeatFixture {
+  const prompt = 'What are the exchange rates?';
+  const layout: Component[] = [
+    {id: 'root', component: 'Column', children: TAG_FRAGMENTS.map(f => `attribution_${f.id}`)},
+    ...TAG_FRAGMENTS.flatMap(({source, id, name}): Component[] => [
+      {
+        id: `attribution_${id}`,
+        component: 'Attribution',
+        displayName: name,
+        source,
+        child: `slot_${id}`,
+      },
+      {id: `slot_${id}`, component: 'Slot', source, state: 'pending', label: name},
+    ]),
+  ];
+  return {
+    ...base,
+    name: 'synthetic-tag-builds',
+    beat: 146,
+    title: 'The build’s tags',
+    prompt,
+    turns: [
+      utterance('synthetic-tag-builds', prompt, [
+        shellBatch(0, layout, true),
+        ...TAG_FRAGMENTS.map(({source, catalogId, rate}, i): BeatBatch => {
+          const surfaceId = `${source}:rates`;
+          return {
+            offsetMs: 40 + i * 20,
+            stamp: {source, role: 'fragment', builds: {[catalogId]: builds[i]!}},
+            messages: [
+              msg({createSurface: {surfaceId, catalogId}}),
+              msg({
+                updateComponents: {
+                  surfaceId,
+                  components: [
+                    {id: 'root', component: 'Stack', children: ['euro', 'yen']},
+                    {id: 'euro', component: 'Stat', label: 'EUR', value: '0.92'},
+                    {id: 'yen', component: 'Stat', label: 'JPY', value: {'@path': '/yen'}},
+                  ],
+                },
+              }),
+              msg({updateDataModel: {surfaceId, path: '/yen', value: rate}}),
+            ],
+            texts: [],
+          };
+        }),
+      ]),
+    ],
+  };
+}
+
 /** The store loop's synthetic beats by the name `?beat=` takes. */
 export function storeLoopBeat(name: string): BeatFixture | undefined {
   switch (name) {
@@ -392,7 +477,9 @@ export function storeLoopBeat(name: string): BeatFixture | undefined {
       return shopBUninstalledBeat();
     default: {
       const builds = /^per-paint-builds:([\w-]+):([\w-]+)$/.exec(name);
-      return builds ? perPaintBuildsBeat(builds[1]!, builds[2]!) : undefined;
+      if (builds) return perPaintBuildsBeat(builds[1]!, builds[2]!);
+      const tags = /^tag-builds:([\w-]+):([\w-]+):([\w-]+)$/.exec(name);
+      return tags ? tagBuildsBeat([tags[1]!, tags[2]!, tags[3]!]) : undefined;
     }
   }
 }

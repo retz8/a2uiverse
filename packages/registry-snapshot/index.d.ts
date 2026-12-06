@@ -13,6 +13,17 @@ export interface SecondBuild {
   second: string;
 }
 
+/** The tag fixture's two builds and its twin under a second catalog id (task-23.1 decision 10). */
+export declare const TAG_BUILDS_FILE: string;
+
+/** What `TAG_BUILDS_FILE` holds: the fixture's catalog, its two builds, and its twin's catalog and build. */
+export interface TagBuilds {
+  catalogId: string;
+  first: string;
+  second: string;
+  twin: {catalogId: string; build: string};
+}
+
 /** One app as the Store recording holds it: its entry and its sample (task-14.10 decision 15). */
 export interface RecordedStoreApp {
   entry: IndexEntry;

@@ -16,7 +16,7 @@
   "exportContract": {
     "required": ["CATALOG"],
     "optional": ["Provider"],
-    "rule": "A catalog package's entry exports CATALOG, a Catalog from @a2ui/web_core built for @a2ui/react's React catalog model; its id is the catalog id. Provider, when exported, is a React component taking children — the one Provider of SPEC §9.2, wrapping every fragment of the catalog; absent, a passthrough wraps them. Every other export is ignored."
+    "rule": "A catalog package's entry exports CATALOG, a Catalog from @a2ui/web_core built for @a2ui/react's React catalog model; its id is the catalog id. An entry of CATALOG is drawn in React or carries an element class and a tag name. The catalog registers no element of an entry: the client registers each under a tag name of the build's own when it loads the build. The catalog makes an entry's element by the tag name its entry carries, and names the tag it gave nowhere in its styles or code. Provider, when exported, is a React component taking children — the one Provider of SPEC §9.2, wrapping every fragment of the catalog; absent, a passthrough wraps them. Every other export is ignored."
   },
   "hostInterfaces": {
     "0.17.0-v1.0": {

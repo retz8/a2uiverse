@@ -12,7 +12,9 @@ Packed in an apps checkout, each artifact is the one its publisher packs there, 
 
 Beside them it packs a second build of Shop A's catalog: the same package with its accent changed in light and dark, filed under its id but never in the table. `second-build.json` names the catalog and both builds (`{catalogId, first, second}`), for the replay suite's per-paint builds test to move a canvas onto.
 
-`REGISTRY_SNAPSHOT_DIR` is the snapshot's root, `SECOND_BUILD_FILE` the second build's file.
+It also packs the **tag fixture**, [`fixtures/tag-catalog`](fixtures/tag-catalog/), a catalog of plain `HTMLElement` entries written as the guide to universal components writes one: `Stat`, a figure in a shadow root styled through `:host`, and `Stack`, a container in the light DOM that marks itself with a class and makes each child by the tag its entry carries. Each element takes its context from `node` as well as from the guide's `context`. It is packed three times, none in the table: a first build, a second with its accent changed, and a twin under a second catalog id giving the same tags. `tag-builds.json` names them (`{catalogId, first, second, twin: {catalogId, build}}`), for the client's tests of the tags it names for each build.
+
+`REGISTRY_SNAPSHOT_DIR` is the snapshot's root, `SECOND_BUILD_FILE` the second build's file, `TAG_BUILDS_FILE` the tag fixture's.
 
 To move the snapshot to a newer commit of the apps repo, change `appsCheckout.commit`, and a folder in `appsCheckout.catalogs` if a catalog moved. The next build fetches the new commit; an old commit's folder under `.checkout/` can be deleted.
 

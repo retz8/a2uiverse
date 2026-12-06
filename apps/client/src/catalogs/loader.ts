@@ -3,7 +3,8 @@
  * beyond its own two arrives at runtime from the registry. The loader reads the catalog table over
  * `orchestratorApi`, loads each artifact — its descriptor, its host-interface version, its entry
  * imported from its served URL, never a blob, so its stylesheet loads resolve against the
- * artifact's base URL — and checks the running code (the exports, the catalog id).
+ * artifact's base URL — and checks the running code (the exports, the catalog id). Its last step
+ * defines the build's own custom elements under the build's tags (task 23.1, `buildTags`).
  *
  * A build is kept by its artifact id, loaded once for the page and shared by everything that draws
  * in it, whether it was read from the registry or, for a Store sample, from the marketplace's
@@ -26,6 +27,7 @@ import type {ReactCatalogComponent} from '@a2ui/react';
 import {checkCatalogExports, checkHostInterface} from '@a2uiverse/sdk';
 import type {ComponentType, ReactNode} from 'react';
 import {artifactUrl, fetchJson as fetchJsonOverHttp, type CatalogRow} from '../orchestratorApi';
+import {registerBuildTags} from './buildTags';
 import {resolveCatalog, type ResolvedCatalog} from './clientCatalogs';
 
 export interface CatalogLoaderOptions {
@@ -236,11 +238,14 @@ export function createCatalogLoader({
     }
     const exportErrors = checkCatalogExports(module, catalogId);
     if (exportErrors.length > 0) throw new Error(exportErrors.join('; '));
-    return resolveCatalog(
+    const resolved = resolveCatalog(
       module.CATALOG as Catalog<ReactCatalogComponent>,
       module.Provider as ComponentType<{children: ReactNode}> | undefined,
       artifactId,
     );
+    // The last step: a build that fails here has defined nothing (task-23.1 decision 9).
+    registerBuildTags(resolved.catalog, artifactId);
+    return resolved;
   };
 
   /** One build, loaded once for the page; a failed load is not kept (task-11.5 decision 4). */

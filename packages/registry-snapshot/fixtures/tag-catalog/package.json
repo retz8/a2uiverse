@@ -1,0 +1,17 @@
+{
+  "name": "tag-catalog",
+  "version": "0.0.1",
+  "description": "The fixture catalog of plain HTMLElement entries the registry snapshot packs: a leaf in a shadow root and a container in the light DOM, each given a tag the client renames for each build.",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js"
+  },
+  "peerDependencies": {
+    "@a2ui/web_core": "0.17.0",
+    "zod": "^3.25.76"
+  }
+}

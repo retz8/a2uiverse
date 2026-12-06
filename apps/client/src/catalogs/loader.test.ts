@@ -7,12 +7,14 @@
  * the table names as last read (task-15.6 decisions 1, 5).
  */
 import {describe, expect, it, vi} from 'vitest';
+import {z} from 'zod';
 import {Catalog} from '@a2ui/web_core/v1_0';
 import type {ReactCatalogComponent} from '@a2ui/react';
 import {BASIC_CATALOG_ID, HOST_INTERFACE_VERSION} from '@a2uiverse/sdk';
 import {CATALOG_ID as SHELL_CATALOG_ID} from '@a2uiverse/shell-catalog/id';
 import type {CatalogRow} from '../orchestratorApi';
 import {clientCatalogs} from './clientCatalogs';
+import {buildTag} from './buildTags';
 import {createCatalogLoader} from './loader';
 import {SNAPSHOT_ARTIFACTS, snapshotLoader} from '../../tests/snapshot';
 
@@ -42,7 +44,7 @@ function fakeRegistry({
   let reads = 0;
   const fetchJson = vi.fn(async (url: string, _fresh?: boolean) => {
     if (url === `${REGISTRY}catalogs.json`) return tables[Math.min(reads++, tables.length - 1)];
-    if (/\/artifacts\/sha256-[a-z]+\/artifact\.json$/.test(url)) return descriptor;
+    if (/\/artifacts\/sha256-[\w-]+\/artifact\.json$/.test(url)) return descriptor;
     throw new Error(`no route ${url}`);
   });
   const importModule = vi.fn((_url: string) => module());
@@ -350,5 +352,60 @@ describe('a Store sample’s build (task-14.7 decision 1)', () => {
     const build = await loader.loadBuild(DEMO, 'sha256-demo', MARKETPLACE);
     expect(await loader.builds.load(DEMO)).toBe(build);
     expect(importModule).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('a build’s own custom elements (task-23.1 decisions 6, 9)', () => {
+  const BUILD = `sha256-${'Bx'.repeat(21)}B`;
+
+  /** A module whose catalog has one own entry, a fresh class each evaluation. */
+  const ownModule = (tagName: string, before?: (element: CustomElementConstructor) => void) => {
+    const element = class extends HTMLElement {};
+    before?.(element);
+    return {
+      CATALOG: new Catalog<ReactCatalogComponent>(
+        DEMO,
+        '1.0',
+        [
+          {
+            name: 'Badge',
+            schema: z.object({}),
+            tagName,
+            element,
+          } as unknown as ReactCatalogComponent,
+        ],
+        [],
+      ),
+    };
+  };
+
+  it('defines them under the build’s tags as the load’s last step', async () => {
+    const {loader} = fakeRegistry({module: () => Promise.resolve(ownModule('demo-badge'))});
+    const build = await loader.builds.load(DEMO, BUILD);
+    const entry = build.catalog.components.get('Badge') as unknown as {tagName: string};
+    expect(entry.tagName).toBe(buildTag('demo-badge', BUILD));
+    expect(customElements.get(entry.tagName)).toBeDefined();
+    expect(customElements.get('demo-badge')).toBeUndefined();
+  });
+
+  it('fails the load of a catalog that defines its own entry’s element, defining nothing, and keeps no failure', async () => {
+    let attempt = 0;
+    const {loader, importModule} = fakeRegistry({
+      module: () =>
+        Promise.resolve(
+          attempt++ === 0
+            ? ownModule('demo-self', element => customElements.define('demo-self', element))
+            : ownModule('demo-self-fixed'),
+        ),
+    });
+    const other = `sha256-${'Cx'.repeat(21)}C`;
+    await expect(loader.builds.load(DEMO, other)).rejects.toThrow(
+      'the catalog\'s own elements cannot be defined: Badge: its class is already defined, as "demo-self"',
+    );
+    expect(customElements.get(buildTag('demo-self', other))).toBeUndefined();
+    const build = await loader.builds.load(DEMO, other);
+    expect(importModule).toHaveBeenCalledTimes(2);
+    expect(customElements.get(buildTag('demo-self-fixed', other))).toBeDefined();
+    expect(build.build).toBe(other);
   });
 });

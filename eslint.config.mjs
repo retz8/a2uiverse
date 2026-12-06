@@ -43,6 +43,11 @@ export default tseslint.config(
     languageOptions: {globals: globals.node},
   },
   {
+    // A catalog fixture's plain JS, run in the browser by the client that loads it.
+    files: ['packages/registry-snapshot/fixtures/**/*.js'],
+    languageOptions: {globals: globals.browser},
+  },
+  {
     files: ['apps/client/**/*.{ts,tsx}', 'packages/shell-catalog/**/*.{ts,tsx}'],
     plugins: {
       'react-hooks': reactHooks,

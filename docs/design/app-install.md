@@ -82,7 +82,7 @@ The one thing the platform adds is the **app id**, `github` here: the namespace 
 
 ### 2. A catalog is its own unit, joined by its id
 
-An A2UI catalog has two faces: the **schema**, `catalog.json`, which says what components exist and what props they take, and the **implementation**, the React components that draw them. GitHub's two are one package in the apps repo, `github-catalog`.
+An A2UI catalog has two faces: the **schema**, `catalog.json`, which says what components exist and what props they take, and the **implementation**, the code that draws them: React components, or custom elements a catalog makes of its own. GitHub's two are one package in the apps repo, `github-catalog`.
 
 The catalog is installed beside the app, not inside it, and the two meet only through the **catalog id**. One app may paint in several catalogs, and several apps may share one. The **catalog table** says, for each catalog id, where its implementation comes from:
 
@@ -465,7 +465,9 @@ flowchart TD
     C1 -->|"yes"| E["Import index.js from its served URL"]
     E --> C2{"Exports CATALOG with this id?<br/>Its Provider a component?"}
     C2 -->|"no"| F2
-    C2 -->|"yes"| H["Keep the build by its artifact id,<br/>with its Provider"]
+    C2 -->|"yes"| T{"Its own custom elements<br/>free to define?"}
+    T -->|"no"| F2
+    T -->|"yes"| H["Define them under the build's tags;<br/>keep the build by its artifact id,<br/>with its Provider"]
 ```
 
 The structures behind it:
@@ -474,6 +476,15 @@ The structures behind it:
 - **A build per catalog of a paint.** A surface may draw in several catalogs, a component naming its own with `@catalogId`. Each is drawn in the build the orchestrator's stamp names for it, `builds` on the stamp, the one the registry held when the paint was relayed, when the surface first uses it; with none named, the one the table names as last read. The gate loads those builds and assigns them to the message (`catalogs/paintBuilds.ts`), and the canvas's processor draws the create in them, so a surface on screen keeps the build of each of its catalogs beside a newer one. A change to a surface's components assigned a newer build of any of its catalogs, or a catalog it hadn't drawn in, moves the surface there, re-created with its tree and data; a change to its data alone moves nothing. A paint the way back returns to is restored with each catalog in the build it was drawn in.
 - **A catalog list per answer.** Every answer's `MessageProcessor` is built over a list of its own, copied from the catalogs the page holds when the answer opens. web_core looks a create's catalogs up by id in that list, and a surface keeps the ones it was created with, so the processor puts the builds assigned to a create there just before it (`BuildProcessor`): a catalog the list doesn't hold comes in through web_core's `addCatalog`, upstream's PR #3304; another build of one it holds, which `addCatalog` refuses, takes the held one's place in the processor's own list as it was loaded. So an answer opened before an install still draws the new catalog.
 - **A failed load isn't kept**, so the next paint in that catalog, or a Retry, tries again.
+
+**The build's own custom elements** (`buildTags.ts`). A catalog may draw an entry as a custom element instead of in React: the entry carries an element class and a tag name, as upstream's universal contract has it. The page has one custom element registry and a tag is defined once, so two builds of one catalog, or two catalogs giving one tag, would collide. The catalog defines nothing itself. As the last step of the load, the client defines each of the build's own entries, every entry carrying an element class the host does not lend, under the tag the entry gave, a hyphen and the first eight characters of the build's digest in lowercase hex, and writes that tag on the entry:
+
+```
+entry Stat, tag-stat, in build sha256-2tgChpLp5Z52-…   →   <tag-stat-dad80286>
+the same entry in build sha256-5Tp1l98N5j3F-…            →   <tag-stat-e53a7597>
+```
+
+`@a2ui/react` creates an entry's element by the tag the entry carries, and so does a container of the catalog making its children, so neither ever sees the tag the catalog gave. An entry of the basic catalog the host lends keeps its tag, and an entry drawn in React is left as it is. Every own entry is checked before any is defined: a class already defined, a build's tag already taken, two classes giving one tag, one class under two given tags, a given tag that isn't a valid custom element name, or an entry the tag can't be written on fails the whole build, nothing defined, the reason naming every fault by the entry's name. A catalog that defines its own entry's element is caught here, at the client's load, even alone on the page. An element that a library bundled in the build defines for itself, like Primer's `live-region`, is outside this: it stays page-wide.
 
 **The Provider.** A catalog brings at most one `Provider`, its whole way into the page. GitHub's wraps its surfaces in a `github-catalog-scope` element with Primer's `ThemeProvider` and `BaseStyles`, and loads Primer's light and dark tokens and its own three sheets lazily. `SurfaceFrame`, in `CatalogContext.tsx`, wraps each surface in its own catalog's Provider and nothing else, and a component of another catalog inside it is framed in that catalog's Provider (`catalogFrame.tsx`); the client registers nothing at the app root for any vendor. [`client.md`](client.md#many-design-systems-on-one-page) explains how the fragment boundary and the collision detector keep catalogs' CSS apart.
 
@@ -546,6 +557,7 @@ The launch's mode fills `{mode}`, which only the kit's command has: Shop C runs 
 
 - `appsCheckout` in its `package.json` pins one commit of the apps repo and names the seven catalog packages' folders in it. Its build fetches that commit into `.checkout/<commit>` and installs it once, by the apps repo's own lockfile, which builds the seven. `pnpm install` here never reaches the apps repo.
 - `generate.mjs` packs each with Stellify where the checkout holds it, names it with `artifactIdOf`, and writes `dist/registry/catalogs.json` and `dist/registry/artifacts/<id>/`: the layout of the orchestrator's read routes, without `apps.json`. It's git-ignored and never committed.
+- Beside them, outside the table, it packs Shop A's second build and the tag fixture, a catalog of plain `HTMLElement` entries in this repo, at two builds and under a second catalog id that gives the same tags.
 - The client's vitest suite loads it through the real loader, from disk. `preview:snapshot` builds the client against its own origin and serves the snapshot under `/registry`, which Playwright and offline replays read.
 
 **No runtime code names an app.** `scripts/no-app-named.test.mjs`, part of `pnpm verify`, searches the runtime source of the client, the orchestrator and the shell catalog for every roster app's id, catalog package name and catalog id, comments and tests aside. Three paths may name one, and each must still hold a naming, so a stale entry fails: the replays' recorded fixtures, and the Planner's and the Synthesizer's worked examples.
@@ -568,7 +580,7 @@ The launch's mode fills `{mode}`, which only the kit's command has: Shop C runs 
 | A question or a click reaches an app uninstalled since | The slot fails with the `uninstalled` cause, with Retry |
 | A question or a click reaches an app whose card lists no interface the platform speaks | The slot fails with the `interface` cause, "This app now connects in a way A2UIVerse can't use.", with Retry |
 | A question or a click reaches an app whose live card was last fetched signed and refused | The slot fails with the `unconfirmed` cause, "This app's details couldn't be confirmed, so it isn't shown.", with Retry, which fetches the live card again first |
-| The client can't load a catalog: the table or the artifact unanswered twice, an interface it doesn't lend, missing exports, another catalog id, an entry that throws | The slot fails with the `load` cause, "Something went wrong loading this.", with Retry |
+| The client can't load a catalog: the table or the artifact unanswered twice, an interface it doesn't lend, missing exports, another catalog id, an entry that throws, a fault among the build's own custom elements | The slot fails with the `load` cause, "Something went wrong loading this.", with Retry |
 
 ## Design decisions
 
@@ -589,6 +601,7 @@ The launch's mode fills `{mode}`, which only the kit's command has: Shop C runs 
 | **The record keeps where its install came by** | Only an app from the marketplace is ever moved by the index; a pack handed from disk stays where the operator put it | A local-pack app on a shared row holds back the automatic update of the apps sharing it |
 | **Entitlement checked at the hub** | No app paints in another's catalog, whatever the client advertised | One check per relayed event |
 | **A paint drawn in the build the registry holds when it arrives, each build's stylesheets scoped to its own surfaces** | Nothing on screen changes its look when an update moves the catalog, and the next paint takes the new build on any canvas with no reload; no catalog's sheet styles another's | Every artifact sheet is read as text and adopted; a rule a sheet aims at the whole page reaches only its own surfaces; an `@import` inside a sheet is not followed, an adopted sheet having none, so Stellify refuses one at pack |
+| **The client names each build's tags** | Two builds of one catalog, and two catalogs giving one tag, draw side by side on one page | A catalog's styles and code never name the tag it gave: it selects its elements by `:host`, a class or an attribute, and makes them by the tag their entry carries |
 | **Every request of a load bounded, then asked once more** | A request nothing answers fails its slot, with Retry, rather than leaving it loading for good | A load through a very slow link can fail where waiting longer would have worked |
 | **Retry sends again what failed** | Retry after a failed click shows what the click opened | A slot keeps the failed click until something there completes; a click made on a surface whose catalog an update dropped is not sent again |
 
@@ -598,6 +611,7 @@ The launch's mode fills `{mode}`, which only the kit's command has: Shop C runs 
 - **GitHub waits for 82 stylesheets before its first paint**, sheets for components the paint doesn't use among them: through the tunnel, about 80 requests. The artifact carries 99 sheets, and its entry loads 82 of them; 17 are copied and never loaded.
 - **Catalog version skew.** A surface already on screen keeps the build it was drawn in after an install-over; the next paint, on any canvas, is drawn in the new one, so one page can show both builds side by side. An agent restarted with a new catalog id before it's installed over is refused at the hub with the `catalog` cause until it is. After an update to a new catalog id, the old and the new can both be on one page.
 - **A hand install can move a shared row.** Two apps installed from local packs on one catalog id: installing a new build for one moves the other with it. The summary names it, and the additive check keeps what it renders in; between publishers, the marketplace's owner-only rule is the protection.
+- **A library's own custom elements are page-wide.** An element a library bundled in a build defines for itself when its module loads, unless the name is taken, keeps the name the library gives it: two builds bundling such a library share the element of the one loaded first.
 - **Through the tunnel, a reload loads every artifact again.** The tunnel adds its own `Cache-Control: no-cache,no-store` beside the orchestrator's `immutable`, so the browser keeps no artifact across reloads there. Within a page, each is loaded once.
 
 ## Trying it without a model
@@ -608,7 +622,7 @@ Installing needs no model. Questions do, since the Planner is a model call, but 
 - **Install over, and uninstall.** Pack again after a change to the catalog and install again over it to see `updated` and the new hash; install the same pack again to see `reinstalled … nothing changed`; `registry uninstall github` and watch `artifacts/` empty.
 - **Install from the marketplace.** With the marketplace running and the roster published, `registry install github` with no card URL installs by id, `registry list` shows its source as `marketplace`, and `registry updates` prints each app's state; [`marketplace.md`](marketplace.md#trying-it-without-a-model) walks the whole path.
 - **Replay GitHub.** `?beat=1` replays GitHub's pull request list through the canvas, drawn in the catalog the loader loaded, from the live orchestrator's registry or, with `preview:snapshot`, from the snapshot.
-- **The tests.** Stellify's (`pnpm --filter @a2uiverse/stellify test`) pack a small fixture catalog, `test/fixtures/star-catalog`, with a Provider, a lazy stylesheet, a font, an import from the basic catalog and a dependency that imports `react-dom/client`: both rewrites, every check, and the same bytes from two places. The orchestrator's `test/registry.test.ts`, `registryApi.test.ts` and `registryCommand.test.ts` install, refuse, install over and uninstall with no network. The client's `src/catalogs/loader.test.ts` loads every snapshot artifact through the real loader, and plays unanswered requests against the bounds.
+- **The tests.** Stellify's (`pnpm --filter @a2uiverse/stellify test`) pack a small fixture catalog, `test/fixtures/star-catalog`, with a Provider, a lazy stylesheet, a font, an import from the basic catalog and a dependency that imports `react-dom/client`: both rewrites, every check, and the same bytes from two places. The orchestrator's `test/registry.test.ts`, `registryApi.test.ts` and `registryCommand.test.ts` install, refuse, install over and uninstall with no network. The client's `src/catalogs/loader.test.ts` loads every snapshot artifact through the real loader, and plays unanswered requests against the bounds; `buildTags.test.ts` fails a build for each fault of its own elements, nothing defined; `universalCatalog.test.tsx` draws the tag fixture's builds. `?beat=tag-builds:<first>:<second>:<twin>` on `preview:snapshot`, the three builds named in the snapshot's `tag-builds.json`, draws them on one canvas.
 
 ## Where the code is
 
@@ -627,9 +641,10 @@ Installing needs no model. Questions do, since the Planner is a model call, but 
 | Entitlement at the hub | `apps/orchestrator/src/agentsPool/agentsPool.ts` |
 | A failed click kept for Retry; the `load` cause | `apps/orchestrator/src/composition/state.ts`, `executor.ts` |
 | Host interface and loading | `apps/client/src/catalogs/host.ts`, `loader.ts`, `paintBuilds.ts`, `clientCatalogs.ts`, `CatalogContext.tsx`, `apps/client/src/orchestratorApi.ts` |
+| The build's tags | `apps/client/src/catalogs/buildTags.ts` |
 | Holding a paint, reporting a load failure | `apps/client/src/catalogs/catalogGate.ts`, `apps/client/src/canvas/canvasRuntime.ts` |
 | The launcher | `scripts/dev-agents.mjs`, `dev-roster.mjs`, `launch-plan.mjs`, `launch-registry.mjs` |
-| The registry snapshot | `packages/registry-snapshot/scripts/generate.mjs`, `apps/client/tests/snapshot.ts` |
+| The registry snapshot | `packages/registry-snapshot/scripts/generate.mjs`, `apps/client/tests/snapshot.ts`; the tag fixture, `packages/registry-snapshot/fixtures/tag-catalog/` |
 | No runtime code names an app | `scripts/no-app-named.test.mjs` |
 
 ## Words used in this guide

@@ -9,3 +9,6 @@ export const SHOP_A_CATALOG_ID =
   'https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-a/shop-a-catalog/catalogs/v1.0/catalog.json';
 export const SHOP_B_CATALOG_ID =
   'https://github.com/retz8/a2uiverse-apps/blob/main/mocks/shop-b/shop-b-catalog/catalogs/v1.0/catalog.json';
+/** The tag fixture's catalog, and its twin's, which gives the same tags (task-23.1 decision 10). */
+export const TAG_CATALOG_ID = 'https://example.com/a2uiverse/tag-catalog/v1.0/catalog.json';
+export const TAG_TWIN_CATALOG_ID = 'https://example.com/a2uiverse/tag-twin/v1.0/catalog.json';

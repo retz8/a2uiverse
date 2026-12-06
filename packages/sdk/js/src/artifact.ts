@@ -38,7 +38,8 @@ export const ARTIFACT_DESCRIPTOR_SCHEMA = {
     },
     entry: {
       $ref: '#/$defs/relativePath',
-      description: "The one ESM, relative to the artifact's root; a key of files.",
+      description:
+        "The one ESM, relative to the artifact's root; a key of files. It defines no custom element for an entry of its catalog.",
     },
     schema: {
       $ref: '#/$defs/relativePath',
