@@ -1,8 +1,10 @@
 /**
  * The launcher's dev roster (task-11.6 decisions 1 to 3): every app the launcher starts from the
  * apps checkout — its id, its folder in the checkout, its tier and its port. A launch runs one tier,
- * or several joined by commas. An app's tier is the group folder it sits in, `default` for an app at
- * the top of the checkout (task-22.3 decision 4); `long-tail` is in no launch that does not name it.
+ * or several joined by commas. An app in a group folder is in that group's tier (task-22.3 decision
+ * 4); an app at the top of the checkout is in `default`, or in `travel`, the apps that answer a
+ * travel question together (task-23.2 decision 4). `long-tail` and `travel` are in no launch that
+ * does not name them.
  * The port is fixed here, the number the agent's own default carries, so the card URL the registry
  * stores stays right across restarts; a new app's author picks it at scaffold time and adds the app
  * here. The platform assigns no port: an app installed from outside the checkout is reached at its
@@ -27,6 +29,9 @@
  * store, under its folder, for the secret sweep: its key files and its sign-in file (decision 10).
  */
 export const DEFAULT_TIER = 'default';
+
+/** The tier of the apps that answer a travel question together, at the top of the checkout. */
+export const TRAVEL_TIER = 'travel';
 
 export const ROSTER = [
   {id: 'github', folder: 'github', tier: DEFAULT_TIER, port: 11001, previewAs: 'retz8'},
@@ -81,4 +86,5 @@ export const ROSTER = [
     catalog: 'books-catalog',
     alwaysLive: true,
   },
+  {id: 'rates', folder: 'rates', tier: TRAVEL_TIER, port: 11007},
 ];

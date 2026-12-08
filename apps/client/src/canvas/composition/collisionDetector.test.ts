@@ -187,7 +187,15 @@ describe('the detector itself', () => {
  * page already sets; its Dialog sheet writes `overflow` and `padding-right` on
  * `body[data-dialog-scroll-disabled]`, the page's scroll locked while a Primer dialog is open,
  * which the client's page already holds unscrolled.
+ *
+ * Owner rates-catalog, Florin's, until sub-task 23.8: Tailwind 4 writes its variables on `:root`
+ * and `:host` inside `@layer theme` and its page defaults on `html` and `body` inside `@layer
+ * base`; Spartan UI's theme writes its variables and `color-scheme` on `:root` and `:root.dark`;
+ * the brain sets `--brn-select-width` on the select's list as it opens, which no sheet can show;
+ * and the `focus-visible` both Primer and Tailwind are read to ship is Primer's class and the prefix
+ * of Tailwind's `focus-visible:` classes.
  */
+const florin = (finding: Finding) => 'pkg' in finding && finding.pkg === 'rates-catalog';
 const ACCEPTED: Array<(finding: Finding) => boolean> = [
   finding =>
     finding.rule === 'global-write' &&
@@ -212,6 +220,21 @@ const ACCEPTED: Array<(finding: Finding) => boolean> = [
     finding.pkg === 'github-catalog' &&
     finding.name === 'padding-right' &&
     finding.selector === 'body[data-dialog-scroll-disabled]',
+  finding =>
+    florin(finding) &&
+    finding.rule === 'global-write' &&
+    (finding.selector === ':root' || finding.selector === ':root.dark'),
+  finding =>
+    florin(finding) &&
+    finding.rule === 'page-rule' &&
+    ['html', 'body', ':root', ':root.dark'].includes(finding.selector),
+  finding =>
+    florin(finding) && finding.rule === 'unsatisfied-read' && finding.name === '--brn-select-width',
+  finding =>
+    finding.rule === 'duplicate-class' &&
+    finding.name === 'focus-visible' &&
+    'pkgs' in finding &&
+    finding.pkgs.includes('rates-catalog'),
 ];
 
 describe('the registry snapshot’s catalogs', () => {

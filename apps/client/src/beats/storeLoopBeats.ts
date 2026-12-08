@@ -17,6 +17,8 @@
  *   own, painted in three slots of one canvas — its first build, its second, and its twin under a
  *   second catalog id that gives the same tags — named as the test names them, `tag-builds:<first>:
  *   <second>:<twin>`.
+ * - Florin (task-23.2 decision 20): the exchange rates app's converter, as its agent paints it,
+ *   in two slots of one canvas, drawn in the build the table names for its catalog — `florin`.
  *
  * Replayed for the reader's hand (`&byhand`), each press the reader makes is answered by the beat's.
  */
@@ -24,7 +26,12 @@ import type {AgentToRendererMessage} from '@a2ui/web_core/v1_0';
 import {A2UI_VERSION} from '@a2uiverse/sdk';
 import {CATALOG_ID as SHELL_CATALOG_ID} from '@a2uiverse/shell-catalog/id';
 import {getBeatFixture, type BeatBatch, type BeatFixture, type BeatTurn} from './beatFixtures';
-import {SHOP_A_CATALOG_ID, TAG_CATALOG_ID, TAG_TWIN_CATALOG_ID} from './catalogIds';
+import {
+  RATES_CATALOG_ID,
+  SHOP_A_CATALOG_ID,
+  TAG_CATALOG_ID,
+  TAG_TWIN_CATALOG_ID,
+} from './catalogIds';
 
 const msg = (m: Record<string, unknown>): AgentToRendererMessage =>
   ({version: A2UI_VERSION, ...m}) as unknown as AgentToRendererMessage;
@@ -462,6 +469,202 @@ function tagBuildsBeat(builds: readonly [string, string, string]): BeatFixture {
   };
 }
 
+/** Florin's converter as its agent paints it: its tree, and the data model of two pairs. */
+const FLORIN_TREE: Component[] = [
+  {
+    id: 'root',
+    component: 'Card',
+    title: {'@call': 'formatString', args: {value: '${/quote/base} to ${/quote/quote}'}},
+    children: ['converter', 'result', 'rate', 'divider', 'history_title', 'history', 'credit'],
+  },
+  {id: 'converter', component: 'Stack', children: ['amount', 'pair']},
+  {
+    id: 'amount',
+    component: 'NumberField',
+    label: {'@call': 'formatString', args: {value: 'Amount in ${/quote/base}'}},
+    value: {'@path': '/amount'},
+  },
+  {
+    id: 'pair',
+    component: 'Stack',
+    direction: 'horizontal',
+    align: 'end',
+    children: ['from', 'swap', 'to'],
+  },
+  {
+    id: 'from',
+    component: 'Select',
+    label: 'From',
+    value: {'@path': '/choice/from'},
+    options: {'@path': '/currencies'},
+    action: {
+      event: {
+        name: 'choose-currency',
+        context: {from: {'@path': '/choice/from'}, to: {'@path': '/choice/to'}},
+      },
+    },
+  },
+  {
+    id: 'swap',
+    component: 'Button',
+    label: 'Swap',
+    variant: 'outline',
+    action: {
+      event: {
+        name: 'swap-currencies',
+        context: {from: {'@path': '/quote/base'}, to: {'@path': '/quote/quote'}},
+      },
+    },
+  },
+  {
+    id: 'to',
+    component: 'Select',
+    label: 'To',
+    value: {'@path': '/choice/to'},
+    options: {'@path': '/currencies'},
+    action: {
+      event: {
+        name: 'choose-currency',
+        context: {from: {'@path': '/choice/from'}, to: {'@path': '/choice/to'}},
+      },
+    },
+  },
+  {
+    id: 'result',
+    component: 'Text',
+    variant: 'figure',
+    text: {
+      '@call': 'formatCurrency',
+      args: {
+        value: {
+          '@call': 'convertAmount',
+          args: {amount: {'@path': '/amount'}, rate: {'@path': '/quote/rate'}},
+        },
+        currency: {'@path': '/quote/quote'},
+      },
+    },
+  },
+  {
+    id: 'rate',
+    component: 'Text',
+    variant: 'caption',
+    text: {
+      '@call': 'formatString',
+      args: {
+        value:
+          "1 ${/quote/base} = ${/quote/rate} ${/quote/quote} on ${formatDate(value:${/quote/date}, format:'d MMM yyyy')}",
+      },
+    },
+  },
+  {id: 'divider', component: 'Separator'},
+  {id: 'history_title', component: 'Text', variant: 'title', text: 'Last 7 days'},
+  {id: 'history', component: 'List', children: {path: '/rows', componentId: 'day'}},
+  {
+    id: 'day',
+    component: 'Item',
+    label: {'@call': 'formatDate', args: {value: {'@path': 'date'}, format: 'E d MMM'}},
+    value: {'@path': 'rate'},
+  },
+  {id: 'credit', component: 'Text', variant: 'caption', text: 'Rates from Frankfurter'},
+];
+
+const FLORIN_PAIRS = {
+  'USD-EUR': {
+    amount: 100,
+    choice: {from: 'USD', to: 'EUR'},
+    quote: {base: 'USD', quote: 'EUR', rate: 0.92157, date: '2026-12-08'},
+    currencies: [
+      {value: 'CHF', label: 'CHF · Swiss Franc'},
+      {value: 'EUR', label: 'EUR · Euro'},
+      {value: 'GBP', label: 'GBP · British Pound'},
+      {value: 'JPY', label: 'JPY · Japanese Yen'},
+      {value: 'KRW', label: 'KRW · South Korean Won'},
+      {value: 'USD', label: 'USD · United States Dollar'},
+    ],
+    rows: [
+      {date: '2026-12-08', rate: '0.92157'},
+      {date: '2026-12-07', rate: '0.92293'},
+      {date: '2026-12-06', rate: '0.92421'},
+      {date: '2026-12-05', rate: '0.92404'},
+      {date: '2026-12-04', rate: '0.9237'},
+      {date: '2026-12-03', rate: '0.92225'},
+      {date: '2026-12-02', rate: '0.91886'},
+    ],
+  },
+  'GBP-JPY': {
+    amount: 100,
+    choice: {from: 'GBP', to: 'JPY'},
+    quote: {base: 'GBP', quote: 'JPY', rate: 208.71, date: '2026-12-08'},
+    currencies: [
+      {value: 'CHF', label: 'CHF · Swiss Franc'},
+      {value: 'EUR', label: 'EUR · Euro'},
+      {value: 'GBP', label: 'GBP · British Pound'},
+      {value: 'JPY', label: 'JPY · Japanese Yen'},
+      {value: 'KRW', label: 'KRW · South Korean Won'},
+      {value: 'USD', label: 'USD · United States Dollar'},
+    ],
+    rows: [
+      {date: '2026-12-08', rate: '208.71'},
+      {date: '2026-12-07', rate: '208.77'},
+      {date: '2026-12-06', rate: '208.77'},
+      {date: '2026-12-05', rate: '208.76'},
+      {date: '2026-12-04', rate: '208.77'},
+      {date: '2026-12-03', rate: '209.12'},
+      {date: '2026-12-02', rate: '209.53'},
+    ],
+  },
+};
+
+/**
+ * Florin (task-23.2 decision 20): one canvas holding Florin's converter twice — US dollars to euros
+ * and pounds to yen, a slot each — as its agent paints it, drawn in the build the table names.
+ */
+function florinBeat(): BeatFixture {
+  const prompt = 'How much is 100 dollars in euros, and pounds in yen?';
+  const fragments = [
+    {source: 'rates-dollars', id: 'dollars', name: 'Florin', model: FLORIN_PAIRS['USD-EUR']},
+    {source: 'rates-pounds', id: 'pounds', name: 'Florin', model: FLORIN_PAIRS['GBP-JPY']},
+  ];
+  const layout: Component[] = [
+    {id: 'root', component: 'Column', children: fragments.map(f => `attribution_${f.id}`)},
+    ...fragments.flatMap(({source, id, name}): Component[] => [
+      {
+        id: `attribution_${id}`,
+        component: 'Attribution',
+        displayName: name,
+        source,
+        child: `slot_${id}`,
+      },
+      {id: `slot_${id}`, component: 'Slot', source, state: 'pending', label: name},
+    ]),
+  ];
+  return {
+    ...base,
+    name: 'synthetic-florin',
+    beat: 147,
+    title: 'Florin, twice',
+    prompt,
+    turns: [
+      utterance('synthetic-florin', prompt, [
+        shellBatch(0, layout, true),
+        ...fragments.map(({source, model}, i): BeatBatch => {
+          const surfaceId = `${source}:converter`;
+          return {
+            offsetMs: 40 + i * 20,
+            stamp: {source, role: 'fragment'},
+            messages: [
+              msg({createSurface: {surfaceId, catalogId: RATES_CATALOG_ID, sendDataModel: true}}),
+              msg({updateDataModel: {surfaceId, path: '/', value: model}}),
+              msg({updateComponents: {surfaceId, components: FLORIN_TREE}}),
+            ],
+            texts: [],
+          };
+        }),
+      ]),
+    ],
+  };
+}
+
 /** The store loop's synthetic beats by the name `?beat=` takes. */
 export function storeLoopBeat(name: string): BeatFixture | undefined {
   switch (name) {
@@ -475,6 +678,8 @@ export function storeLoopBeat(name: string): BeatFixture | undefined {
       return CIRCLECI_UPDATE_BEAT;
     case 'update-uninstalled':
       return shopBUninstalledBeat();
+    case 'florin':
+      return florinBeat();
     default: {
       const builds = /^per-paint-builds:([\w-]+):([\w-]+)$/.exec(name);
       if (builds) return perPaintBuildsBeat(builds[1]!, builds[2]!);

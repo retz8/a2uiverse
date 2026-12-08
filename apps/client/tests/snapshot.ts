@@ -74,9 +74,22 @@ export async function loadSnapshot(host?: ClientCatalogOptions): Promise<Catalog
   return loader;
 }
 
-/** The snapshot's catalogs as a fixed set, in the snapshot's order. */
+/** The snapshot's catalogs with the client's own two as the page makes them, loaded once. */
+let pageCatalogs: Promise<ResolvedCatalog[]> | undefined;
+
+/**
+ * The snapshot's catalogs as a fixed set, in the snapshot's order. Each build is loaded once for
+ * the test file, as the client's one loader loads a build once for the page: a build of a catalog
+ * with custom elements of its own defines them as it loads, and cannot define them again in the
+ * same page (task-23.1 decision 9). Host options shape the client's own two catalogs alone, which
+ * are made afresh with them in front of the builds the page has loaded.
+ */
 export async function snapshotCatalogs(host?: ClientCatalogOptions): Promise<ResolvedCatalog[]> {
-  return [...(await loadSnapshot(host)).resolved().values()];
+  pageCatalogs ??= loadSnapshot().then(loader => [...loader.resolved().values()]);
+  const loaded = await pageCatalogs;
+  if (!host) return loaded;
+  const own = clientCatalogs(host);
+  return [...own, ...loaded.filter(catalog => !own.some(mine => mine.id === catalog.id))];
 }
 
 /** One catalog of the snapshot, loaded, by the package it was packed from. */

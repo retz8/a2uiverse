@@ -12,3 +12,6 @@ export const SHOP_B_CATALOG_ID =
 /** The tag fixture's catalog, and its twin's, which gives the same tags (task-23.1 decision 10). */
 export const TAG_CATALOG_ID = 'https://example.com/a2uiverse/tag-catalog/v1.0/catalog.json';
 export const TAG_TWIN_CATALOG_ID = 'https://example.com/a2uiverse/tag-twin/v1.0/catalog.json';
+/** Florin's catalog, the exchange rates app's, made as custom elements in Angular (task-23.2). */
+export const RATES_CATALOG_ID =
+  'https://github.com/retz8/a2uiverse-apps/blob/main/rates/rates-catalog/catalogs/v1.0/catalog.json';

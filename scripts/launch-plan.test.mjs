@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {test} from 'node:test';
 
-import {DEFAULT_TIER, ROSTER} from './dev-roster.mjs';
+import {DEFAULT_TIER, ROSTER, TRAVEL_TIER} from './dev-roster.mjs';
 import {
   KIT_START,
   MODES,
@@ -54,8 +54,8 @@ test('resolveAgentsDir prefers the flag, then the env, then the sibling default'
   });
 });
 
-test('the roster: the five vendor apps in the default tier, the three stores in the mock tier, Weathervane and Shelfmark in the long-tail tier', () => {
-  assert.deepEqual(tiersOf(ROSTER), ['default', 'mocks', 'long-tail']);
+test('the roster: the five vendor apps in the default tier, the three stores in the mock tier, Weathervane and Shelfmark in the long-tail tier, Florin in the travel tier', () => {
+  assert.deepEqual(tiersOf(ROSTER), ['default', 'mocks', 'long-tail', 'travel']);
   assert.deepEqual(ids(ROSTER.filter(e => e.tier === 'default')), [
     'github',
     'gmail',
@@ -65,6 +65,7 @@ test('the roster: the five vendor apps in the default tier, the three stores in 
   ]);
   assert.deepEqual(ids(ROSTER.filter(e => e.tier === 'mocks')), ['shop-a', 'shop-b', 'shop-c']);
   assert.deepEqual(ids(ROSTER.filter(e => e.tier === 'long-tail')), ['weather', 'books']);
+  assert.deepEqual(ids(ROSTER.filter(e => e.tier === 'travel')), ['rates']);
 });
 
 test('the roster: one id per app and one port per app, across every tier', () => {
@@ -72,14 +73,15 @@ test('the roster: one id per app and one port per app, across every tier', () =>
   assert.equal(new Set(ROSTER.map(e => e.port)).size, ROSTER.length);
 });
 
-test("the roster: an app's tier is the group folder it sits in, default at the top (task-22.3 decision 4)", () => {
+test("the roster: an app's tier is the group folder it sits in, default or travel at the top (task-22.3 decision 4, task-23.2 decision 4)", () => {
   for (const {id, folder, tier} of ROSTER) {
     const [group, ...rest] = folder.split('/');
-    assert.equal(tier, rest.length ? group : DEFAULT_TIER, id);
+    if (rest.length) assert.equal(tier, group, id);
+    else assert.ok([DEFAULT_TIER, TRAVEL_TIER].includes(tier), id);
   }
 });
 
-test('the roster: the seven kit agents say nothing of how they start; Shop C, Weathervane and Shelfmark name their commands (task-22.3 decisions 2 and 5)', () => {
+test('the roster: the eight kit agents say nothing of how they start; Shop C, Weathervane and Shelfmark name their commands (task-22.3 decisions 2 and 5)', () => {
   assert.deepEqual(ids(ROSTER.filter(isKitAgent)), [
     'github',
     'gmail',
@@ -88,6 +90,7 @@ test('the roster: the seven kit agents say nothing of how they start; Shop C, We
     'linear',
     'shop-a',
     'shop-b',
+    'rates',
   ]);
   assert.deepEqual(
     ROSTER.filter(entry => !isKitAgent(entry)).map(({id, folder, tier, port}) => ({
@@ -126,10 +129,11 @@ test('every roster tier launches whole from a whole checkout', () => {
   }
 });
 
-test('the default tier runs the vendor apps alone; the mock tier the three stores alone; the long-tail tier Weathervane and Shelfmark alone', () => {
+test('the default tier runs the vendor apps alone; the mock tier the three stores alone; the long-tail tier Weathervane and Shelfmark alone; the travel tier Florin alone', () => {
   assert.deepEqual(ids(plan().selected), ['github', 'gmail', 'calendar', 'circleci', 'linear']);
   assert.deepEqual(ids(plan({tier: 'mocks'}).selected), ['shop-a', 'shop-b', 'shop-c']);
   assert.deepEqual(ids(plan({tier: 'long-tail'}).selected), ['weather', 'books']);
+  assert.deepEqual(ids(plan({tier: 'travel'}).selected), ['rates']);
 });
 
 test('an entry is placed by the convention: its agent, its catalog package, its card URL', () => {
@@ -301,12 +305,12 @@ test('several tiers joined by commas launch together, --only narrowing across th
 
 test('an unknown tier stops the launch, naming the tiers there are', () => {
   const unknown =
-    "unknown --tier 'staging' (expected default | mocks | long-tail, or several joined by commas)";
+    "unknown --tier 'staging' (expected default | mocks | long-tail | travel, or several joined by commas)";
   const {fatal, selected} = plan({tier: 'staging'});
   assert.deepEqual(selected, []);
   assert.deepEqual(fatal, [unknown]);
   assert.deepEqual(plan({tier: 'default,staging'}).fatal, [
-    "unknown --tier 'default,staging' (expected default | mocks | long-tail, or several joined by commas)",
+    "unknown --tier 'default,staging' (expected default | mocks | long-tail | travel, or several joined by commas)",
   ]);
 });
 
