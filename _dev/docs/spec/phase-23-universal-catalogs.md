@@ -64,7 +64,9 @@ An A2UI agent whose catalog is built in a common web framework can join A2UIVers
 
 ### 2. Each framework's own custom elements, the universal contract implemented directly
 
-A catalog's components are made into custom elements by its framework's own feature for it, and the element implements the universal contract itself, binding through `GenericBinder` of `@a2ui/web_core`. `@a2ui/angular` is not loaded. Findings 24 to 26 are handled outside this phase.
+A catalog's components are made into custom elements by its framework's own feature for it, and the element implements the universal contract itself, binding from its `node`. `@a2ui/angular` is not loaded. Findings 24 to 26 are handled outside this phase.
+
+_Amended by task 23.2 decision 1._ The element binds from its `node`, as upstream's guide has it on `upstream/main` `642b3e0be`; the decision read "binding through `GenericBinder` of `@a2ui/web_core`".
 
 ### 3. Angular, Vue and Svelte
 
