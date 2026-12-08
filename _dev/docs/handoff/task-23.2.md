@@ -6,13 +6,9 @@ Spec: `_dev/docs/spec/task-23.2-the-exchange-rates-app.md`. Notes file: `_dev/do
 
 ## Commits
 
-- `a2uiverse-apps`: `8bc125e` (Florin's agent and catalog, the lint block, the Node floor), `3fe64be` (READMEs, `CLAUDE.md`). **Not pushed.**
+- `a2uiverse-apps`: `8bc125e` (Florin's agent and catalog, the lint block, the Node floor), `3fe64be` (READMEs, `CLAUDE.md`). Pushed.
 - `a2uiverse`: `10dd914b` (the snapshot pin, the `florin` beat, `e2e/florin.spec.ts`, the collision detector's known-violations list, the test harness, the launcher's `travel` tier), `c8596494` (finding 58, `SPEC.md` sections 9.2, 9.4 and 16, the notes file, the READMEs, the tunnel environment). Not pushed.
 - Gates at the last commits: `pnpm verify` green in both repos; the client's 182 browser tests pass, the look test among them as an expected failure.
-
-## Blocker before anything else
-
-The registry snapshot pins `a2uiverse-apps` `8bc125e3`, which exists only on this machine. Local builds reuse the cached checkout in `packages/registry-snapshot/.checkout/`; a fresh clone or the nightly run cannot build the snapshot until the apps repo is pushed. The push was asked and not yet answered.
 
 ## Next, after 23.8 lands
 
