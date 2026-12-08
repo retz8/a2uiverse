@@ -24,17 +24,17 @@ node scripts/upstream-readings.mjs --upstream <clone>   # each @a2ui and @a2a-js
 
 The `<clone>` is a clone of `a2ui-project/a2ui`; the workflow makes one with `git clone --filter=blob:none --no-checkout`.
 
-| Flag of `dev:all` and `dev:agents` | What it does                                                                                                                                   |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--tier <tiers>`                   | `default`, the five apps; `mocks`, the three mock stores; `long-tail`, Weathervane and Shelfmark; or several joined by commas, `default,mocks` |
-| `--only <ids>`                     | Only these roster apps, by id, joined by commas                                                                                                |
-| `--mode deterministic\|stub\|live` | The kit agents' mode, `deterministic` by default; Shop C, Weathervane and Shelfmark run the same under every mode                              |
-| `--agents-dir <path>`              | Another `a2uiverse-apps` checkout than `../a2uiverse-apps`                                                                                     |
-| `--no-install`                     | Starts the agents only, for installing by hand with the orchestrator's `registry` command                                                      |
-| `--publish`                        | Takes every app through the marketplace instead, each installed from it by id                                                                  |
-| `--leave-uninstalled <ids>`        | With `--publish`: publishes these apps and leaves them uninstalled, in the Store for a slot to offer                                           |
-| `--publisher-file <path>`          | Keeps the dev publisher in this file instead of `scripts/.state/stellify/publisher.json`                                                       |
-| `--agent-state <dir>`              | Keeps each agent's sign-in store in `<dir>/<app id>` instead of its own `.state/`                                                              |
+| Flag of `dev:all` and `dev:agents` | What it does                                                                                                                                                     |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--tier <tiers>`                   | `default`, the five apps; `mocks`, the three mock stores; `long-tail`, Weathervane and Shelfmark; `travel`, Florin; or several joined by commas, `default,mocks` |
+| `--only <ids>`                     | Only these roster apps, by id, joined by commas                                                                                                                  |
+| `--mode deterministic\|stub\|live` | The kit agents' mode, `deterministic` by default; Shop C, Weathervane and Shelfmark run the same under every mode                                                |
+| `--agents-dir <path>`              | Another `a2uiverse-apps` checkout than `../a2uiverse-apps`                                                                                                       |
+| `--no-install`                     | Starts the agents only, for installing by hand with the orchestrator's `registry` command                                                                        |
+| `--publish`                        | Takes every app through the marketplace instead, each installed from it by id                                                                                    |
+| `--leave-uninstalled <ids>`        | With `--publish`: publishes these apps and leaves them uninstalled, in the Store for a slot to offer                                                             |
+| `--publisher-file <path>`          | Keeps the dev publisher in this file instead of `scripts/.state/stellify/publisher.json`                                                                         |
+| `--agent-state <dir>`              | Keeps each agent's sign-in store in `<dir>/<app id>` instead of its own `.state/`                                                                                |
 
 | Flag of `sweep:secrets`     | What it searches                                                                                           |
 | --------------------------- | ---------------------------------------------------------------------------------------------------------- |
@@ -55,7 +55,7 @@ The `<clone>` is a clone of `a2ui-project/a2ui`; the workflow makes one with `gi
 
 ## Ports
 
-The client `5173`, the orchestrator `10001`, the marketplace `10002`. The orchestrator reaches the apps, and the browser only their sign-in pages. The roster, `dev-roster.mjs`, gives each app its folder in the checkout, its tier and the port its agent listens on. An app's tier is the group folder it sits in, `default` at the top of the checkout:
+The client `5173`, the orchestrator `10001`, the marketplace `10002`. The orchestrator reaches the apps, and the browser only their sign-in pages. The roster, `dev-roster.mjs`, gives each app its folder in the checkout, its tier and the port its agent listens on. An app's tier is the group folder it sits in; an app at the top of the checkout is in `default`, or in `travel`, the apps that answer a travel question together:
 
 | App        | Folder              | Tier      | Port  |
 | ---------- | ------------------- | --------- | ----- |
@@ -69,12 +69,13 @@ The client `5173`, the orchestrator `10001`, the marketplace `10002`. The orches
 | `shop-c`   | `mocks/shop-c`      | mocks     | 12003 |
 | `weather`  | `long-tail/weather` | long-tail | 13001 |
 | `books`    | `long-tail/books`   | long-tail | 13002 |
+| `rates`    | `rates`             | travel    | 11007 |
 
 A new app joins the roster with the port its agent listens on by default.
 
 ## The launcher
 
-- **A launch runs one tier, or several** joined by commas. The default tier is the five apps; the three mock stores, for testing the merged view, run in place of them under `--tier mocks`, or beside them under `--tier default,mocks`. The long-tail tier runs only when a launch names it.
+- **A launch runs one tier, or several** joined by commas. The default tier is the five apps; the three mock stores, for testing the merged view, run in place of them under `--tier mocks`, or beside them under `--tier default,mocks`. The long-tail tier and the travel tier run only when a launch names them.
 - **It installs what it runs.** It starts the agents and the platform together, builds each app's catalog package in the checkout, packs it with Stellify and, once the orchestrator answers, installs each app as its agent comes up. An app built without the agent kit names its catalog package in its roster entry, as Shelfmark does; one with none, Shop C and Weathervane, is installed from its card URL alone. Then it uninstalls every roster app it did not install, one you installed by hand included; an app the roster doesn't name is left alone. `dev:agents` does the same against an orchestrator you started yourself; `--no-install` starts the agents only.
 - **Apps built without the agent kit start by their own command.** The kit's apps start with `uv run python -m app` and the launch's mode. An app built another way names its command in its roster entry, with the slots the launcher fills: Shop C starts with `go run .` (Go 1.26 or newer), Weathervane with `uv run weathervane`, Shelfmark with `pnpm start` (Node 22 or newer). None takes the mode: Shop C runs the same under every mode, and Weathervane and Shelfmark call Claude on every question, each reading its key from its own `agent/.env`. The launch line and `agents:list` say what each app runs.
 - **`--publish` takes every app through the marketplace instead**, so each counts as installed from it. It publishes as the dev publisher `a2uiverse-apps`, claimed on the first launch, its token kept in `scripts/.state/stellify/publisher.json` or the file `--publisher-file` names, never in your own Stellify publisher file; a marketplace whose state was wiped no longer knows the token, and the launcher claims the name again. Each app, once up: an app whose card requires sign-in is previewed first, signed in as the fake account its roster entry names, with Shop B's demo key, or with the token Shop C's `go run . token --member mara` prints, its trade member; then published, with nothing packed for an app with no catalog; then installed by its id alone. Under `--mode live` a kit app's preview comes from a second copy of the agent in deterministic mode on a free port and a free gRPC port, stopped once it's taken, and the app is published with the live agent's card. Shop C's preview is taken from the store the launch started, under every mode, and leaves a registered client and a token in its state directory.

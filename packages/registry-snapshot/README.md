@@ -1,12 +1,12 @@
 # @a2uiverse/registry-snapshot
 
-The registry snapshot: the catalog table and the packed catalog artifacts of the seven catalog packages — the five apps' and the two mock stores' — laid out as the orchestrator serves its registry under `/registry` — `catalogs.json`, and each artifact's files under `artifacts/<id>/`. The client's tests load it through the real loader, and e2e and offline replays from the preview server.
+The registry snapshot: the catalog table and the packed catalog artifacts of the eight catalog packages — the five apps', the two mock stores' and Florin's — laid out as the orchestrator serves its registry under `/registry` — `catalogs.json`, and each artifact's files under `artifacts/<id>/`. The client's tests load it through the real loader, and e2e and offline replays from the preview server.
 
 ```bash
-pnpm --filter @a2uiverse/registry-snapshot build   # packs the seven into dist/registry
+pnpm --filter @a2uiverse/registry-snapshot build   # packs the eight into dist/registry
 ```
 
-`appsCheckout` in `package.json` pins one commit of [`a2uiverse-apps`](https://github.com/retz8/a2uiverse-apps) and names each of the seven catalog packages' folders in it. The build fetches that commit into `.checkout/<commit>` and installs it once, by the apps repo's own lockfile, which builds the seven; later builds reuse it. It packs each with [Stellify](../stellify/) where the checkout holds it, names each artifact by its id, and writes the snapshot into `dist/registry`. Both folders are git-ignored and never committed. The table lists the client's own two catalogs first, the basic catalog and the shell catalog, as the orchestrator's does.
+`appsCheckout` in `package.json` pins one commit of [`a2uiverse-apps`](https://github.com/retz8/a2uiverse-apps) and names each of the eight catalog packages' folders in it. The build fetches that commit into `.checkout/<commit>` and installs it once, by the apps repo's own lockfile, which builds the eight, Florin's with Angular's application builder; later builds reuse it. It packs each with [Stellify](../stellify/) where the checkout holds it, names each artifact by its id, and writes the snapshot into `dist/registry`. Both folders are git-ignored and never committed. The table lists the client's own two catalogs first, the basic catalog and the shell catalog, as the orchestrator's does.
 
 Packed in an apps checkout, each artifact is the one its publisher packs there, hash for hash.
 

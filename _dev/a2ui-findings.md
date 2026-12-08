@@ -2193,3 +2193,32 @@ The example takes the context from `node` too, as pull request 4601 has it. A2UI
 Pull request 4601, "docs(web): update universal Web Components guide and React host docs", found on 2026-12-06 by searching "StatBadgeElement": its brief says the example "implemented only the deprecated `context` setter, which Lit, React, and Angular do not assign when mounting a `ComponentNode`". Its new example imports from `@a2ui/web_core/universal/host`, a subpath no release carries.
 
 ---
+
+## 58. The guide to universal components names an import path and a function the 0.17.0 release does not give a catalog (docs/site, authoring-universal-components.mdx)
+
+**Component:** at `upstream/main` `642b3e0be`, `docs/site/src/content/docs/guides/authoring-universal-components.mdx`, its section on writing a universal component without Lit: `StatBadgeElement` imports `effect`, `getValue`, `isComponentNode` and `ResolvedBinding` from the root of `@a2ui/web_core`, and `dispatchA2uiElementConnected`, `isWebComponentImplementation` and `registerUniversalElement` from `@a2ui/web_core/universal/host`. `@a2ui/web_core` 0.17.0, the latest release on 2026-12-08, has no `universal/host` export path: commit `9ffba640b` of 2026-12-02 added it, and no release carries it. 0.17.0 exports `dispatchA2uiElementConnected` from `@a2ui/web_core/universal` alone.
+
+**Severity:** documentation ahead of a release. A catalog built by the guide on 0.17.0 cannot import from `universal/host`, and a container written as the example calls a function it cannot reach from the paths a host lends.
+
+**Reported:** not filed.
+
+### Issue
+
+The guide's no-Lit example is written against `upstream/main`, and a vendor building on the latest release meets two gaps:
+
+1. The import path. `@a2ui/web_core/universal/host` does not resolve on 0.17.0. The names the example takes from it, and from the package root, are exported by 0.17.0's `@a2ui/web_core/v1_0` as well, except `dispatchA2uiElementConnected`.
+2. The function. Step 4 of the section has a container call `dispatchA2uiElementConnected(el)` for each child it creates, "so host renderers observe manually created children". On 0.17.0 the function is exported from `@a2ui/web_core/universal` and from no path a v1.0-only host need lend. Neither `@a2ui/react` 0.17.0 nor any renderer released with it listens for the event the function dispatches; on `upstream/main` the Angular renderer alone refers to it.
+
+### Reproduction
+
+Florin's catalog in `a2uiverse-apps` (`rates/rates-catalog/`), built on 2026-12-08 against `@a2ui/web_core` 0.17.0: `src/glue.ts` binds from `node` and makes a container's children as the example does, importing every name from `@a2ui/web_core/v1_0`. Importing `@a2ui/web_core/universal/host` from the package fails with `ERR_PACKAGE_PATH_NOT_EXPORTED` (Node 22.23.5), as 0.17.0's `exports` list `./universal` and `./v0_9/universal` alone; and `@a2ui/web_core/universal` is a path A2UIVerse's pack tool refuses, as the host lends a catalog `@a2ui/web_core/v1_0` alone. The container calls no `dispatchA2uiElementConnected`, and its children are drawn under `@a2ui/react` 0.17.0, which never listens for the event.
+
+### Fix
+
+Upstream: either a release carrying `@a2ui/web_core/universal/host`, or the guide saying which release the example needs and how to write it on the latest one, `@a2ui/web_core/v1_0` for the names it exports. A2UIVerse: Florin's catalog imports from `@a2ui/web_core/v1_0` and leaves the call out until a release it is built on exports the function on a path the host lends (task-23.2 decision 17).
+
+### Prior art
+
+Searched the issues and pull requests of `a2ui-project/a2ui` for "universal/host" and "dispatchA2uiElementConnected" on 2026-12-08. Pull request 4502, "fix(web_core,react): isolate Lit from React entry points", merged as `9ffba640b`, adds the `universal/host` path; pull request 4143, merged, adds the Angular renderer's hook for the event `dispatchA2uiElementConnected` dispatches; pull request 4601, merged, writes the guide's example against them. None names the gap between the guide and the latest release.
+
+---
