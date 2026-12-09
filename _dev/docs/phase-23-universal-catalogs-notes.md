@@ -35,7 +35,15 @@ Florin is a kit agent over Frankfurter with a catalog of nine custom elements ma
 
 ### The first live runs
 
-Not run yet: after sub-task 23.8 (task-23.2 decision 18).
+Run on 2026-12-09 on `claude-haiku-5-5` at effort `low`, thinking off, through `MODEL_NAME=anthropic/claude-haiku-5-5` in the agent's `.env` in place of the kit's Gemini default, against an orchestrator planning on `claude-sonnet-5-5`, started by the launcher with `--tier travel --mode live --publish`, through the tunnel.
+
+1. The launcher built and packed `rates-catalog`, published Florin as `a2uiverse-apps` and installed it from the marketplace: "published rates · card 0.1.0 · catalog sha256-lYs-bUei…". The marketplace's hello-fragment smoke test passed.
+2. "How much is 100 US dollars in euros?" painted the converter in Florin's frame 22.0 s after the question was sent: USD to EUR, 100, €92.15 at 0.92145 on 9 December. The orchestrator planned in 2.6 s; Florin answered in 19.8 s over three model requests, two that called `list_currencies`, `latest_rate` and `rates_over_range`, and one that wrote the screen, 5,638 output tokens in 14.6 s. The seven dated rows came in after the card.
+3. 250 typed in the amount recomputed the result on the page as it was typed, €230.36, with no request.
+4. The select's list opened beside its trigger, inside the frame. Choosing the Egyptian pound painted USD to EGP, EGP 13,505.25 for the 250 kept, and seven rows in pounds, 6.7 s after the option was clicked; Florin answered in 5.8 s over two model requests, the first calling `latest_rate` and `rates_over_range`, and Frankfurter's two calls took 1.6 s between them. Swap painted EGP to USD, $4.63, in 7.3 s, Florin's answer 5.9 s, the same two requests. The wait is accepted for 23.2; a press the kit answers without a model turn is a Backlog line.
+5. Each press's prompt is the whole conversation again, nothing cached: 35,942 tokens at the first press and 42,812 at the second.
+6. The select's list is as wide as its trigger, so a currency's name wraps on two lines.
+7. The client's development server drew a blank page through the tunnel, its module requests stalling, and was served as a production build on 5173, as the tunnel environment document has it.
 
 ## A stylesheet aimed at the document (23.8)
 
