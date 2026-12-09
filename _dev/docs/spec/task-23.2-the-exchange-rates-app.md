@@ -129,6 +129,8 @@ The overlay is drawn in the top layer and is not clipped by its slot. In a brows
 
 Florin exports `CATALOG` alone. Each element marks itself: the class its styles select it by, and the `dark` class when the operating system's setting is dark. Florin's one Angular application is made when the build's module loads.
 
+Amended by decision 9 of the [23.8 spec](task-23.8-a-rule-aimed-at-the-document.md): Florin marks its frame, the nearest ancestor of what it draws that carries `data-catalog-build`, with the `dark` class when the operating system's setting is dark, where each element put the `dark` class on itself.
+
 ### 17. `dispatchA2uiElementConnected` is left out
 
 A container of Florin's does not call `dispatchA2uiElementConnected`. The call is added when a release Florin is built on exports the function on a path the host lends.

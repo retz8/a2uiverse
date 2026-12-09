@@ -36,3 +36,14 @@ Florin is a kit agent over Frankfurter with a catalog of nine custom elements ma
 ### The first live runs
 
 Not run yet: after sub-task 23.8 (task-23.2 decision 18).
+
+## A stylesheet aimed at the document (23.8)
+
+What the client does with a catalog's stylesheet that writes on the document, the platform's answer to item 8 above ([task spec](spec/task-23.8-a-rule-aimed-at-the-document.md)).
+
+1. The client's loader reads `:root`, `html` and `body` in a build's stylesheet as the build's frame: at the top of the sheet and inside `@layer`, `@media`, `@supports` and nested rules, as the target, as an ancestor and inside `:is()`, `:where()`, `:not()` and `:has()`. `html body` is one frame. `:host` is left as written. Tailwind 4's variables on `:root, :host` in `@layer theme`, its defaults on `html` and `body` in `@layer base`, and Spartan UI's theme on `:root` all land on the frame, and nothing a catalog writes reaches the page.
+2. A rule on the document keeps its specificity. A rule that asks state of the root, as `:root.dark` does, holds when the frame carries the state or when the real `<html>` or `<body>` does, and its declarations land on the frame alone.
+3. The frame is `display: contents`. A custom property and an inherited property set on it, `color`, `font-family`, `line-height`, `color-scheme`, reach the catalog's elements. A box property does nothing there: Tailwind's `background-color` on `body` paints nothing, and a catalog that needs its page background paints it on an element of its own. `rem` is the real root's font size. The canvas colour and the viewport's scrollbars do not follow a catalog's `color-scheme`.
+4. A catalog may put classes and attributes of its own on its frame, the nearest ancestor of what it draws that carries `data-catalog-build`: `element.closest('[data-catalog-build]')`. Marking the frame `dark` reaches Spartan UI's `:root.dark` and Tailwind's `dark:` classes, which compile to `:is(.dark *)`. An element that marks itself `dark` is never named by `:root.dark`, and `:is(.dark *)` reaches only what is inside it.
+5. A class or an attribute a vendor's code puts on the real `<html>` or `<body>`, a dark class or a scroll lock's attribute, reaches every catalog whose stylesheet asks for that state on the root.
+6. What the page still shares: `@font-face` families, `@keyframes` names, `@property` registrations and the order of `@layer` names. The client's collision detector reports two catalogs registering one `@property` name differently, and two catalogs establishing two layers in opposite orders. Florin registers 58 `@property` names and the layers `properties`, `theme`, `base`, `components` and `utilities`.
