@@ -103,3 +103,36 @@ test('Florin’s look reaches its frame: the card’s spacing and its text size'
   });
   expect(style).toEqual({padding: '16px', size: '14px'});
 });
+
+// Spartan UI's dark theme is written on `:root.dark`, which the loader reads as the frame carrying
+// `dark` (task-23.8 decision 5); Florin marks its frame while the operating system is dark
+// (task-23.8 decision 9). The page itself is never marked.
+test('in dark mode Florin marks its frame, and its card and list take the dark theme', async ({
+  page,
+}) => {
+  await page.emulateMedia({colorScheme: 'dark'});
+  const [dollars, pounds] = await replay(page);
+  await expect(dollars).toHaveClass(/(^|\s)dark(\s|$)/);
+  await expect(pounds).toHaveClass(/(^|\s)dark(\s|$)/);
+  await expect(page.locator('html')).not.toHaveClass(/(^|\s)dark(\s|$)/);
+  await expect(page.locator('.florin.dark')).toHaveCount(0);
+
+  const card = dollars.locator('[data-slot=card]');
+  await expect(card).toHaveCSS('background-color', 'oklch(0.205 0 0)');
+  await expect(card).toHaveCSS('color', 'oklch(0.985 0 0)');
+
+  await dollars
+    .locator(`${tag('florin-select')} [data-slot=select-trigger]`)
+    .first()
+    .click();
+  await expect(dollars.locator('hlm-select-content')).toHaveCSS(
+    'background-color',
+    'oklch(0.205 0 0)',
+  );
+  await page.keyboard.press('Escape');
+
+  // The setting turns light: the mark comes off and the light theme is back.
+  await page.emulateMedia({colorScheme: 'light'});
+  await expect(dollars).not.toHaveClass(/(^|\s)dark(\s|$)/);
+  await expect(card).toHaveCSS('background-color', 'oklch(1 0 0)');
+});

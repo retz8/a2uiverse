@@ -20,7 +20,7 @@
   },
   "appsCheckout": {
     "repository": "https://github.com/retz8/a2uiverse-apps.git",
-    "commit": "8bc125e3b686b4e1dc11638048efbb7316175d4b",
+    "commit": "f139bf16641d10190c1118cb3c0f5bbc164748bd",
     "catalogs": {
       "calendar-catalog": "calendar/calendar-catalog",
       "circleci-catalog": "circleci/circleci-catalog",
