@@ -67,7 +67,7 @@ Real output, captured through the orchestrator and kept as the stream it arrived
 | `38`         | Beat `5`'s question recorded fresh: the temporal merge over Google Calendar, Gmail, GitHub and Linear                                                                                                        |
 | `39`         | Beat `9`'s question recorded fresh: the entity join over Linear, GitHub and CircleCI                                                                                                                         |
 
-Hand-built beats live in `src/beats/`: `syntheticBeats.ts`, `lateFailureBeats.ts` for late answers and failures, `durableBeats.ts` for kept answers and the way back, and `storeLoopBeats.ts` for what the store loop's recordings don't show: `?beat=gap-unreached` ("Couldn't reach the Store."), `update-needed`, `update-waiting`, `update-asks-more`, `update-uninstalled`, `per-paint-builds:<first>:<second>`, and `florin`, Florin's converter twice on one canvas, in the build the snapshot's table names.
+Hand-built beats live in `src/beats/`: `syntheticBeats.ts`, `lateFailureBeats.ts` for late answers and failures, `durableBeats.ts` for kept answers and the way back, and `storeLoopBeats.ts` for what the store loop's recordings don't show: `?beat=gap-unreached` ("Couldn't reach the Store."), `update-needed`, `update-waiting`, `update-asks-more`, `update-uninstalled`, `per-paint-builds:<first>:<second>`, `florin`, Florin's converter twice on one canvas, in the build the snapshot's table names, and `progress-bar`, the GitHub catalog's ProgressBar alone in one slot.
 
 </details>
 

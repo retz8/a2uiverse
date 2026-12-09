@@ -111,19 +111,34 @@ describe('a build’s stylesheet held to its own surfaces (task-14.11 decision 3
       '@font-face { font-family: inter; src: url("fonts/inter.woff2"); }',
       '@keyframes spin { to { rotate: 1turn; } }',
       '@layer base, theme;',
-      'body { margin: 0px; }',
-      'body[data-dialog-scroll-disabled] { overflow: hidden !important; }',
-      ':root { --gap: 4px; }',
       '* { box-sizing: border-box; }',
-      'html, .x { color: red; }',
       '.a:is(.b, .c) { color: blue; }',
       '@media (min-width: 480px) { .t { display: grid; } }',
       '@layer theme { .u { color: green; } }',
     ];
     expect(scopeToBuild(rules, 'sha256-abc').split('\n')).toEqual([
-      ...rules.slice(0, 6),
+      ...rules.slice(0, 3),
       '@scope ([data-catalog-build="sha256-abc"]) to ([data-catalog-frame]:not([data-catalog-build="sha256-abc"])) {',
-      ...rules.slice(6),
+      ...rules.slice(3),
+      '}',
+    ]);
+  });
+
+  it('lands a rule aimed at the document on the frame, at the top level and inside a block (task-23.8 decisions 1, 2)', () => {
+    const rules = [
+      'body { margin: 0px; }',
+      'body[data-dialog-scroll-disabled] { overflow: hidden !important; }',
+      ':root { --gap: 4px; }',
+      'html, .x { color: red; }',
+      '@media (forced-colors: active) { :root { --progress-bg: LinkText; } }',
+    ];
+    expect(scopeToBuild(rules, 'sha256-abc').split('\n')).toEqual([
+      '@scope ([data-catalog-build="sha256-abc"]) to ([data-catalog-frame]:not([data-catalog-build="sha256-abc"])) {',
+      ':where(:scope):is(body, *) { margin: 0px; }',
+      ':where(:scope:is([data-dialog-scroll-disabled], body[data-dialog-scroll-disabled] *)):is(body[data-dialog-scroll-disabled], *) { overflow: hidden !important; }',
+      ':where(:scope):is(:root, *) { --gap: 4px; }',
+      ':where(:scope):is(html, *), .x { color: red; }',
+      '@media (forced-colors: active) { :where(:scope):is(:root, *) { --progress-bg: LinkText; } }',
       '}',
     ]);
   });

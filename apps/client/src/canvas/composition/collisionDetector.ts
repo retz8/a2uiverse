@@ -1,50 +1,67 @@
 /**
  * The collision detector's analysis half.
  *
- * Phase 2 puts several catalogs — several design systems — on one page at once. CSS is global by
- * nature, so four things can go wrong silently: two catalogs defining the same custom property
- * at a scope that escapes their own subtree; a catalog's rule aimed at the page itself, which
- * styles every other catalog's surfaces with it; two catalogs shipping the same class, keyframe or
- * `@font-face` family name; and a catalog reading a variable it never defines, so its appearance depends on whichever
- * neighbour happens to be installed. None of these throw. None are visible to a vendor testing
- * its catalog alone — they exist only in composition.
+ * Phase 2 puts several catalogs — several design systems — on one page at once. The client's
+ * loader holds each catalog's rules to its own frames, a rule aimed at the document among them
+ * (task-23.8 decision 1), but some names the page shares whatever a sheet's rules are held to, so
+ * these can go wrong silently: two catalogs shipping the same class, keyframe or `@font-face`
+ * family name; two registering one `@property` name differently, or establishing two layers in
+ * opposite orders; and a catalog reading a variable it never defines, so its appearance depends on
+ * whichever neighbour happens to be installed. None of these throw. None are visible to a vendor
+ * testing its catalog alone — they exist only in composition.
  *
  * The rules are deliberately prefix-agnostic. `--a2ui-*` is only the set we happen to know about;
  * two design systems can independently ship `--text-primary` meaning different colours.
- *
- * Sharing a name is not the failure — that is exactly what scoping is for. Writing one where it
- * escapes is.
  */
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 
-/**
- * Selectors that put a declaration outside every fragment boundary on the page: aimed at `:root`,
- * `html` or `body`, as the client's loader keeps a rule page-wide.
- */
-const GLOBAL_SELECTOR = /^\s*(:root|html|body)(?![\w-])/;
+/** What an `@property` registration says of its name, each descriptor with its whitespace trimmed. */
+export interface PropertyRegistration {
+  syntax?: string;
+  inherits?: string;
+  initialValue?: string;
+}
 
 export interface StyleFacts {
   /** Custom property → the selectors it is defined under. */
   definitions: Map<string, Set<string>>;
-  /** Any other property written at a selector aimed at the page itself → those selectors. */
-  pageDeclarations: Map<string, Set<string>>;
   /** Custom property → how many reads of it carried an explicit fallback, and how many did not. */
   reads: Map<string, {withFallback: number; bare: number}>;
   classes: Set<string>;
   keyframes: Set<string>;
   /** Font families the catalog declares with `@font-face`, as the page matches them: lowercased. */
   fontFaces: Set<string>;
+  /** `@property` name → its registration, the last in the sheet's order, as the page takes it. */
+  properties: Map<string, PropertyRegistration>;
+  /** Layer names in the order the catalog establishes them, a nested layer by its full name. */
+  layers: string[];
 }
 
 const emptyFacts = (): StyleFacts => ({
   definitions: new Map(),
-  pageDeclarations: new Map(),
   reads: new Map(),
   classes: new Set(),
   keyframes: new Set(),
   fontFaces: new Set(),
+  properties: new Map(),
+  layers: [],
 });
+
+/** The layer names an `@layer` prelude establishes, each under the layers around it. */
+function layersOf(prelude: string, stack: string[]): string[] {
+  const names = /^@layer\b([^{;]*)/.exec(prelude)?.[1]?.trim();
+  if (!names) return [];
+  const around = stack
+    .filter(entry => entry.startsWith('@layer'))
+    .map(entry => /^@layer\s+([^\s,{]+)/.exec(entry)?.[1])
+    .filter((name): name is string => name !== undefined);
+  return names.split(',').map(name => [...around, name.trim()].join('.'));
+}
+
+const establish = (into: StyleFacts, names: string[]) => {
+  for (const name of names) if (!into.layers.includes(name)) into.layers.push(name);
+};
 
 /**
  * Walk a stylesheet, tracking the selector each declaration sits under. Regex-level rather than a
@@ -59,6 +76,7 @@ export function analyzeCss(css: string, into: StyleFacts = emptyFacts()): StyleF
   for (let i = 0; i < text.length; i++) {
     const char = text[i];
     if (char === '{') {
+      establish(into, layersOf(prelude.trim(), stack));
       stack.push(prelude.trim());
       prelude = '';
     } else if (char === '}') {
@@ -67,7 +85,8 @@ export function analyzeCss(css: string, into: StyleFacts = emptyFacts()): StyleF
       stack.pop();
       prelude = '';
     } else if (char === ';') {
-      recordDeclaration(prelude, stack, into);
+      if (prelude.trim().startsWith('@layer')) establish(into, layersOf(prelude.trim(), stack));
+      else recordDeclaration(prelude, stack, into);
       prelude = '';
     } else {
       prelude += char;
@@ -85,6 +104,19 @@ export function analyzeCss(css: string, into: StyleFacts = emptyFacts()): StyleF
           .toLowerCase(),
       );
   }
+  for (const block of text.matchAll(/@property\s+(--[\w-]+)\s*\{([^}]*)\}/g)) {
+    const registration: PropertyRegistration = {};
+    for (const descriptor of block[2]!.split(';')) {
+      const colon = descriptor.indexOf(':');
+      if (colon < 0) continue;
+      const key = descriptor.slice(0, colon).trim();
+      const value = descriptor.slice(colon + 1).trim();
+      if (key === 'syntax') registration.syntax = value;
+      else if (key === 'inherits') registration.inherits = value;
+      else if (key === 'initial-value') registration.initialValue = value;
+    }
+    into.properties.set(block[1]!, registration);
+  }
   return into;
 }
 
@@ -96,17 +128,6 @@ function recordDeclaration(declaration: string, stack: string[], into: StyleFact
     const selectors = into.definitions.get(defined[1]) ?? new Set<string>();
     for (const part of owner.split(',')) selectors.add(part.trim());
     into.definitions.set(defined[1], selectors);
-  } else {
-    const property = /^\s*([a-zA-Z][\w-]*)\s*:/.exec(declaration)?.[1];
-    const page = owner
-      .split(',')
-      .map(part => part.trim())
-      .filter(part => GLOBAL_SELECTOR.test(part));
-    if (property && page.length > 0) {
-      const selectors = into.pageDeclarations.get(property) ?? new Set<string>();
-      for (const part of page) selectors.add(part);
-      into.pageDeclarations.set(property, selectors);
-    }
   }
   for (const read of declaration.matchAll(/var\(\s*(--[\w-]+)\s*(,?)/g)) {
     const seen = into.reads.get(read[1]) ?? {withFallback: 0, bare: 0};
@@ -143,9 +164,9 @@ export interface CatalogStyles {
 }
 
 export type Finding =
-  | {rule: 'global-write'; pkg: string; name: string; selector: string}
-  | {rule: 'page-rule'; pkg: string; name: string; selector: string}
   | {rule: 'unsatisfied-read'; pkg: string; name: string}
+  | {rule: 'property-registration'; name: string; pkgs: string[]}
+  | {rule: 'layer-order'; names: [string, string]; pkgs: [string, string]}
   | {rule: 'duplicate-class'; name: string; pkgs: string[]}
   | {rule: 'duplicate-keyframes'; name: string; pkgs: string[]}
   | {rule: 'duplicate-font-face'; name: string; pkgs: string[]};
@@ -197,22 +218,6 @@ export function findCollisions(catalogs: CatalogStyles[]): Finding[] {
   const findings: Finding[] = [];
 
   for (const catalog of catalogs) {
-    // A declaration at :root/html/body lands outside every boundary, so the last catalog to
-    // load wins the page. This is the failure — sharing the name is not.
-    for (const [name, selectors] of catalog.facts.definitions) {
-      for (const selector of selectors) {
-        if (GLOBAL_SELECTOR.test(selector)) {
-          findings.push({rule: 'global-write', pkg: catalog.pkg, name, selector});
-        }
-      }
-    }
-    // Any other declaration there styles the page itself, every catalog's surfaces under it: a
-    // margin, an overflow, a font the whole page takes.
-    for (const [name, selectors] of catalog.facts.pageDeclarations) {
-      for (const selector of selectors) {
-        findings.push({rule: 'page-rule', pkg: catalog.pkg, name, selector});
-      }
-    }
     // A bare read of a variable the catalog never defines inherits whatever a neighbour set:
     // the catalog renders correctly only by accident of what else is installed. Only the
     // catalog's own sheets are held to it; any sheet it brings may satisfy the read.
@@ -228,6 +233,54 @@ export function findCollisions(catalogs: CatalogStyles[]): Finding[] {
   // An `@font-face` rule has no selector to scope it: every family it declares is the page's, so
   // a family two catalogs both declare escapes by nature, and the last to load draws the other's text.
   findings.push(...duplicates(catalogs, 'fontFaces', 'duplicate-font-face'));
+  findings.push(...registrationsThatDiffer(catalogs), ...layersInOppositeOrder(catalogs));
+  return findings;
+}
+
+/**
+ * An `@property` name registers once for the whole page, the last registration in document order
+ * winning: a name two catalogs register with a syntax, an inheritance or an initial value that
+ * differs changes one catalog's result by the other's. The same registration shared is no change.
+ */
+function registrationsThatDiffer(catalogs: CatalogStyles[]): Finding[] {
+  const owners = new Map<string, Array<[string, PropertyRegistration]>>();
+  for (const catalog of catalogs) {
+    for (const [name, registration] of catalog.facts.properties) {
+      owners.set(name, [...(owners.get(name) ?? []), [catalog.pkg, registration]]);
+    }
+  }
+  const same = (a: PropertyRegistration, b: PropertyRegistration) =>
+    a.syntax === b.syntax && a.inherits === b.inherits && a.initialValue === b.initialValue;
+  return [...owners]
+    .filter(([, registered]) => registered.some(([, r]) => !same(r, registered[0]![1])))
+    .map(([name, registered]) => ({
+      rule: 'property-registration',
+      name,
+      pkgs: registered.map(([pkg]) => pkg),
+    }));
+}
+
+/**
+ * Layers are ordered for the whole page by where each is first established: two layers two
+ * catalogs both establish, in opposite orders, are ordered by whichever loads first, and the
+ * other's cascade turns over. Only layers under one parent are ordered against each other.
+ */
+function layersInOppositeOrder(catalogs: CatalogStyles[]): Finding[] {
+  const parent = (name: string) => name.slice(0, Math.max(0, name.lastIndexOf('.')));
+  const findings: Finding[] = [];
+  catalogs.forEach((a, i) => {
+    for (const b of catalogs.slice(i + 1)) {
+      const shared = a.facts.layers.filter(name => b.facts.layers.includes(name));
+      shared.forEach((x, j) => {
+        for (const y of shared.slice(j + 1)) {
+          if (parent(x) !== parent(y)) continue;
+          if (b.facts.layers.indexOf(x) > b.facts.layers.indexOf(y)) {
+            findings.push({rule: 'layer-order', names: [x, y], pkgs: [a.pkg, b.pkg]});
+          }
+        }
+      });
+    }
+  });
   return findings;
 }
 

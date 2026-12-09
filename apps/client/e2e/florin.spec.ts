@@ -91,18 +91,15 @@ test('two Florin fragments each open their own select', async ({page}) => {
   await expect(pounds.getByRole('listbox')).toHaveCount(0);
 });
 
-// Sub-task 23.8: the client's stylesheet loader puts Tailwind's `@layer theme`, where its variables
-// sit on `:root` and `:host`, inside the build's `@scope`, where `:root` matches nothing, so the
-// card's spacing, a `calc` over `--spacing`, and its text size, `--text-sm`, read nothing.
-test.fail(
-  'Florin’s look reaches its frame: the card’s spacing and its text size',
-  async ({page}) => {
-    const [dollars] = await replay(page);
-    const card = dollars.locator('[data-slot=card]');
-    const style = await card.evaluate(el => {
-      const computed = getComputedStyle(el);
-      return {padding: computed.paddingTop, size: computed.fontSize};
-    });
-    expect(style).toEqual({padding: '16px', size: '14px'});
-  },
-);
+// Tailwind's `@layer theme` writes its variables on `:root` and `:host`, which the client's
+// stylesheet loader lands on the build's frame (task-23.8 decision 1): the card's spacing, a `calc`
+// over `--spacing`, and its text size, `--text-sm`.
+test('Florin’s look reaches its frame: the card’s spacing and its text size', async ({page}) => {
+  const [dollars] = await replay(page);
+  const card = dollars.locator('[data-slot=card]');
+  const style = await card.evaluate(el => {
+    const computed = getComputedStyle(el);
+    return {padding: computed.paddingTop, size: computed.fontSize};
+  });
+  expect(style).toEqual({padding: '16px', size: '14px'});
+});

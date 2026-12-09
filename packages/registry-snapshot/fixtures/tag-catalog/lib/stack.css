@@ -1,7 +1,17 @@
+/* The fixture's spacing, written on the document; a second build of the fixture changes it. */
+:root {
+  --tag-catalog-gap: 12px;
+}
+
+/* Roomier when the document carries the class. */
+:root.tag-catalog-roomy {
+  --tag-catalog-gap: 32px;
+}
+
 /* The container marks itself with this class; its tag is the client's to name. */
 .tag-catalog-stack {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--tag-catalog-gap);
   padding: 12px;
 }

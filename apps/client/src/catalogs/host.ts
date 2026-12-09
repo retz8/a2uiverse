@@ -19,6 +19,7 @@ import {
   type HostInterface,
   type HostSpecifier,
 } from '@a2uiverse/sdk';
+import {readDocumentAsFrame} from './documentSelectors';
 
 /** The client's own module for each specifier an artifact leaves external. */
 export const HOST_MODULES: Record<HostSpecifier, unknown> = {
@@ -105,8 +106,6 @@ export function buildOfStylesheet(url: string): string | undefined {
 
 /** At-rules a scope holds; every other one — fonts, keyframes, a property, a layer order — stays at the top. */
 const SCOPED_AT_RULE = /^@(media|supports|container|layer|scope|starting-style)\b[^;{]*\{/;
-/** A selector aimed at the document itself, which no scope inside the page reaches. */
-const DOCUMENT_SELECTOR = /^(:root|html|body)(?![\w-])/;
 
 /** Where a quoted string that opens at `i` ends: past its closing quote, escapes stepped over. */
 function endOfString(text: string, i: number): number {
@@ -155,45 +154,26 @@ export function topLevelRules(text: string): string[] {
 /** A rule without the comments before it. */
 const headOf = (rule: string) => rule.replace(/^(\s|\/\*[\s\S]*?\*\/)+/, '');
 
-/** A style rule's selectors: its prelude split on the commas outside parentheses and brackets. */
-function selectorsOf(rule: string): string[] {
-  const prelude = rule.slice(0, rule.indexOf('{')).replace(/\/\*[\s\S]*?\*\//g, '');
-  const selectors: string[] = [];
-  let depth = 0;
-  let start = 0;
-  for (let i = 0; i < prelude.length; i++) {
-    const char = prelude[i];
-    if (char === '(' || char === '[') depth++;
-    else if (char === ')' || char === ']') depth--;
-    else if (char === ',' && depth === 0) {
-      selectors.push(prelude.slice(start, i).trim());
-      start = i + 1;
-    }
-  }
-  selectors.push(prelude.slice(start).trim());
-  return selectors;
-}
-
 /**
  * A build's sheet held to that build's components (task-14.11 decision 39): its rules inside an
  * `@scope` rooted at every frame marked with the build, so two builds of one catalog never style
  * each other's surfaces, and ending at the mark of a frame for another catalog, so a component of
- * another catalog inside the build's is never styled by it (task-21.14 decision 2). What names a thing for the whole page — a font, keyframes, a registered
- * property, a layer order — and a rule aimed only at the document itself stay at the top, as the
- * sheet had them.
+ * another catalog inside the build's is never styled by it (task-21.14 decision 2). The frame is
+ * the catalog's document (task-23.8 decision 1): a rule aimed at `:root`, `html` or `body`, at the
+ * top or inside a block, lands on the frame, and the sheet writes nothing to the page. What names a
+ * thing for the whole page — a font, keyframes, a registered property, a layer order — stays at
+ * the top, as the sheet had it.
  */
 export function scopeToBuild(rules: readonly string[], build: string): string {
+  const root = `[${BUILD_ATTRIBUTE}="${build}"]`;
   const top: string[] = [];
   const scoped: string[] = [];
   for (const rule of rules) {
     const text = rule.trim();
     const head = headOf(text);
-    const stays = head.startsWith('@')
-      ? !SCOPED_AT_RULE.test(head)
-      : selectorsOf(head).every(selector => DOCUMENT_SELECTOR.test(selector));
-    (stays ? top : scoped).push(text);
+    if (head.startsWith('@') && !SCOPED_AT_RULE.test(head)) top.push(text);
+    else scoped.push(readDocumentAsFrame(text, root));
   }
-  const root = `[${BUILD_ATTRIBUTE}="${build}"]`;
   const limit = `[${FRAME_ATTRIBUTE}]:not(${root})`;
   return [...top, `@scope (${root}) to (${limit}) {`, ...scoped, '}'].join('\n');
 }

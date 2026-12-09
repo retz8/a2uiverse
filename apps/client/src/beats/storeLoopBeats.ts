@@ -19,6 +19,9 @@
  *   <second>:<twin>`.
  * - Florin (task-23.2 decision 20): the exchange rates app's converter, as its agent paints it,
  *   in two slots of one canvas, drawn in the build the table names for its catalog — `florin`.
+ * - The GitHub catalog's ProgressBar alone in one slot, drawn in the build the table names, whose
+ *   sheet writes its two variables on `:root` in forced-colours mode (task-23.8 decision 14) —
+ *   `progress-bar`.
  *
  * Replayed for the reader's hand (`&byhand`), each press the reader makes is answered by the beat's.
  */
@@ -27,6 +30,7 @@ import {A2UI_VERSION} from '@a2uiverse/sdk';
 import {CATALOG_ID as SHELL_CATALOG_ID} from '@a2uiverse/shell-catalog/id';
 import {getBeatFixture, type BeatBatch, type BeatFixture, type BeatTurn} from './beatFixtures';
 import {
+  GITHUB_CATALOG_ID,
   RATES_CATALOG_ID,
   SHOP_A_CATALOG_ID,
   TAG_CATALOG_ID,
@@ -665,6 +669,61 @@ function florinBeat(): BeatFixture {
   };
 }
 
+/**
+ * The GitHub catalog's ProgressBar (task-23.8 decision 14): one slot holding a bar at 60 per cent,
+ * drawn in the build the table names.
+ */
+function progressBarBeat(): BeatFixture {
+  const prompt = 'How far along are the checks?';
+  const source = 'github-checks';
+  const layout: Component[] = [
+    {id: 'root', component: 'Column', children: ['attribution_checks']},
+    {
+      id: 'attribution_checks',
+      component: 'Attribution',
+      displayName: 'GitHub',
+      source,
+      child: 'slot_checks',
+    },
+    {id: 'slot_checks', component: 'Slot', source, state: 'pending', label: 'GitHub'},
+  ];
+  const surfaceId = `${source}:checks`;
+  return {
+    ...base,
+    name: 'synthetic-progress-bar',
+    beat: 148,
+    title: 'A ProgressBar',
+    prompt,
+    turns: [
+      utterance('synthetic-progress-bar', prompt, [
+        shellBatch(0, layout, true),
+        {
+          offsetMs: 40,
+          stamp: {source, role: 'fragment'},
+          messages: [
+            msg({createSurface: {surfaceId, catalogId: GITHUB_CATALOG_ID}}),
+            msg({
+              updateComponents: {
+                surfaceId,
+                components: [
+                  {
+                    id: 'root',
+                    component: 'ProgressBar',
+                    progress: 60,
+                    barSize: 'large',
+                    accessibility: {label: 'Checks'},
+                  },
+                ],
+              },
+            }),
+          ],
+          texts: [],
+        },
+      ]),
+    ],
+  };
+}
+
 /** The store loop's synthetic beats by the name `?beat=` takes. */
 export function storeLoopBeat(name: string): BeatFixture | undefined {
   switch (name) {
@@ -680,6 +739,8 @@ export function storeLoopBeat(name: string): BeatFixture | undefined {
       return shopBUninstalledBeat();
     case 'florin':
       return florinBeat();
+    case 'progress-bar':
+      return progressBarBeat();
     default: {
       const builds = /^per-paint-builds:([\w-]+):([\w-]+)$/.exec(name);
       if (builds) return perPaintBuildsBeat(builds[1]!, builds[2]!);

@@ -50,34 +50,73 @@ describe('the detector itself', () => {
     expect(facts.reads.get('--size-wide')).toEqual({withFallback: 0, bare: 1});
   });
 
-  it('fails a global write, whatever the variable is called', () => {
-    const findings = findCollisions([synthetic('loud-catalog', ':root { --text-primary: red; }')]);
-    expect(findings).toEqual([
-      {rule: 'global-write', pkg: 'loud-catalog', name: '--text-primary', selector: ':root'},
-    ]);
-  });
-
-  it('fails any declaration aimed at the page itself, not only a custom property', () => {
+  it('reports nothing for a rule aimed at the document, which the loader lands on the frame (task-23.8 decision 11)', () => {
     const findings = findCollisions([
       synthetic(
         'reset-catalog',
         `body { margin: 0 }
-         body[data-locked] { overflow: hidden !important; }
+         :root { --text-primary: #000; }
          html[data-theme=dark] { --text-primary: white; }
-         .scope { margin: 4px; }
-         .scope body { margin: 2px; }`,
+         .scope { color: var(--text-primary); }`,
       ),
     ]);
-    expect(findings).toEqual([
-      {
-        rule: 'global-write',
-        pkg: 'reset-catalog',
-        name: '--text-primary',
-        selector: 'html[data-theme=dark]',
-      },
-      {rule: 'page-rule', pkg: 'reset-catalog', name: 'margin', selector: 'body'},
-      {rule: 'page-rule', pkg: 'reset-catalog', name: 'overflow', selector: 'body[data-locked]'},
+    expect(findings).toEqual([]);
+  });
+
+  it('reports an `@property` name two catalogs register differently, whitespace aside (task-23.8 decision 12)', () => {
+    const register = (initial: string) =>
+      `@property --tw-rotate-x { syntax: "*"; inherits: false; initial-value: ${initial}; }`;
+    expect(
+      findCollisions([
+        synthetic('a-catalog', register('0deg')),
+        synthetic(
+          'b-catalog',
+          '@property --tw-rotate-x{syntax:"*";inherits:false;initial-value:0deg}',
+        ),
+      ]),
+    ).toEqual([]);
+    expect(
+      findCollisions([
+        synthetic('a-catalog', register('0deg')),
+        synthetic('b-catalog', register('90deg')),
+      ]),
+    ).toEqual([
+      {rule: 'property-registration', name: '--tw-rotate-x', pkgs: ['a-catalog', 'b-catalog']},
     ]);
+  });
+
+  it('reports two layers two catalogs establish in opposite orders (task-23.8 decision 12)', () => {
+    expect(
+      findCollisions([
+        synthetic('a-catalog', '@layer theme, base, components;'),
+        synthetic('b-catalog', '@layer theme { .x { color: red; } } @layer components, utilities;'),
+      ]),
+    ).toEqual([]);
+    expect(
+      findCollisions([
+        synthetic('a-catalog', '@layer theme, base;'),
+        synthetic(
+          'b-catalog',
+          '@layer base { .x { color: red; } } @layer theme { .y { color: blue; } }',
+        ),
+      ]),
+    ).toEqual([{rule: 'layer-order', names: ['theme', 'base'], pkgs: ['a-catalog', 'b-catalog']}]);
+  });
+
+  it('orders a nested layer by its full name, against its siblings alone', () => {
+    const facts = analyzeCss('@layer primer { @layer components, base; } @layer primer.utilities;');
+    expect(facts.layers).toEqual([
+      'primer',
+      'primer.components',
+      'primer.base',
+      'primer.utilities',
+    ]);
+    expect(
+      findCollisions([
+        synthetic('a-catalog', '@layer primer.base, base;'),
+        synthetic('b-catalog', '@layer base, primer.base;'),
+      ]),
+    ).toEqual([]);
   });
 
   it('permits two catalogs defining the same name, each scoped to itself', () => {
@@ -179,55 +218,12 @@ describe('the detector itself', () => {
 /**
  * Violations that exist today, each with an owner — a record, not an exemption.
  *
- * Owner github-catalog: Primer's ProgressBar sheet writes `--progress-bg` and
- * `--progressBar-track-bgColor` on `:root` inside its `@media (forced-colors: active)` block — the
- * page's in high-contrast mode.
- *
- * Owner github-catalog: Primer's BaseStyles sheet writes `body{margin:0}`, which the client's own
- * page already sets; its Dialog sheet writes `overflow` and `padding-right` on
- * `body[data-dialog-scroll-disabled]`, the page's scroll locked while a Primer dialog is open,
- * which the client's page already holds unscrolled.
- *
- * Owner rates-catalog, Florin's, until sub-task 23.8: Tailwind 4 writes its variables on `:root`
- * and `:host` inside `@layer theme` and its page defaults on `html` and `body` inside `@layer
- * base`; Spartan UI's theme writes its variables and `color-scheme` on `:root` and `:root.dark`;
- * the brain sets `--brn-select-width` on the select's list as it opens, which no sheet can show;
- * and the `focus-visible` both Primer and Tailwind are read to ship is Primer's class and the prefix
- * of Tailwind's `focus-visible:` classes.
+ * Owner rates-catalog, Florin's: the brain sets `--brn-select-width` on the select's list as it
+ * opens, which no sheet can show; and the `focus-visible` both Primer and Tailwind are read to ship
+ * is Primer's class and the prefix of Tailwind's `focus-visible:` classes.
  */
 const florin = (finding: Finding) => 'pkg' in finding && finding.pkg === 'rates-catalog';
 const ACCEPTED: Array<(finding: Finding) => boolean> = [
-  finding =>
-    finding.rule === 'global-write' &&
-    finding.pkg === 'github-catalog' &&
-    finding.name === '--progress-bg',
-  finding =>
-    finding.rule === 'global-write' &&
-    finding.pkg === 'github-catalog' &&
-    finding.name === '--progressBar-track-bgColor',
-  finding =>
-    finding.rule === 'page-rule' &&
-    finding.pkg === 'github-catalog' &&
-    finding.name === 'margin' &&
-    finding.selector === 'body',
-  finding =>
-    finding.rule === 'page-rule' &&
-    finding.pkg === 'github-catalog' &&
-    finding.name === 'overflow' &&
-    finding.selector === 'body[data-dialog-scroll-disabled]',
-  finding =>
-    finding.rule === 'page-rule' &&
-    finding.pkg === 'github-catalog' &&
-    finding.name === 'padding-right' &&
-    finding.selector === 'body[data-dialog-scroll-disabled]',
-  finding =>
-    florin(finding) &&
-    finding.rule === 'global-write' &&
-    (finding.selector === ':root' || finding.selector === ':root.dark'),
-  finding =>
-    florin(finding) &&
-    finding.rule === 'page-rule' &&
-    ['html', 'body', ':root', ':root.dark'].includes(finding.selector),
   finding =>
     florin(finding) && finding.rule === 'unsatisfied-read' && finding.name === '--brn-select-width',
   finding =>
