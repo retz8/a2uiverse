@@ -23,6 +23,7 @@ import {SNAPSHOT_ARTIFACTS} from '../../tests/snapshot';
 import type {BeatFixture} from './beatFixtures';
 import {DURABLE_BEATS, DURABLE_RESTING} from './durableBeats';
 import {LATE_FAILURE_BEATS, LATE_FAILURE_RESTING} from './lateFailureBeats';
+import {redletterBeats} from './redletterBeats';
 import {storeLoopBeat} from './storeLoopBeats';
 import {syntheticBeat} from './syntheticBeats';
 
@@ -77,10 +78,12 @@ const STORE_LOOP = [
   'update-asks-more',
   'update-uninstalled',
 ];
+const REDLETTER = ['redletter', 'redletter-merge'];
 
 const BEATS: BeatFixture[] = [
   ...SYNTHETIC.map(name => syntheticBeat(name)!),
   ...STORE_LOOP.flatMap(name => storeLoopBeat(name) ?? []),
+  ...REDLETTER.map(name => redletterBeats(name)!),
   ...LATE_FAILURE_BEATS,
   ...LATE_FAILURE_RESTING,
   ...DURABLE_BEATS,

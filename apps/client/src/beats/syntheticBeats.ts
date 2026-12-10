@@ -19,6 +19,7 @@ import {getBeatFixture, type BeatFixture, type BeatTurn} from './beatFixtures';
 import {JOIN_DOCUMENT, JOIN_ITEMS, JOIN_PRODUCTS, JOIN_PRODUCTS_RETITLED} from './joinFixture';
 import {DURABLE_BEATS, DURABLE_RESTING} from './durableBeats';
 import {LATE_FAILURE_BEATS, LATE_FAILURE_RESTING} from './lateFailureBeats';
+import {redletterBeats} from './redletterBeats';
 import {storeLoopBeat} from './storeLoopBeats';
 import {
   DOCUMENT,
@@ -953,6 +954,7 @@ export function syntheticBeat(name: string): BeatFixture | undefined {
       return (
         MIXED_ALONE_BEATS[name] ??
         storeLoopBeat(name) ??
+        redletterBeats(name) ??
         [...LATE_FAILURE_BEATS, ...LATE_FAILURE_RESTING, ...DURABLE_BEATS, ...DURABLE_RESTING].find(
           fixture => fixture.name === `synthetic-${name}`,
         )

@@ -20,12 +20,13 @@
   },
   "appsCheckout": {
     "repository": "https://github.com/retz8/a2uiverse-apps.git",
-    "commit": "f139bf16641d10190c1118cb3c0f5bbc164748bd",
+    "commit": "00aa2840e1d0bf570c51dc16ac3ec58c3674cfcb",
     "catalogs": {
       "calendar-catalog": "calendar/calendar-catalog",
       "circleci-catalog": "circleci/circleci-catalog",
       "github-catalog": "github/github-catalog",
       "gmail-catalog": "gmail/gmail-catalog",
+      "holidays-catalog": "holidays/holidays-catalog",
       "linear-catalog": "linear/linear-catalog",
       "rates-catalog": "rates/rates-catalog",
       "shop-a-catalog": "mocks/shop-a/shop-a-catalog",

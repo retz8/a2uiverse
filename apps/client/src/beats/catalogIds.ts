@@ -15,3 +15,6 @@ export const TAG_TWIN_CATALOG_ID = 'https://example.com/a2uiverse/tag-twin/v1.0/
 /** Florin's catalog, the exchange rates app's, made as custom elements in Angular (task-23.2). */
 export const RATES_CATALOG_ID =
   'https://github.com/retz8/a2uiverse-apps/blob/main/rates/rates-catalog/catalogs/v1.0/catalog.json';
+/** Redletter's catalog, the public holidays app's, made as custom elements in Svelte (task-23.3). */
+export const HOLIDAYS_CATALOG_ID =
+  'https://github.com/retz8/a2uiverse-apps/blob/main/holidays/holidays-catalog/catalogs/v1.0/catalog.json';

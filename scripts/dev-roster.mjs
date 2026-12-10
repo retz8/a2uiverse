@@ -87,4 +87,5 @@ export const ROSTER = [
     alwaysLive: true,
   },
   {id: 'rates', folder: 'rates', tier: TRAVEL_TIER, port: 11007},
+  {id: 'holidays', folder: 'holidays', tier: TRAVEL_TIER, port: 11008},
 ];

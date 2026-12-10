@@ -474,7 +474,7 @@ function tagBuildsBeat(builds: readonly [string, string, string]): BeatFixture {
 }
 
 /** Florin's converter as its agent paints it: its tree, and the data model of two pairs. */
-const FLORIN_TREE: Component[] = [
+export const FLORIN_TREE: Component[] = [
   {
     id: 'root',
     component: 'Card',
@@ -572,7 +572,7 @@ const FLORIN_TREE: Component[] = [
   {id: 'credit', component: 'Text', variant: 'caption', text: 'Rates from Frankfurter'},
 ];
 
-const FLORIN_PAIRS = {
+export const FLORIN_PAIRS = {
   'USD-EUR': {
     amount: 100,
     choice: {from: 'USD', to: 'EUR'},
