@@ -24,6 +24,15 @@ export interface TagBuilds {
   twin: {catalogId: string; build: string};
 }
 
+/** The navigation fixture's one build (task-23.5 decision 5). */
+export declare const NAV_BUILD_FILE: string;
+
+/** What `NAV_BUILD_FILE` holds: the fixture's catalog and its build, by artifact id. */
+export interface NavBuild {
+  catalogId: string;
+  build: string;
+}
+
 /** One app as the Store recording holds it: its entry and its sample (task-14.10 decision 15). */
 export interface RecordedStoreApp {
   entry: IndexEntry;

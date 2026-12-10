@@ -18,3 +18,5 @@ export const RATES_CATALOG_ID =
 /** Redletter's catalog, the public holidays app's, made as custom elements in Svelte (task-23.3). */
 export const HOLIDAYS_CATALOG_ID =
   'https://github.com/retz8/a2uiverse-apps/blob/main/holidays/holidays-catalog/catalogs/v1.0/catalog.json';
+/** The navigation fixture's catalog, its containers drawing in shadow roots (task-23.5 decision 5). */
+export const NAV_CATALOG_ID = 'https://example.com/a2uiverse/nav-catalog/v1.0/catalog.json';

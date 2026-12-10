@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/a2uiverse/nav-catalog/v1.0/catalog.json",
+  "protocolVersion": "1.0",
+  "catalogId": "https://example.com/a2uiverse/nav-catalog/v1.0/catalog.json",
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {"$ref": "#/components/Panel"},
+        {"$ref": "#/components/Sealed"},
+        {"$ref": "#/components/Line"}
+      ]
+    },
+    "anyFunction": false
+  },
+  "components": {
+    "Panel": {
+      "type": "object",
+      "description": "Its heading, when it has one, over its children, one under another.",
+      "properties": {
+        "component": {"const": "Panel"},
+        "heading": {"$ref": "common_types.json#/$defs/DynamicString"},
+        "children": {"$ref": "common_types.json#/$defs/ChildList"}
+      },
+      "required": ["component", "children"]
+    },
+    "Sealed": {
+      "type": "object",
+      "description": "Its children, one under another, set apart.",
+      "properties": {
+        "component": {"const": "Sealed"},
+        "children": {"$ref": "common_types.json#/$defs/ChildList"}
+      },
+      "required": ["component", "children"]
+    },
+    "Line": {
+      "type": "object",
+      "description": "One line of text.",
+      "properties": {
+        "component": {"const": "Line"},
+        "text": {"$ref": "common_types.json#/$defs/DynamicString"}
+      },
+      "required": ["component", "text"]
+    }
+  }
+}

@@ -20,6 +20,7 @@ import {JOIN_DOCUMENT, JOIN_ITEMS, JOIN_PRODUCTS, JOIN_PRODUCTS_RETITLED} from '
 import {DURABLE_BEATS, DURABLE_RESTING} from './durableBeats';
 import {LATE_FAILURE_BEATS, LATE_FAILURE_RESTING} from './lateFailureBeats';
 import {redletterBeats} from './redletterBeats';
+import {shadowNavigationBeat} from './shadowNavigationBeat';
 import {storeLoopBeat} from './storeLoopBeats';
 import {
   DOCUMENT,
@@ -955,6 +956,7 @@ export function syntheticBeat(name: string): BeatFixture | undefined {
         MIXED_ALONE_BEATS[name] ??
         storeLoopBeat(name) ??
         redletterBeats(name) ??
+        shadowNavigation(name) ??
         [...LATE_FAILURE_BEATS, ...LATE_FAILURE_RESTING, ...DURABLE_BEATS, ...DURABLE_RESTING].find(
           fixture => fixture.name === `synthetic-${name}`,
         )
@@ -1287,3 +1289,9 @@ export const QUESTION_BEAT: BeatFixture = {
     },
   ],
 };
+
+/** `shadow-navigation:<build>`: navigation into shadow roots, in the fixture's build (task-23.5). */
+function shadowNavigation(name: string): BeatFixture | undefined {
+  const build = /^shadow-navigation:([\w-]+)$/.exec(name)?.[1];
+  return build ? shadowNavigationBeat(build) : undefined;
+}

@@ -21,3 +21,6 @@ export const SECOND_BUILD_FILE = join(REGISTRY_SNAPSHOT_DIR, 'second-build.json'
 
 /** The tag fixture's two builds and its twin under a second catalog id (task-23.1 decision 10). */
 export const TAG_BUILDS_FILE = join(REGISTRY_SNAPSHOT_DIR, 'tag-builds.json');
+
+/** The navigation fixture's one build (task-23.5 decision 5). */
+export const NAV_BUILD_FILE = join(REGISTRY_SNAPSHOT_DIR, 'nav-build.json');

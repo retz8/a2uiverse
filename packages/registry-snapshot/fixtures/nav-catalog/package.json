@@ -1,0 +1,15 @@
+{
+  "name": "nav-catalog",
+  "version": "0.0.1",
+  "description": "The fixture catalog of plain HTMLElement entries the registry snapshot packs for navigation: containers that draw their children inside their own shadow roots, open or closed, and a leaf, each giving its node back.",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js"
+  },
+  "peerDependencies": {
+    "@a2ui/web_core": "0.17.0",
+    "zod": "^3.25.76"
+  }
+}

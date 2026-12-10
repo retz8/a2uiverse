@@ -2,21 +2,30 @@
  * Navigation from a merged cell (task-7.7 decisions 2–6; task-16.7 decision 3): a storefront
  * fragment in a themed catalog — upstream's basic components beside a React component of its own —
  * its boundary registered in the binding index, and landing resolved against what the page holds —
- * the exact binding, the row by degradation, the list, the boundary, the slot; and the same landing
- * over the registry snapshot's GitHub and Shop A catalogs.
+ * the exact binding, the row by degradation, the list, the boundary, the slot; the same landing
+ * over the registry snapshot's GitHub and Shop A catalogs; and the index reading the page as it is
+ * drawn, through open shadow roots and slots, a closed shadow root read as none (task-23.5
+ * decisions 2, 3 and 6).
  */
-import {afterEach, describe, expect, test, vi} from 'vitest';
+import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest';
 import {z} from 'zod';
 import {act, cleanup, render, waitFor} from '@testing-library/react';
-import {Catalog, DynamicStringSchema, MessageProcessor} from '@a2ui/web_core/v1_0';
-import type {AgentToRendererMessage} from '@a2ui/web_core/v1_0';
+import {
+  Catalog,
+  DynamicStringSchema,
+  isComponentNode,
+  MessageProcessor,
+  NodeResolver,
+  peekValue,
+} from '@a2ui/web_core/v1_0';
+import type {AgentToRendererMessage, ComponentNode} from '@a2ui/web_core/v1_0';
 import {basicCatalog} from '@a2ui/web_core/catalogs/basic/v1';
 import {createComponentImplementation, type ReactCatalogComponent} from '@a2ui/react';
 import type {CellTarget} from '@a2uiverse/shell-catalog';
 import {CatalogProvider, SurfaceFrame} from '../../catalogs/CatalogContext';
 import {clientCatalogs, resolveCatalog} from '../../catalogs/clientCatalogs';
 import {FragmentBoundary} from '../composition/FragmentBoundary';
-import {BindingIndexContext, createBindingIndex} from './bindingIndex';
+import {BindingIndexContext, componentsIn, createBindingIndex} from './bindingIndex';
 import {createNavigator, resolveLanding, RING_CLASS, RING_MS, SCROLL_SETTLE_MS} from './landing';
 import {snapshotCatalogId, snapshotCatalogs} from '../../../tests/snapshot';
 
@@ -99,6 +108,7 @@ const target = (pointer: string): CellTarget => ({app: 'shop-a', surface: SURFAC
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
+  document.body.innerHTML = '';
 });
 
 describe('the binding index', () => {
@@ -279,5 +289,173 @@ describe('over the registry snapshot', () => {
     const item = resolveLanding(index, target('/items[id="verity-a7"]/name'));
     expect(item?.kind).toBe('bound');
     expect(item?.element).toHaveTextContent(/^Verity A7$/);
+  });
+});
+
+/** The surface the shadow-root pages hold: a heading, and a list repeating one row per day. */
+const DAYS = 'nav:days';
+const DAYS_TREE = [
+  {id: 'root', component: 'Column', children: ['title', 'list', 'aside']},
+  {id: 'title', component: 'Text', text: {'@path': '/title'}},
+  {id: 'list', component: 'Column', children: {path: '/days', componentId: 'row'}},
+  {id: 'row', component: 'Row', children: ['row_name', 'row_again']},
+  {id: 'row_name', component: 'Text', text: {'@path': 'name'}},
+  {id: 'row_again', component: 'Text', text: {'@path': 'name'}},
+  {id: 'aside', component: 'Text', text: {'@path': '/title'}},
+];
+
+/**
+ * The days surface resolved by web_core, as a renderer resolves it: each node by its component id
+ * and its base path, for a page built by hand around them.
+ */
+function resolvedDays() {
+  const processor = new MessageProcessor<ReactCatalogComponent>(CATALOGS.map(c => c.catalog));
+  processor.processMessages([
+    msg({createSurface: {surfaceId: DAYS, catalogId: basicCatalog.id}}),
+    msg({updateComponents: {surfaceId: DAYS, components: DAYS_TREE}}),
+    msg({
+      updateDataModel: {
+        surfaceId: DAYS,
+        value: {
+          title: 'Golden Week',
+          days: [
+            {date: '2027-04-29', name: 'Shōwa Day'},
+            {date: '2027-05-03', name: 'Constitution Day'},
+          ],
+        },
+      },
+    }),
+  ]);
+  const surface = processor.model.getSurface(DAYS)!;
+  const resolver = new NodeResolver(surface);
+  const nodes = new Map<string, ComponentNode>();
+  const collect = (value: unknown): void => {
+    if (Array.isArray(value)) return value.forEach(collect);
+    if (!isComponentNode(value)) return;
+    nodes.set(`${value.componentId}@${value.dataPath}`, value);
+    Object.values(peekValue(value.props)).forEach(collect);
+  };
+  collect(peekValue(resolver.rootNode));
+  /** The node of a component, at a base path for a row's. */
+  const node = (componentId: string, dataPath = '/') => {
+    const found = nodes.get(`${componentId}@${dataPath}`);
+    if (!found) throw new Error(`no node ${componentId} at ${dataPath}: ${[...nodes.keys()]}`);
+    return found;
+  };
+  return {surface, resolver, node};
+}
+
+/** An element hosting a component, as a renderer hosts one: it gives the component's node back. */
+function host(node: ComponentNode, children: Element[] = []): HTMLElement {
+  const element = Object.assign(document.createElement('div'), {node});
+  element.append(...children);
+  return element;
+}
+
+/** `element` with a shadow root of `mode` holding `children`. */
+function shadowed(element: HTMLElement, children: Node[], mode: ShadowRootMode = 'open') {
+  element.attachShadow({mode}).append(...children);
+  return element;
+}
+
+/** A page holding the days surface: its boundary in the document, registered in a fresh index. */
+function pageOf(...children: Element[]) {
+  const {surface, resolver} = days;
+  const boundary = document.createElement('div');
+  boundary.append(...children);
+  document.body.append(boundary);
+  const index = createBindingIndex();
+  index.register(surface, boundary);
+  return {index, boundary, surface, resolver};
+}
+
+let days: ReturnType<typeof resolvedDays>;
+
+describe('the binding index reads the page as it is drawn (task-23.5 decisions 2, 3 and 6)', () => {
+  beforeEach(() => {
+    days = resolvedDays();
+  });
+  afterEach(() => days.resolver.dispose());
+
+  /** A row of the list, its two texts inside the row's own open shadow root. */
+  const row = (at: string) =>
+    shadowed(host(days.node('row', at)), [
+      host(days.node('row_name', at)),
+      host(days.node('row_again', at)),
+    ]);
+
+  test('a component is found inside an open shadow root, and inside one inside another', () => {
+    const {node} = days;
+    const rows = [row('/days/0'), row('/days/1')];
+    const title = host(node('title'));
+    const {index} = pageOf(
+      shadowed(host(node('root')), [title, shadowed(host(node('list')), rows)]),
+    );
+    expect(index.nearest(DAYS, '/title')).toBe(title);
+    const name = index.nearest(DAYS, '/days/1/name');
+    expect(name).toBe(rows[1]!.shadowRoot!.children[0]);
+    // Three shadow roots deep: the row's, inside the list's, inside the root's.
+    expect((name!.getRootNode() as ShadowRoot).host).toBe(rows[1]);
+  });
+
+  test('the root of a repeated row is told as one where the rows stand in a shadow root', () => {
+    const {node} = days;
+    const rows = [row('/days/0'), row('/days/1')];
+    const {index, boundary, surface} = pageOf(
+      shadowed(host(node('root')), [shadowed(host(node('list')), rows)]),
+    );
+    // The row does not draw its date: the tap lands on the row, the template instance.
+    expect(index.nearest(DAYS, '/days/1/date')).toBe(rows[1]);
+    const roots = componentsIn(surface, boundary).filter(c => c.instanceRoot);
+    expect(roots.map(c => c.element)).toEqual(rows);
+  });
+
+  test('children behind a slot are found in the order they are drawn, one no slot shows not at all', () => {
+    const {node} = days;
+    const slot = (name: string) => Object.assign(document.createElement('slot'), {name});
+    const [title, aside, list] = [host(node('title')), host(node('aside')), host(node('list'))];
+    title.slot = 'second';
+    aside.slot = 'first';
+    list.slot = 'nowhere';
+    const {boundary, surface} = pageOf(
+      shadowed(host(node('root'), [title, aside, list]), [slot('first'), slot('second')]),
+    );
+    expect(componentsIn(surface, boundary).map(c => c.node.componentId)).toEqual([
+      'root',
+      'aside',
+      'title',
+    ]);
+  });
+
+  test('a component that draws no box of its own lands on the box inside its shadow root', () => {
+    const {node} = days;
+    const box = document.createElement('section');
+    const title = shadowed(host(node('title'), [document.createElement('p')]), [box]);
+    title.style.display = 'contents';
+    const {index} = pageOf(shadowed(host(node('root')), [title]));
+    expect(index.nearest(DAYS, '/title')).toBe(box);
+  });
+
+  test('of several bound to one path, the first as drawn is taken', () => {
+    const {node} = days;
+    // The aside stands later in the document than the title, inside a shadow root it is drawn
+    // after it; the document's own order between two trees says nothing.
+    const aside = host(node('aside'));
+    const title = host(node('title'));
+    const {index} = pageOf(shadowed(host(node('root')), [title]), aside);
+    expect(index.nearest(DAYS, '/title')).toBe(title);
+
+    document.body.innerHTML = '';
+    const before = host(node('aside'));
+    const after = host(node('title'));
+    const second = pageOf(before, shadowed(host(node('root')), [after]));
+    expect(second.index.nearest(DAYS, '/title')).toBe(before);
+  });
+
+  test('a component inside a closed shadow root lands on the nearest bound ancestor outside it', () => {
+    const {node} = days;
+    const list = shadowed(host(node('list')), [row('/days/0'), row('/days/1')], 'closed');
+    const {index} = pageOf(shadowed(host(node('root')), [list]));
+    expect(index.nearest(DAYS, '/days/1/name')).toBe(list);
   });
 });

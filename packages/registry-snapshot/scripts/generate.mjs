@@ -172,6 +172,26 @@ async function packTagFixture(name, changes) {
   );
   console.log(`✓ the tag fixture → ${first.build}, ${second.build}; its twin → ${twin.build}`);
 }
+
+// The navigation fixture (task-23.5 decision 5): a catalog of plain `HTMLElement` entries whose
+// containers draw their children inside their own shadow roots, open or closed; packed once, not in
+// the table, filed under its id and named in `nav-build.json` for the replay suite's navigation
+// into shadow roots.
+{
+  const result = await stellify(join(root, 'fixtures', 'nav-catalog'), {
+    outDir: join(staging, 'nav-out'),
+  });
+  if (result.findings.length > 0) {
+    const findings = result.findings.map(f => `  ${f.file}: ${f.reason}`).join('\n');
+    throw new Error(`the navigation fixture does not pack:\n${findings}`);
+  }
+  const build = await fileArtifact(result);
+  writeFileSync(
+    join(out, 'nav-build.json'),
+    `${JSON.stringify({catalogId: result.descriptor.catalogId, build}, null, 2)}\n`,
+  );
+  console.log(`✓ the navigation fixture → ${build}`);
+}
 rmSync(staging, {recursive: true, force: true});
 
 const table = [

@@ -8,6 +8,11 @@
  * implementation and one of a custom element, the basic catalog's, are read alike, and nothing of
  * the shell's stands in a vendor's DOM.
  *
+ * The page is read as it is drawn, the flat tree (task-23.5 decision 2): a shadow host whose shadow
+ * root is open through its shadow tree, nested ones among them, and a slot through the elements
+ * assigned to it. A closed shadow root cannot be told from none (decision 3): its host is read as an
+ * element with no shadow root, and a component inside it is not found.
+ *
  * A component is bound to a path when one of its properties binds exactly that path, a
  * `{"@path"}` inside a function call's arguments included; or it is the root of a template
  * instance whose base path is that path; or it owns a template child list over it, whose `path`
@@ -73,37 +78,45 @@ function nodeOf(element: Element): ComponentNode | undefined {
   return isComponentNode(node) && !node.isPlaceholder ? node : undefined;
 }
 
-/** The components of `surface` hosted inside a boundary, in document order. */
+/**
+ * An element's children as the page draws them: an open shadow root's in place of its host's own,
+ * which only a slot shows; the elements assigned to a slot, or its own where none is.
+ */
+function drawnChildren(element: Element): Iterable<Element> {
+  if (element.shadowRoot) return element.shadowRoot.children;
+  if (element instanceof HTMLSlotElement) {
+    const assigned = element.assignedElements();
+    if (assigned.length > 0) return assigned;
+  }
+  return element.children;
+}
+
+/** The components of `surface` hosted inside a boundary, in the order they are drawn. */
 export function componentsIn(surface: Surface, boundary: Element): IndexedComponent[] {
   const components: IndexedComponent[] = [];
-  /** Each component element's base path, for the components hosted inside it. */
-  const basePaths = new Map<Element, string>();
-  for (const element of boundary.querySelectorAll('*')) {
-    const node = nodeOf(element);
-    if (!node) continue;
-    const basePath = node.dataPath;
-    basePaths.set(element, basePath);
-    let parent = element.parentElement;
-    while (parent && parent !== boundary && !basePaths.has(parent)) parent = parent.parentElement;
-    const parentPath = parent ? basePaths.get(parent) : undefined;
-    components.push({
-      surface,
-      node,
-      element,
-      instanceRoot: parentPath !== undefined && parentPath !== basePath,
-    });
-  }
+  /** `parentPath` is the base path of the nearest component the walk is inside. */
+  const walk = (element: Element, parentPath: string | undefined) => {
+    for (const child of drawnChildren(element)) {
+      const node = nodeOf(child);
+      if (node) {
+        const instanceRoot = parentPath !== undefined && parentPath !== node.dataPath;
+        components.push({surface, node, element: child, instanceRoot});
+      }
+      walk(child, node ? node.dataPath : parentPath);
+    }
+  };
+  walk(boundary, undefined);
   return components;
 }
 
 /**
  * Where a component is on the page: its element when that draws a box, else the first element
- * inside it that does — a child's, where it draws none of its own. Undefined when nothing does.
+ * drawn inside it that does — a child's, where it draws none of its own. Undefined when nothing does.
  */
 export function boxOf(element: Element): HTMLElement | undefined {
   if (!(element instanceof HTMLElement)) return undefined;
   if (getComputedStyle(element).display !== 'contents') return element;
-  for (const child of element.children) {
+  for (const child of drawnChildren(element)) {
     const box = boxOf(child);
     if (box) return box;
   }
@@ -117,8 +130,8 @@ export interface BindingIndex {
   modelOf(surfaceId: string): unknown;
   /**
    * The element bound to the path or, walking up one segment at a time, to its nearest bound
-   * ancestor — the first in document order where several are. Undefined when nothing mounted
-   * under the surface binds any prefix of the path.
+   * ancestor — the first as drawn where several are. Undefined when nothing mounted under the
+   * surface binds any prefix of the path.
    */
   nearest(surfaceId: string, path: string): HTMLElement | undefined;
 }
@@ -126,9 +139,13 @@ export interface BindingIndex {
 export function createBindingIndex(): BindingIndex {
   const boundaries = new Map<Element, Surface>();
 
+  /** The surface's components as drawn: its boundaries in document order, each read as drawn. */
   const mounted = (surfaceId: string) =>
     [...boundaries]
       .filter(([, surface]) => surface.id === surfaceId)
+      .sort(([a], [b]) =>
+        a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
+      )
       .flatMap(([boundary, surface]) => componentsIn(surface, boundary));
 
   return {
@@ -140,13 +157,13 @@ export function createBindingIndex(): BindingIndex {
     nearest: (surfaceId, path) => {
       const components = mounted(surfaceId);
       for (let at = normalize(path); at !== ''; at = at.slice(0, at.lastIndexOf('/'))) {
-        const bound = components.filter(component => isBoundTo(component, at));
-        const [first] = bound
-          .flatMap(component => boxOf(component.element) ?? [])
-          .sort((a, b) =>
-            a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
-          );
-        if (first) return first;
+        // Components come as drawn, and a box is drawn inside its own component's element, so the
+        // first bound component with a box holds the first box as drawn.
+        for (const component of components) {
+          if (!isBoundTo(component, at)) continue;
+          const box = boxOf(component.element);
+          if (box) return box;
+        }
       }
       return undefined;
     },
