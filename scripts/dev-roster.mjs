@@ -88,4 +88,5 @@ export const ROSTER = [
   },
   {id: 'rates', folder: 'rates', tier: TRAVEL_TIER, port: 11007},
   {id: 'holidays', folder: 'holidays', tier: TRAVEL_TIER, port: 11008},
+  {id: 'places', folder: 'places', tier: TRAVEL_TIER, port: 11009},
 ];

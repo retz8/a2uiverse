@@ -54,7 +54,7 @@ test('resolveAgentsDir prefers the flag, then the env, then the sibling default'
   });
 });
 
-test('the roster: the five vendor apps in the default tier, the three stores in the mock tier, Weathervane and Shelfmark in the long-tail tier, Florin and Redletter in the travel tier', () => {
+test('the roster: the five vendor apps in the default tier, the three stores in the mock tier, Weathervane and Shelfmark in the long-tail tier, Florin, Redletter and Gazetteer in the travel tier', () => {
   assert.deepEqual(tiersOf(ROSTER), ['default', 'mocks', 'long-tail', 'travel']);
   assert.deepEqual(ids(ROSTER.filter(e => e.tier === 'default')), [
     'github',
@@ -65,7 +65,7 @@ test('the roster: the five vendor apps in the default tier, the three stores in 
   ]);
   assert.deepEqual(ids(ROSTER.filter(e => e.tier === 'mocks')), ['shop-a', 'shop-b', 'shop-c']);
   assert.deepEqual(ids(ROSTER.filter(e => e.tier === 'long-tail')), ['weather', 'books']);
-  assert.deepEqual(ids(ROSTER.filter(e => e.tier === 'travel')), ['rates', 'holidays']);
+  assert.deepEqual(ids(ROSTER.filter(e => e.tier === 'travel')), ['rates', 'holidays', 'places']);
 });
 
 test('the roster: one id per app and one port per app, across every tier', () => {
@@ -81,7 +81,7 @@ test("the roster: an app's tier is the group folder it sits in, default or trave
   }
 });
 
-test('the roster: the nine kit agents say nothing of how they start; Shop C, Weathervane and Shelfmark name their commands (task-22.3 decisions 2 and 5)', () => {
+test('the roster: the ten kit agents say nothing of how they start; Shop C, Weathervane and Shelfmark name their commands (task-22.3 decisions 2 and 5)', () => {
   assert.deepEqual(ids(ROSTER.filter(isKitAgent)), [
     'github',
     'gmail',
@@ -92,6 +92,7 @@ test('the roster: the nine kit agents say nothing of how they start; Shop C, Wea
     'shop-b',
     'rates',
     'holidays',
+    'places',
   ]);
   assert.deepEqual(
     ROSTER.filter(entry => !isKitAgent(entry)).map(({id, folder, tier, port}) => ({
@@ -130,11 +131,11 @@ test('every roster tier launches whole from a whole checkout', () => {
   }
 });
 
-test('the default tier runs the vendor apps alone; the mock tier the three stores alone; the long-tail tier Weathervane and Shelfmark alone; the travel tier Florin and Redletter alone', () => {
+test('the default tier runs the vendor apps alone; the mock tier the three stores alone; the long-tail tier Weathervane and Shelfmark alone; the travel tier Florin, Redletter and Gazetteer alone', () => {
   assert.deepEqual(ids(plan().selected), ['github', 'gmail', 'calendar', 'circleci', 'linear']);
   assert.deepEqual(ids(plan({tier: 'mocks'}).selected), ['shop-a', 'shop-b', 'shop-c']);
   assert.deepEqual(ids(plan({tier: 'long-tail'}).selected), ['weather', 'books']);
-  assert.deepEqual(ids(plan({tier: 'travel'}).selected), ['rates', 'holidays']);
+  assert.deepEqual(ids(plan({tier: 'travel'}).selected), ['rates', 'holidays', 'places']);
 });
 
 test('an entry is placed by the convention: its agent, its catalog package, its card URL', () => {
