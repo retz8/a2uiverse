@@ -202,4 +202,4 @@ Left to the implementation plan:
 
 Left to the specs of sub-tasks 23.4 and 23.5:
 
-6. Redletter has no shadow root inside another (decision 16), so the nested shadow roots that decision 10 of the phase spec has the platform reach into, and that its decision 16 has a test land in, come from another source.
+6. Redletter has no shadow root inside another (decision 16), so the nested shadow roots that decision 10 of the phase spec has the platform reach into, and that its decision 16 has a test land in, come from another source. _Settled by the [23.5 spec](task-23.5-the-platform-reaches-into-open-shadow-roots.md) (its decision 5):_ they come from the navigation fixture, a catalog of plain `HTMLElement` entries in the registry snapshot whose containers draw their children inside their own shadow roots.

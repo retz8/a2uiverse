@@ -95,3 +95,12 @@ What the client does with a catalog's stylesheet that writes on the document, th
 4. A catalog may put classes and attributes of its own on its frame, the nearest ancestor of what it draws that carries `data-catalog-build`: `element.closest('[data-catalog-build]')`. Marking the frame `dark` reaches Spartan UI's `:root.dark` and Tailwind's `dark:` classes, which compile to `:is(.dark *)`. An element that marks itself `dark` is never named by `:root.dark`, and `:is(.dark *)` reaches only what is inside it.
 5. A class or an attribute a vendor's code puts on the real `<html>` or `<body>`, a dark class or a scroll lock's attribute, reaches every catalog whose stylesheet asks for that state on the root.
 6. What the page still shares: `@font-face` families, `@keyframes` names, `@property` registrations and the order of `@layer` names. The client's collision detector reports two catalogs registering one `@property` name differently, and two catalogs establishing two layers in opposite orders. Florin registers 58 `@property` names and the layers `properties`, `theme`, `base`, `components` and `utilities`.
+
+## Navigation into shadow roots (23.5)
+
+What the client's navigation from a merged view's cell needs of a catalog's element to land on it ([task spec](spec/task-23.5-the-platform-reaches-into-open-shadow-roots.md)).
+
+1. The client reads the page as it is drawn: through a shadow host's open shadow root, nested ones among them, and through a slot to the elements assigned to it. A child in a host's light DOM that no slot of its shadow root shows is not found.
+2. To be landed on, an element gives its `node` back: a `node` getter beside the setter. `A2uiWebComponentElement` in `@a2ui/web_core` 0.17.0 declares `node` optional, and an element with a setter alone is never found. The tag fixture's elements have a setter and no getter.
+3. To be landed on, an element keeps its shadow roots open, as Svelte's custom elements do by default. `element.shadowRoot` is `null` for a closed shadow root as for none, so the client reads a host whose shadow root is closed as an element with no shadow root, and a tap that names a component inside it lands on the nearest bound element outside it.
+4. Focus inside a shadow root is retargeted: `document.activeElement` is the outermost shadow host, and the element itself is found by following each `shadowRoot.activeElement` down.
