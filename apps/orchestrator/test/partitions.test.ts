@@ -58,6 +58,28 @@ describe('materialization', () => {
     expect(p.get(S)).toEqual({items, note: 'hi'});
   });
 
+  test("createSurface's inline dataModel is the surface's first model (task-23.9)", () => {
+    const p = new Partitions();
+    const days = [{date: '2026-12-14', summary: 'Overcast'}];
+    const changed = p.apply(
+      paint({createSurface: {surfaceId: S, catalogId: 'cat', dataModel: {days}}}),
+    );
+    expect(changed).toEqual([S]);
+    expect(p.get(S)).toEqual({days});
+    expect(p.resolve({surface: S, pointer: '/days[date="2026-12-14"]/summary'})).toEqual({
+      found: true,
+      value: 'Overcast',
+    });
+    p.apply(paint({updateDataModel: {surfaceId: S, path: '/note', value: 'fog'}}));
+    expect(p.get(S)).toEqual({days, note: 'fog'});
+  });
+
+  test('a createSurface with no dataModel starts the model empty and changes nothing', () => {
+    const p = new Partitions();
+    expect(p.apply(paint({createSurface: {surfaceId: S, catalogId: 'cat'}}))).toEqual([]);
+    expect(p.get(S)).toEqual({});
+  });
+
   test('an object holding a messages list is not read (task-20.4 decision 3)', () => {
     const p = new Partitions();
     const event = carrying({

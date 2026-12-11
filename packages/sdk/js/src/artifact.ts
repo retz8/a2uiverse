@@ -61,7 +61,7 @@ export const ARTIFACT_DESCRIPTOR_SCHEMA = {
         description: "The file's SHA-256 digest, base64, in the sha256-<base64> form.",
       },
       description:
-        "Every file of the artifact but this descriptor, by path relative to the artifact's root, with its hash.",
+        "Every file of the artifact but this descriptor, by path relative to the artifact's root, with its hash. A stylesheet among them is held to the build's frames, a rule it aims at :root, html or body landing on the frame (catalog.json, artifact).",
     },
     package: {
       type: 'object',

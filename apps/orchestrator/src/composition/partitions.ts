@@ -137,8 +137,10 @@ export class Partitions {
           }
         }
       }
-      this.#models.set(surface, {});
-      return undefined;
+      // A v1.0 createSurface may carry the surface's first data model inline (task-23.9).
+      const initial = op(create.dataModel);
+      this.#models.set(surface, initial ? (structuredClone(initial) as Model) : {});
+      return initial && Object.keys(initial).length > 0 ? surface : undefined;
     }
     const remove = op(message.deleteSurface);
     if (remove) {
