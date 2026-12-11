@@ -2222,3 +2222,44 @@ Upstream: either a release carrying `@a2ui/web_core/universal/host`, or the guid
 Searched the issues and pull requests of `a2ui-project/a2ui` for "universal/host" and "dispatchA2uiElementConnected" on 2026-12-08. Pull request 4502, "fix(web_core,react): isolate Lit from React entry points", merged as `9ffba640b`, adds the `universal/host` path; pull request 4143, merged, adds the Angular renderer's hook for the event `dispatchA2uiElementConnected` dispatches; pull request 4601, merged, writes the guide's example against them. None names the gap between the guide and the latest release.
 
 ---
+
+## 59. `formatDate` takes a TR35 pattern and writes `EEE` as the short weekday three times and a quoted literal as tokens (web_core, Python core, Dart core)
+
+**Component:** at `f30d0c1bf`, the commit `@a2ui/web_core` 0.17.0 was released from: `DATE_TOKENS` (line 351) and `executeFormatDate` (line 571) in `typescript/core/web_core/src/common/basic_functions.ts`; the same token list in `python/a2ui_core/src/a2ui/core/basic_catalog/v1_0/function_impls.py` (line 336) and `dart/a2ui_core/lib/src/basic_catalog/locale_formatting.dart` (line 113). Unchanged at `09ef3e628` and on `upstream/main`.
+
+**Severity:** a date drawn wrong. A pattern written by TR35, as the catalog describes it, draws `TueTueTue` for `EEE`, and the v1.0 basic catalog's own examples draw `'PMt'` where they write `'at'`.
+
+**Reported:** filed by others: issue [#2937](https://github.com/a2ui-project/a2ui/issues/2937), open, with the fix in pull request [#3787](https://github.com/a2ui-project/a2ui/pull/3787), open. Nothing to file.
+
+### Issue
+
+The v1.0 basic catalog describes `formatDate`'s `format` as "A Unicode TR35 date pattern string" (`catalogs/basic/v1/catalog.json`, line 929), and its implementation guide asks a renderer to "interpret the Unicode TR35 `args.format` string" (`basic_catalog_implementation_guide.md`, line 297). TR35 reads `E`, `EE` and `EEE` all as the abbreviated weekday, `EEEE` as the wide one, `EEEEE` as the narrow and `EEEEEE` as the short; and it takes any text between single quotes, letters included, as literal text.
+
+web_core expands the tokens of a fixed list, `yyyy|yy|MMMM|MMM|MM|M|EEEE|E|dd|d|HH|H|hh|h|mm|ss|a`, and copies every other character through. `EEE` matches `E` three times, and a quote is copied through as text while the letters inside it are still read as tokens. The catalog's token reference lists only `E` and `EEEE` for the weekday, so the gap is between the reference and the TR35 it names. The Python and Dart cores use the same list. Swift hands the pattern to `DateFormatter`, which reads it by TR35, so the same pattern draws differently there.
+
+### Reproduction
+
+`FormatDateImplementation` from `@a2ui/web_core` 0.17.0 on Node 22.23.5, run on 2026-12-11:
+
+| `format`                         | value                 | result                                   |
+| -------------------------------- | --------------------- | ---------------------------------------- |
+| `E`                              | `2026-12-08`          | `Tue`                                    |
+| `EE`                             | `2026-12-08`          | `TueTue`                                 |
+| `EEE`                            | `2026-12-08`          | `TueTueTue`                              |
+| `EEEE`                           | `2026-12-08`          | `Tuesday`                                |
+| `EEEEE`                          | `2026-12-08`          | `TuesdayTue`                             |
+| `EEE, MMM d`                     | `2026-12-08`          | `TueTueTue, Dec 8`                       |
+| `EEEE, MMMM d, yyyy 'at' h:mm a` | `2026-06-10T14:30:00` | `Wednesday, June 10, 2026 'PMt' 2:30 PM` |
+| `EEEE, MMM d 'at' h:mm a`        | `2026-06-10T14:30:00` | `Wednesday, Jun 10 'PMt' 2:30 PM`        |
+
+The last two patterns are the basic catalog's own examples, `catalogs/basic/v1/examples/live-invitation-builder.json` (line 174) and `workout-summary.json` (line 130).
+
+### Fix
+
+Read `EE` and `EEE` as `E`, and a quoted run as literal text with `''` as an apostrophe, in each of the three cores, as pull request #3787 does; or narrow the catalog's description from TR35 to the tokens its reference lists. A2UIVerse: Florin's agent writes `E` for a weekday ("E d MMM", `a2uiverse-apps/rates/agent/app/knowledge/brand-guidance.md`).
+
+### Prior art
+
+Issue #2937, "formatDate breaks quoted literals and EEE since date-fns was removed" (opened 2026-10-01, P2), reports both. Pull request #3787, "fix(core): honor TR35 quoted literals and EEE in formatDate" (opened 2026-10-30, review required on 2026-12-11), fixes web_core, the Python core's v0.9 and v1.0 functions and the Dart core, and adds three conformance cases; its description cites the v0.9.1 copies of the two examples. Issue #4459 was closed on 2026-12-01 as a duplicate of #2937. Issue #4364 and pull request #4370, both open, report a letter outside the list (`YYYY`) copied through as text, and change Swift to read only the listed tokens.
+
+---

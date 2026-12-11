@@ -222,4 +222,4 @@ Left to the places to see app's spec:
 
 Left to the acceptance spec:
 
-11. The words of the travel question.
+11. The words of the travel question. _Settled by task 23.7's decision 4._

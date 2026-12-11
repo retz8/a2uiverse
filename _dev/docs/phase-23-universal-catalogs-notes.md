@@ -144,3 +144,31 @@ What the client's navigation from a merged view's cell needs of a catalog's elem
 2. To be landed on, an element gives its `node` back: a `node` getter beside the setter. `A2uiWebComponentElement` in `@a2ui/web_core` 0.17.0 declares `node` optional, and an element with a setter alone is never found. The tag fixture's elements have a setter and no getter.
 3. To be landed on, an element keeps its shadow roots open, as Svelte's custom elements do by default. `element.shadowRoot` is `null` for a closed shadow root as for none, so the client reads a host whose shadow root is closed as an element with no shadow root, and a tap that names a component inside it lands on the nearest bound element outside it.
 4. Focus inside a shadow root is retargeted: `document.activeElement` is the outermost shadow host, and the element itself is found by following each `shadowRoot.activeElement` down.
+
+## Acceptance (23.7)
+
+One travel question answered by the three new apps beside Weathervane, Shelfmark and Google Calendar, with Redletter offered in its slot and installed there ([task spec](spec/task-23.7-acceptance.md)). Run on 2026-12-11 through the tunnel, the client served as a production build in light mode, the orchestrator and the marketplace on scratch state, the six apps started and published by one launch with Redletter left uninstalled. The trip, from the spec's table: Cape Town, 14 to 17 December 2026. The Planner, Weathervane and Shelfmark ran on `claude-sonnet-5-5`, the Synthesizer, Gazetteer and Google Calendar on `gemini-3.8-flash`, Florin and Redletter on `claude-haiku-5-5` through each agent's local `.env`, a local setting and not the kit's default. The sitting ran six times: each fix below restarted it from the top, and the sixth ran every act.
+
+### What the sixth sitting took
+
+1. Stellify's preview, run by hand on each new app before the first launch, passed in each app's own catalog: Florin one surface in 21.8 s, Redletter two in 40.3 s, Gazetteer one in 25.0 s. None asks sign-in, so the marketplace took each preview itself at publish.
+2. Google Calendar was signed in with the owner's own Google account on a first canvas, and "Pack for the trip" added on 12 December after Allow. The seed was not run: it wipes the signed-in account's primary calendar, and the account was the owner's own. An event inside the trip, "Table Mountain cable car" on 15 December at 09:00, was added from a canvas in the second sitting and stood for the seeded one.
+3. The travel question went to all five installed apps, the Router's limit raised to six (see the Backlog line on its five places), and the Planner offered Redletter for "public holidays". The Planner finished in 17.3 s; Shelfmark answered in 7.6 s, Weathervane in 12.5 s, Google Calendar in 12.9 s, Florin in 23.5 s and Gazetteer in 35.8 s. The merge was released at the soft deadline and landed over Weathervane's four days, the Table Mountain cable car on Tuesday 15 December.
+4. Redletter's name in the offer opened the Store on its listing, its sample answer, Japan's Golden Week, drawn in Redletter's own look.
+5. Install, then Install on a consent card saying Redletter doesn't ask you to sign in. Redletter answered the request the Planner had written in 19.7 s, its select holding 204 countries, and the merged view, remade over it, gained a Public holiday column: Day of Reconciliation on Wednesday 16 December, beside Weathervane's weather on each day and Google Calendar's event on the 15th. Both Weathervane and Google Calendar joined.
+6. A press on the holiday's cell landed on its own row inside Redletter's fragment, ringed, inside its shadow root.
+7. In Florin, 1200 typed recomputed to ZAR 20,922.60 on the page; the currency select's list opened inside Florin's frame, and EUR chosen was answered in 5.8 s, €1,106.05 at 0.92171.
+8. In Gazetteer, More places was answered in 25.2 s, eight more places added under the eight kept.
+9. In Redletter, Zambia was chosen with the keyboard and then Syria by the owner's hand, the browser tool not drawing a native select's list. Redletter answered each in under 6 s, for Syria "No public holidays in these days. The next is Christmas Day, on Fri 25 Dec 2026.", and the merged view was remade after each, its Public holiday column empty on every day.
+
+### What failed first
+
+1. Weathervane's days never reached the Synthesizer. Weathervane sends a surface's first data model inside its `createSurface`, as A2UI v1.0 allows, and the orchestrator's copy of each app's data started every created surface empty. The view collapsed twice with "Neither the weather forecast nor the calendar returned events or daily data", Weathervane's days on screen beneath it. Fixed in 23.9.
+2. Redletter, installed from the offer, never got a column. The plan marks its columns to the apps it dispatches (task-15.4 decision 7), and the Synthesizer, not told which source came from an offer, kept the planned columns. Fixed in 23.10: its turn names each app installed from the question's offers, with the gap it filled.
+3. A plan the Planner wrote with a layout naming a component it never wrote, `row3`, failed its check and the question was withdrawn; the progress line read "The paint failed and was withdrawn." Fixed in 23.11, the line in plain words.
+4. Redletter's model wrote South Africa alone into `/countries`, and Florin's wrote USD and ZAR alone into `/currencies`, each though its list tool had returned every entry. Fixed in `a2uiverse-apps`: the kit's `fill_data` passes every message of a live turn through the app before it is streamed and validated, and each app writes its whole list from the tool's last answer.
+5. With Redletter installed, the travel question named six installed apps, and the Router's five places left Florin off.
+
+### What the models were sent
+
+In the sixth sitting, summed from each part's own measure of its requests: the Planner five requests, 172,002 prompt tokens and 2,307 output; the Synthesizer four, 82,692 and 9,512; Google Calendar six, 275,612 and 3,256; Florin eight, 207,364 and 13,447; Redletter ten, 280,501 and 20,576; Gazetteer eight, 136,765 and 8,200. Weathervane and Shelfmark log no measure.
