@@ -281,6 +281,8 @@ The streaming parser is the A2UI SDK's own `DirectJsonParser`, one for the turn 
 
 **What the stream held back goes at the end.** The filter holds back every message for a surface the turn didn't create: an update or a delete to a surface an earlier turn painted, like Calendar repainting its proposal settled after Discard. At the end of a valid turn, the filter's `flush` sends whatever of the validated answer the client still lacks, in order: each held-back message whole, and whatever of the turn's own surfaces the stream didn't reach.
 
+**Data the app writes itself.** An app may set `fill_data` on its config: a function from one A2UI message to that message with data the app holds written in, over what the model wrote there. The stream filter applies it to each message before comparing it with what was sent, and the executor applies it to the whole answer before the check, so what streams and what is validated hold the same data. It is for a list the model would otherwise copy whole from a tool's answer: Redletter's country select and Florin's currency selects, where the model, copying, wrote one or two entries of the dozens the tool returned. Each app's tool records the list it last returned, and its fill writes that list over the select's options.
+
 The kit also tells failures apart, because each needs a different retry:
 
 | Failure                                             | Retry                                                      | Final words if it fails again            |
@@ -529,6 +531,7 @@ The kit knows nothing about A2UIVerse. The connection is made from A2UIVerse's s
 | **Stream first, validate at the end** | The UI assembles on screen as the model writes it | An invalid answer is visible until the retry patches it, or the teardown removes it |
 | **A retry patches in place** | No wipe and redraw between attempts | A filter of the kit's own beside the SDK's parser, holding a copy of every component the turn sent to compare the next one against |
 | **What the stream held back sent at the end** | An update or a delete to an earlier turn's surface reaches the client | It shows when the turn ends, not as it's written |
+| **A list the app holds written in by the app** | A select offers every entry the tool returned, however few the model copied | The app's tool keeps what it last returned, and its fill finds the list in each message by its path |
 | **Three rules every app gets, ahead of its own prose** | Failures, proposals and times read the same in every app, without each app writing them | Guidance, not a check: a model can still do otherwise |
 | **Error messages that name the fix** | The retry has what it needs to succeed | Each common mistake needs its own targeted check |
 | **Canned data derived from one live run** | Stub and deterministic data are real-shaped, never invented | Refreshing them means a new live run, with real credentials |
@@ -587,7 +590,7 @@ In `a2uiverse-apps/agent-kit/src/a2ui_agent_kit/`:
 | `preview_credential.py`        | A token from the running agent for Stellify's preview, signed in as one of its made-up accounts |
 | `testing.py`                   | Run an executor in-process, or the agent on its ports signed in as a vault would, for tests     |
 
-The kit pins upstream's packages exactly, in `pyproject.toml`: `a2ui-agent-sdk` 0.13.0 and `a2ui-core` 0.8.0 beneath it, upstream's A2A toolkit `a2ui-a2a` 0.5.0, and the Python A2A SDK at `a2a-sdk[http-server,grpc,signing]` 1.4.0. `a2ui-a2a` writes the kit's A2UI part and its card's A2UI entry (`versions.py`); the kit reads a press itself, by the part's content, since `a2ui-a2a` reads only a part marked as A2UI and holding one message. The kit's tests drive an agent over real sockets on each of the six paths with the Python A2A SDK's own client (`tests/test_six_paths.py`).
+The kit pins upstream's packages exactly, in `pyproject.toml`: `a2ui-agent-sdk` 0.14.0 and `a2ui-core` 0.9.0 beneath it, upstream's A2A toolkit `a2ui-a2a` 0.5.0, and the Python A2A SDK at `a2a-sdk[http-server,grpc,signing]` 1.4.1. `a2ui-a2a` writes the kit's A2UI part and its card's A2UI entry (`versions.py`); the kit reads a press itself, by the part's content, since `a2ui-a2a` reads only a part marked as A2UI and holding one message. The kit's tests drive an agent over real sockets on each of the six paths with the Python A2A SDK's own client (`tests/test_six_paths.py`).
 
 The scaffolder is `a2uiverse-apps/create-a2ui-agent/`: `src/cli.ts` (flags and the flow), `src/prompts.ts` (the walkthrough), `src/scaffold.ts` (composing templates), `src/generate.ts` (the three generated files), `src/kit.ts` (the pin), `src/ports.ts`, and `templates/`. Its drift gate is `test/scaffold-run.test.ts`.
 

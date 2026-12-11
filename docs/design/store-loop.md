@@ -255,7 +255,7 @@ The gap in the plan is `{gap: "<words>", offers: [{app, request?}]}` beside the 
 | a request, the app holding two accounts or more | an account choice | one press per account |
 | a request | the app's source slot, its plan the offer's request | the slot's Retry: the checks before dispatch, then the request |
 
-Until the app's first answer, the slot keeps the offer it came from (`keeps: {gap}`), painted as `offered`, and its `Attribution` `fromOffer`, so it changes once. Before the merge is decided, the new source rejoins the pack; after, its arrival is folded in or brings a collapsed merge back, by the same rule as any Retry ([`synthesis.md`](synthesis.md#deciding-when-to-merge)).
+Until the app's first answer, the slot keeps the offer it came from (`keeps: {gap}`), painted as `offered`, and its `Attribution` `fromOffer`, so it changes once. Before the merge is decided, the new source rejoins the pack; after, its arrival is folded in or brings a collapsed merge back, by the same rule as any Retry ([`synthesis.md`](synthesis.md#deciding-when-to-merge)). No planned column names it, so the Synthesizer's turn names it as installed from the question's offer, with the gap it filled, and its values take a column of their own or join as rows.
 
 ### The client's half
 

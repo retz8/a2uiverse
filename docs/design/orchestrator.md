@@ -168,7 +168,7 @@ The client draws the frame as it arrives: the merged view's column headers over 
 2. stamps it `{source: "linear", role: "fragment"}`,
 3. **namespaces** every surface id, so Linear's `linear-1` becomes `linear:linear-1`, the one its `paintMeta` titles included, each part otherwise passed in the form and with the marks its app gave it,
 4. **reshapes** it into a working status update of the client's one task, because the hub owns the turn's single final: an app's task becomes a status update carrying its status message, a bare message a status update carrying that message, and every state the app names becomes `TASK_STATE_WORKING`; an artifact update is relayed as it is, and its parts are never read,
-5. applies the app's data model changes to **its own copy of the partition** (needed later by the merge),
+5. applies the app's data to **its own copy of the partition** (needed later by the merge): a `createSurface`'s inline `dataModel` starts the copy, and each `updateDataModel` changes it,
 6. counts every `createSurface` as a paint in that app's history, the newest on screen (for its back arrow),
 7. publishes the event to the client.
 
