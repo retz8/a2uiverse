@@ -165,7 +165,7 @@ describe('progressive mode (empty canvas)', () => {
 
     const state = store.getState();
     expect(state.stageId).toBeNull();
-    expect(state.error).toMatch(/withdrawn/);
+    expect(state.error).toBe("This answer couldn't be shown. Ask again.");
     expect(processor.model.getSurface('broken')).toBeFalsy();
   });
 
@@ -267,7 +267,7 @@ describe('staged mode (occupied stage): hold-and-swap', () => {
     const state = store.getState();
     expect(state.stageId).toBe('old-stage');
     expect(rootText(processor, 'old-stage')).toBe('still here');
-    expect(state.error).toMatch(/keeping the current view/);
+    expect(state.error).toBe("The new answer couldn't be shown, so the one before it stays.");
     expect(processor.model.getSurface('doomed')).toBeFalsy();
   });
 
@@ -813,7 +813,7 @@ describe('fragment failure reporting', () => {
 
     expect(failures).toEqual([]);
     // It still surfaces — on the local channel, where a platform bug belongs.
-    expect(store.getState().error).toMatch(/failed/);
+    expect(store.getState().error).toBe("This answer couldn't be shown. Ask again.");
   });
 
   /** A layout whose vendor slot the shell drew bare — a painter bug, not a shape it emits. */

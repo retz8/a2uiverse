@@ -194,8 +194,9 @@ export interface TurnRunner {
 const isPartialFailure = (err: unknown) =>
   err instanceof A2uiValidationError && !(err instanceof A2uiIntegrityError);
 
-const HELD_FAILURE_TEXT = 'The paint failed and was discarded — keeping the current view.';
-const EMPTY_FAILURE_TEXT = 'The paint failed and was withdrawn.';
+// Read by the person: no word of the platform's own (task-23.7's sitting).
+const HELD_FAILURE_TEXT = "The new answer couldn't be shown, so the one before it stays.";
+const EMPTY_FAILURE_TEXT = "This answer couldn't be shown. Ask again.";
 const CANVAS_CLEARED_TEXT = 'The agent cleared the canvas.';
 
 export function createTurnRunner({
