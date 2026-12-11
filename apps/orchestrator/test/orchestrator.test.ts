@@ -3725,6 +3725,10 @@ describe('the store loop (task 15.4)', () => {
       'calendar',
       'github',
     ]);
+    // The app installed from the offer is named with the gap it filled (task 23.10).
+    expect(synthesizer.calls[0]!.input.installed).toEqual([
+      {source: 'calendar', name: 'Google Calendar', gap: 'calendar'},
+    ]);
     expect(synthesisEvents(pressed)).toHaveLength(1);
     expect(shellSlotOf(pressed)).toMatchObject({merged: ['github', 'calendar']});
   });

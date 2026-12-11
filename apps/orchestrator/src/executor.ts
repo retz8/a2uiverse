@@ -82,7 +82,7 @@ import type {CommittedPlan, LayoutPiece, PlanMeasure, Planner} from './planner/p
 import {searchesOf} from './planner/storeSearch.js';
 import {SHELL_SOURCE_ID} from './registry/types.js';
 import type {Router} from './router/router.js';
-import type {ChangeAccount, MissingSource} from './synthesizer/prompt.js';
+import type {ChangeAccount, InstalledSource, MissingSource} from './synthesizer/prompt.js';
 import type {Synthesis} from './synthesizer/document.js';
 import type {SynthesisMeasure, SynthesisStream, Synthesizer} from './synthesizer/synthesizer.js';
 import type {UpdateFinding} from './registry/updateTile.js';
@@ -1673,6 +1673,7 @@ export class OrchestratorExecutor implements AgentExecutor {
       }
       const over = new Set(within());
       const missing = this.#missing(state, over);
+      const installed = this.#installedFromOffers(state, over);
       const context: Partial<SynthesisRecord> = {
         release: {by: run.by, at: new Date(run.at).toISOString()},
         sources: [...over],
@@ -1813,6 +1814,7 @@ export class OrchestratorExecutor implements AgentExecutor {
                   joined: joined.map(source => ({source, name: this.#deps.sources.name(source)})),
                 }
               : {}),
+            ...(installed.length > 0 ? {installed} : {}),
           },
           view,
           call.signal,
@@ -1929,6 +1931,18 @@ export class OrchestratorExecutor implements AgentExecutor {
     const {payload, document, watch, seen} = state.synthesis;
     const changes = changeAccount(payload, state.partitions.view(state.merged), watch, seen);
     return firesResynthesis(changes) ? {previous: document, changes} : undefined;
+  }
+
+  /**
+   * The apps a synthesis over `over` takes in that were installed from this question's offers
+   * (task 23.10), each with the gap it filled: no planned column names them (task-15.4 decision 7).
+   */
+  #installedFromOffers(state: CompositionState, over: ReadonlySet<string>): InstalledSource[] {
+    return [...state.gaps.values()].flatMap(({words, filled}) =>
+      filled?.kind === 'source' && over.has(filled.source)
+        ? [{source: filled.source, name: this.#deps.sources.name(filled.source), gap: words}]
+        : [],
+    );
   }
 
   /** The dispatched sources a synthesis over `over` runs without, each with where it stands. */

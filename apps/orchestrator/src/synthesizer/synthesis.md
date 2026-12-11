@@ -112,6 +112,11 @@ marks as the `Table`'s `columnSources`, one per column. A source the turn names 
 in this view** — it has not answered yet, or it failed — keeps its marked column: write the column,
 marked to it, with the empty cell in every row. It is filled in place when the source joins.
 
+An app the turn names as **installed from this question's offers** filled a gap the question named,
+after the columns were planned, so no planned column names it. Its values still belong in the view:
+add a column of its own, marked to it and headed as the user would say it, or take its entries in as
+rows where the view lists one kind of thing across its sources; then say in the note which.
+
 **A column says what the row does not already say.** A column about another entity than the row's —
 an entry of another source attached to the row — shows that entity's short handle, bound to the
 field that is its handle (a number, a key, an id) with the `prefix` its source writes before it,

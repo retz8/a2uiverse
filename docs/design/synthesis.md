@@ -479,7 +479,7 @@ The timers around it:
 
 Both lengths come from the orchestrator's environment (`A2UIVERSE_SOFT_DEADLINE_SECONDS`, `A2UIVERSE_HARD_CAP_SECONDS`).
 
-An app installed from the question's own slot joins the same way: the merge doesn't wait for it, and lands over the apps that answered; the installed app's first answer is included on arrival, as a slot waiting on sign-in is, its Install standing as its Retry ([`store-loop.md`](store-loop.md)).
+An app installed from the question's own slot joins the same way: the merge doesn't wait for it, and lands over the apps that answered; the installed app's first answer is included on arrival, as a slot waiting on sign-in is, its Install standing as its Retry ([`store-loop.md`](store-loop.md)). The plan marks its columns to the apps it sent the question, so no planned column names the installed app: the Synthesizer's turn names it as installed from the question's offer, with the gap it filled, and the app's values take a column of their own, or join as rows where the view lists one kind of thing across its apps.
 
 The release is the question's **one automatic merge**. Every later Synthesizer call has a reader's press behind it, so the merged view never changes without a visible reason. And a composition makes **one merge at a time**: a merge whose input partitions change while the model is writing is thrown away and made again over the data as it now stands.
 

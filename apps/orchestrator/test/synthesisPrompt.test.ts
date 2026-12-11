@@ -188,6 +188,19 @@ describe('the turn', () => {
     expect(buildSynthesisTurn(base)).not.toContain('Sources with no data');
   });
 
+  test('an app installed from the question’s offer is named with the gap it filled; none, no line (task 23.10)', () => {
+    const turn = buildSynthesisTurn({
+      ...base,
+      columns: ['Camera', 'Price at A'],
+      columnSources: [null, 'shop-a'],
+      installed: [{source: 'shop-b', name: 'Shop B', gap: 'camera shop'}],
+    });
+    expect(turn).toContain(
+      'Apps installed from this question’s offers, which no planned column names — give each a place in the view, a column of its own or its entries as rows, as the request would have asked had it been installed:\n- Shop B (shop-b), installed for "camera shop"',
+    );
+    expect(buildSynthesisTurn(base)).not.toContain('installed from this question');
+  });
+
   test('a retry carries the errors, one per line, and the failed document to fix', () => {
     const turn = buildSynthesisTurn({
       ...base,

@@ -163,6 +163,23 @@ export interface SynthesisTurnInputs {
   changes?: ChangeAccount;
   /** The sources the reader asked to fold into `previous`: this turn is a re-synthesis. */
   joined?: readonly JoinedSource[];
+  /**
+   * The apps among `sources` installed from this question's offers (task 23.10): no planned
+   * column names one, since the plan marks dispatched sources only (task-15.4 decision 7).
+   */
+  installed?: readonly InstalledSource[];
+}
+
+/** An app installed from a gap's offer, by source and name, with the gap's words. */
+export interface InstalledSource {
+  source: string;
+  name: string;
+  gap: string;
+}
+
+function renderInstalled(installed: readonly InstalledSource[]): string {
+  const lines = installed.map(s => `- ${s.name} (${s.source}), installed for "${s.gap}"`);
+  return `Apps installed from this question’s offers, which no planned column names — give each a place in the view, a column of its own or its entries as rows, as the request would have asked had it been installed:\n${lines.join('\n')}`;
 }
 
 function indent(text: string, spaces: number): string {
@@ -244,6 +261,7 @@ export function buildSynthesisTurn(inputs: SynthesisTurnInputs): string {
       : []),
     `Sources:\n${renderSources(inputs.sources)}`,
     ...(inputs.missing && inputs.missing.length > 0 ? [renderMissing(inputs.missing)] : []),
+    ...(inputs.installed && inputs.installed.length > 0 ? [renderInstalled(inputs.installed)] : []),
   ];
   const previous =
     inputs.previous === undefined

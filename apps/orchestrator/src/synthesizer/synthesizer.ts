@@ -28,6 +28,7 @@ import {
   buildSynthesisTurn,
   SYNTHESIS_TAG,
   type ChangeAccount,
+  type InstalledSource,
   type JoinedSource,
   type MissingSource,
   type SynthesisSource,
@@ -39,7 +40,7 @@ import {
   type SynthesisChecks,
 } from './validate.js';
 
-export type {JoinedSource, MissingSource, SynthesisSource};
+export type {InstalledSource, JoinedSource, MissingSource, SynthesisSource};
 
 /** One call of the turn's second model (SPEC §5 ◆ #2): the input as the runtime knows it. */
 export interface SynthesisInput {
@@ -58,6 +59,8 @@ export interface SynthesisInput {
   changes?: ChangeAccount;
   /** The sources folded into the live view at the reader's press (task-8.4 decision 12). */
   joined?: readonly JoinedSource[];
+  /** The apps among `sources` installed from this question's offers, with no planned column (task 23.10). */
+  installed?: readonly InstalledSource[];
 }
 
 /** What went to the model and what it answered. */
@@ -201,6 +204,7 @@ export class Synthesizer {
         ...(errors ? {errors} : {}),
         ...(input.changes && !errors ? {changes: input.changes} : {}),
         ...(input.joined && input.joined.length > 0 && !errors ? {joined: input.joined} : {}),
+        ...(input.installed && input.installed.length > 0 ? {installed: input.installed} : {}),
       });
       signal?.throwIfAborted();
       // The request measured from the SDK's own step result (task-17.5 decision 2).
