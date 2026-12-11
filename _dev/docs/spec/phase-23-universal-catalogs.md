@@ -1,6 +1,6 @@
 # Phase 23 — Universal catalogs
 
-Phase 23 of [`_dev/TODO.md`](../../TODO.md). Three small apps are built in `a2uiverse-apps`, each a kit agent with a catalog of its own implemented as custom elements in a different web framework: Angular, Vue and Svelte. The platform hosts such a catalog as it hosts a React one, and the scaffolder gains a catalog template for each framework. Amends sections 7, 9.1, 9.2, 9.4, 10, 14, 15 and 16 of [`SPEC.md`](../../../SPEC.md).
+Phase 23 of [`_dev/TODO.md`](../../TODO.md). Three small apps are built in `a2uiverse-apps`, each a kit agent with a catalog of its own implemented as custom elements in a different web framework: Angular, Vue and Svelte. The platform hosts such a catalog as it hosts a React one. Amends sections 7, 9.1, 9.2, 9.4, 10, 14, 15 and 16 of [`SPEC.md`](../../../SPEC.md).
 
 These words are used throughout.
 
@@ -37,9 +37,9 @@ Read on 2026-12-04, the facts these decisions rest on.
 1. Three new apps in `a2uiverse-apps`, each a kit agent with a catalog of its own implemented as custom elements: one in Angular on Spartan UI, one in Svelte, one in Vue.
 2. The platform naming a custom element's tag for each build, and reaching into open shadow roots.
 3. The platform fixes that the three catalogs force.
-4. A catalog template in the scaffolder for each of the three frameworks.
+4. A catalog template in the scaffolder for each of the three frameworks. _Withdrawn with decision 14._
 5. A notes file of what building the three catalogs took beyond the documentation.
-6. The proof: the gates, the platform's automated tests, Stellify, the scaffolder and one live sitting.
+6. The proof: the gates, the platform's automated tests, Stellify and one live sitting.
 7. The writing: decision 17.
 8. Out:
    1. Taking findings 24 to 26 upstream, and any use of `@a2ui/angular`.
@@ -128,6 +128,8 @@ What the platform asks of a catalog is what the two contracts say. A new require
 
 Once the three catalogs are built, the scaffolder gains a catalog template for Angular, one for Vue and one for Svelte, each drawn from its catalog and carrying the glue as generated source that the vendor owns. Each template is tested through scaffold, pack and paint.
 
+_Withdrawn on 2026-12-11._ The scaffolder gains no catalog template for Angular, Vue or Svelte, and sub-task 23.6 is not built. Scope item 4, item 4 of decision 16, item 3 of decision 17 and item 6 of decision 20 are withdrawn with it.
+
 ### 15. The upstream check keeps going
 
 The upstream check runs at the start of every sub-task of this phase, as in Phase 22.
@@ -137,7 +139,7 @@ The upstream check runs at the start of every sub-task of this phase, as in Phas
 1. The gates: each catalog's own tests, formatting and lint pass in its own toolchain, and `pnpm verify` is green in both repos.
 2. The platform's automated tests: a catalog with custom elements of its own is drawn by the client; two builds of it on one page are each drawn in their own build; navigation lands on an element inside an open shadow root and inside a nested one.
 3. Stellify packs, previews and publishes each new app with its catalog artifact.
-4. Each of the scaffolder's three new templates is scaffolded, packed and painted.
+4. Each of the scaffolder's three new templates is scaffolded, packed and painted. _Withdrawn with decision 14._
 5. One live sitting through the tunnel in the browser ([tunnel environment](../tunnel-environment.md)), on scratch state, started by the launcher.
    1. The three new apps are published. The public holidays app starts uninstalled, is offered in its slot on the travel question and is installed there, and its preview is drawn in the Store. The launcher installs the other two.
    2. One travel question on one canvas is answered by the three new apps, Weathervane, Shelfmark and Google Calendar, signed in.
@@ -154,7 +156,7 @@ In `a2uiverse-apps`:
 
 1. Each new app's README and each new catalog's README.
 2. The root README: its tables, and every sentence the new apps make false.
-3. The scaffolder's README: the three new templates.
+3. The scaffolder's README: the three new templates. _Withdrawn with decision 14._
 
 In `a2uiverse`:
 
@@ -181,7 +183,7 @@ The Backlog line of `_dev/TODO.md` for a question that changes only part of the 
 3. The public holidays app, in Svelte.
 4. The places to see app, in Vue.
 5. The platform reaching into open shadow roots, in `a2uiverse`, in any order with the three apps and before the acceptance sitting.
-6. The scaffolder's three templates, after the three apps.
+6. The scaffolder's three templates, after the three apps. _Withdrawn with decision 14._
 7. Acceptance, last.
 
 A platform finding becomes a sub-task of its own when it is found, and lands before the acceptance sitting.
