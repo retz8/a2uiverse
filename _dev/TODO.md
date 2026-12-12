@@ -53,6 +53,7 @@ Propose A2UIVerse to the A2UI community. One short live demo of independent agen
 Agents on transports other than A2A joining A2UIVerse; which transports and how, the phase's spec decides. After Phase 24.
 
 ## Backlog
+- Florin's container calls `dispatchA2uiElementConnected` for each child it makes, as upstream's guide to universal components has it, imported from `@a2ui/web_core/universal/host`, which the host lends since `@a2ui/web_core` 0.18.0; its catalog left the call out while no lent path exported it (task-23.2 decision 17)
 - Weathervane's tests run by hand: `pnpm verify` in `a2uiverse-apps` runs the agents' tests through `scripts/test-agents.mjs`, which looks only in the top-level and `mocks/` app folders and knows Python and Go, so `long-tail/weather/agent/`'s `uv run pytest` and `ruff` run under no gate (task-22.1 decision 14). Shelfmark's run under it as a package of the workspace (task-22.4 decision 18)
 - A scaffolder that generates a catalog alone: `create-a2ui-agent` always writes a kit agent beside the catalog and has no option to leave it out, so an agent built without the kit takes its catalog package by deleting the agent the scaffolder wrote, as Shelfmark's was (task-22.4 decision 19)
 - The `.recordings/` captures in the apps repo's main checkout are from before the flip: a corpus derived from them writes v0.9 beats, and the recording path has not run on v1.0 (task-21.21 decision 16).
