@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/stellify-mark-dark.svg">
+  <img alt="Stellify's mark: a rounded box, its corner turning into a four-pointed star, a small star beside it" src="../../docs/images/stellify-mark.svg" width="64">
+</picture>
+
 # @a2uiverse/stellify
 
 Stellify packs your A2UI catalog into the bundle A2UIVerse installs, and publishes your app to A2UIVerse's marketplace. _Stellify: to turn into a star._
