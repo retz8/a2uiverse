@@ -129,7 +129,7 @@ Open **http://localhost:4173/?beat=27** for the session in the GIF at the top, w
 You need:
 
 1. Node 22 or newer, and [uv](https://docs.astral.sh/uv/) for the apps.
-2. A [Claude API key](https://platform.claude.com/docs/en/get-api-key) and a [Gemini API key](https://aistudio.google.com/apikey).
+2. A [Claude API key](https://platform.claude.com/docs/en/get-api-key), a [Gemini API key](https://aistudio.google.com/apikey), or both.
 3. [`a2uiverse-apps`](https://github.com/retz8/a2uiverse-apps) checked out beside this repo.
 
 ```bash
@@ -139,6 +139,9 @@ echo "ANTHROPIC_API_KEY=<your Claude key>" > apps/orchestrator/.env
 echo "GOOGLE_API_KEY=<your Gemini key>" >> apps/orchestrator/.env
 pnpm dev:all
 ```
+
+> [!NOTE]
+> **Only one key?** By default the Planner runs on Claude and the merged view on Gemini. With a Gemini key alone, add `A2UIVERSE_PLANNER_MODEL=google/gemini-3.8-flash` to the same `.env`, and both run on Gemini. With a Claude key alone, add `A2UIVERSE_SYNTHESIZER_MODEL=anthropic/claude-sonnet-5-5`.
 
 Open **http://localhost:5173** and press `⌘K`. The five vendor apps answer from recordings, and their sign-in pages offer made-up accounts.
 
@@ -223,7 +226,7 @@ Six questions asked live on real data: a plan in 2 to 8 seconds, and the first a
 | Synthesizer | `gemini-3.8-flash` | `low`  | `A2UIVERSE_SYNTHESIZER_MODEL`, `A2UIVERSE_SYNTHESIZER_EFFORT` |
 | The apps    | `gemini-3.8-flash` | `low`  | `MODEL_NAME`, `MODEL_EFFORT`, in each agent's `.env`          |
 
-The Planner and the Synthesizer take any Gemini model, or any Claude model as `anthropic/<model>`. Why each default is what it is: the [orchestrator](docs/design/orchestrator.md#model-seam-and-the-planners-model), [synthesis](docs/design/synthesis.md#synthesizers-model-and-effort) and [agent kit](docs/design/agent-kit.md#model-and-thinking-tier) design docs.
+The Planner and the Synthesizer take any Gemini or Claude model, named as `google/<model>` or `anthropic/<model>`. Another provider is a code change: its [AI SDK](https://ai-sdk.dev/providers/ai-sdk-providers) provider package and a line in the orchestrator's model seam, [`getModel.ts`](apps/orchestrator/src/model/getModel.ts). Why each default is what it is: the [orchestrator](docs/design/orchestrator.md#model-seam-and-the-planners-model), [synthesis](docs/design/synthesis.md#synthesizers-model-and-effort) and [agent kit](docs/design/agent-kit.md#model-and-thinking-tier) design docs.
 
 </details>
 
