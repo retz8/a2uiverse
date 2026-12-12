@@ -116,7 +116,7 @@ An agent on A2A 1.0 can also be asked by a caller on A2A 0.3, through the 0.3 la
 1. `mediaType` is dropped. A mark in `metadata.mimeType` survives.
 2. A value that is not an object is wrapped: a list goes out as `{"value": [...]}` with `data_part_compat: true` in the part's metadata. The client of `@a2a-js/sdk` unwraps it, so the reading sees a bare list again.
 
-Over HTTP+JSON and gRPC at A2A 0.3 the client of `@a2a-js/sdk` drops every part's `metadata`, both ways: it writes and reads those two wires with a codec from A2A `v0.3.0`, whose part has no `metadata` (`_dev/a2a-findings.md` 9). No mark reaches an agent there, and the flag of a wrapped list does not come back, so a list a 0.3 layer wrapped arrives as `{"value": [...]}`. The platform carries no patch for it: its readers read a part by what it holds, the reading takes the wrapped list as the list it wraps, and the agents it composes read a press by its content.
+Over HTTP+JSON and gRPC at A2A 0.3 the client of `@a2a-js/sdk` drops every part's `metadata`, both ways: it writes and reads those two wires with a codec from A2A `v0.3.0`, whose part has no `metadata`. No mark reaches an agent there, and the flag of a wrapped list does not come back, so a list a 0.3 layer wrapped arrives as `{"value": [...]}`. The platform carries no patch for it: its readers read a part by what it holds, the reading takes the wrapped list as the list it wraps, and the agents it composes read a press by its content.
 
 All of it is in the wires captured from a scratch agent on Python's `a2a-sdk` 1.3.0, under [`packages/smoke-transport/test/fixtures`](../../packages/smoke-transport/test/fixtures/README.md), over JSON-RPC and HTTP+JSON, and in a run against the same agent over gRPC. This is why the platform marks its own parts in both fields: `metadata.mimeType` reaches an agent on every path but A2A 0.3 over HTTP+JSON and gRPC, where no mark does.
 
@@ -283,7 +283,7 @@ Leaving is cheap. The generator of the A2A SDK's client cancels the response bod
 
 ## Known limits
 
-Toward an agent on A2A 0.3 over HTTP+JSON and gRPC, no mark on a part arrives, and a list in one part a 0.3 layer wrapped arrives wrapped, read by the platform around the A2A SDK (`_dev/a2a-findings.md` 9).
+Toward an agent on A2A 0.3 over HTTP+JSON and gRPC, no mark on a part arrives, and a list in one part a 0.3 layer wrapped arrives wrapped, read by the platform around the A2A SDK.
 
 ## Trying it without a model
 

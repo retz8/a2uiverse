@@ -298,7 +298,7 @@ function TableRowNode({
 
 /**
  * The Table as the renderer draws it: the renderer hosts each component in an element of its own,
- * which a `<tbody>` cannot hold (`_dev/a2ui-findings.md` §18), so the Table draws each `TableRow`
+ * which a `<tbody>` cannot hold, so the Table draws each `TableRow`
  * child's `<tr>` itself and renders only the cells' content through the renderer (task-16.6
  * decision 4). A child that is not a `TableRow` renders as itself.
  */

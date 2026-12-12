@@ -26,7 +26,7 @@ const isMessage = (value: unknown): value is A2uiMessage =>
  * A list an A2A 0.3 layer wrapped to send it, `{value: [...]}`, arriving still wrapped. Both A2A
  * SDKs' 0.3 layers wrap a `data` value that is not an object so and flag it in the part's
  * metadata, which the client of `@a2a-js/sdk` unwraps by; over HTTP+JSON and gRPC at A2A 0.3 it
- * drops the part's metadata, the flag with it (`_dev/a2a-findings.md` 9).
+ * drops the part's metadata, the flag with it.
  */
 function wrappedList(data: unknown): unknown[] | undefined {
   if (typeof data !== 'object' || data === null || Array.isArray(data)) return undefined;

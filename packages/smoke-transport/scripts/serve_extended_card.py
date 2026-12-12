@@ -20,7 +20,7 @@ metadata under the header's name in lowercase:
   any     the public card
 
 A request without a key is answered with the extended card as for any other key: a2a-sdk makes
-no authentication check of its own for the call (`_dev/a2a-findings.md` 24).
+no authentication check of its own for the call.
 
 With `no-flag` its card says it serves no extended card, and a2a-sdk answers each request for one
 that the operation is not supported.

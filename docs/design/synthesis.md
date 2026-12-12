@@ -591,7 +591,7 @@ Only the question's first merge streams. Every re-synthesis — Include, Retry, 
 
 The Synthesizer runs through the orchestrator's model seam, named and tiered as the Planner is ([orchestrator.md](orchestrator.md#model-seam-and-the-planners-model)): any Gemini model, or any Claude model as `anthropic/<model>`, set by `A2UIVERSE_SYNTHESIZER_MODEL`, and the effort tier `low` or `default` by `A2UIVERSE_SYNTHESIZER_EFFORT`. Its default is `gemini-3.8-flash` at `low`.
 
-**Gemini, not Claude Sonnet 5.5.** On 2026-10-31, once the Planner had moved to Sonnet 5.5, the Synthesizer was run on both models over the same three questions, the apps in `deterministic` mode so that each merge read the same recorded answers ([the latency and token experiment results](../../_dev/docs/latency-and-token-experiment-results.md)). Each time is the merge's dead air:
+**Gemini, not Claude Sonnet 5.5.** On 2026-10-31, once the Planner had moved to Sonnet 5.5, the Synthesizer was run on both models over the same three questions, the apps in `deterministic` mode so that each merge read the same recorded answers ([the latency and token experiment results](../runs/latency-and-tokens.md)). Each time is the merge's dead air:
 
 | Question | `gemini-3.8-flash` at `low` | Claude Sonnet 5.5 at `low` |
 | --- | --- | --- |

@@ -102,9 +102,9 @@ describe('the extended card on the six paths', () => {
       const started = await agent([path]);
       const {answer} = await fetchFor(started);
       if (path.version === '0.3' && path.binding !== 'JSONRPC') {
-        // On gRPC the A2A SDK hands back only its own reading of a 0.3 message (finding 20); on
+        // On gRPC the A2A SDK hands back only its own reading of a 0.3 message; on
         // HTTP+JSON the A2A SDK's own server answers the JSON form of A2A 0.3's protobuf, which
-        // the reading does not take, and the A2A SDK's reading of it stands in (finding 21).
+        // the reading does not take, and the A2A SDK's reading of it stands in.
         expect(answer.kind).toBe('read');
         return;
       }
@@ -164,7 +164,7 @@ describe('the extended card on the six paths', () => {
   }
 });
 
-describe('HTTP+JSON at A2A 0.3 (finding 21)', () => {
+describe('HTTP+JSON at A2A 0.3', () => {
   const path: FakePath = {binding: 'HTTP+JSON', version: '0.3'};
 
   test("an answer in A2A 0.3's JSON-schema form, as Python's A2A SDK writes it, is read as served", async () => {

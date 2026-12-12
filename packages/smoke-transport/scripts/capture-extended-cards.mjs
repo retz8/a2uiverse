@@ -161,7 +161,8 @@ const javascript = await startFakeAgentV1({
 try {
   const card = readCard(javascript.served);
   facts('@a2a-js/sdk 1.3.0', await captureSix('javascript', card));
-  // Finding 25: the gRPC status for an operation the agent does not support.
+  // The gRPC status for an operation the agent does not support, which both A2A SDKs' servers
+  // answer `FAILED_PRECONDITION`.
   javascript.serveExtendedCard(undefined);
 } finally {
   await javascript.close();
@@ -197,7 +198,7 @@ await withPython(
     const card = readCard((await fetchLiveCard(scratch, {timeoutMs: 2000})).served);
     const answers = await captureSix('python', card);
     facts('a2a-sdk 1.3.0', answers);
-    // Finding 24: asked with no credential at all, the handler answers.
+    // Asked with no credential at all, the handler answers.
     const {answer} = await asServed(card, card.supportedInterfaces[0], {});
     console.log(`a2a-sdk 1.3.0, asked with no credential: ${answer.kind}`);
   },
@@ -221,7 +222,7 @@ await withPython(
   },
 );
 
-// Python's `a2a-sdk` 0.3: JSON-RPC serves the extended card, gRPC the public one (finding 22).
+// Python's `a2a-sdk` 0.3: JSON-RPC serves the extended card, gRPC the public one.
 await withPython(
   PYTHON_0_3_SDK,
   'serve_extended_card_v0_3.py',
@@ -245,7 +246,8 @@ await withPython(
   },
 );
 
-// Finding 23: a refusal for sign-in on JSON-RPC, through the A2A SDK's own client.
+// A refusal for sign-in on JSON-RPC, through the A2A SDK's own client, which throws it as a
+// plain `Error`, the status only in its message.
 const refusing = await startFakeAgentV1({
   script: completingScriptV1([textPartV1('hi')]),
   card: urls => cardForV1(urls, {extendedCard: true}),

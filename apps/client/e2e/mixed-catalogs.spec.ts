@@ -58,7 +58,7 @@ const PARTS: Part[] = [
 
 /**
  * The basic catalog's text inside the Shop A column: a component drawn as a web component inside
- * another catalog's web component, which no frame reaches, so it wears Shop A's tokens (finding 42).
+ * another catalog's web component, which no frame reaches, so it wears Shop A's tokens.
  */
 const NESTED: Part = {
   words: 'Basic text in Shop A',
@@ -135,7 +135,7 @@ test('each component of a mixed surface looks as it does on a surface of its own
   expect(found).toEqual(Object.fromEntries(PARTS.map(part => [part.words, {}])));
 });
 
-// Expected to fail until a web component can frame a child of another catalog (finding 42).
+// Expected to fail until a web component can frame a child of another catalog.
 test.fail(
   'a web component inside another catalog’s web component looks as it does alone',
   async ({page}) => {

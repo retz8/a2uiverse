@@ -353,7 +353,7 @@ function atA2a0_3(agentInterface: AgentInterface): boolean {
  * The card an extended card's answer brought, as served where it can be had. At A2A 0.3 the A2A
  * SDK's reading of the answer stands in where the answer as served cannot be had (gRPC) or does
  * not read (HTTP+JSON, where the A2A SDK's own server answers the JSON form of A2A 0.3's
- * protobuf, finding 21), the reading's version step applied to it.
+ * protobuf), the reading's version step applied to it.
  */
 function cardOf(result: AgentCard, taken: AgentInterface, kept: KeptAnswer): ExtendedCardAnswer {
   const legacy = atA2a0_3(taken);

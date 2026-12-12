@@ -38,7 +38,7 @@ describe('an extended card from each server on each path', () => {
   }
 });
 
-describe('over A2A 0.3 on HTTP+JSON the two servers disagree (finding 21)', () => {
+describe('over A2A 0.3 on HTTP+JSON the two servers disagree', () => {
   test("@a2a-js/sdk writes the JSON form of A2A 0.3's protobuf, which the reading does not take", () => {
     const served = fixture('extended-javascript-http-json-0.3.json') as {
       securitySchemes: Record<string, unknown>;
@@ -55,7 +55,7 @@ describe('over A2A 0.3 on HTTP+JSON the two servers disagree (finding 21)', () =
   });
 });
 
-describe('a2a-sdk 0.3.26 (finding 22)', () => {
+describe('a2a-sdk 0.3.26', () => {
   test('serves the extended card on JSON-RPC and the public card on gRPC', () => {
     expect(
       readCard(fixture('extended-python-0.3.26-jsonrpc-0.3.json')).skills.map(s => s.id),

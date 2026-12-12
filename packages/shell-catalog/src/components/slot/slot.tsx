@@ -1407,8 +1407,8 @@ const reservedStyle: CSSProperties = {
  * Sign in. Sources are named by the host's lookup of their app, the app id without one.
  *
  * The surface draws it through its `view` (task-21.4 decision 4): the props the node holds, its
- * component id from the node, its surface the enclosing one. `render`, which the interface still
- * requires (`_dev/a2ui-findings.md` §34), is the factory's, and with no component id to name it
+ * component id from the node, its surface the enclosing one. `render`, which `@a2ui/react`
+ * deprecates for `view` and still requires, is the factory's, and with no component id to name it
  * raises nothing.
  */
 export function createSlotComponent(

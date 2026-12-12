@@ -58,14 +58,14 @@ Catalog-authoring and renderer conventions live in the `coding-principles` skill
 ### Setup and gates
 
 - **Fresh clone:** `pnpm install` at the root (Node ≥ 22; Corepack resolves the pinned pnpm).
-- **Gates:** `pnpm verify` — `turbo run build typecheck test`, then `eslint .` and `prettier --check .`. Must be green before any commit that touches code lands on `main`. A commit that touches only documents — `_dev/`, `docs/`, READMEs, `SPEC.md`, this file — needs only `prettier --check` on the files it changes.
+- **Gates:** `pnpm verify` — `turbo run build typecheck test`, then `eslint .` and `prettier --check .`. Must be green before any commit that touches code lands on `main`. A commit that touches only documents — `docs/`, READMEs, `SPEC.md`, this file — needs only `prettier --check` on the files it changes.
 - **Run:** `pnpm dev` starts all three processes; `pnpm --filter @a2uiverse/<app> dev` runs one. Ports and tunnel URLs: `_dev/docs/tunnel-environment.md`.
 
 ### Daily-work harness
 
 The dev workflow (phases → sub-tasks, dispatch, branching, wrap-up) lives in the **`daily-work-harness` plugin** — its skills (`daily-work-harness:pick-up-task` / `:wrap-up` / `:rebase-with-main` / `:grill-to-spec`) and the `daily-workflow.md` reference doc they read. Operational rules it relies on:
 
-- **`_dev/` lives on `main`.** Everything under `_dev/` is edited and committed on `main` only — never on a worktree/sub-task branch. Worktree branches carry implementation code only.
+- **`_dev/` is local.** `_dev/` is ignored by git: its TODO, specs, plans, handoffs and notes are edited in the working copy on `main` and never committed. Its earlier versions stay in the history. Worktree branches carry implementation code only.
 - **Implementation plans go to `_dev/docs/plan/`** as `task-<N.M>-<short>.md`.
 - **Design records go to `docs/design/`** as `<area>.md` (e.g. `orchestrator.md`): a really friendly guide to the implemented system for a junior frontend engineer — the problem the area solves, its new concepts explained over one real running example with diagrams where they help, one flow end to end, the algorithms, data structures and engineering structures inside it, the engineering decisions with what each buys and costs, trying it without a model, where the code is, and a glossary. `docs/design/synthesis.md` is the model. States what is, checked against the code. Headings carry no leading "The". Updated in the same session as the change that alters the design.
 - **READMEs are a DX product.** A README is a doc for a human — concise but understandable and easy to read, not a complex dev doc. Its shape: what the package is, in one line; a quick start that works in a minute; the commands or the API, one line each; the details below in short sections or collapsed; the _why_ pointed at the design record, never restated.

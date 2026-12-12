@@ -2,14 +2,14 @@
  * The answer to A2A's Get Extended Agent Card (task-20.8 decisions 7, 9, 10): what an agent
  * served a signed-in caller, read as the walk and the account's card need it.
  *
- * The A2A SDK's client hands back a card it has already read, never the answer as served
- * (`_dev/a2a-findings.md` 20), and over A2A 0.3 on HTTP+JSON it reads the answer as the JSON form
- * of A2A 0.3's protobuf, where Python's A2A SDK answers in A2A 0.3's JSON-schema form
- * (finding 21). So on JSON-RPC and HTTP+JSON the answer is read around it: the fetch the A2A SDK
- * sends through keeps the body of the answer to this one call, and that body is the card as
- * served — the JSON-RPC result, or the HTTP+JSON body. On gRPC at A2A 1.0 the A2A SDK hands back
- * the message received, and its JSON form is the card as served. On gRPC at A2A 0.3 the A2A SDK
- * hands back only its own reading of the message, which is taken as it is.
+ * The A2A SDK's client hands back a card it has already read, never the answer as served, and
+ * over A2A 0.3 on HTTP+JSON it reads the answer as the JSON form of A2A 0.3's protobuf, where
+ * Python's A2A SDK answers in A2A 0.3's JSON-schema form. So on JSON-RPC and HTTP+JSON the answer
+ * is read around it: the fetch the A2A SDK sends through keeps the body of the answer to this one
+ * call, and that body is the card as served — the JSON-RPC result, or the HTTP+JSON body. On gRPC
+ * at A2A 1.0 the A2A SDK hands back the message received, and its JSON form is the card as served.
+ * On gRPC at A2A 0.3 the A2A SDK hands back only its own reading of the message, which is taken as
+ * it is.
  */
 import {AsyncLocalStorage} from 'node:async_hooks';
 import {AgentCard} from '@a2a-js/sdk';
@@ -114,7 +114,7 @@ const NONE_NAMES = /\b(ExtendedAgentCardNotConfiguredError|UnsupportedOperationE
  * the A2A SDK's 0.3 layer leaves it unread, or by the error's name in a gRPC status's details,
  * which is all Python's A2A 0.3 layer sends. The words it said, or none for any other error: a
  * gRPC status alone does not tell, both servers answering `FAILED_PRECONDITION` for these and
- * for others (finding 25).
+ * for others.
  */
 export function noneAnswered(err: unknown, kept: KeptAnswer = {}): string | undefined {
   if (!(err instanceof Error)) return undefined;

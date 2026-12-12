@@ -5,7 +5,7 @@ Usage: serve_extended_card_v0_3.py <port> <grpc port>
 
 Its card, written for A2A 0.3, lists JSON-RPC at `/` and gRPC on its gRPC port, and says it
 serves an extended card. Asked for it, a2a-sdk 0.3 answers on JSON-RPC with the extended card, the
-public card with one skill more, and on gRPC with the public card (`_dev/a2a-findings.md` 22).
+public card with one skill more, and on gRPC with the public card.
 """
 
 import asyncio

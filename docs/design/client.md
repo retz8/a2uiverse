@@ -441,7 +441,7 @@ Only the latest step owns the merge line: a later step ends the "working" an ear
 
 **An app's dialog opens over its own slot.** A design system may fix a dialog and its backdrop over the viewport, as Primer's `Dialog` does. The boundary carries `contain: layout`, CSS layout containment, which makes it the **containing block** of whatever the app positions `fixed`: the backdrop and the dialog cover that app's slot alone, and several apps can each hold one open at once. Layout containment clips nothing, so a menu still reaches past the slot's edge. The slot you're working in (`:focus-within`) paints above its neighbours, so a menu or a dialog it opens isn't drawn under the next slot.
 
-This holds for a dialog the app positions `fixed`. The basic catalog's `Modal` is not one. `@a2ui/web_core` 0.18.0 opens it in a native `<dialog>` through `showModal()`, in the page's **top layer**, which no containing block holds. An open `Modal` covers the whole page. A click outside it closes it and reaches nothing, and focus stays inside it. While it is open the other apps and the shell are inert, so two apps never hold one open at once ([finding 54](../../_dev/a2ui-findings.md)).
+This holds for a dialog the app positions `fixed`. The basic catalog's `Modal` is not one. `@a2ui/web_core` 0.18.0 opens it in a native `<dialog>` through `showModal()`, in the page's **top layer**, which no containing block holds. An open `Modal` covers the whole page. A click outside it closes it and reaches nothing, and focus stays inside it. While it is open the other apps and the shell are inert, so two apps never hold one open at once.
 
 **Each catalog brings one Provider and one CSS setup**, both scoped to the boundary. The loader takes each artifact's catalog and its Provider, and the client wraps that catalog's components only (`catalogs/CatalogContext.tsx`, `catalogs/catalogFrame.tsx`). It registers nothing at the app root and does no per-vendor CSS setup of its own, so installing an app is a table entry, not a shell change.
 
@@ -556,7 +556,7 @@ The merged view is explained end to end in [`synthesis.md`](synthesis.md). The c
 ## Known limits
 
 - **A vendor's dialog can still declare `aria-modal`.** Its backdrop covers only its own slot, but a dialog that declares itself modal hides the rest of the canvas from assistive technology.
-- **The basic catalog's `Modal` is modal to the page.** It opens in the page's top layer through `showModal()`, over every app and the shell, which it makes inert until it closes. The client takes it as the release has it, with no way to scope it to its slot ([finding 54](../../_dev/a2ui-findings.md); task-22.2 decision 6).
+- **The basic catalog's `Modal` is modal to the page.** It opens in the page's top layer through `showModal()`, over every app and the shell, which it makes inert until it closes. The client takes it as the release has it, with no way to scope it to its slot (task-22.2 decision 6).
 - **Test setup is shaped around Primer.** `setupTests.ts` shims exist because `github-catalog`'s Primer components need them under jsdom.
 - **A message in a version the client doesn't speak is dropped.** A relayed message stamped anything but `1.0` is passed over with nothing said, and its slot is left as the rest of the answer leaves it.
 - **A component's agent function call fails.** The client sends a `callAgentFunction` on as the release emits it, the orchestrator doesn't route it, and the call fails in the component at the release's own timeout.
