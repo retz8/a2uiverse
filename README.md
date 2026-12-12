@@ -38,7 +38,7 @@ A few words used below:
 ### Many agents on one screen
 
 - **One question, one screen.** Ask in words from the palette (`⌘K`). A2UIVerse picks the apps that hold the answer, asks them all at once, and lays out the screen before any of them answers.
-- **Each app in its own design system.** Every answer is an A2UI surface drawn with that app's own catalog: GitHub in Primer, Gmail in Material 3, and the shell in A2UI's basic catalog, side by side in one renderer.
+- **Each app in its own design system.** Every answer is an A2UI surface drawn with that app's own catalog: GitHub in Primer, Gmail in Material 3, and the shell in its own, side by side in one renderer.
 - **Each app's data kept apart.** Every surface id is prefixed with the app that painted it, and no app sees another app's data model. Only the shell reads across them.
 - **A merged view, where the model writes formulas, never values.** When the answers can be joined, a table on top puts them together: on one timeline, or a Linear issue, its pull request and its CI run on one row. The model writes each cell as a formula pointing into one app's data model, like a spreadsheet cell pointing at another sheet. The browser computes every value from the formulas, and again whenever an app's data changes, with no further model call.
 - **Every join checked.** Each formula and each join is checked against the apps' data before the view is shown, and checked again as the data changes. A join that stops holding is marked on screen. The rows appear one by one as the model writes them, each checked first.
