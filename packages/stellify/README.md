@@ -1,4 +1,4 @@
-# <img alt="Stellify's mark: a gold star on a night-blue disc, ringed by an orbit" src="../../docs/images/stellify-mark.svg" width="44" align="absmiddle"> @a2uiverse/stellify
+# <img alt="Stellify's logo: gold stars joined into the letter S, ending in a bright four-pointed star" src="../../docs/images/stellify-logo.svg" width="44" align="absmiddle"> @a2uiverse/stellify
 
 Stellify packs your A2UI catalog into the bundle A2UIVerse installs, and publishes your app to A2UIVerse's marketplace. _Stellify: to turn into a star._
 
