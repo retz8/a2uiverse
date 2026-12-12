@@ -833,6 +833,16 @@ var HOST_EXPORTS = {
     "isValidCssColor",
     "markdown",
     "setMarkdownRenderer"
+  ],
+  "@a2ui/web_core/universal/host": [
+    "A2UI_ELEMENT_CONNECTED_EVENT",
+    "bindHostAccessibility",
+    "createAccessibilityTargets",
+    "dispatchA2uiElementConnected",
+    "getMarkdownRenderer",
+    "isWebComponentImplementation",
+    "registerUniversalElement",
+    "setMarkdownRenderer"
   ]
 };
 
@@ -859,7 +869,8 @@ var HOST_SPECIFIERS = [
   "zod",
   "@a2ui/react",
   "@a2ui/web_core/v1_0",
-  "@a2ui/web_core/catalogs/basic/v1"
+  "@a2ui/web_core/catalogs/basic/v1",
+  "@a2ui/web_core/universal/host"
 ];
 var HOST_STYLESHEET_LOADER = "loadStylesheet";
 var HOST_PACKAGES = [

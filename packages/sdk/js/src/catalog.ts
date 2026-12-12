@@ -130,9 +130,10 @@ export const HOST_INTERFACE_GLOBAL = '__a2uiverse_host__';
  * other specifier under a host package — the `@a2ui/web_core` root and `@a2ui/web_core/universal`
  * among them. `react-dom/client` is lent beside `react-dom` because React 19 keeps `createRoot`
  * there alone and design systems reach it (task 11.3); `@a2ui/react`'s root is its one entry point
- * for every protocol version; `@a2ui/web_core/v1_0` is the v1.0 runtime and
+ * for every protocol version; `@a2ui/web_core/v1_0` is the v1.0 runtime,
  * `@a2ui/web_core/catalogs/basic/v1` the v1 basic catalog, which a catalog building on it shares
- * with the page.
+ * with the page, and `@a2ui/web_core/universal/host` the path upstream's guide to universal
+ * components imports a custom element's helpers from, which loads no Lit.
  */
 export const HOST_SPECIFIERS = [
   'react',
@@ -143,6 +144,7 @@ export const HOST_SPECIFIERS = [
   '@a2ui/react',
   '@a2ui/web_core/v1_0',
   '@a2ui/web_core/catalogs/basic/v1',
+  '@a2ui/web_core/universal/host',
 ] as const;
 
 export type HostSpecifier = (typeof HOST_SPECIFIERS)[number];

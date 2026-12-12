@@ -29,7 +29,8 @@
         "zod",
         "@a2ui/react",
         "@a2ui/web_core/v1_0",
-        "@a2ui/web_core/catalogs/basic/v1"
+        "@a2ui/web_core/catalogs/basic/v1",
+        "@a2ui/web_core/universal/host"
       ],
       "stylesheetLoader": "loadStylesheet",
       "rule": "The client registers one object under the global before any artifact loads: its version, the module namespace of each specifier — the client's own instances — and loadStylesheet, which loads a stylesheet by URL once. An artifact reaches the host singletons only through it: Stellify, the pack tool, rewrites each import of a specifier to a read from the interface and each stylesheet import to a load through it, and refuses any other specifier under a host package. Named by the A2UI runtime release the host lends, the release of @a2ui/web_core, which @a2ui/react 0.17.1 is released beside, and the A2UI version its entry points speak; an artifact built against an interface the platform does not supply, one named 0.17.0-v1.0 among them, is refused by name at publish, at install and at load. A catalog importing from the @a2ui/web_core root or from @a2ui/web_core/universal is refused at pack."

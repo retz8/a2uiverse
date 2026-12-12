@@ -4,8 +4,9 @@
  * child by the tag its entry carries. Each entry gives a tag and defines nothing; the client defines
  * it under a tag of the build's own and writes that tag on the entry.
  *
- * The guide's element takes a `context`, which `@a2ui/react` 0.17.0 never assigns: it assigns
- * `node`, whose context each element here takes (finding 57).
+ * Each element takes its context from the `node` `@a2ui/react` assigns, and from a `context` as
+ * well. The helpers of a custom element come from `@a2ui/web_core/universal/host`, as the guide
+ * takes them.
  */
 import {z} from 'zod';
 import {
@@ -14,9 +15,12 @@ import {
   GenericBinder,
   DynamicStringSchema,
   ChildListSchema,
+} from '@a2ui/web_core/v1_0';
+import {
+  dispatchA2uiElementConnected,
   isWebComponentImplementation,
   registerUniversalElement,
-} from '@a2ui/web_core/v1_0';
+} from '@a2ui/web_core/universal/host';
 import './stack.css';
 
 export const CATALOG_ID = 'https://example.com/a2uiverse/tag-catalog/v1.0/catalog.json';
@@ -134,6 +138,7 @@ class StackElement extends BoundElement {
         this.#childElements.set(childKey, el);
       }
       el.context = childContext;
+      dispatchA2uiElementConnected(el);
       elements.push(el);
     }
     return elements;

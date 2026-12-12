@@ -531,4 +531,14 @@ export const HOST_EXPORTS: Readonly<Record<HostSpecifier, readonly string[]>> = 
     'markdown',
     'setMarkdownRenderer',
   ],
+  '@a2ui/web_core/universal/host': [
+    'A2UI_ELEMENT_CONNECTED_EVENT',
+    'bindHostAccessibility',
+    'createAccessibilityTargets',
+    'dispatchA2uiElementConnected',
+    'getMarkdownRenderer',
+    'isWebComponentImplementation',
+    'registerUniversalElement',
+    'setMarkdownRenderer',
+  ],
 };

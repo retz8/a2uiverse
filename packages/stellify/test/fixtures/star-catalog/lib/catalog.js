@@ -1,5 +1,6 @@
 import {Catalog} from '@a2ui/web_core/v1_0';
 import {BASIC_FUNCTIONS} from '@a2ui/web_core/catalogs/basic/v1';
+import {isWebComponentImplementation} from '@a2ui/web_core/universal/host';
 import {createComponentImplementation} from '@a2ui/react';
 import {z} from 'zod';
 import {jsx} from 'react/jsx-runtime';
@@ -23,7 +24,7 @@ const StarButton = createComponentImplementation(StarButtonApi, ({props}) =>
   }),
 );
 
-export {createPortal};
+export {createPortal, isWebComponentImplementation};
 export const CATALOG = new Catalog(
   'https://example.com/star/catalog.json',
   '1.0',

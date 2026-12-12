@@ -12,6 +12,7 @@ import * as ReactDomClient from 'react-dom/client';
 import * as A2uiReact from '@a2ui/react';
 import * as A2uiWebCore from '@a2ui/web_core/v1_0';
 import * as A2uiBasicCatalog from '@a2ui/web_core/catalogs/basic/v1';
+import * as A2uiUniversalHost from '@a2ui/web_core/universal/host';
 import * as Zod from 'zod';
 import {
   HOST_INTERFACE_GLOBAL,
@@ -31,6 +32,7 @@ export const HOST_MODULES: Record<HostSpecifier, unknown> = {
   '@a2ui/react': A2uiReact,
   '@a2ui/web_core/v1_0': A2uiWebCore,
   '@a2ui/web_core/catalogs/basic/v1': A2uiBasicCatalog,
+  '@a2ui/web_core/universal/host': A2uiUniversalHost,
 };
 
 /** Loads a stylesheet by URL; resolves when it has applied. */

@@ -59,7 +59,7 @@ describe('checkCatalogExports', () => {
 });
 
 describe('classifySpecifier', () => {
-  test('the eight lent specifiers are host', () => {
+  test('the nine lent specifiers are host', () => {
     for (const s of [
       'react',
       'react/jsx-runtime',
@@ -69,6 +69,7 @@ describe('classifySpecifier', () => {
       '@a2ui/react',
       '@a2ui/web_core/v1_0',
       '@a2ui/web_core/catalogs/basic/v1',
+      '@a2ui/web_core/universal/host',
     ]) {
       expect(classifySpecifier(s)).toBe('host');
     }

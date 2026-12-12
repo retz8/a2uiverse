@@ -149,7 +149,7 @@ interface HostInterface {
 }
 ```
 
-It lends exactly eight imports: `react`, `react/jsx-runtime`, `react-dom`, `react-dom/client`, `zod`, `@a2ui/react`, `@a2ui/web_core/v1_0` and `@a2ui/web_core/catalogs/basic/v1`. A catalog built on the basic catalog shares the page's, as it shares React. Everything else a catalog imports, Primer included, is bundled into its own `index.js`. The interface is named by the release of `@a2ui/react` and `@a2ui/web_core` it lends and the A2UI version its entry points speak, `0.18.0-v1.0`. An artifact names the interface version it was built against, and one the platform doesn't supply is refused at publish, at install and at load.
+It lends exactly nine imports: `react`, `react/jsx-runtime`, `react-dom`, `react-dom/client`, `zod`, `@a2ui/react`, `@a2ui/web_core/v1_0`, `@a2ui/web_core/catalogs/basic/v1` and `@a2ui/web_core/universal/host`, the path upstream's guide to universal components takes a custom element's helpers from. A catalog built on the basic catalog shares the page's, as it shares React. Everything else a catalog imports, Primer included, is bundled into its own `index.js`. The interface is named by the release of `@a2ui/web_core` it lends, `@a2ui/react` 0.17.1 beside it, and the A2UI version its entry points speak, `0.18.0-v1.0`. An artifact names the interface version it was built against, and one the platform doesn't supply is refused at publish, at install and at load.
 
 The vendor never writes code against this interface: Stellify rewrites the imports in the bundle, never in the vendor's source ([Packing](#packing-what-stellify-does) shows how).
 
@@ -277,7 +277,7 @@ Every failure is a **finding**, `file: reason`, and every one is reported togeth
 
 | Import | Class | What happens |
 | --- | --- | --- |
-| one of the eight lent | host | becomes a read from the host interface |
+| one of the nine lent | host | becomes a read from the host interface |
 | any other under `react`, `react-dom`, `@a2ui/react`, `@a2ui/web_core` or `zod`, like `react-dom/server` | refuse | a finding: the host doesn't lend it |
 | everything else: `@primer/react`, the package's own files | bundle | bundled into `index.js` |
 
