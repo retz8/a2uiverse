@@ -2,12 +2,12 @@
 
 > **The application ecosystem for A2UI agents.**
 
-Ask one question. Several agents answer at once, each painting its own interface, and you get **one screen**, not three chat replies.
-
 A2UI asks: _how does an agent express UI?_\
 **A2UIVerse asks: how do the UI and data that many agents express become one application?**
 
-Many agents on one UI, an agent marketplace, and full apps composed from agents: A2UIVerse runs all three today, built downstream of [A2UI](https://a2ui.org) and [A2A](https://github.com/a2aproject/A2A) as they stand.
+A2UIVerse is to A2UI agents what a browser is to websites: it draws UI from any A2UI agent, in markup it didn't write. Where a browser takes an address and shows one site, A2UIVerse takes a question and puts every app that holds part of the answer on one screen.
+
+A2UIVerse is a working proof, built on [A2UI](https://a2ui.org) v1.0 and [A2A](https://github.com/a2aproject/A2A) as they are released, of three claims: many agents can be coordinated on one screen, agents can be published to a marketplace and installed like apps, and an app's catalog can be written in any web framework.
 
 <p align="center">
   <img src="docs/images/composing-inbox.gif" width="800" alt="One question answered on one screen: the layout lands, Gmail, GitHub and Linear fill their slots, and a merged table puts them on one timeline">
@@ -17,56 +17,11 @@ Many agents on one UI, an agent marketplace, and full apps composed from agents:
 
 **[Try it](#try-it)**: a replay in two commands, or the whole thing live.
 
-## Your A2UI agent, unchanged
+## Many agents on one screen
 
-A2UI's [who-is-it-for page](https://a2ui.org/introduction/who-is-it-for/#3-platform-builders-sdk-creators) asks platform builders: "Do you ship your agent into other apps you don't necessarily control?" Upstream's own restaurant finder was shipped into this one with no change to its code. Any agent on A2UI v1.0 joins the same way, from its card's address alone. An agent built only for an older version is turned away at the door in plain words, with nothing installed, as upstream's Python restaurant finder, on v0.8 and v0.9, is. An agent on A2A 0.3 or 1.0, over JSON-RPC, HTTP+JSON or gRPC, joins the same way, by whichever its card lists first: [the Phase 20 sitting log](_dev/docs/phase-20-sitting-log.md) is the account of one app joining on each of the six.
+Several agents answer one question at once, each painting its own interface into a slot of one screen. Each agent's ids and data are kept apart from every other agent's, and only the shell draws across them.
 
-<p align="center">
-  <img src="docs/images/ecosystem-run-question.gif" width="800" alt="The question asked with no restaurant app installed: Calendar's agenda in one slot, the Store's offer of Restaurant Agent in the other, Install through the consent card, and the slot filled with five Chinese restaurants in New York beside the agenda">
-  <br>
-  <em>"I want to book a table at a Chinese restaurant in New York for dinner tonight. Show me today's calendar too, so I can pick a time that fits." No restaurant app is installed: Calendar answers in its slot, the Store's offer fills the other, and Install fills it with the restaurant finder's answer, with no second plan. Recorded live, the waits shortened.</em>
-</p>
-
-<table>
-  <tr>
-    <td align="center" valign="top"><a href="docs/images/ecosystem-run-publish.gif"><img src="docs/images/ecosystem-run-publish-store.png" width="390" alt="The restaurant finder's page in the Store, Restaurant Agent by a2ui-samples-mirror, its sample answer drawn live"></a></td>
-    <td align="center" valign="top"><a href="docs/images/ecosystem-run-booking.gif"><img src="docs/images/ecosystem-run-booking-confirmation.png" width="390" alt="The booking confirmed inside the restaurant finder's slot, 2 people at 19:30 on 2026-11-01, beside Calendar's agenda"></a></td>
-  </tr>
-  <tr>
-    <td align="center"><em>In the Store, its sample answer drawn live.</em></td>
-    <td align="center"><em>A table booked inside it, beside Calendar.</em></td>
-  </tr>
-</table>
-
-The five apps built for A2UIVerse — GitHub, Gmail, Google Calendar, CircleCI and Linear — live in [`a2uiverse-apps`](https://github.com/retz8/a2uiverse-apps) with their kit and a scaffolder, and [the sitting log](_dev/docs/phase-18-sitting-log.md) is the full account of this run.
-
-## Why A2UIVerse?
-
-**A2UIVerse = A2UI + Universe**: a world where A2UI agents share one screen, are found and installed like apps, and compose into full applications.
-
-**Many agents on one UI.** Each agent paints its own surface into a slot of one screen, its ids and data kept apart from every other agent's, and only the shell draws across them.
-
-**An agent marketplace.** An agent is published once from its card, tried before it's listed, and installed anywhere by its id.
-
-**Full apps, composed from agents.** The composed screen is a working application, not a reply: clicks land inside each app, and every past question still works like a tab.
-
-**A2UIVerse is to A2UI agents what a browser is to websites.** A browser draws pages from any site, in markup it didn't write; A2UIVerse draws UI from any A2UI agent. But where a browser needs an address and shows one site at a time, A2UIVerse takes a question and puts every app that holds part of the answer on one screen.
-
-| On the web                                | In A2UIVerse                                                         |
-| ----------------------------------------- | -------------------------------------------------------------------- |
-| A website                                 | An app: an A2A agent that answers with UI in A2UI                    |
-| HTML and CSS                              | A2UI, drawn with the app's own catalog                               |
-| Typing an address                         | Asking a question; A2UIVerse picks the apps                          |
-| One site per tab                          | Several apps on one screen, each in its own look, and a merged view  |
-| Tabs and a history stack                  | An answer per question, each still working, on a trail that branches |
-| Permission prompts only the browser draws | Sign-in and consent only the shell draws, never an app               |
-| An app store                              | A marketplace: publish once, and any A2UIVerse installs by name      |
-
-The full design, from its axioms to its milestones, is in **[SPEC.md](SPEC.md)**.
-
-## What it does
-
-**One question, one screen.** Ask in words, from the palette (`⌘K`), and A2UIVerse picks the apps that hold the answer and asks them all at once. Each fills its slot in its own design system, GitHub in Primer and Gmail in Material 3, its catalog installed with the app, not compiled in. [More in the client README](apps/client/README.md).
+**One question, one screen.** Ask in words, from the palette (`⌘K`), and A2UIVerse picks the apps that hold the answer and asks them all at once. Each fills its slot in its own design system, GitHub in Primer and Gmail in Material 3. [More in the client README](apps/client/README.md).
 
 **A merged view across apps.** When the answers can be joined, a table on top puts them on one timeline, or a Linear issue, its pull request and its CI run on one row. A model writes it as formulas over the apps' data, never as copied values, every join checked against the data, and the table stays live with no further model call. [One row merged, step by step](apps/orchestrator/README.md#merges-across-apps).
 
@@ -93,11 +48,79 @@ The full design, from its axioms to its milestones, is in **[SPEC.md](SPEC.md)**
   </tr>
 </table>
 
-**Sign-in the shell draws.** An app never draws its own sign-in: A2UIVerse reads what its card asks for and draws the sign-in itself. No app can put a password field on the screen, and no credential reaches the client or the models. [More in the authority design record](docs/design/authority.md).
+More in the design records of the [client](docs/design/client.md), the [orchestrator](docs/design/orchestrator.md) and the [synthesis](docs/design/synthesis.md) behind the merged view.
+
+## A store and a marketplace
+
+An agent is published once from its agent card, tried before it is listed, found from a question, and installed anywhere by its id, as an app is from a store.
+
+**Publish once, install by name.** A publisher publishes an app from its agent card and its packed catalog, and the marketplace tries it before listing it. Anyone then installs it by its id from the Store, which opens with the App Library and Publish on one page over the canvas. More in the [marketplace](docs/design/marketplace.md) and [trusted page](docs/design/trusted-page.md) design records.
 
 **Installed where it's needed.** When no installed app can answer, the slot that needs one offers apps from the Store. Install fills that slot in place, nothing else on the screen moving. [More in the store loop design record](docs/design/store-loop.md).
 
-**Publish once, install by name.** A publisher publishes an app from its agent card and its packed catalog, and the marketplace tries it before listing it. Anyone then installs it by its id from the Store, which opens with the App Library and Publish on one page over the canvas. More in the [marketplace](docs/design/marketplace.md) and [trusted page](docs/design/trusted-page.md) design records.
+**Sign-in the shell draws.** An app never draws its own sign-in: A2UIVerse reads what its card asks for and draws the sign-in itself. No app can put a password field on the screen, and no credential reaches the client or the models. [More in the authority design record](docs/design/authority.md).
+
+**Your A2UI agent, unchanged.** A2UI's [who-is-it-for page](https://a2ui.org/introduction/who-is-it-for/#3-platform-builders-sdk-creators) asks platform builders: "Do you ship your agent into other apps you don't necessarily control?" Upstream's own restaurant finder was shipped into this one with no change to its code. Any agent on A2UI v1.0 joins the same way, from its card's address alone. An agent built only for an older version is turned away at the door in plain words, with nothing installed, as upstream's Python restaurant finder, on v0.8 and v0.9, is. An agent on A2A 0.3 or 1.0, over JSON-RPC, HTTP+JSON or gRPC, joins by whichever its card lists first: [one app joining on each of the six](docs/runs/an-app-on-each-a2a-path.md) is the account. More in the [card](docs/design/card.md) and [A2UI on A2A](docs/design/a2ui-on-a2a.md) design records.
+
+<p align="center">
+  <img src="docs/images/ecosystem-run-question.gif" width="800" alt="The question asked with no restaurant app installed: Calendar's agenda in one slot, the Store's offer of Restaurant Agent in the other, Install through the consent card, and the slot filled with five Chinese restaurants in New York beside the agenda">
+  <br>
+  <em>"I want to book a table at a Chinese restaurant in New York for dinner tonight. Show me today's calendar too, so I can pick a time that fits." No restaurant app is installed: Calendar answers in its slot, the Store's offer fills the other, and Install fills it with the restaurant finder's answer, with no second plan. Recorded live, the waits shortened.</em>
+</p>
+
+<table>
+  <tr>
+    <td align="center" valign="top"><a href="docs/images/ecosystem-run-publish.gif"><img src="docs/images/ecosystem-run-publish-store.png" width="390" alt="The restaurant finder's page in the Store, Restaurant Agent by a2ui-samples-mirror, its sample answer drawn live"></a></td>
+    <td align="center" valign="top"><a href="docs/images/ecosystem-run-booking.gif"><img src="docs/images/ecosystem-run-booking-confirmation.png" width="390" alt="The booking confirmed inside the restaurant finder's slot, 2 people at 19:30 on 2026-11-01, beside Calendar's agenda"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><em>In the Store, its sample answer drawn live.</em></td>
+    <td align="center"><em>A table booked inside it, beside Calendar.</em></td>
+  </tr>
+</table>
+
+[The restaurant finder's run](docs/runs/restaurant-finder-joins.md) is the full account: published, found from a question, installed from the Store's offer, and a table booked inside it.
+
+## Any framework
+
+A vendor keeps the framework and the design system it already has. An app's catalog is packed into a catalog artifact, installed with the app and loaded by the client at runtime, so the client, which is React, never needs to know which framework drew a slot. Catalogs written as React components and as custom elements made with Lit, Angular, Vue and Svelte are drawn side by side on one screen.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/any-framework-dark.png">
+    <img src="docs/images/any-framework.png" width="800" alt="Six catalogs in a row, React for GitHub, Gmail, Calendar, CircleCI, Linear and the basic catalog, Angular for Florin, Vue for Gazetteer, Svelte for Redletter, Lit for Shop A, Shop B and Shelfmark, and any custom element, each packed as a catalog artifact and loaded at runtime by the one React client">
+  </picture>
+</p>
+
+<p align="center">
+  <img src="docs/images/travel-three-frameworks.png" width="800" alt="The question about Kyoto from 29 April to 5 May 2027 above three slots: Gazetteer's places to see in Kyoto with photos, Redletter's four public holidays in Japan in red, and Florin's converter showing 100 dollars as 92.16 euros with the last seven days' rates">
+  <br>
+  <em>"I'm in Kyoto from 29 April to 5 May 2027: what should I see, are there public holidays, and how much is 100 dollars in euros?" Gazetteer answers in Vue, Redletter in Svelte and Florin in Angular. The canvas stacks the three slots; here the top of each is placed side by side. A hand-built replay, <code>?beat=gazetteer</code>.</em>
+</p>
+
+Upstream's [guide to universal components](https://github.com/a2ui-project/a2ui/blob/242488183b11647f6d1b3c1e5be04def487b254a/docs/site/src/content/docs/guides/authoring-universal-components.mdx) says "Any class extending `HTMLElement` and implementing `A2uiWebComponentElement` works across Lit, React, and Angular". The three travel apps hold A2UIVerse to it with Angular, Vue and Svelte inside a React host. [More in the app install design record](docs/design/app-install.md).
+
+## The apps, built outside the platform
+
+The apps live in their own repository, [`a2uiverse-apps`](https://github.com/retz8/a2uiverse-apps), built as other vendors would build them. That repository may not depend on this one, and an app joins only through its agent card and its packed catalog, so nothing an app does is shared code with the platform. The apps differ on every axis an ecosystem of vendors would:
+
+| App             | Its look                  | Catalog in  | First path on its card | Sign-in              | Built with               |
+| --------------- | ------------------------- | ----------- | ---------------------- | -------------------- | ------------------------ |
+| GitHub          | Primer                    | React       | gRPC at A2A 1.0        | OAuth by redirect    | the agent kit, in Python |
+| Gmail           | Material 3                | React       | HTTP+JSON at A2A 1.0   | OAuth by redirect    | the agent kit, in Python |
+| Google Calendar | Material 3                | React       | JSON-RPC at A2A 0.3    | OAuth by redirect    | the agent kit, in Python |
+| CircleCI        | CircleCI's own            | React       | JSON-RPC at A2A 1.0    | OAuth by redirect    | the agent kit, in Python |
+| Linear          | Linear's own              | React       | HTTP+JSON at A2A 0.3   | OAuth by redirect    | the agent kit, in Python |
+| Shop A          | the basic catalog, themed | Lit         | JSON-RPC at A2A 1.0    | none                 | the agent kit, in Python |
+| Shop B          | the basic catalog, themed | Lit         | gRPC at A2A 0.3        | an API key           | the agent kit, in Python |
+| Shop C          | the basic catalog         | none packed | gRPC at A2A 1.0        | OAuth by device code | by hand, in Go           |
+| Weathervane     | the basic catalog         | none packed | JSON-RPC at A2A 1.0    | none                 | LangGraph, in Python     |
+| Shelfmark       | the basic catalog, themed | Lit         | JSON-RPC at A2A 1.0    | none                 | Genkit, in TypeScript    |
+| Florin          | Spartan UI                | Angular     | JSON-RPC at A2A 1.0    | none                 | the agent kit, in Python |
+| Redletter       | its own                   | Svelte      | JSON-RPC at A2A 1.0    | none                 | the agent kit, in Python |
+| Gazetteer       | its own                   | Vue         | JSON-RPC at A2A 1.0    | none                 | the agent kit, in Python |
+
+The first path is the binding and the A2A version an app's card lists first, the one the platform takes; every kit agent answers all six. An app with nothing packed is drawn with the shell's own basic catalog. Upstream's restaurant finder, which neither repository holds, is the strongest case: it joined with no change to its code. What each app answers about and how to run it are in [the apps' README](https://github.com/retz8/a2uiverse-apps#apps).
 
 ## Try it
 
@@ -108,7 +131,7 @@ pnpm install
 pnpm --filter @a2uiverse/client preview:snapshot
 ```
 
-Open **http://localhost:4173/?beat=27** for the session in the GIF at the top, replayed with no orchestrator, no apps and no model. `?beat=trail` replays four questions on two branches, `?beat=26` the way back inside an app, `?beat=31` an app offered from the Store, and `?page=store` opens the Store over the seven apps.
+Open **http://localhost:4173/?beat=27** for the session in the GIF at the top, replayed with no orchestrator, no apps and no model. `?beat=trail` replays four questions on two branches, `?beat=26` the way back inside an app, `?beat=31` an app offered from the Store, `?beat=gazetteer` the three travel apps on one canvas, and `?page=store` opens the Store over the seven apps.
 
 **For real**, with **Node 22** or newer (Corepack resolves the pinned pnpm), [uv](https://docs.astral.sh/uv/), a [Claude API key](https://platform.claude.com/docs/en/get-api-key) and a [Gemini API key](https://aistudio.google.com/apikey), and [`a2uiverse-apps`](https://github.com/retz8/a2uiverse-apps) checked out beside this repo:
 
@@ -117,10 +140,10 @@ git clone https://github.com/retz8/a2uiverse-apps ../a2uiverse-apps
 pnpm install
 echo "ANTHROPIC_API_KEY=<your Claude key>" > apps/orchestrator/.env   # the Planner
 echo "GOOGLE_API_KEY=<your Gemini key>" >> apps/orchestrator/.env     # the Synthesizer
-pnpm dev:all        # the apps and the platform, the apps installed
+pnpm dev:all        # the five vendor apps and the platform, the apps installed
 ```
 
-Open **http://localhost:5173** and press `⌘K`. The apps answer from recordings, their sign-in pages offering made-up accounts, while the Planner and the Synthesizer run live. For real data, `pnpm dev:all --mode live` needs a Gemini key in each agent's `.env` and a sign-in to each vendor; each app's agent README has the steps.
+Open **http://localhost:5173** and press `⌘K`. The apps answer from recordings, their sign-in pages offering made-up accounts, while the Planner and the Synthesizer run live. `pnpm dev:all --tier default,mocks,long-tail,travel` runs all thirteen apps. For real data, `pnpm dev:all --mode live` needs a Gemini key in each agent's `.env` and a sign-in to each vendor; each app's agent README has the steps.
 
 <details>
 <summary><b>Every command</b></summary>
@@ -143,15 +166,12 @@ The launcher's flags, its roster and the ports: [scripts/README.md](scripts/READ
 
 ## How it works
 
-```mermaid
-flowchart LR
-    C["Client<br/>the canvas"] <-->|A2A| O["Orchestrator"]
-    O <-->|A2A| L["Linear agent"]
-    O <-->|A2A| G["GitHub agent"]
-    O <-->|A2A| CI["CircleCI agent"]
-    O -.->|model calls| M["Planner: Claude<br/>Synthesizer: Gemini"]
-    O -.->|the Planner's Store search, install by id,<br/>the update check, the Store and Publish relayed| MK["Marketplace"]
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.png">
+    <img src="docs/images/architecture.png" width="860" alt="You ask the client, which asks the orchestrator over A2A; the orchestrator calls the Planner on Claude Sonnet 5.5 and the Synthesizer on gemini-3.8-flash, and asks the apps over A2A. The apps sit outside the platform: GitHub, Gmail, Google Calendar, CircleCI, Linear, upstream's restaurant finder and eight more. Stellify packs an app's catalog and publishes it to the marketplace, and the orchestrator installs it from there by its id">
+  </picture>
+</p>
 
 The client talks only to the orchestrator, and the orchestrator to the apps. One question goes like this:
 
@@ -162,6 +182,8 @@ The client talks only to the orchestrator, and the orchestrator to the apps. One
 5. **Client** evaluates the formulas, and again on every change, with no model call.
 
 Before an app is asked, the orchestrator's **AuthVault** checks the app's card against the accounts it holds, and the request carries the account's credential as a header. An app you aren't signed in to isn't asked: its slot takes the sign-in tile, and signing in sends the request then. Nor is an app whose live card no longer names a look it's installed with: its slot takes the update tile.
+
+An app arrives the other way: Stellify packs its catalog package into a catalog artifact and publishes the app from its card to the marketplace, which tries it and lists it; installing it copies its card and its artifact into the orchestrator's registry, from which the client loads the artifact.
 
 | Part                                                        | What it is                                                                                                                                                                                                 |
 | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -181,6 +203,11 @@ Going deeper: **[SPEC.md](SPEC.md)** is the full design, and [`docs/design/`](do
 
 ## How fast it answers
 
+Six questions asked once on 2026-10-31, the apps live on real data: a plan in 2–8 s, the first app on screen at 10–75 s, the screen settled at 16–173 s, $2.53 for the six. The plan is fast and the apps are asked as soon as it names them, the merge's rows appear as the Synthesizer writes them, and what's left of the wait is the apps' own work. [Every measured run, with its setup](docs/runs/latency-and-tokens.md).
+
+<details>
+<summary><b>The models and their effort</b></summary>
+
 Each model and its effort is a default, set by a variable:
 
 | Part        | Model              | Effort | Set by                                                        | Why                                                                           |
@@ -189,11 +216,9 @@ Each model and its effort is a default, set by a variable:
 | Synthesizer | `gemini-3.8-flash` | `low`  | `A2UIVERSE_SYNTHESIZER_MODEL`, `A2UIVERSE_SYNTHESIZER_EFFORT` | [synthesis](docs/design/synthesis.md#synthesizers-model-and-effort)           |
 | The apps    | `gemini-3.8-flash` | `low`  | `MODEL_NAME`, `MODEL_EFFORT`, in each agent's `.env`          | [agent kit](docs/design/agent-kit.md#model-and-thinking-tier)                 |
 
-`low` is the least thinking the model accepts. The Planner and the Synthesizer take any Gemini model, or any Claude model as `anthropic/<model>`: `A2UIVERSE_SYNTHESIZER_MODEL=anthropic/claude-sonnet-5-5` in the orchestrator's `.env` puts the Synthesizer on Claude, for one. The apps take any Gemini model; Claude runs on them with the limits [the kit's README](https://github.com/retz8/a2uiverse-apps/tree/main/agent-kit#quick-start) lists.
+`low` is the least thinking the model accepts. The Planner and the Synthesizer take any Gemini model, or any Claude model as `anthropic/<model>`: `A2UIVERSE_SYNTHESIZER_MODEL=anthropic/claude-sonnet-5-5` in the orchestrator's `.env` puts the Synthesizer on Claude, for one. The kit's apps take any Gemini model; Claude runs on them with the limits [the kit's README](https://github.com/retz8/a2uiverse-apps/tree/main/agent-kit#quick-start) lists.
 
-**In short:** six questions asked once on 2026-10-31, the apps live on real data: a plan in 2–8 s, the first app on screen at 10–75 s, the screen settled at 16–173 s, $2.53 for the six. The plan is fast and the apps are asked as soon as it names them, the merge's rows appear as the Synthesizer writes them, and what's left of the wait is the apps' own work.
-
-[Every measured run, with its setup](_dev/docs/latency-and-token-experiment-results.md).
+</details>
 
 ## Built on
 
@@ -211,8 +236,8 @@ A2UIVerse speaks the A2UI protocol at v1.0 and the A2A protocol at 0.3 and 1.0, 
 
 ## Where it's headed
 
-- **A proposal to the A2UI community**: the deviations the [protocol delta register](SPEC.md#protocol-delta-register-seed) tags as upstream candidates, written up for upstream, with a guide to bringing your own agent.
-- **The apps' agents on Claude**, once the kit's three limits on it are fixed.
+1. Agents on transports other than A2A joining A2UIVerse.
+2. A guide to bringing your own agent.
 
 ## Feedback
 
@@ -222,4 +247,4 @@ A2UIVerse is in active development and isn't done. Feedback from anyone interest
 
 MIT. See [LICENSE](LICENSE).
 
-A2UIVerse is an independent project, not affiliated with or endorsed by GitHub, Google, Linear or CircleCI. Their product names identify the services the apps connect to and are trademarks of their owners.
+A2UIVerse is an independent project, not affiliated with or endorsed by GitHub, Google, Linear, CircleCI, Anthropic, Meta, or the Vue and Svelte projects. Their product names and logos identify the services the apps connect to, the models A2UIVerse calls and the frameworks the catalogs are written in, and are trademarks of their owners.
