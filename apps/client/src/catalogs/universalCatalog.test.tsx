@@ -4,8 +4,8 @@
  * `@a2ui/react` with its bound values and its children, each element under its build's tag; two
  * builds of it, and its twin under a second catalog id that gives the same tags, drawn side by side.
  *
- * And finding 57: the no-Lit element of upstream's guide to universal components, as the guide
- * writes it, is never handed the `context` it waits for by `@a2ui/react` 0.17.1, which assigns
+ * And the no-Lit element of upstream's guide to universal components, as the guide wrote it
+ * before its pull request 4601, is never handed the `context` it waits for by `@a2ui/react` 0.17.1, which assigns
  * `node` alone, so it binds nothing.
  */
 import {readFileSync} from 'node:fs';
@@ -187,7 +187,7 @@ Object.defineProperty(GuideStatBadge.prototype, 'node', {
   },
 });
 
-describe('finding 57: the guide’s no-Lit element under `@a2ui/react` 0.17.1', () => {
+describe('the guide’s no-Lit element as it was written before pull request 4601, under `@a2ui/react` 0.17.1', () => {
   it('is handed `node`, never `context`, and binds nothing', async () => {
     const catalog = new Catalog<ReactCatalogComponent>(
       'urn:catalog:guide',
