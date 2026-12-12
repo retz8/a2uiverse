@@ -43,6 +43,7 @@ A few words used below:
 - **Every question kept.** A past answer still works like a browser tab, and asking from it starts a branch on the trail.
 - **Back and forward inside each app.** Each app keeps its own history in its slot, and going back restores the merged view too.
 
+<div align="center">
 <table>
   <tr>
     <td align="center" valign="top"><img src="docs/images/trail-hover-preview.png" width="420" alt="The trail drawer, four questions on two branches, its live entry hovered and previewed"></td>
@@ -53,6 +54,7 @@ A few words used below:
     <td align="center"><sub>Back and forward in CircleCI's slot.</sub></td>
   </tr>
 </table>
+</div>
 
 More in the [client](docs/design/client.md), [orchestrator](docs/design/orchestrator.md) and [synthesis](docs/design/synthesis.md) design docs.
 
