@@ -1823,16 +1823,16 @@ describe('an agent on another A2UI version at publish (task-21.15 decisions 1, 2
     expect(answer.findings).toEqual(['the answer paints nothing: no createSurface']);
   });
 
-  test('an artifact packed for 0.16.1-v1.0, the runtime before 0.17.0, refused by name (task-22.2 decision 3)', async () => {
+  test('an artifact packed for 0.17.0-v1.0, the runtime before 0.18.0, refused by name (task-22.2 decision 3)', async () => {
     const {marketplace, cards} = await made();
     await claimed(marketplace);
     const agent = await agentOf();
-    const old = await fixtureArtifact(CAT, {hostInterface: '0.16.1-v1.0'});
+    const old = await fixtureArtifact(CAT, {hostInterface: '0.17.0-v1.0'});
     const answer = refused(
       await marketplace.publish('acme', body('shop', cards.serve(agent.card), [old])),
     );
     expect(answer.findings).toEqual([
-      `catalog artifact 1 (${CAT}): host interface "0.16.1-v1.0" is not one the platform supplies (it supplies "0.17.0-v1.0")`,
+      `catalog artifact 1 (${CAT}): host interface "0.17.0-v1.0" is not one the platform supplies (it supplies "0.18.0-v1.0")`,
     ]);
     expect(agent.requests).toEqual([]);
   });
@@ -1846,7 +1846,7 @@ describe('an agent on another A2UI version at publish (task-21.15 decisions 1, 2
       await marketplace.publish('acme', body('shop', cards.serve(agent.card), [old])),
     );
     expect(answer.findings).toEqual([
-      `catalog artifact 1 (${CAT}): host interface "0.16.1" is not one the platform supplies (it supplies "0.17.0-v1.0")`,
+      `catalog artifact 1 (${CAT}): host interface "0.16.1" is not one the platform supplies (it supplies "0.18.0-v1.0")`,
     ]);
     expect(agent.requests).toEqual([]);
   });
@@ -1916,12 +1916,12 @@ describe('the held catalog rows and the listings from before the flip (task-21.1
       await marketplace.publish('acme', body('shop', cards.serve(agent.card))),
     );
     expect(answer.findings).toEqual([
-      `the card declares catalog ${JSON.stringify(CAT)} but no artifact for it was handed, and the build the marketplace holds for it is packed for host interface "0.16.1", while the platform supplies "0.17.0-v1.0"`,
+      `the card declares catalog ${JSON.stringify(CAT)} but no artifact for it was handed, and the build the marketplace holds for it is packed for host interface "0.16.1", while the platform supplies "0.18.0-v1.0"`,
     ]);
     expect(agent.requests).toEqual([]);
   });
 
-  test('the same id held at a build packed for 0.17.0-v1.0 is covered', async () => {
+  test('the same id held at a build packed for 0.18.0-v1.0 is covered', async () => {
     const {marketplace, cards} = await made();
     await claimed(marketplace);
     const first = await agentOf();

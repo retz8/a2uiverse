@@ -840,7 +840,7 @@ var HOST_EXPORTS = {
 var A2UI_EXTENSION_BASE = "https://a2ui.org/a2a-extension/a2ui/";
 var A2UI_EXTENSION_URI = `${A2UI_EXTENSION_BASE}v${A2UI_VERSION}`;
 var A2UI_RENDERER_CAPABILITIES_KEY = "a2uiRendererCapabilities";
-var HOST_INTERFACE_VERSION = `0.17.0-v${A2UI_VERSION}`;
+var HOST_INTERFACE_VERSION = `0.18.0-v${A2UI_VERSION}`;
 var SUPPORTED_HOST_INTERFACES = [HOST_INTERFACE_VERSION];
 function checkHostInterface(version, supported = SUPPORTED_HOST_INTERFACES) {
   if (supported.includes(version))
@@ -1130,7 +1130,7 @@ var ARTIFACT_DESCRIPTOR_SCHEMA = {
     hostInterface: {
       type: "string",
       pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+(-v[0-9]+\\.[0-9]+)?$",
-      description: "The host-module interface the entry was built against, by name: the A2UI runtime release the host lends and the A2UI version its entry points speak, as 0.17.0-v1.0."
+      description: "The host-module interface the entry was built against, by name: the A2UI runtime release the host lends and the A2UI version its entry points speak, as 0.18.0-v1.0."
     },
     files: {
       type: "object",

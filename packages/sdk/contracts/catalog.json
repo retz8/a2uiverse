@@ -19,7 +19,7 @@
     "rule": "A catalog package's entry exports CATALOG, a Catalog from @a2ui/web_core built for @a2ui/react's React catalog model; its id is the catalog id. An entry of CATALOG is drawn in React or carries an element class and a tag name. The catalog registers no element of an entry: the client registers each under a tag name of the build's own when it loads the build. The catalog makes an entry's element by the tag name its entry carries, and names the tag it gave nowhere in its styles or code. The catalog may put classes and attributes of its own on its frame, the nearest ancestor of what it draws that carries data-catalog-build. A tap on a merged view's cell lands on an entry's element where the element gives its node back and stands outside every closed shadow root, and elsewhere on the nearest element that does. Provider, when exported, is a React component taking children — the one Provider of SPEC §9.2, wrapping every fragment of the catalog; absent, a passthrough wraps them. Every other export is ignored."
   },
   "hostInterfaces": {
-    "0.17.0-v1.0": {
+    "0.18.0-v1.0": {
       "global": "__a2uiverse_host__",
       "specifiers": [
         "react",
@@ -32,7 +32,7 @@
         "@a2ui/web_core/catalogs/basic/v1"
       ],
       "stylesheetLoader": "loadStylesheet",
-      "rule": "The client registers one object under the global before any artifact loads: its version, the module namespace of each specifier — the client's own instances — and loadStylesheet, which loads a stylesheet by URL once. An artifact reaches the host singletons only through it: Stellify, the pack tool, rewrites each import of a specifier to a read from the interface and each stylesheet import to a load through it, and refuses any other specifier under a host package. Named by the A2UI runtime release the host lends, the release of @a2ui/react and @a2ui/web_core, and the A2UI version its entry points speak; an artifact built against an interface the platform does not supply, one named 0.16.1-v1.0 among them, is refused by name at publish, at install and at load. A catalog importing from the @a2ui/web_core root or from @a2ui/web_core/universal is refused at pack."
+      "rule": "The client registers one object under the global before any artifact loads: its version, the module namespace of each specifier — the client's own instances — and loadStylesheet, which loads a stylesheet by URL once. An artifact reaches the host singletons only through it: Stellify, the pack tool, rewrites each import of a specifier to a read from the interface and each stylesheet import to a load through it, and refuses any other specifier under a host package. Named by the A2UI runtime release the host lends, the release of @a2ui/web_core, which @a2ui/react 0.17.1 is released beside, and the A2UI version its entry points speak; an artifact built against an interface the platform does not supply, one named 0.17.0-v1.0 among them, is refused by name at publish, at install and at load. A catalog importing from the @a2ui/web_core root or from @a2ui/web_core/universal is refused at pack."
     }
   },
   "artifact": {

@@ -241,14 +241,14 @@ describe('install', () => {
     test('a host interface the platform does not supply', async () => {
       const artifact = await fixtureArtifact(GMAIL, {hostInterface: '1.0.0'});
       expect(await refused({card: {catalogs: [GMAIL]}, catalogs: [artifact]})).toEqual([
-        `catalog artifact 1 (${GMAIL}): host interface "1.0.0" is not one the platform supplies (it supplies "0.17.0-v1.0")`,
+        `catalog artifact 1 (${GMAIL}): host interface "1.0.0" is not one the platform supplies (it supplies "0.18.0-v1.0")`,
       ]);
     });
 
-    test('an artifact packed for 0.16.1-v1.0, the runtime before 0.17.0, refused by name (task-22.2 decision 3)', async () => {
-      const artifact = await fixtureArtifact(GMAIL, {hostInterface: '0.16.1-v1.0'});
+    test('an artifact packed for 0.17.0-v1.0, the runtime before 0.18.0, refused by name (task-22.2 decision 3)', async () => {
+      const artifact = await fixtureArtifact(GMAIL, {hostInterface: '0.17.0-v1.0'});
       expect(await refused({card: {catalogs: [GMAIL]}, catalogs: [artifact]})).toEqual([
-        `catalog artifact 1 (${GMAIL}): host interface "0.16.1-v1.0" is not one the platform supplies (it supplies "0.17.0-v1.0")`,
+        `catalog artifact 1 (${GMAIL}): host interface "0.17.0-v1.0" is not one the platform supplies (it supplies "0.18.0-v1.0")`,
       ]);
     });
 

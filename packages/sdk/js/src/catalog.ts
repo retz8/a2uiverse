@@ -97,14 +97,15 @@ export function checkCatalogExports(
 // --- The host-module interface ----------------------------------------------------------------
 
 /**
- * The one interface lent today, named by the A2UI runtime release it lends — `@a2ui/react` and
- * `@a2ui/web_core` — and the A2UI version its entry points speak (task-21.10 decision 11).
+ * The one interface lent today, named by the A2UI runtime release it lends — the release of
+ * `@a2ui/web_core`, which `@a2ui/react` 0.17.1 is released beside — and the A2UI version its entry
+ * points speak (task-21.10 decision 11).
  */
-export const HOST_INTERFACE_VERSION = `0.17.0-v${A2UI_VERSION}`;
+export const HOST_INTERFACE_VERSION = `0.18.0-v${A2UI_VERSION}`;
 
 /**
  * The host interfaces the platform supplies, by name: an artifact built against another — one
- * packed for `0.16.1-v1.0`, the runtime before 0.17.0, among them — is refused at publish, at
+ * packed for `0.17.0-v1.0`, the runtime before 0.18.0, among them — is refused at publish, at
  * install (task-11.4 decision 4) and at load.
  */
 export const SUPPORTED_HOST_INTERFACES: readonly string[] = [HOST_INTERFACE_VERSION];

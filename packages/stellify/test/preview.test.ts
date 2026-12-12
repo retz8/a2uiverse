@@ -1022,19 +1022,19 @@ describe('preview of an agent on another A2UI version (task-21.15 decisions 1, 2
   });
 });
 
-/** The star artifact as it was packed for host-module interface `0.16.1-v1.0`, before the runtime moved to 0.17.0: its descriptor alone changed. */
+/** The star artifact as it was packed for host-module interface `0.17.0-v1.0`, before the runtime moved to 0.18.0: its descriptor alone changed. */
 const packedForOld = (files: ReadonlyMap<string, Uint8Array>): Map<string, Uint8Array> => {
   const descriptor = JSON.parse(new TextDecoder().decode(files.get(ARTIFACT_DESCRIPTOR_FILE)!));
   return new Map(files).set(
     ARTIFACT_DESCRIPTOR_FILE,
     new TextEncoder().encode(
-      `${JSON.stringify({...descriptor, hostInterface: '0.16.1-v1.0'}, null, 2)}\n`,
+      `${JSON.stringify({...descriptor, hostInterface: '0.17.0-v1.0'}, null, 2)}\n`,
     ),
   );
 };
 
-describe('a catalog held, or handed, at a build packed for 0.16.1-v1.0 (task-21.15 decision 4, task-22.2 decision 3)', () => {
-  test('an artifact packed for 0.16.1-v1.0 is refused by name, nothing sent', async () => {
+describe('a catalog held, or handed, at a build packed for 0.17.0-v1.0 (task-21.15 decision 4, task-22.2 decision 3)', () => {
+  test('an artifact packed for 0.17.0-v1.0 is refused by name, nothing sent', async () => {
     agent = await startFakeAgent();
     const result = await preview({
       appId: 'star',
@@ -1042,12 +1042,12 @@ describe('a catalog held, or handed, at a build packed for 0.16.1-v1.0 (task-21.
       catalogs: [packedForOld(star)],
     });
     expect(result.findings).toEqual([
-      `catalog artifact 1 (${STAR_CATALOG_ID}): host interface "0.16.1-v1.0" is not one the platform supplies (it supplies "0.17.0-v1.0")`,
+      `catalog artifact 1 (${STAR_CATALOG_ID}): host interface "0.17.0-v1.0" is not one the platform supplies (it supplies "0.18.0-v1.0")`,
     ]);
     expect(agent.requests).toEqual([]);
   });
 
-  test('a held row at a build packed for 0.16.1-v1.0 is not resolved, a note saying why', async () => {
+  test('a held row at a build packed for 0.17.0-v1.0 is not resolved, a note saying why', async () => {
     const old = packedForOld(star);
     const oldId = await artifactIdOf(old.get(ARTIFACT_DESCRIPTOR_FILE)!);
     agent = await startFakeAgent();
@@ -1062,9 +1062,9 @@ describe('a catalog held, or handed, at a build packed for 0.16.1-v1.0 (task-21.
       marketplace: marketplace.url,
       publisher: 'acme',
     });
-    expect(result.notes).toEqual([heldElsewhereNote(STAR_CATALOG_ID, '0.16.1-v1.0')]);
+    expect(result.notes).toEqual([heldElsewhereNote(STAR_CATALOG_ID, '0.17.0-v1.0')]);
     expect(result.notes[0]).toBe(
-      `the marketplace holds catalog "${STAR_CATALOG_ID}" at a build packed for host interface "0.16.1-v1.0", while the platform supplies "0.17.0-v1.0": it is not resolved, and publish takes a new build of it`,
+      `the marketplace holds catalog "${STAR_CATALOG_ID}" at a build packed for host interface "0.17.0-v1.0", while the platform supplies "0.18.0-v1.0": it is not resolved, and publish takes a new build of it`,
     );
     expect(result.findings).toEqual([
       `surface "s1": no schema for catalog ${JSON.stringify(STAR_CATALOG_ID)}`,

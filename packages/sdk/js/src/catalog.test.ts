@@ -321,25 +321,25 @@ describe('the app id', () => {
 
 describe('the host interface an artifact was built against (task-21.10 decision 11)', () => {
   test('one the platform supplies passes: named by the release and the A2UI version it lends', () => {
-    expect(SUPPORTED_HOST_INTERFACES).toEqual(['0.17.0-v1.0']);
-    expect(checkHostInterface('0.17.0-v1.0')).toEqual([]);
+    expect(SUPPORTED_HOST_INTERFACES).toEqual(['0.18.0-v1.0']);
+    expect(checkHostInterface('0.18.0-v1.0')).toEqual([]);
   });
 
-  test('an artifact packed for 0.16.1-v1.0, the runtime before 0.17.0, is refused by name (task-22.2 decision 3)', () => {
-    expect(checkHostInterface('0.16.1-v1.0')).toEqual([
-      'host interface "0.16.1-v1.0" is not one the platform supplies (it supplies "0.17.0-v1.0")',
+  test('an artifact packed for 0.17.0-v1.0, the runtime before 0.18.0, is refused by name (task-22.2 decision 3)', () => {
+    expect(checkHostInterface('0.17.0-v1.0')).toEqual([
+      'host interface "0.17.0-v1.0" is not one the platform supplies (it supplies "0.18.0-v1.0")',
     ]);
   });
 
   test('an artifact packed for 0.16.1, the v0.9 entry points, is refused by name', () => {
     expect(checkHostInterface('0.16.1')).toEqual([
-      'host interface "0.16.1" is not one the platform supplies (it supplies "0.17.0-v1.0")',
+      'host interface "0.16.1" is not one the platform supplies (it supplies "0.18.0-v1.0")',
     ]);
   });
 
   test('any other is refused, naming what the platform supplies', () => {
     expect(checkHostInterface('0.14.0')).toEqual([
-      'host interface "0.14.0" is not one the platform supplies (it supplies "0.17.0-v1.0")',
+      'host interface "0.14.0" is not one the platform supplies (it supplies "0.18.0-v1.0")',
     ]);
   });
 });

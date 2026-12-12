@@ -24,12 +24,12 @@ describe('packing the fixture catalog', () => {
     const dir = copyFixture();
     const result = await stellify(dir);
     expect(result.findings).toEqual([]);
-    expect(toolVersion).toBe('0.15.0');
+    expect(toolVersion).toBe('0.16.0');
     expect(result.descriptor).toEqual({
       catalogId: CATALOG_ID,
       entry: 'index.js',
       schema: 'catalog.json',
-      hostInterface: '0.17.0-v1.0',
+      hostInterface: '0.18.0-v1.0',
       files: expect.any(Object),
       package: {name: 'star-catalog', version: '1.2.3'},
       packedBy: {tool: '@a2uiverse/stellify', version: toolVersion},
