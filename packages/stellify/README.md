@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/stellify-mark-dark.svg">
-  <img alt="Stellify's mark: a rounded box, its corner turning into a four-pointed star, a small star beside it" src="../../docs/images/stellify-mark.svg" width="64">
-</picture>
+<img alt="Stellify's mark: a gold star on a night-blue disc, ringed by an orbit" src="../../docs/images/stellify-mark.svg" width="72">
 
 # @a2uiverse/stellify
 
