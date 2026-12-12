@@ -378,6 +378,10 @@ processor, validator, and catalog parity across SDKs", merged 2026-10-01) moved 
 `@a2ui/angular`'s `toWebComponent` cannot be rendered by `@a2ui/react`: the element throws at
 connect, the error reaches the window, React carries on, and the element stays empty.
 
+**Reported:** `a2ui-project/a2ui` issue
+[#4755](https://github.com/a2ui-project/a2ui/issues/4755), PR
+[#4756](https://github.com/a2ui-project/a2ui/pull/4756) (in review).
+
 ### Issue
 
 `WebComponentNode` creates a universal element with `React.createElement(tagName, {ref})` and
@@ -416,13 +420,18 @@ logs `connectedCallback (node UNSET, context UNSET)` before `node set (isConnect
 
 ### Fix
 
-Either side. In `@a2ui/react`, pass `node` as a prop at create,
-`React.createElement(implementation.tagName, {ref: setRef, node}, children)`. React 19 assigns a
-non-attribute prop on a custom element as a property before insertion (measured on React 19.3.1:
-`node set (isConnected=false)`, then `connectedCallback (node SET)`); the tag is defined before the
-create, so the element is upgraded when the property lands. Or in `@a2ui/angular`, `connectedCallback`
-returns instead of throwing when neither `node` nor `context` is set, and the `node` and `context`
-setters mount when `isConnected && !componentRef`.
+In `@a2ui/angular`: `connectedCallback` returns instead of throwing when neither `node` nor `context`
+is set, and the `node` and `context` setters mount when `isConnected && !componentRef`. Passing `node`
+as a prop at create in `@a2ui/react`,
+`React.createElement(implementation.tagName, {ref: setRef, node}, children)`, works on React 19 only:
+React 19 assigns it as a property before insertion (`node set (isConnected=false)`, then
+`connectedCallback (node SET)`), React 18 sets it as an attribute and the element never gets `node`
+(measured on React 18.3.1: `connectedCallback (node UNSET)` alone), and `@a2ui/react`'s peer range
+includes React 17 and 18.
+
+PR #4756 makes the `@a2ui/angular` change. It also moves the injector lookup after the `node`/`context`
+check, so an element mounted on a late `node` resolves its injector from the node's surface group, and
+the setters mount by running `connectedCallback`.
 
 ## 25. `@a2ui/angular` swaps web_core's signal implementation for the whole module, so no other renderer can share that web_core (@a2ui/angular, web_core)
 
