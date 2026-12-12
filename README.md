@@ -37,8 +37,11 @@ A few words used below:
 
 ### Many agents on one screen
 
-- **One question, one screen.** Ask in words from the palette (`⌘K`). A2UIVerse picks the apps that hold the answer and asks them all at once. Each fills its slot in its own design system: GitHub in Primer, Gmail in Material 3.
-- **A merged view.** When the answers can be joined, a table on top puts them together: on one timeline, or a Linear issue, its pull request and its CI run on one row. A model writes it as formulas over the apps' data, so it stays live with no further model call.
+- **One question, one screen.** Ask in words from the palette (`⌘K`). A2UIVerse picks the apps that hold the answer, asks them all at once, and lays out the screen before any of them answers.
+- **Each app in its own design system.** Every answer is an A2UI surface drawn with that app's own catalog: GitHub in Primer, Gmail in Material 3, and the shell in A2UI's basic catalog, side by side in one renderer.
+- **Each app's data kept apart.** Every surface id is prefixed with the app that painted it, and no app sees another app's data model. Only the shell reads across them.
+- **A merged view, where the model writes formulas, never values.** When the answers can be joined, a table on top puts them together: on one timeline, or a Linear issue, its pull request and its CI run on one row. The model writes each cell as a formula pointing into one app's data model, like a spreadsheet cell pointing at another sheet. The browser computes every value from the formulas, and again whenever an app's data changes, with no further model call.
+- **Every join checked.** Each formula and each join is checked against the apps' data before the view is shown, and checked again as the data changes. A join that stops holding is marked on screen. The rows appear one by one as the model writes them, each checked first.
 - **Honest when an app is slow or fails.** A failed app says why in its slot and offers Retry, and the rest of the screen carries on. A late app still fills its slot.
 - **Every question kept.** A past answer still works like a browser tab, and asking from it starts a branch on the trail.
 - **Back and forward inside each app.** Each app keeps its own history in its slot, and going back restores the merged view too.
