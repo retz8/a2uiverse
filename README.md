@@ -203,11 +203,11 @@ A2UIVerse speaks the A2UI protocol at v1.0 and the A2A protocol at 0.3 and 1.0, 
 | ---------------- | ------- | ------------------------------------------------------------------------------------------------------------ |
 | `@a2ui/web_core` | 0.18.0  | the client, the orchestrator, the sdk, Stellify and the shell catalog; lent to the apps' catalogs at runtime |
 | `@a2ui/react`    | 0.17.1  | the client and the shell catalog; lent to the apps' catalogs at runtime                                      |
-| `a2ui-agent-sdk` | 0.14.1  | the agent kit in `a2uiverse-apps`                                                                            |
-| `a2ui-core`      | 0.9.0   | the agent kit                                                                                                |
-| `a2ui-a2a`       | 0.5.0   | the agent kit                                                                                                |
+| `a2ui-agent-sdk` | 0.14.1  | `a2ui-agent-kit`, the Python package every app's agent is built on, in `a2uiverse-apps`                      |
+| `a2ui-core`      | 0.9.0   | `a2ui-agent-kit`                                                                                             |
+| `a2ui-a2a`       | 0.5.0   | `a2ui-agent-kit`                                                                                             |
 | `@a2a-js/sdk`    | 1.3.0   | the client, the orchestrator, the marketplace and Stellify                                                   |
-| `a2a-sdk`        | 1.4.1   | the agent kit                                                                                                |
+| `a2a-sdk`        | 1.4.1   | `a2ui-agent-kit`                                                                                             |
 
 ## Where it's headed
 
