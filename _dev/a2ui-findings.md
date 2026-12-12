@@ -8,7 +8,7 @@ reproducible against upstream artifacts only.
 
 ## 5. Dynamic prop types other than `DynamicBoolean` are unenforced claims (web_core generic binder / DataContext)
 
-**Component:** at `f30d0c1bf`, the commit `@a2ui/web_core` 0.17.0 was released from:
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 was released from:
 `ResolveA2uiProp` (line 1138) and `bindDynamicValue` (line 1359) in
 `typescript/core/web_core/src/resolution/generic-binder.ts`, and `DataContext.resolveDynamicValue`
 in `typescript/core/web_core/src/resolution/data-context.ts`, line 638.
@@ -37,10 +37,10 @@ others: the scraper marks a `DynamicBoolean` prop `{type: 'DYNAMIC', isBoolean: 
 
 Components compensate one at a time, with branches TypeScript considers unreachable:
 
-| site (at `f30d0c1bf`, `typescript/core/web_core/src/universal/basic_catalog/components/`, which the v1.0 basic catalog draws with) | declared type | written guard |
+| site (at `242488183`, `typescript/core/web_core/src/universal/basic_catalog/components/`, which the v1.0 basic catalog draws with) | declared type | written guard |
 | --- | --- | --- |
 | `Text.ts:122` | `string` | `typeof props.text === 'string' ? props.text : String(props.text ?? '')` |
-| `ChoicePicker.ts:177-181` | `string[]` | `Array.isArray(rawVal) ? (rawVal as string[]) : typeof rawVal === 'string' ? [rawVal] : []` |
+| `ChoicePicker.ts:176-180` | `string[]` | `Array.isArray(rawVal) ? (rawVal as string[]) : typeof rawVal === 'string' ? [rawVal] : []` |
 | `DateTimeInput.ts:156` | `string` | `typeof props.min === 'string' ? props.min : props.min ? String(props.min) : ''` |
 
 ### Reproduction
@@ -49,7 +49,7 @@ A component in a catalog at `1.0` declaring `s: DynamicStringSchema`, `n: Dynami
 `b: DynamicBooleanSchema` and `l: DynamicStringListSchema` from `@a2ui/web_core/v1_0`, over the
 data model `{num: 42, str: 'abc'}`, `s` bound to `{"@path": "/num"}` and the other three to
 `{"@path": "/str"}`: the binder's props hold `s` as the number `42`, `n` and `l` as the string
-`'abc'`, and `b` as `false`. Run on 2026-12-02 on `@a2ui/web_core` 0.17.0.
+`'abc'`, and `b` as `false`. Run on 2026-12-12 on `@a2ui/web_core` 0.18.0.
 
 ### Fix
 
@@ -62,7 +62,7 @@ applied for the boolean. Three changes in `@a2ui/web_core`:
    `isDynamicBooleanSchema` already reads `DynamicBoolean`'s.
 2. **Coercions beside `coerceDynamicBoolean`** implementing the rest of the blueprint table, aligned
    with the protocol's §"Type conversion" and the existing `coerceToString`
-   (`typescript/core/web_core/src/common/basic_functions.ts`, line 90):
+   (`typescript/core/web_core/src/common/basic_functions.ts`, line 95):
    - `string`: null/undefined → `""`; number/boolean → `String()`; object/array → JSON
      stringify
    - `number`: number as-is; numeric string → parsed; anything else → `0`
@@ -101,7 +101,7 @@ Swift cores, and links no issue.
 
 ## 18. Every React component renders inside an element of its own (@a2ui/react)
 
-**Component:** `@a2ui/react` 0.17.0, at `f30d0c1bf`, the commit it was released from: each
+**Component:** `@a2ui/react` 0.17.1, at `242488183`, the commit it was released from: each
 component is hosted in a custom element named `a2ui-react-<name>`
 (`typescript/renderers/react/src/catalog/to_web_component.tsx`, line 33), styled
 `display: contents` (`typescript/renderers/react/src/catalog/react_host_element.ts`, line 55),
@@ -158,12 +158,12 @@ they build; Primer's lists keep an item's `<li>` inside its host, inside the lis
 
 ## 20. A catalog written in zod over web_core's v0.9 common types warns in the console at each prop built on them, when its document is written (web_core schema serializer)
 
-**Component:** at `f30d0c1bf`, the commit `@a2ui/web_core` 0.17.0 was released from:
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 was released from:
 `typescript/core/web_core/src/catalog/schema_serializer.ts`: `zodToUnbundledJson` (line 282)
 converts a component schema with `zod-to-json-schema` under `$refStrategy: 'none'` (line 292), its
 only `override` the exclusive-union one (line 293), and only then rewrites a `REF:`-marked schema to
 its `$ref` (`rewriteRefMarkers`, called at line 297); `typescript/core/web_core/src/catalog/types.ts`:
-`Catalog.validationSchema` (line 587) and `Catalog.toJson` (line 624) each write it once per catalog
+`Catalog.validationSchema` (line 604) and `Catalog.toJson` (line 641) each write it once per catalog
 and keep the result. The recursion it walks is v0.9's: `FunctionCallSchema` in
 `typescript/core/web_core/src/v0_9/schema/common-types.ts`, line 57, holds `DynamicValueSchema` in
 its `args`; v1.0's, in `src/v1_0/schema/common-types.ts`, line 66, takes any value there and holds
@@ -211,7 +211,7 @@ labels.toJson().components.Label.properties.text;
 // {"$ref": "common_types.json#/$defs/DynamicString", "description": "Represents a string"}
 ```
 
-Run on 2026-12-02 on `@a2ui/web_core` 0.17.0. The same code over `@a2ui/web_core/v1_0` and the v1.0 basic catalog logs
+Run on 2026-12-12 on `@a2ui/web_core` 0.18.0. The same code over `@a2ui/web_core/v1_0` and the v1.0 basic catalog logs
 nothing, at `toJson()`, at `validationSchema`, or at `getRendererCapabilities` with inline catalogs
 at `1.0`.
 
@@ -236,7 +236,7 @@ JSON prompt: list common types once instead of bundling them into every catalog 
 
 ## 21. Parts of the basic catalog's look no token reaches (web_core basic catalog)
 
-**Component:** at `f30d0c1bf`, the commit `@a2ui/web_core` 0.17.0 was released from, in the
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 was released from, in the
 components the v1.0 basic catalog draws with:
 `typescript/core/web_core/src/universal/basic_catalog/components/Button.ts` (its tokens, lines
 29–56; its styles, lines 57–99) and `Text.ts` (the caption's `<em>`, line 164; its tokens, lines
@@ -307,11 +307,11 @@ the components document. No issue or PR names these four.
 
 ## 22. The comment on `A2uiStateError` names missing surfaces, which the processor throws as integrity failures (web_core)
 
-**Component:** at `f30d0c1bf`, the commit `@a2ui/web_core` 0.17.0 was released from:
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 was released from:
 `typescript/core/web_core/src/errors.ts`: `A2uiStateError` (line 157), its comment (line 155) "Error thrown
 for structural issues in the UI tree (missing surfaces, duplicate components)", and `A2uiIntegrityError`
 (line 191), a subclass of `A2uiValidationError`; `typescript/core/web_core/src/processing/message-processor.ts`:
-a surface created twice (line 1255) and an operation naming no surface (lines 1816 and 1844), each thrown as
+a surface created twice (line 1255) and an operation naming no surface (lines 1818 and 1846), each thrown as
 `A2uiIntegrityError`.
 
 **Severity:** documentation — a host reading the error classes catches the wrong one for a missing or a
@@ -343,7 +343,7 @@ processor.processMessages([create, create]);
 
 An `updateComponents` or an `updateDataModel` naming no surface throws `A2uiIntegrityError: Surface not
 found for message: nope`, and an `updateComponents` giving `root` twice `A2uiIntegrityError: Duplicate
-component ID: 'root'`, alike. Run on 2026-12-02 on `@a2ui/web_core` 0.17.0.
+component ID: 'root'`, alike. Run on 2026-12-12 on `@a2ui/web_core` 0.18.0.
 
 ### Fix
 
@@ -364,76 +364,15 @@ processor, validator, and catalog parity across SDKs", merged 2026-10-01) moved 
 
 ---
 
-## 23. The restaurant finder reads every streamed reply twice (samples/agent/adk)
-
-**Component:** `samples/agent/adk/restaurant_finder/agent.py` at `f30d0c1bf`, the commit the pinned
-releases were released from: `token_stream` inside `RestaurantAgent.stream` (line 288), which feeds
-`stream_response_to_parts` (`python/a2ui_a2a/src/a2ui/a2a/parts.py`, line 374). The same reader is in
-`samples/agent/adk/custom-components-example/agent.py` (line 506). Both samples run A2UI v0.8 and v0.9
-alone (`restaurant_finder/agent.py`, line 77; `custom-components-example/agent.py`, line 133). Run on
-`google-adk` 2.3.0 and `gemini-3.6-flash`, the sample's default model.
-
-**Severity:** behaviour — every first answer fails the sample's own stream check and is generated again,
-and every answer is painted twice.
-
-### Issue
-
-Under `StreamingMode.SSE`, ADK's runner yields each chunk of a model reply as an event marked `partial`,
-then the whole reply once more as one event that is not: `google/adk/utils/streaming_utils.py` marks every
-chunk `partial = True` (line 308), and `StreamingResponseAggregator.close()` returns the aggregated
-response (line 348). `token_stream` yields the text of every event that has content, partial or not, so the
-response stream reads each reply twice.
-
-A first answer creates its surface, and the second reading creates it again: the stream raises
-`Surface default already exists`, the sample logs `A2UI stream failed` and runs the whole request again.
-The retry's reply opens with `deleteSurface`, so its second reading passes. A first question therefore pays
-a second model run, and the client receives the first attempt's surface, its deletion, and the retry's
-paint twice. A later answer that opens with `deleteSurface` passes and is painted twice.
-
-### Reproduction
-
-Run the sample as its README says, then:
-
-```bash
-curl -N http://localhost:10002 -H 'Content-Type: application/json' \
-  -H 'X-A2A-Extensions: https://a2ui.org/a2a-extension/a2ui/v0.9' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"message/stream","params":{"message":{"kind":"message","role":"user","messageId":"1","parts":[{"kind":"text","text":"Find me an Italian restaurant in New York"}]}}}'
-```
-
-The log reads `A2UI stream failed: Surface default already exists. (Attempt 1)`, then `Attempt 2/2`. The
-stream carries the first attempt's `createSurface` with its components and data; then the retry's text,
-`deleteSurface`, `createSurface`, components and data, chunk by chunk; then the same text, `deleteSurface`,
-`createSurface`, components and data again, in one burst before the last status. Run on 2026-11-29 from
-`../a2ui-upstream/` at `7a776e7a4`, with its own environment: the first question failed its first
-attempt this way, three `createSurface`s in one stream, and a `book_restaurant` press sent next in the
-same context passed its first attempt and carried its `deleteSurface`, `createSurface`, components and
-data twice.
-
-### Fix
-
-While streaming, read only the partial events: under `StreamingMode.SSE`, `token_stream` skips an event
-whose `partial` is false, since the reply it carries was already read chunk by chunk; under
-`StreamingMode.NONE`, where no event is partial, it reads every event. The same change applies to
-`custom-components-example`.
-
-A2UIVerse, on v1.0 alone, no longer meets it: the sample's card declares A2UI v0.8 and v0.9 and not
-v1.0, so A2UIVerse turns it away at install.
-
-### Prior art
-
-The reader came with PR [#918](https://github.com/a2ui-project/a2ui/pull/918) ("Streaming restaurant
-sample"). No issue or pull request on `a2ui-project/a2ui` names the doubled reading or the
-`already exists` retry, searched on 2026-10-31.
-
 ## 24. `@a2ui/react` hands a universal element its `node` after it is connected, and `@a2ui/angular`'s element wrapper throws at connect without it (@a2ui/react, @a2ui/angular)
 
-**Component:** `@a2ui/react` 0.17.0, `chunk-LQ2Y5H7D.js` line 434
+**Component:** `@a2ui/react` 0.17.1, `chunk-PEOFACEO.js` line 434
 (`React.createElement(implementation.tagName, {ref: setRef}, children)`) and line 418
 (`assign(element, nodeRef.current)`, which sets `element.node`, inside the ref callback); at
-`f30d0c1bf`, the commit the pinned releases were released from,
-`typescript/renderers/react/src/web_component_node.tsx:82-106`. `@a2ui/angular` 0.17.0,
-`fesm2022/a2ui-angular.mjs` lines 458-466 (`AngularWcHost.connectedCallback`); at `f30d0c1bf`,
-`typescript/renderers/angular/src/catalog/angular_wc_host.ts:186-246`.
+`242488183`, the commit the two were released from,
+`typescript/renderers/react/src/web_component_node.tsx:82-106`. `@a2ui/angular` 0.18.0,
+`fesm2022/a2ui-angular.mjs` lines 458-466 (`AngularWcHost.connectedCallback`); at `242488183`,
+`typescript/renderers/angular/src/catalog/angular_wc_host.ts:188-248`.
 
 **Severity:** interoperability — an Angular component wrapped as a universal element by
 `@a2ui/angular`'s `toWebComponent` cannot be rendered by `@a2ui/react`: the element throws at
@@ -455,9 +394,9 @@ node set (isConnected=true)
 not: `connectedCallback` throws
 `Cannot instantiate Web Component '<tag>': 'node' or 'context' must be set before the element is connected.`
 when neither is set, and its `node` and `context` setters only call `updateContext()`, which returns
-while `componentRef` is unset (`angular_wc_host.ts:299-348`), so nothing mounts later. Its own doc
+while `componentRef` is unset (`angular_wc_host.ts:301-350`), so nothing mounts later. Its own doc
 states the order it needs ("`context` must be set before the element is attached to the document",
-`angular_wc_host.ts:150-153`), and its own renderer keeps it: `ComponentHostComponent` mounts an
+`angular_wc_host.ts:152-155`), and its own renderer keeps it: `ComponentHostComponent` mounts an
 Angular-backed entry natively, not as its element (`core/component-host.component.ts:348-357`), and a
 universal container's `renderA2uiNode` sets `node` on the element it creates before Lit inserts it
 (`typescript/core/web_core/src/universal/render-a2ui-node.ts`, lines 45-54), so inside the Angular
@@ -487,14 +426,14 @@ setters mount when `isConnected && !componentRef`.
 
 ## 25. `@a2ui/angular` swaps web_core's signal implementation for the whole module, so no other renderer can share that web_core (@a2ui/angular, web_core)
 
-**Component:** `@a2ui/angular` 0.17.0, `fesm2022/a2ui-angular.mjs` line 161
+**Component:** `@a2ui/angular` 0.18.0, `fesm2022/a2ui-angular.mjs` line 161
 (`setSignalImplementation(angularSignalImpl)` in `initializeAngularReactivity`), called at line 174
 (`ComponentBinder`'s constructor), line 658 (`provideA2Ui`'s environment initializer) and line 667
-(`A2uiRendererService`'s constructor); at `f30d0c1bf`, the commit the pinned releases were released
+(`A2uiRendererService`'s constructor); at `242488183`, the commit it was released
 from, `typescript/renderers/angular/src/core/reactivity.ts:114-175`,
 `core/component-binder.service.ts:60`, `core/a2ui-renderer.service.ts:126`, and `provideA2Ui`
-registering it as an environment initializer (`:104-106`). `@a2ui/web_core` 0.17.0,
-`src/reactivity/signals.ts:52-59` at `f30d0c1bf`: the implementation is module-level state —
+registering it as an environment initializer (`:104-106`). `@a2ui/web_core` 0.18.0,
+`src/reactivity/signals.ts:52-59` at `242488183`: the implementation is module-level state —
 `let signalImpl`, `let getValueImpl`, … — read by every `signal`, `computed`, `effect`,
 `getValue`, `peekValue` and `setValue` in the module.
 
@@ -513,7 +452,7 @@ owns the page. Its own comment says so: "Switch web_core to Angular signals befo
 `computed` and `effect`" (`a2ui-renderer.service.ts:104-105`). The swap cannot be avoided from
 outside: `initializeAngularReactivity` runs in the constructors of `ComponentBinder` and
 `A2uiRendererService`, and `AngularWcHost` does `injector.get(ComponentBinder)` at connect
-(`angular_wc_host.ts:221`), so an Angular component packaged as a universal element and hosted by
+(`angular_wc_host.ts:223`), so an Angular component packaged as a universal element and hosted by
 another renderer performs it on first mount. Bundling a second web_core into the Angular package
 does not help either: `ComponentBinder.bindNode` reads `peekValue(node.props)`
 (`component-binder.service.ts:74`) on a node the host's web_core made, a Preact signal under the
@@ -547,11 +486,11 @@ kind.
 
 ## 26. Native Angular components reach their surface only through `A2uiRendererService`'s own processor, and leave no `node` on the DOM (@a2ui/angular)
 
-**Component:** `@a2ui/angular` 0.17.0, `fesm2022/a2ui-angular.mjs` line 839
+**Component:** `@a2ui/angular` 0.18.0, `fesm2022/a2ui-angular.mjs` line 839
 (`this.rendererService.surfaceGroup?.getSurface(surfaceId)` in the component host), line 674 (the
 service's own `new MessageProcessor(…)`), lines 927-952 (`setupAngularComponent`, setting nothing
 on the DOM) against 968-979 (`setupWebComponent`, setting `injector` and `node` on the element it
-creates); at `f30d0c1bf`, the commit the pinned releases were released from,
+creates); at `242488183`, the commit it was released from,
 `typescript/renderers/angular/src/core/component-host.component.ts:228, 270-272, 378-416, 445-459`,
 `core/a2ui-renderer.service.ts:125-145`. The native basic components are the v0.9 basic catalog's
 (`@a2ui/angular/v0_9`); the v1.0 `BasicCatalog` of `@a2ui/angular` draws each component as
@@ -602,7 +541,7 @@ entries, as `setupWebComponent` does for universal ones.
 
 ## 27. The extension specification names one URI per version; a card carrying several has only samples and a helper to go by (spec, samples/agent/adk, a2ui-a2a)
 
-**Component:** at `f30d0c1bf`, the commit the pinned releases were released from:
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 and `@a2ui/react` 0.17.1 were released from:
 `specification/v0_9/docs/a2ui_extension_specification.md`,
 `specification/v0_9_1/docs/a2ui_extension_specification.md` and
 `specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md`, line 11 ("The URI of this
@@ -632,7 +571,7 @@ The code assumes several:
 - `try_activate_a2ui_extension` "Activates the newest A2UI extension that the client requests and the
   agent advertises", matching URIs exactly. The conformance suite holds it to that
   (`conformance/extensions/a2a/a2a_integration.yaml`, `test_select_newest`, line 103).
-- The Python agent guide's "Multiple Version Support" (`python/a2ui_agent/agent_development.md`, line 586)
+- The Python agent guide's "Multiple Version Support" (`python/a2ui_agent/agent_development.md`, line 595)
   tells an agent to list each version in its card and negotiate through the helper.
 
 So the agent's half has a rule, in code and in a guide. The client's half has none, and two things follow:
@@ -717,7 +656,7 @@ No issue or pull request on `a2ui-project/a2ui` asks what a card with several en
 
 ## 28. The A2A extension specifications describe an A2A 0.3 part and name no A2A version (spec)
 
-**Component:** at `f30d0c1bf`, the commit the pinned releases were released from:
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 and `@a2ui/react` 0.17.1 were released from:
 `specification/v0_9/docs/a2ui_extension_specification.md` and
 `specification/v0_9_1/docs/a2ui_extension_specification.md`, lines 170 to 252 ("Data encoding");
 `specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md`, lines 175 to 257.
@@ -745,7 +684,7 @@ Two things follow that the text does not settle:
 
 No upstream text ties the encoding to an A2A version. At `8bf644a37`, `docs/public/concepts/actions.md`,
 line 413, did: "The use of a **list** in the `data` field was introduced in **A2A v1.0**. Earlier
-versions of the A2A protocol expect the `data` field to contain a single JSON object." At `f30d0c1bf`
+versions of the A2A protocol expect the `data` field to contain a single JSON object." At `242488183`
 the page is `docs/site/src/content/docs/concepts/actions-and-functions.mdx` and the sentence is gone.
 The extension specifications' examples still pair a list with `"kind": "data"`.
 
@@ -802,7 +741,7 @@ same. Neither changes the specification's text. No issue or pull request on
 
 ## 29. The list the specification requires in `data` is written by no upstream helper or agent SDK and read by no upstream agent (spec, a2ui-agent-sdk, @a2ui/agent, a2ui-a2a, samples)
 
-**Component:** at `f30d0c1bf`, the commit `@a2ui/web_core` 0.17.0 and `@a2ui/agent` 0.3.0 were
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 and `@a2ui/agent` 0.4.0 were
 released from: `specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md`, lines 181
 to 191, with the same text in the v0.9 and v0.9.1 files;
 `typescript/agents/a2ui_agent/src/rpc/renderer-to-agent-message-processor.ts`, `processMessage`
@@ -827,9 +766,9 @@ processing rules and both of its examples build on the list.
 
 The code at the same commit carries one message per part:
 
-1. `@a2ui/agent` 0.3.0's `RendererToAgentMessageProcessor.processMessage` refuses a list: "A renderer
+1. `@a2ui/agent` 0.4.0's `RendererToAgentMessageProcessor.processMessage` refuses a list: "A renderer
    message must be a JSON object, got an array."
-2. `a2ui-agent-sdk` 0.13.0's `RendererToAgentMessageProcessor.process_message` refuses one: "A
+2. `a2ui-agent-sdk` 0.14.1's `RendererToAgentMessageProcessor.process_message` refuses one: "A
    renderer-to-agent message must be an object, got list."
 3. `a2ui_a2a`'s `create_a2ui_parts` writes one message per part, and `get_a2ui_messages` documents
    it: "Each A2UI `DataPart` carries one A2UI message". On `a2a-sdk` 1.x, `get_a2ui_messages` reads a
@@ -853,8 +792,9 @@ here takes.
 
 ### Reproduction
 
-Run again on 2026-12-02 with `a2ui-a2a` 0.5.0, `a2ui-agent-sdk` 0.13.0 and `@a2ui/agent` 0.3.0 as
-published, the Python ones on `a2a-sdk` 0.3.26 and on 1.4.0, each message stamped `"1.0"`:
+Run again on 2026-12-02 with `a2ui-a2a` 0.5.0 as published, on `a2a-sdk` 0.3.26 and on 1.4.0, and on
+2026-12-12 with `a2ui-agent-sdk` 0.14.1 and `@a2ui/agent` 0.4.0 as published, each message stamped
+`"1.0"`:
 
 ```text
 a2ui_a2a create_a2ui_parts([create, delete]): 2 parts; ['dict', 'dict']   (on 0.3.26 and on 1.4.0)
@@ -899,7 +839,7 @@ closed once "the underlying libraries now all support lists in a data part". Iss
 [#234](https://github.com/a2ui-project/a2ui/issues/234) and
 [#549](https://github.com/a2ui-project/a2ui/issues/549), both closed, asked for a list of messages as
 one unit. At `8bf644a37`, `docs/public/concepts/actions.md`, line 413, said the list came with A2A
-v1.0; at `f30d0c1bf` the page is `docs/site/src/content/docs/concepts/actions-and-functions.mdx` and
+v1.0; at `242488183` the page is `docs/site/src/content/docs/concepts/actions-and-functions.mdx` and
 the sentence is gone. No issue or
 pull request reports that the helper, the agent SDKs' processors and the samples still carry one
 message per part (searched on 2026-11-13; and "DataPart array messages", "data part list of
@@ -909,7 +849,7 @@ messages", "MUST be an array of messages", "one message per part", on 2026-11-28
 
 ## 30. No source says whether an A2UI part rides a message or an artifact, and ADK's stock executor sends the last message's parts in both (spec, a2ui-adk)
 
-**Component:** at `f30d0c1bf`, the commit the pinned releases were released from: the three extension
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 and `@a2ui/react` 0.17.1 were released from: the three extension
 specifications' "Data encoding" sections; `python/a2ui_adk/tests/a2a/test_rpc_callback.py`, lines 667
 to 684; `samples/agent/node/restaurant_finder/src/a2a.ts`, lines 127 to 144;
 `samples/agent/adk/restaurant_finder/agent_executor.py`, lines 143 to 183;
@@ -1039,12 +979,12 @@ disagreeing, searched on 2026-11-13.
 
 ## 32. No way to put another build of a held catalog in a processor (web_core, Python core, Dart core, Swift core)
 
-**Component:** `MessageProcessor` at `f30d0c1bf`, the commit `@a2ui/web_core` 0.17.0 and `a2ui-core`
-0.8.0 were released from: `typescript/core/web_core/src/processing/message-processor.ts`
+**Component:** `MessageProcessor` at `242488183`, the commit `@a2ui/web_core` 0.18.0 was released
+from: `typescript/core/web_core/src/processing/message-processor.ts`
 (`registeredCatalogs`, line 226; `catalogs`, line 307; `addCatalog`, line 322),
-`python/a2ui_core/src/a2ui/core/processing/message_processor.py` (`add_catalog`, line 241),
+`python/a2ui_core/src/a2ui/core/processing/message_processor.py` (`add_catalog`, line 263), the same at `09ef3e628`, the commit `a2ui-core` 0.9.0 was released from,
 `dart/a2ui_core/lib/src/processing/processor.dart` (`catalogs`, line 106; `addCatalog`, line 309) and
-`swift/core/Sources/A2UICore/Processing/MessageProcessor.swift` (`addCatalog`, line 121).
+`swift/core/Sources/A2UICore/Processing/MessageProcessor.swift` (`addCatalog`, line 134).
 
 **Severity:** missing capability. A client whose catalogs never change under one id is unaffected; a
 client that loads a newer build of a catalog its processor holds has no supported way to create
@@ -1058,13 +998,13 @@ surfaces in it.
 one it holds with `A2uiCatalogError`. No method replaces or removes a catalog, and the list cannot be
 changed from outside: in web_core it is the private `registeredCatalogs` and `catalogs` returns a
 copy, in Dart `catalogs` is an `UnmodifiableListView`, and in Swift the list and the id map are
-private. Only Python's `catalogs` is the processor's own list, open to change. The one way left to
+private and `catalogs` returns a copy. Python's `catalogs` returns a copy too, since `a2ui-core` 0.9.0 (#4584). The one way left to
 create surfaces in a newer build is a new processor, which drops every surface the old one holds.
 
 In A2UIVerse's registry a catalog keeps its id across builds: a newer build is a newer artifact under
 the same id. Each paint is drawn in the build the gate assigned to it, so a surface on screen keeps
 its build beside a newer one of its catalog (task-15.6 decisions 1 to 6), and the build is put in the
-processor's list just before its create (task-16.7 decision 2). On `@a2ui/web_core` 0.17.0, with no
+processor's list just before its create (task-16.7 decision 2). On `@a2ui/web_core` 0.18.0, with no
 local patch since sub-task 21.5, `BuildProcessor`'s `#hold` (`apps/client/src/catalogs/paintBuilds.ts`,
 lines 123–132) takes a catalog the processor does not hold through `addCatalog`. For another build of
 one it holds, it reads the private `registeredCatalogs` through a cast (lines 70–71) and splices the
@@ -1078,9 +1018,9 @@ const processor = new MessageProcessor([build1]);
 processor.addCatalog(build2); // same id: A2uiCatalogError: Catalog already registered: <id>
 ```
 
-Run on 2026-12-02 on `@a2ui/web_core` 0.17.0, `build1` the v1.0 basic catalog and `build2` a copy of
+Run on 2026-12-12 on `@a2ui/web_core` 0.18.0, `build1` the v1.0 basic catalog and `build2` a copy of
 it by `withEntries`, both under `https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json`;
-`a2ui-core` 0.8.0's `add_catalog` raises the same `A2uiCatalogError` for two loads of the v1.0 basic
+`a2ui-core` 0.9.0's `add_catalog` raises the same `A2uiCatalogError` for two loads of the v1.0 basic
 catalog's `catalog.json` at `1.0`.
 
 ### Fix
@@ -1102,15 +1042,15 @@ No issue or pull request proposes replacing or removing a catalog in a processor
 
 ## 33. `@a2ui/web_core` and `a2ui-core` read `"format": "uri"` differently: a URL with no scheme passes one and fails the other (web_core, Python core)
 
-**Component:** at `f30d0c1bf`, the commit `@a2ui/web_core` 0.17.0 was released from:
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 was released from:
 `typescript/core/web_core/src/catalog/schema_loader.ts`, line 511, and `executeOpenUrl` in
-`typescript/core/web_core/src/common/basic_functions.ts`, line 647;
+`typescript/core/web_core/src/common/basic_functions.ts`, line 728;
 `python/a2ui_core/src/a2ui/core/validation/schema_validator.py`, lines 139 to 146, and, for the v1.0
 basic catalog defined in code, `SchemaKeywords._validate_uri` in
 `python/a2ui_core/src/a2ui/core/schema/_json_schema.py`, lines 422 to 425, which reads `_URI_RE` from
 line 40 of that file and which `OpenUrlArgs.url` carries
 (`python/a2ui_core/src/a2ui/core/basic_catalog/v1_0/function_apis.py`, line 315). The same lines are
-in the published `a2ui-core` 0.8.0.
+in the published `a2ui-core` 0.9.0.
 
 **Severity:** the two reference SDKs disagree on one schema keyword. A paint whose `openUrl` names a
 URL with no scheme is valid for a renderer on `@a2ui/web_core` and invalid for an agent on
@@ -1150,23 +1090,23 @@ origin, which passes the `http:`/`https:` check and opens, where the agent meant
 ### Reproduction
 
 The same `Button` through each SDK's validator over the v1.0 basic catalog's `catalog.json` at
-`f30d0c1bf`, loaded from JSON at `1.0` (`Catalog.fromJson` and `PayloadValidator` under
-`STRICT_VALIDATION` in `@a2ui/web_core` 0.17.0; `Catalog.from_json` and `PayloadValidator` in
-`a2ui-core` 0.8.0):
+`242488183`, loaded from JSON at `1.0` (`Catalog.fromJson` and `PayloadValidator` under
+`STRICT_VALIDATION` in `@a2ui/web_core` 0.18.0; `Catalog.from_json` and `PayloadValidator` in
+`a2ui-core` 0.9.0):
 
 ```json
 {"id": "go", "component": "Button", "child": "label",
  "action": {"functionCall": {"@call": "openUrl", "args": {"url": "example.com/page"}}}}
 ```
 
-| `url` | `@a2ui/web_core` 0.17.0 | `a2ui-core` 0.8.0 |
+| `url` | `@a2ui/web_core` 0.18.0 | `a2ui-core` 0.9.0 |
 | --- | --- | --- |
 | `https://example.com/page` | accepted | accepted |
 | `example.com/page` | accepted | refused |
 | `www.example.com` | accepted | refused |
 | `" https://example.com "` | accepted | refused |
 
-Run on 2026-12-02. `a2ui-core` refuses each as an `A2uiValidationError` at
+Run on 2026-12-12. `a2ui-core` refuses each as an `A2uiValidationError` at
 `components.go.action.functionCall.args.url`: "'example.com/page' is not valid under any of the
 given schemas", the URL failing the string branch and the binding and call branches beside it. Its
 v1.0 basic catalog defined in code, `BasicCatalog("1.0")`, says "Invalid URI 'example.com/page'".
@@ -1191,8 +1131,8 @@ policy across the SDKs, and pull request [#3199](https://github.com/a2ui-project
 
 ## 34. `@a2ui/react` deprecates `render` in favour of `view`, and still requires `render` and leaves `view` optional (@a2ui/react)
 
-**Component:** at `f30d0c1bf`, the commit `@a2ui/react` 0.17.0 was released from, and unchanged on
-`upstream/main` at `9319cedd4` (2026-12-02): `ReactComponentImplementation` in
+**Component:** at `242488183`, the commit `@a2ui/react` 0.17.1 was released from, and unchanged on
+`upstream/main` at `fa2714706` (2026-12-12): `ReactComponentImplementation` in
 `typescript/renderers/react/src/react_component_implementation.ts`, lines 79 and 86, and
 `ChildElement` and `NodeContent` in `typescript/renderers/react/src/node-view.tsx`, lines 402 and 489.
 
@@ -1221,14 +1161,14 @@ cannot be left out: an entry has to carry one that the surface never calls once 
 
 One entry over the v1.0 basic catalog's `TextApi`, its `view` drawing
 `<p>drawn {node.componentId}</p>`, in a catalog at `1.0`, through `MessageProcessor` and
-`A2uiSurface` in `@a2ui/react` 0.17.0 and `@a2ui/web_core` 0.17.0:
+`A2uiSurface` in `@a2ui/react` 0.17.1 and `@a2ui/web_core` 0.18.0:
 
 | Entry | Type check | Drawn |
 | --- | --- | --- |
 | `{...TextApi, view}` | refused: `render` is missing | `<a2ui-react-text style="display: contents;"></a2ui-react-text>` |
 | `{...TextApi, render: () => null, view}` | accepted | `<a2ui-react-text-2 style="display: contents;"><p>drawn root</p></a2ui-react-text-2>` |
 
-Run on a surface created at `1.0` on 2026-12-02.
+Run on a surface created at `1.0` on 2026-12-12.
 
 ### Fix
 
@@ -1252,7 +1192,7 @@ both fields as they are.
 
 ## 35. `@a2ui/web_core` deprecates `ComponentNode.context`, and the props it names in its place lose a binding inside a function call and a template list's path (web_core)
 
-**Component:** at `f30d0c1bf`, the commit `@a2ui/web_core` 0.17.0 was released from: `ComponentNode` in
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 was released from: `ComponentNode` in
 `typescript/core/web_core/src/resolution/component-node.ts`, lines 100 and 104, and
 `wrapDynamicValues` in `typescript/core/web_core/src/resolution/node-resolver.ts`, lines 824 to 847.
 
@@ -1280,7 +1220,7 @@ component id and its data path, and names neither its surface nor its component 
 ### Reproduction
 
 One surface on the v1.0 basic catalog, created at `1.0`, through `MessageProcessor` and
-`NodeResolver` in `@a2ui/web_core` 0.17.0, its data model
+`NodeResolver` in `@a2ui/web_core` 0.18.0, its data model
 `{shop: {name: 'Aperture'}, items: [{name: 'Lumen'}]}`:
 
 | Component            | The property in the payload                                               | The same property in `node.props`                 |
@@ -1289,7 +1229,7 @@ One surface on the v1.0 basic catalog, created at `1.0`, through `MessageProcess
 | `list`               | `children: {path: '/items', componentId: 'row'}`                          | the child node `row`, no path                     |
 | `row`, at `/items/0` | `text: {'@path': 'name'}`                                                 | `WritableBinding`, value `"Lumen"`, path `"name"` |
 
-Run on 2026-12-02.
+Run on 2026-12-12.
 
 ### Fix
 
@@ -1316,7 +1256,7 @@ ComponentNode" on 2026-11-27).
 
 ## 36. `@a2ui/web_core` builds a property declared as a union of a component id and another string as a child, whatever was written (web_core)
 
-**Component:** at `f30d0c1bf`, the commit `@a2ui/web_core` 0.17.0 was released from: `classifyExplicitProperty` in
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 was released from: `classifyExplicitProperty` in
 `typescript/core/web_core/src/resolution/ref-fields.ts`, lines 932 to 945, and the `single` case of
 `NodeResolver` in `typescript/core/web_core/src/resolution/node-resolver.ts`, lines 595 to 601.
 
@@ -1337,11 +1277,11 @@ component becomes a placeholder node. `@a2ui/react` hands the component that nod
 
 On 0.14.0 a union was not classified, and the property arrived as written. A catalog that declared
 `z.union([CommonSchemas.ComponentId, z.string()])` told an id from text by looking the string up in
-the surface; on 0.17.0 there is nothing left to look up.
+the surface; on 0.18.0 there is nothing left to look up.
 
 ### Reproduction
 
-One surface through `MessageProcessor` and `NodeResolver` in `@a2ui/web_core` 0.17.0, created at
+One surface through `MessageProcessor` and `NodeResolver` in `@a2ui/web_core` 0.18.0, created at
 `1.0` on a catalog at `1.0` of two components, its `ComponentId` the v1.0
 `CommonSchemas.ComponentId` of `@a2ui/web_core/v1_0`: `Icon`, and `Menu` with `icon: ComponentId`,
 `trailingVisual` and
@@ -1357,7 +1297,7 @@ One surface through `MessageProcessor` and `NodeResolver` in `@a2ui/web_core` 0.
 | `items[0].trailingVisual` | `⌘C`    | a child node, component id `⌘C`, type `Placeholder`   |
 | `items[1].trailingVisual` | `pin`   | a child node, component id `pin`, type `Icon`         |
 
-Run on 2026-12-02.
+Run on 2026-12-12.
 
 ### Fix
 
@@ -1384,7 +1324,7 @@ references opened since 2026-11-03, on 2026-11-27).
 
 ## 38. `@a2ui/web_core` takes a v0.9 binding and a v0.9 call on a v1.0 surface, and draws them as literals (web_core)
 
-**Component:** at `f30d0c1bf`, the commit `@a2ui/web_core` 0.17.0 was released from: `DataBindingSchema` (line 37) and `FunctionCommonSchema` (line 48) in `typescript/core/web_core/src/v1_0/schema/common-types.ts`, which `DynamicStringSchema` (line 74) and the other dynamic types are built on.
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 was released from: `DataBindingSchema` (line 38) and `FunctionCommonSchema` (line 49) in `typescript/core/web_core/src/v1_0/schema/common-types.ts`, which `DynamicStringSchema` (line 74) and the other dynamic types are built on.
 
 **Severity:** a v0.9 payload sent at `1.0` passes strict validation and draws wrong. A bound text shows an object where the data should be, and a call to a function the catalog lacks is never refused.
 
@@ -1398,7 +1338,7 @@ v1.0 writes a binding `{"@path": …}` and a call `{"@call": …}`. The evolutio
 
 ### Reproduction
 
-`MessageProcessor` from `@a2ui/web_core` 0.17.0 with the v1 `basicCatalog`, `version: '1.0'` and `STRICT_VALIDATION`, one surface created at `1.0` with the data model `{name: "Ada"}`, a root `Text`, and `NodeResolver` over the surface. Run on 2026-12-02.
+`MessageProcessor` from `@a2ui/web_core` 0.18.0 with the v1 `basicCatalog`, `version: '1.0'` and `STRICT_VALIDATION`, one surface created at `1.0` with the data model `{name: "Ada"}`, a root `Text`, and `NodeResolver` over the surface. Run on 2026-12-12.
 
 | `Text.text` written                | Validation                                    | `text` resolves to                |
 | ---------------------------------- | --------------------------------------------- | --------------------------------- |
@@ -1421,7 +1361,7 @@ Pull request [#4044](https://github.com/a2ui-project/a2ui/pull/4044) (merged 202
 
 ## 39. `@a2ui/web_core`'s `MessageProcessor` applies a message to a surface created at another protocol version (web_core)
 
-**Component:** at `f30d0c1bf`, the commit `@a2ui/web_core` 0.17.0 was released from: `MessageProcessor.validateTargetVersion` (line 1016) and `processUpdateComponentsOp` (line 1811) in `typescript/core/web_core/src/processing/message-processor.ts`, and beside it `processUpdateDataModelOp` (line 1839) and `processDeleteSurfaceOp` (line 1349).
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 was released from: `MessageProcessor.validateTargetVersion` (line 1016) and `processUpdateComponentsOp` (line 1813) in `typescript/core/web_core/src/processing/message-processor.ts`, and beside it `processUpdateDataModelOp` (line 1841) and `processDeleteSurfaceOp` (line 1349).
 
 **Severity:** a renderer applies messages of two protocol versions to one surface. A v0.9 message on a `1.0` surface is judged and drawn by the v1.0 rules, a `1.0` message on a `v0.9` surface by the v0.9 rules, and nothing says that the agent changed versions.
 
@@ -1437,7 +1377,7 @@ The processor checks a message's `version` against nothing but `ValidationConfig
 
 ### Reproduction
 
-`MessageProcessor` from `@a2ui/web_core` 0.17.0 with the v1 `basicCatalog` and `version: '1.0'`, a `createSurface` at `1.0`, then an `updateComponents` at `v0.9` setting a root `Text`. Run on 2026-12-02.
+`MessageProcessor` from `@a2ui/web_core` 0.18.0 with the v1 `basicCatalog` and `version: '1.0'`, a `createSurface` at `1.0`, then an `updateComponents` at `v0.9` setting a root `Text`. Run on 2026-12-12.
 
 | Rules                                           | The `v0.9` update                                                                   |
 | ----------------------------------------------- | ----------------------------------------------------------------------------------- |
@@ -1459,11 +1399,11 @@ PR #4452 does this in `processUpdateComponentsOp`, `processUpdateDataModelOp` an
 
 Pull request [#2997](https://github.com/a2ui-project/a2ui/pull/2997) (merged) added a version adapter registry to the Dart core. [#4077](https://github.com/a2ui-project/a2ui/pull/4077) (merged) made `SurfaceModel.protocolVersion` record the `createSurface` message's version.
 
-The Python core has the same gap, run on 2026-12-02 on `a2ui-core` 0.8.0: a `v0.9` message sent in its own `process_messages` call to a `1.0` surface is applied, with or without a `ValidationConfig`, which has no `target_version`. It takes one adapter per call from the call's first message, so a batch mixing versions is refused. Dart's `_updateComponents` does not compare the versions either (read, not run). #4451 names both; #4452 changes web_core only. No issue or pull request reports a message applied to a surface of another version (searched "targetVersion", "version mismatch surface", "v0.9 message on v1.0 surface", "mixed version surface", "protocolVersion surface message version", "message version differs surface", on 2026-11-28).
+The Python core has the same gap, run on 2026-12-12 on `a2ui-core` 0.9.0: a `v0.9` message sent in its own `process_messages` call to a `1.0` surface is applied, with or without a `ValidationConfig`, which has no `target_version`. It takes one adapter per call from the call's first message, so a batch mixing versions is refused. Dart's `_updateComponents` does not compare the versions either (read, not run). #4451 names both; #4452 changes web_core only. No issue or pull request reports a message applied to a surface of another version (searched "targetVersion", "version mismatch surface", "v0.9 message on v1.0 surface", "mixed version surface", "protocolVersion surface message version", "message version differs surface", on 2026-11-28).
 
 ## 40. The v1.0 evolution guide names the identifier rule for catalog entity names, and a component's `id` must follow it too (spec)
 
-**Component:** at `f30d0c1bf`, the commit `@a2ui/web_core` 0.17.0 was released from: the evolution guide, `specification/v1_0/docs/evolution_guide.md`, its summary (line 20), its catalog changes (line 50), its processing rules (line 116) and its migration steps for agents (line 171) and renderers (line 190); beside it the protocol document, `specification/v1_0/docs/a2ui_protocol.md` (line 501), and `PayloadValidator` in `typescript/core/web_core/src/validation/payload-validator.ts` (line 230).
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 was released from: the evolution guide, `specification/v1_0/docs/evolution_guide.md`, its summary (line 20), its catalog changes (line 50), its processing rules (line 116) and its migration steps for agents (line 171) and renderers (line 190); beside it the protocol document, `specification/v1_0/docs/a2ui_protocol.md` (line 501), and `PayloadValidator` in `typescript/core/web_core/src/validation/payload-validator.ts` (line 230).
 
 **Severity:** a v0.9 payload migrated by the guide's steps is refused on v1.0 whenever a component id holds a hyphen, the commonest spelling in upstream's own v0.9 examples. Nothing in the guide tells an agent author to rename the ids.
 
@@ -1473,13 +1413,13 @@ The Python core has the same gap, run on 2026-12-02 on `a2ui-core` 0.8.0: a `v0.
 
 Every time the evolution guide states the identifier rule, it names catalog entities: "component names, function names, and argument keys" (lines 20 and 50), "catalog entity naming compliance" (line 116), "all generated catalog entity names" (line 171) and "all catalog entity names (components, functions, prop keys)" (line 190). None of its migration steps names component ids.
 
-The protocol document requires the rule of every component instance: `id` "MUST follow the Catalog Entity Naming Rules (UAX #31): `user_card` and `userCard` are valid; `user-card` and `1st_item` are not" (line 501). `@a2ui/web_core` 0.17.0 enforces it on a v1.0 surface (line 230).
+The protocol document requires the rule of every component instance: `id` "MUST follow the Catalog Entity Naming Rules (UAX #31): `user_card` and `userCard` are valid; `user-card` and `1st_item` are not" (line 501). `@a2ui/web_core` 0.18.0 enforces it on a v1.0 surface (line 230).
 
 Upstream's basic catalog examples follow the protocol document, not the guide. The 43 examples kept as a v0.9, a v0.9.1 and a v1 copy hold 574 component ids in each copy. The v0.9 and v0.9.1 copies hold 398 ids the rule refuses; the v1 copies hold none, every hyphen an underscore.
 
 ### Reproduction
 
-`MessageProcessor` from `@a2ui/web_core` 0.17.0 with the v1 basic catalog read by `Catalog.fromJson` at `1.0`: a `createSurface` at `1.0`, then an `updateComponents` at `1.0` with a root `Column` whose child is a `Text` with the id `go-label`. Run on 2026-12-02.
+`MessageProcessor` from `@a2ui/web_core` 0.18.0 with the v1 basic catalog read by `Catalog.fromJson` at `1.0`: a `createSurface` at `1.0`, then an `updateComponents` at `1.0` with a root `Column` whose child is a `Text` with the id `go-label`. Run on 2026-12-12.
 
 | Rules                | The `updateComponents`                                                                    |
 | -------------------- | ----------------------------------------------------------------------------------------- |
@@ -1498,13 +1438,13 @@ A2UIVerse's converter renames each refused id by turning its hyphens into unders
 
 Issue [#3390](https://github.com/a2ui-project/a2ui/issues/3390) (closed by pull request [#3394](https://github.com/a2ui-project/a2ui/pull/3394), merged 2026-10-22) reported that the Express decompilers did not account for the v1.0 rule that component ids themselves must be UAX 31 identifiers; the fix is in the Express grammar and decompilers, not the guide. No issue or pull request reports the guide's migration steps leaving out component ids (searched "UAX component id", "evolution guide component id", "hyphen component id", "UAX #31 migration", "component id identifier v1.0", "identifier rule", "XID_Start", on 2026-11-28).
 
-## 41. A v1.0 catalog document cannot require `@accessibility`: `Catalog.toJson()` writes what `Catalog.fromJson` refuses, and a bare `required` entry is not enforced (web_core)
+## 41. A v1.0 catalog document that lists `@accessibility` under `required` alone does not require it (web_core)
 
-**Component:** at `f30d0c1bf`, the commit `@a2ui/web_core` 0.17.0 was released from: `parseCatalogComponents` in `typescript/core/web_core/src/catalog/schema_loader.ts` (line 1509), `convertPropertiesToShape` in the same file (line 659), `serializeComponentModel` in `typescript/core/web_core/src/catalog/schema_serializer.ts` (line 316), and the round-trip promise on `Catalog` in `typescript/core/web_core/src/catalog/types.ts` (line 470).
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 was released from: `convertPropertiesToShape` in `typescript/core/web_core/src/catalog/schema_loader.ts` (line 650).
 
-**Severity:** a catalog whose icon-only controls must carry an accessible label cannot say so in a v1.0 document under the envelope key the protocol gives the label. A catalog written in code can, but the document it computes does not load, so the requirement does not reach an agent or a validator that reads the document.
+**Severity:** a catalog document that names `@accessibility` under a component's `required` and gives it no entry under `properties` loads, and the requirement is dropped without a word.
 
-**Reported:** not filed.
+**Reported:** not filed. Pull request 4558, released in `@a2ui/web_core` 0.18.0, fixed the other half this finding held: `Catalog.fromJson` now loads the document `Catalog.toJson()` writes for a model that requires `@accessibility`, and enforces it.
 
 ### Issue
 
@@ -1512,25 +1452,22 @@ On v1.0, a component's accessibility attributes travel under the envelope key `@
 
 1. A catalog built in code whose component model declares `'@accessibility'` as a required key enforces it: a component without it is refused, one with it is applied.
 2. `Catalog.toJson()` writes that model as a component definition with `@accessibility` among its `properties` and its `required`.
-3. `Catalog.fromJson` refuses that document at `1.0`: `parseCatalogComponents` checks every key of a component's `properties` against UAX #31 (line 1509), and `@accessibility` is not an identifier. `types.ts` promises that `Catalog.fromJson(doc).toJson()` equals `doc` (line 470); for this document `fromJson` does not return.
-4. A document that lists `@accessibility` under `required` alone, with no entry in `properties`, loads, and the requirement is not enforced: `convertPropertiesToShape` builds the component's model from its `properties` (line 659), so a name only `required` lists is dropped.
+3. `Catalog.fromJson` loads that document at `1.0` and enforces the requirement, since 0.18.0.
+4. A document that lists `@accessibility` under `required` alone, with no entry in `properties`, loads, and the requirement is not enforced: `convertPropertiesToShape` builds the component's model from its `properties` (line 650), so a name only `required` lists is dropped.
 
 ### Reproduction
 
-`@a2ui/web_core` 0.17.0, Node 22, run on 2026-12-02. A component `IconButton` with a required string `icon`; each payload is a `createSurface` at `1.0` and an `updateComponents` at `1.0` whose root is the `IconButton`.
+`@a2ui/web_core` 0.18.0, Node 22, run on 2026-12-12. A component `IconButton` with a required string `icon`; each payload is a `createSurface` at `1.0` and an `updateComponents` at `1.0` whose root is the `IconButton`.
 
 | Catalog | Load | Root without `@accessibility` | Root with `@accessibility: {label: 'More'}` |
 | --- | --- | --- | --- |
 | built in code, model `{icon, '@accessibility': CommonSchemas.AccessibilityAttributes}` | applied | refused: `Validation failed for component 'IconButton' (root): @accessibility: Expected object, received undefined` | applied |
-| `Catalog.fromJson(catalogInCode.toJson(), '1.0')` | refused: `Invalid UAX #31 property identifier: '@accessibility' in component 'IconButton'` | | |
+| `Catalog.fromJson(catalogInCode.toJson(), '1.0')` | applied | refused, as the catalog built in code | applied |
 | a document whose `IconButton` has `required: ['component', 'icon', '@accessibility']` and no `@accessibility` property | applied | applied | |
 
 ### Fix
 
-Let a v1.0 component definition name the envelope keys it requires. Two ways, either of which makes the document and the model agree:
-
-1. `parseCatalogComponents` accepts the `@`-prefixed envelope keys (`@accessibility`, `@checks`) among a component's `properties`, as `toJson` already writes them, and checks every other key against UAX #31.
-2. `convertPropertiesToShape` enforces a `required` entry that names an envelope key, against the envelope's own schema.
+`convertPropertiesToShape` enforces a `required` entry that names an envelope key, against the envelope's own schema, or `Catalog.fromJson` refuses a `required` entry that no property answers.
 
 A2UIVerse's GitHub catalog keeps `accessibility` as a property of its own on 42 components, required on its seven icon-only controls, so the wire carries the bare key on those components (task-21.18 decision 15). The release reads that bare key as the legacy envelope key, as the catalog declares it with the standard accessibility schema (`componentMixinLayout`, line 265 of `typescript/core/web_core/src/catalog/component_envelope.ts`), and stores it on the component's model under `@accessibility` (`componentPayloadState`, line 430); `@a2ui/react` hands it to the view as `accessibility`.
 
@@ -1540,7 +1477,7 @@ None reports either behaviour (searched "@accessibility required", "required acc
 
 ## 42. A web component cannot frame a child of another catalog on a mixed v1.0 surface, and a themed catalog's tokens reach it (web_core)
 
-**Component:** at `f30d0c1bf`, the commit `@a2ui/web_core` 0.17.0 was released from: `renderA2uiNode` and `renderNode` in `typescript/core/web_core/src/universal/render-a2ui-node.ts` (lines 85 to 110 and 133 to 144), and the default tokens in `typescript/core/web_core/src/universal/basic_catalog/styles/default.ts` (line 43).
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 was released from: `renderA2uiNode` and `renderNode` in `typescript/core/web_core/src/universal/render-a2ui-node.ts` (lines 85 to 110 and 133 to 144), and the default tokens in `typescript/core/web_core/src/universal/basic_catalog/styles/default.ts` (line 43).
 
 **Severity:** on a surface that mixes catalogs, a component drawn as a web component inside another catalog's web component is drawn in the outer catalog's look: a basic catalog `Text` inside a themed basic catalog's `Column` takes that catalog's text color and font. A renderer cannot keep each catalog's look to its own components when both are web components.
 
@@ -1573,7 +1510,7 @@ None reports either behaviour (searched "buildChild web component", "mixed catal
 
 ## 43. `read_renderer_capabilities` refuses a `"1.0"` capabilities entry with a key the v1.0 `renderer_capabilities.json` leaves open (a2ui-agent-sdk)
 
-**Component:** at `f30d0c1bf`, the commit `a2ui-agent-sdk` 0.13.0 was released from: `read_renderer_capabilities` in `python/a2ui_agent/src/a2ui/utils/renderer_capabilities.py` (line 37), which validates the entry in `_validated_entry` in the same file (line 122) with `V10Capabilities` in `python/a2ui_core/src/a2ui/core/schema/v1_0/renderer_capabilities.py` (line 29), a `StrictBaseModel`, `extra="forbid"` (`python/a2ui_core/src/a2ui/core/schema/common_types.py`, line 101). The module blueprint, `blueprints/modules/a2ui_agent.blueprint.md`, has the helper raise "when the version entry contains unrecognized keys outside `supportedCatalogIds` and `inlineCatalogs`", and the conformance suite's case "entry with unknown property raises CatalogError" (`conformance/agent/renderer_capabilities.yaml`, line 224) holds it to that.
+**Component:** at `a56ea1b4f`, the commit `a2ui-agent-sdk` 0.14.1 was released from: `read_renderer_capabilities` in `python/a2ui_agent/src/a2ui/utils/renderer_capabilities.py` (line 37), which validates the entry in `_validated_entry` in the same file (line 122) with `V10Capabilities` in `python/a2ui_core/src/a2ui/core/schema/v1_0/renderer_capabilities.py` (line 29), a `StrictBaseModel`, `extra="forbid"` (`python/a2ui_core/src/a2ui/core/schema/common_types.py`, line 101). The module blueprint, `blueprints/modules/a2ui_agent.blueprint.md`, has the helper raise "when the version entry contains unrecognized keys outside `supportedCatalogIds` and `inlineCatalogs`", and the conformance suite's case "entry with unknown property raises CatalogError" (`conformance/agent/renderer_capabilities.yaml`, line 224) holds it to that.
 
 **Severity:** a renderer whose capabilities are valid by the v1.0 schema is read by an agent on the SDK as malformed. An agent that calls the helper as its blueprint shows gets an error for the turn, and A2UI is off for it unless the agent catches the error itself.
 
@@ -1585,7 +1522,7 @@ The v1.0 `renderer_capabilities.json` declares the `"1.0"` entry as an object wi
 
 ### Reproduction
 
-`a2ui-agent-sdk` 0.13.0 on Python 3.14.3, run on 2026-12-02, against `specification/v1_0/json/renderer_capabilities.json` at `f30d0c1bf`, validated with `jsonschema`'s `Draft202012Validator`:
+`a2ui-agent-sdk` 0.14.1 on Python 3.14.3, run on 2026-12-12, against `specification/v1_0/json/renderer_capabilities.json` at `242488183`, validated with `jsonschema`'s `Draft202012Validator`:
 
 | `a2uiRendererCapabilities` | The schema | `read_renderer_capabilities(metadata, "1.0")` |
 | --- | --- | --- |
@@ -1606,13 +1543,13 @@ None reports it (searched "read_renderer_capabilities", "renderer capabilities e
 
 ## 44. `@a2ui/web_core` takes an `@accessibility` object with a key the v1.0 schema forbids (web_core)
 
-**Component:** at `f30d0c1bf`, the commit `@a2ui/web_core` 0.17.0 was released from:
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 was released from:
 
 1. `PayloadValidator.validateEnvelopeMixins` in `typescript/core/web_core/src/validation/payload-validator.ts`: its `case 'accessibility'` (line 421) and `validateLegacyAccessibility` (line 350) parse the value with `AccessibilityAttributesSchema`, imported from `../types/common-types.js` (line 24).
 2. That schema, at line 105 of `typescript/core/web_core/src/types/common-types.ts`, is a `z.object` without `.strict()`.
 3. The strict v1.0 schema, `AccessibilityAttributesSchema` in `typescript/core/web_core/src/v1_0/schema/common-types.ts` (line 86, `.strict()` at line 98), is not the one the validator uses.
 
-**Severity:** a payload that breaks the v1.0 schema passes strict validation and keeps its unknown key on the component's model. The two upstream cores disagree on the same payload: `a2ui-agent-sdk` 0.13.0's `validate_payload` refuses it.
+**Severity:** a payload that breaks the v1.0 schema passes strict validation and keeps its unknown key on the component's model. The two upstream cores disagree on the same payload: `a2ui-agent-sdk` 0.14.1's `validate_payload` refuses it.
 
 **Reported:** not filed.
 
@@ -1624,7 +1561,7 @@ The v1.0 `AccessibilityAttributes` (`specification/v1_0/json/common_types.json`,
 
 ### Reproduction
 
-`MessageProcessor` from `@a2ui/web_core` 0.17.0 with the v1 `basicCatalog`, `version: '1.0'`, on Node 22, run on 2026-12-02. The payload is a `createSurface` at `1.0`, then an `updateComponents` at `1.0` whose root is a `Text` with `text: 'Hi'` and the `@accessibility` below.
+`MessageProcessor` from `@a2ui/web_core` 0.18.0 with the v1 `basicCatalog`, `version: '1.0'`, on Node 22, run on 2026-12-12. The payload is a `createSurface` at `1.0`, then an `updateComponents` at `1.0` whose root is a `Text` with `text: 'Hi'` and the `@accessibility` below.
 
 | Rules | `@accessibility: {label: 'More'}` | `@accessibility: {label: 'More', bogus: 1}` |
 | --- | --- | --- |
@@ -1632,7 +1569,7 @@ The v1.0 `AccessibilityAttributes` (`specification/v1_0/json/common_types.json`,
 | `STRICT_VALIDATION` | applied | applied, stored `{"label":"More","bogus":1}` |
 | `STRICT_VALIDATION` with `targetVersion: '1.0'` | applied | applied, stored `{"label":"More","bogus":1}` |
 
-`a2ui-agent-sdk` 0.13.0's `validate_payload`, with the v1 basic catalog document loaded by `CatalogConfig.from_path`, refuses the second payload: `A2uiValidationError: Validation failed for component 'Text': components.root.@accessibility.bogus: Additional properties are not allowed: unrecognized key(s) in object: 'bogus' (extra inputs are not permitted)`.
+`a2ui-agent-sdk` 0.14.1's `validate_payload`, with the v1 basic catalog document loaded by `CatalogConfig.from_path`, refuses the second payload: `A2uiValidationError: Validation failed for component 'Text': components.root.@accessibility.bogus: Additional properties are not allowed: unrecognized key(s) in object: 'bogus' (extra inputs are not permitted)`.
 
 ### Fix
 
@@ -1648,12 +1585,12 @@ Issue [#4435](https://github.com/a2ui-project/a2ui/issues/4435) (open, 2026-11-2
 
 ## 45. Ten surfaces of the v1.0 validator conformance suite name a basic catalog id that no catalog carries (conformance)
 
-**Component:** at `f30d0c1bf`, the commit the pinned releases were released from:
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 and `@a2ui/react` 0.17.1 were released from:
 
 1. `conformance/core/validator_v1_0.yaml`, where ten `createSurface` messages name `https://a2ui.org/catalogs/basic/v1/catalog.json`. They are at lines 31, 200, 226, 249, 272, 298, 319, 350, 381 and 447, in the cases `test_validator_1_0`, `test_v10_topology_circular_reference_error`, `test_v10_topology_dangling_child_reference_error`, `test_v10_topology_self_reference_error`, `test_v10_topology_orphaned_component_error`, `test_v10_topology_missing_root_component_error`, `test_v10_unknown_component_type`, `test_v10_unknown_component_property`, `test_v10_unknown_nested_function` and `test_v10_uax31_invalid_identifier_error`.
 2. Each of these cases loads `catalogs/basic/v1/catalog.json`, whose `$id` and `catalogId` are `https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json` (lines 3 and 7).
-3. `conformance/core/message_processor_v1_0.yaml` names the same id five more times (lines 653, 674, 698, 712 and 744).
-4. The runner that makes them pass is `getCatalogsForTestCase` in `typescript/core/web_core/tests/conformance/conformance_test.mjs`, with `addCatalogId` at line 3042.
+3. `conformance/core/message_processor_v1_0.yaml` names the same id five more times (lines 654, 675, 700, 714 and 747).
+4. The runner that makes them pass is `getCatalogsForTestCase` in `typescript/core/web_core/tests/conformance/conformance_test.mjs`, with `addCatalogId` at line 3043.
 
 **Severity:** the cases test their condition only because the runners invent the missing catalog. Run against the catalog file alone, a conforming SDK refuses each surface as a catalog error before it reaches the reference, the property or the identifier the case is about. The cases also tell an SDK author that the v1 basic catalog has an id it does not have.
 
@@ -1665,12 +1602,12 @@ The v1.0 protocol document resolves each component through its own `@catalogId` 
 
 The ten surfaces name an id that matches neither the catalog file's id nor any other catalog's. They pass in upstream's runners only through substitution:
 
-1. `@a2ui/web_core`'s runner aliases an unknown id to a copy of the declared catalog under that id when the case expects an error. Otherwise it uses a permissive stand-in ("Undefined catalogs default to a permissive stand-in so tests can use shorthand payloads without schema errors", lines 3026 to 3065).
+1. `@a2ui/web_core`'s runner aliases an unknown id to a copy of the declared catalog under that id when the case expects an error. Otherwise it uses a permissive stand-in ("Undefined catalogs default to a permissive stand-in so tests can use shorthand payloads without schema errors", lines 3027 to 3066).
 2. A2UIVerse's own run of the suite reads the document under every id the case's `createSurface` messages name, after `dart/a2ui_core/test/conformance/validator_conformance_test.dart`.
 
 ### Reproduction
 
-`@a2ui/web_core` 0.17.0, run on 2026-12-02. `catalogs/basic/v1/catalog.json` at `f30d0c1bf` was loaded with `Catalog.fromJson(doc, '1.0')`, and each step of the ten cases was run through a `MessageProcessor` with `STRICT_VALIDATION` and `version: '1.0'`.
+`@a2ui/web_core` 0.18.0, run on 2026-12-12. `catalogs/basic/v1/catalog.json` at `242488183` was loaded with `Catalog.fromJson(doc, '1.0')`, and each step of the ten cases was run through a `MessageProcessor` with `STRICT_VALIDATION` and `version: '1.0'`.
 
 | Run | The steps that name the old id |
 | --- | --- |
@@ -1689,41 +1626,41 @@ None reports it. I searched "catalogs/basic/v1/catalog.json", "validator_v1_0 ca
 
 ## 46. No upstream agent SDK reads `a2uiRendererDataModel`, and upstream's feature registry says three do (a2ui-agent-sdk, @a2ui/agent, a2ui-adk, conformance)
 
-**Component:** at `f30d0c1bf`:
+**Component:** at `242488183`:
 
 1. `python/a2ui_agent/src/a2ui/constants.py`, line 44, defines `A2UI_CLIENT_DATA_MODEL_KEY = "a2uiClientDataModel"`, v0.9's key, and no v1.0 key.
 2. `python/a2ui_adk/src/a2ui/adk/orchestration/a2ui_subagent_map.py`: its docstring tells a caller to pass `a2a_message.metadata[A2UI_CLIENT_DATA_MODEL_KEY]` to `strip_unowned_surfaces_from_data_model` (lines 63 to 72, the method at line 304).
 3. `samples/community/agent/adk/orchestrator/orchestrator_agent_executor.py`, lines 123 to 131, does that.
-4. `conformance/features.yaml`, line 931, has the feature registry entry `F-AGT-59`, "Inbound a2uiRendererDataModel / a2uiClientDataModel extraction and RendererState sync". It is claimed by `python-agent`, `ts-agent` and `dart-agent`. Its blueprint anchor, section 2 of `blueprints/features/agent_renderer_app.blueprint.md` (line 26), says nothing about inbound metadata.
+4. `conformance/features.yaml`, line 933, has the feature registry entry `F-AGT-59`, "Inbound a2uiRendererDataModel / a2uiClientDataModel extraction and RendererState sync". It is claimed by `python-agent`, `ts-agent` and `dart-agent`. Its blueprint anchor, section 2 of `blueprints/features/agent_renderer_app.blueprint.md` (line 23), says nothing about inbound metadata.
 
-The released packages are `a2ui-agent-sdk` 0.13.0, `@a2ui/agent` 0.3.0 and `a2ui-a2a` 0.5.0, released from `f30d0c1bf`, and `a2ui-adk` 0.4.0 (PyPI, 2026-12-01).
+The released packages are `a2ui-agent-sdk` 0.14.1 and `a2ui-adk` 0.5.0, released from `a56ea1b4f`, `@a2ui/agent` 0.4.0, released from `242488183`, and `a2ui-a2a` 0.5.0, released from `f30d0c1bf`.
 
 **Severity:** no defect against the v1.0 text. The A2A extension specification has renderers send the data model, "`message.metadata["a2uiRendererDataModel"]` = Renderer Data Model Schema on every message" (`specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md`, line 148), and sets agents no rule for reading it. Two things are wrong:
 
 1. The feature registry claims coverage that no SDK has.
 2. The ADK helper's only guidance names v0.9's key, so an orchestrator that follows it forwards a v1.0 data model to every subagent without removing the surfaces they do not own.
 
-An agent author can read the key by hand, as the agent integration guide shows: `docs/site/src/content/docs/guides/agent-integration.mdx`, lines 1248 and 1265, falling back to `a2uiClientDataModel`.
+An agent author can read the key by hand, as the agent integration guide shows: `docs/site/src/content/docs/guides/agent-integration.mdx`, lines 1251 and 1268, falling back to `a2uiClientDataModel`.
 
 **Reported:** not filed.
 
 ### Issue
 
-1. None of the four released agent packages contains the string `a2uiRendererDataModel`. The Dart `a2ui_agent` at `f30d0c1bf` does not either.
+1. None of the four released agent packages contains the string `a2uiRendererDataModel`. The Dart `a2ui_agent` at `242488183` does not either.
 2. `RendererState`, which the registry entry pairs with extraction, mirrors the surfaces the agent itself sent. It reads nothing inbound.
 3. The ADK's surface stripping exists to prevent data leakage between subagents, and is documented and called only under `a2uiClientDataModel`.
 4. Upstream's Kanban sample reads its data model from a data part's `surfaces` (`samples/community/mcp/a2ui-kanban/agent/agent_executor.py`, `parse_turn`, lines 105 to 127), not from message metadata.
 
 ### Reproduction
 
-Run on 2026-12-02. Each released package was unpacked and searched for `a2uiRendererDataModel`. `@a2ui/agent` 0.3.0 came by `npm install`; `a2ui-agent-sdk` 0.13.0, `a2ui-a2a` 0.5.0 and `a2ui-adk` 0.4.0 came as PyPI wheels.
+Run on 2026-12-12. Each released package was searched for `a2uiRendererDataModel`: `@a2ui/agent` 0.4.0, `a2ui-agent-sdk` 0.14.1 and `a2ui-a2a` 0.5.0 as installed, and `a2ui-adk` 0.5.0 as a PyPI wheel, unpacked.
 
 | Package | `a2uiRendererDataModel` | `a2uiClientDataModel` |
 | --- | --- | --- |
-| `a2ui-agent-sdk` 0.13.0 | absent | `a2ui/constants.py`, the constant alone, used nowhere in the package |
-| `@a2ui/agent` 0.3.0 | absent | absent |
+| `a2ui-agent-sdk` 0.14.1 | absent | `a2ui/constants.py`, the constant alone, used nowhere in the package |
+| `@a2ui/agent` 0.4.0 | absent | absent |
 | `a2ui-a2a` 0.5.0 | absent | absent |
-| `a2ui-adk` 0.4.0 | absent | `a2ui/adk/orchestration/a2ui_subagent_map.py`, the docstring at lines 63 to 72 |
+| `a2ui-adk` 0.5.0 | absent | `a2ui/adk/orchestration/a2ui_subagent_map.py`, the docstring at lines 63 to 72 |
 
 ### Fix
 
@@ -1741,7 +1678,7 @@ Pull request [#3274](https://github.com/a2ui-project/a2ui/pull/3274) (open, 2026
 
 ## 47. Two upstream samples send A2UI on a turn that offers none: the Node restaurant finder paints v0.9 when no capabilities are sent, and the Kanban sample paints v1.0 on activation alone (samples)
 
-**Component:** at `f30d0c1bf`, the commit the pinned releases were released from:
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 and `@a2ui/react` 0.17.1 were released from:
 
 1. `pickA2ui` in `samples/agent/node/restaurant_finder/src/pick-a2ui.ts` (lines 41 to 64; the default at line 63) and `DEFAULT_VERSION` in `src/versions.ts` (lines 56 to 60).
 2. `KanbanAgentExecutor.execute` in `samples/community/mcp/a2ui-kanban/agent/agent_executor.py`. It takes the version from `try_activate_a2ui_extension` (line 138) and sends A2UI only when one was activated (line 160). Otherwise it says "(The board needs an A2UI-capable client.)" (line 168).
@@ -1787,7 +1724,7 @@ Pull request [#3799](https://github.com/a2ui-project/a2ui/pull/3799) (merged 202
 
 ## 48. The Node restaurant finder's card declares no A2UI extension (samples/agent/node)
 
-**Component:** at `f30d0c1bf`, the commit the pinned releases were released from: `buildAgentCard` in `samples/agent/node/restaurant_finder/src/index.ts` (lines 35 to 55), whose `capabilities` are `{streaming: true}` alone (line 53).
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 and `@a2ui/react` 0.17.1 were released from: `buildAgentCard` in `samples/agent/node/restaurant_finder/src/index.ts` (lines 35 to 55), whose `capabilities` are `{streaming: true}` alone (line 53).
 
 **Severity:** no defect against the v1.0 text. Advertising is "encouraged … however it is not explicitly required" (`specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md`, lines 7 and 17). A renderer or store that decides from the card cannot tell that the agent speaks A2UI, which versions it speaks or which catalogs it paints in. The specification names that use: the card "informs the renderer whether to send `message.metadata["a2uiRendererCapabilities"]`" (line 17).
 
@@ -1815,9 +1752,9 @@ None reports it. I searched "restaurant finder agent card extension", "node rest
 
 ## 49. A v1.0 catalog may reference any document named `common_types.json`, v0.9's among them, and any definition in it (web_core, Python core)
 
-**Component:** at `f30d0c1bf`, the commit `@a2ui/web_core` 0.17.0 and `a2ui-core` 0.8.0 were released from.
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 was released from, and `09ef3e628`, the commit `a2ui-core` 0.9.0 was released from.
 
-1. `isSupportedV10Ref` in `typescript/core/web_core/src/catalog/schema_loader.ts` (line 1585). Its comment, at line 1580, allows `common_types.json` "by a relative or absolute URI".
+1. `isSupportedV10Ref` in `typescript/core/web_core/src/catalog/schema_loader.ts` (line 1590). Its comment, at line 1585, allows `common_types.json` "by a relative or absolute URI".
 2. `resolveProtocolRef` in the same file (line 92) resolves a reference by its definition name alone.
 3. `_is_supported_v10_ref` in `python/a2ui_core/src/a2ui/core/catalog/catalog.py` (line 3502) does the same as `isSupportedV10Ref`.
 
@@ -1839,7 +1776,7 @@ Both cores accept a reference whose document part ends in `/common_types.json`, 
 
 ### Reproduction
 
-`@a2ui/web_core` 0.17.0 and `a2ui-core` 0.8.0, run on 2026-12-02. The catalog is `https://example.org/catalogs/label/v1.json` at `protocolVersion: "1.0"`, holding one component `Label` whose `text` is the `$ref` below. With web_core, each loaded catalog then took a `createSurface` and an `updateComponents` at `1.0`, under `STRICT_VALIDATION` with `targetVersion: '1.0'`.
+`@a2ui/web_core` 0.18.0 and `a2ui-core` 0.9.0, run on 2026-12-12. The catalog is `https://example.org/catalogs/label/v1.json` at `protocolVersion: "1.0"`, holding one component `Label` whose `text` is the `$ref` below. With web_core, each loaded catalog then took a `createSurface` and an `updateComponents` at `1.0`, under `STRICT_VALIDATION` with `targetVersion: '1.0'`.
 
 | `text`'s `$ref` | `Catalog.fromJson(doc, '1.0')` | `Catalog.from_json(…, protocol_version="1.0")` |
 | --- | --- | --- |
@@ -1870,11 +1807,11 @@ No issue or pull request reports an absolute reference to another version's comm
 
 ## 50. The v1.0 `catalog_definition.json` neither requires `protocolVersion` nor defaults it to `1.0`, so a v1.0 catalog that omits it validates and loads as v0.9 (spec, web_core)
 
-**Component:** at `f30d0c1bf`:
+**Component:** at `242488183`:
 
 1. `specification/v1_0/json/catalog_definition.json`: `protocolVersion` with `"default": "0.9"` and "Defaults to '0.9' if omitted" (lines 10 to 15), and `required` of `["catalogId"]` alone (line 82).
 2. The same default in the protocol document (`specification/v1_0/docs/a2ui_protocol.md`, line 635) and the evolution guide (`specification/v1_0/docs/evolution_guide.md`, line 49).
-3. `DEFAULT_PROTOCOL_VERSION = '0.9'` in `typescript/core/web_core/src/catalog/schema_loader.ts` (line 54), released in `@a2ui/web_core` 0.17.0, and `_DEFAULT_PROTOCOL_VERSION` in `python/a2ui_core/src/a2ui/core/catalog/catalog.py` (line 365), in `a2ui-core` 0.8.0.
+3. `DEFAULT_PROTOCOL_VERSION = '0.9'` in `typescript/core/web_core/src/catalog/schema_loader.ts` (line 54), released in `@a2ui/web_core` 0.18.0, and `_DEFAULT_PROTOCOL_VERSION` in `python/a2ui_core/src/a2ui/core/catalog/catalog.py` (line 365), in `a2ui-core` 0.9.0.
 
 **Severity:** the v1.0 schema cannot hold the rule the v1.0 text states. A v1.0 catalog that leaves out `protocolVersion` passes the v1.0 schema and is then read as a v0.9 catalog. A renderer refuses every v1.0 paint in it with a version mismatch, and nothing at load time says why.
 
@@ -1886,7 +1823,7 @@ Both texts say a catalog for v1.0 "MUST specify `"protocolVersion"`" and an omit
 
 ### Reproduction
 
-Run on 2026-12-02. `catalogs/basic/v1/catalog.json` at `f30d0c1bf`, with `protocolVersion` removed, was validated with `jsonschema`'s `Draft202012Validator` against `catalog_definition.json` and `common_types.json` at `f30d0c1bf`, then loaded with `@a2ui/web_core` 0.17.0. The paint is a `createSurface` and a root `Text` at `1.0`, under `STRICT_VALIDATION` with `targetVersion: '1.0'`.
+Run on 2026-12-12. `catalogs/basic/v1/catalog.json` at `242488183`, with `protocolVersion` removed, was validated with `jsonschema`'s `Draft202012Validator` against `catalog_definition.json` and `common_types.json` at `242488183`, then loaded with `@a2ui/web_core` 0.18.0. The paint is a `createSurface` and a root `Text` at `1.0`, under `STRICT_VALIDATION` with `targetVersion: '1.0'`.
 
 | Document | v1.0 schema | `Catalog.fromJson(doc)` | the v1.0 paint |
 | --- | --- | --- | --- |
@@ -1908,11 +1845,11 @@ Pull request [#2111](https://github.com/a2ui-project/a2ui/pull/2111) (merged 202
 
 ## 51. `a2ui-agent-sdk`'s catalog provider gives a catalog that declares no `protocolVersion` the version its caller asks for, so a v0.9 catalog loads as v1.0 (a2ui-agent-sdk)
 
-**Component:** at `f30d0c1bf`, the commit `a2ui-agent-sdk` 0.13.0 was released from:
+**Component:** at `a56ea1b4f`, the commit `a2ui-agent-sdk` 0.14.1 was released from:
 
 1. `_settle_protocol_version` in `python/a2ui_agent/src/a2ui/processor/catalog_providers.py` (line 196). When the document declares none, it returns the provider's version (lines 232 and 233); when neither gives one, it refuses.
 2. `_load_catalog_document` (line 140) and `CatalogConfig.from_path` in `python/a2ui_agent/src/a2ui/processor/catalog_config.py`, which build `FileSystemCatalogProvider`.
-3. The load then goes through `a2ui-core` 0.8.0's `_is_supported_v10_ref` (finding 49).
+3. The load then goes through `a2ui-core` 0.9.0's `_is_supported_v10_ref` (finding 49).
 
 **Severity:** an agent that asks for its catalogs at v1.0 can load a v0.9 document without a word. Its own checks then accept v1.0 paints against v0.9's components, which a v1.0 renderer holding the real v1.0 catalog may refuse. The provider also departs from the default both v1.0 texts give: it never reads an omitted version as `"0.9"`.
 
@@ -1929,7 +1866,7 @@ Neither is the specification's `"0.9"`. A v0.9 catalog document declares no vers
 
 ### Reproduction
 
-`a2ui-agent-sdk` 0.13.0 and `a2ui-core` 0.8.0 on Python 3.14.3, run on 2026-12-02, with `catalogs/basic/v0_9/catalog.json` at `f30d0c1bf`. It declares no `protocolVersion` and its id is `https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json`. Each paint is a `createSurface` naming that id and a root `Text`, checked with `validate_payload([catalog], paint)`.
+`a2ui-agent-sdk` 0.14.1 and `a2ui-core` 0.9.0 on Python 3.14.3, run on 2026-12-12, with `catalogs/basic/v0_9/catalog.json` at `242488183`. It declares no `protocolVersion` and its id is `https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json`. Each paint is a `createSurface` naming that id and a root `Text`, checked with `validate_payload([catalog], paint)`.
 
 | `CatalogConfig.from_path(path, protocol_version=…)` | Load | Paint at `1.0`, `text: "Hi"` | Paint at `1.0`, `text: {"@path": "/name"}` | Paint at `v0.9` |
 | --- | --- | --- | --- | --- |
@@ -1951,10 +1888,10 @@ Pull request [#3072](https://github.com/a2ui-project/a2ui/pull/3072) (merged 202
 
 ## 52. `a2ui-agent-sdk` refuses a payload for a reference in a component its tree no longer reaches, where the v1.0 specification makes neither a dangling reference nor an orphan an error (a2ui-agent-sdk, spec)
 
-**Component:** at `f30d0c1bf`, the commit `a2ui-agent-sdk` 0.13.0 was released from:
+**Component:** at `a56ea1b4f`, the commit `a2ui-agent-sdk` 0.14.1 was released from:
 
-1. `validate_payload` in `python/a2ui_agent/src/a2ui/utils/renderer_state.py` (line 1023). For a surface the payload creates, its docstring says "its components must be valid and reachable from the root, and their references must resolve once every message in the payload is applied" (lines 1033 to 1036).
-2. The rule comes from `STRICT_VALIDATION` in `blueprints/modules/a2ui_core.blueprint.md`, `allowDanglingReferences: false` and `allowOrphanComponents: false` (lines 862 to 867), and from the conformance suite, which runs every validator case "in strict mode" (`conformance/README.md`, line 18; `test_v10_topology_dangling_child_reference_error` and `test_v10_topology_orphaned_component_error` in `conformance/core/validator_v1_0.yaml`, lines 213 and 259).
+1. `validate_payload` in `python/a2ui_agent/src/a2ui/utils/renderer_state.py` (line 1086). For a surface the payload creates, its docstring says "its components must be valid and reachable from the root, and their references must resolve once every message in the payload is applied" (lines 1096 to 1099).
+2. The rule comes from `STRICT_VALIDATION` in `blueprints/modules/a2ui_core.blueprint.md`, `allowDanglingReferences: false` and `allowOrphanComponents: false` (lines 893 to 898), and from the conformance suite, which runs every validator case "in strict mode" (`conformance/README.md`, line 18; `test_v10_topology_dangling_child_reference_error` and `test_v10_topology_orphaned_component_error` in `conformance/core/validator_v1_0.yaml`, lines 213 and 259).
 3. The specification text that has renderers carry on: `specification/v1_0/docs/a2ui_protocol.md`, lines 223 and 787.
 
 **Severity:** an agent on the SDK refuses, and retries, a turn whose drawn tree is whole. The refusal rests on blueprint and conformance rules that no passage of the v1.0 specification states, and that the protocol document contradicts for renderers. The platform's validator, also built on upstream's strict rules, accepts the same turn, so the two A2UIVerse tiers disagree on it.
@@ -1974,16 +1911,16 @@ No passage of the protocol document, `sdks_spec.md` or the v1.0 JSON schemas req
 
 ### Reproduction
 
-Linear's recorded beat 1, `linear/agent/recordings/beats/beat-1-my-issues.json` in the apps repo's `main` (converted to `1.0` at `3d2cacd`), checked against Linear's v1.0 catalog (`linear/linear-catalog/catalogs/v1.0/catalog.json`) on 2026-12-02. The beat is one turn with two paints of the surface `assigned-in-progress`:
+Linear's recorded beat 1, `linear/agent/recordings/beats/beat-1-my-issues.json` in the apps repo's `main` (converted to `1.0` at `3d2cacd`), checked against Linear's v1.0 catalog (`linear/linear-catalog/catalogs/v1.0/catalog.json`) on 2026-12-12. The beat is one turn with two paints of the surface `assigned-in-progress`:
 
 1. The first paint lists through the template `issue_row`, a `ListItem` whose `leading`, `child` and `trailing` name `row_priority`, `row_id`, `row_status`, `row_title`, `row_link` and `row_updated`. None of these is ever sent.
 2. The second paint replaces `list`'s `children` with `row_1`, `row_2` and `row_3`, each sent whole, so nothing reaches `issue_row` once the turn is applied.
 
 | Check | Paint 1 alone | The whole turn |
 | --- | --- | --- |
-| A2UIVerse's sdk validator (`createA2uiValidator`, the platform's `main`, over `@a2ui/web_core` 0.17.0) | one finding: `Component 'issue_row' references non-existent component 'row_priority' in field 'leading[0]' (Dangling reference 'row_priority' in component 'issue_row')` | no findings |
-| `a2ui-agent-sdk` 0.13.0, `validate_payload([catalog], turn)` | refused: `A2uiIntegrityError: Dangling reference: Component 'issue_row' references non-existent component 'row_title' in field 'child'` | refused, the same |
-| `a2ui-agent-sdk` 0.13.0, the whole turn with `issue_row`'s six children sent as `Text` in paint 1 | | refused: `A2uiIntegrityError: Component 'issue_row' is not reachable from 'root'` |
+| A2UIVerse's sdk validator (`createA2uiValidator`, the platform's `main`, over `@a2ui/web_core` 0.18.0) | one finding: `Component 'issue_row' references non-existent component 'row_priority' in field 'leading[0]' (Dangling reference 'row_priority' in component 'issue_row')` | no findings |
+| `a2ui-agent-sdk` 0.14.1, `validate_payload([catalog], turn)` | refused: `A2uiIntegrityError: Dangling reference: Component 'issue_row' references non-existent component 'row_title' in field 'child'` | refused, the same |
+| `a2ui-agent-sdk` 0.14.1, the whole turn with `issue_row`'s six children sent as `Text` in paint 1 | | refused: `A2uiIntegrityError: Component 'issue_row' is not reachable from 'root'` |
 
 The second paint alone, given the surface's catalog in `surface_catalog_ids`, is accepted.
 
@@ -1994,20 +1931,20 @@ Make the specification and the strict rules say the same thing.
 1. Either the v1.0 protocol document states what an agent's payload must satisfy: that every reference in a component the tree reaches resolves once the payload is applied. Then `validate_payload` judges the tree where the payload leaves it, leaving out a component a later copy of its parent stopped referencing.
 2. Or it states the stricter rule the blueprint and the conformance suite hold, every reference resolving and every component reachable, as a rule for agents beside the renderer's placeholders.
 
-Either way, the SDK's refusal and the text would agree. Pull request #4438, merged after `f30d0c1bf`, specifies the blueprint's default graph checks for streamed surfaces.
+Either way, the SDK's refusal and the text would agree. Pull request #4438, merged before `a56ea1b4f`, specifies the blueprint's default graph checks for streamed surfaces.
 
 A2UIVerse's validator judges a surface's tree once, where the payload leaves it, and leaves out a component a later copy of its parent stopped referencing (the SPEC §14 row added in task 21.10). Beat 1 is kept as recorded: it is the one surface of task-21.17 decision 7 that `main` refused and v1.0 accepts. The agent kit checks each paint with `validate_payload` (`agent-kit/src/a2ui_agent_kit/catalog.py`, line 269), so a turn shaped like beat 1 would be refused by Linear's agent and accepted by the platform.
 
 ### Prior art
 
 1. Issue [#3522](https://github.com/a2ui-project/a2ui/issues/3522) (closed 2026-10-23, as a P2 gap) reported `STRICT_VALIDATION` refusing a dangling reference during top-down streaming. Its last comment says `@a2ui/agent`'s `RendererState` streams under an in-progress config and "runs full topology checks at stream completion".
-2. Pull request [#4438](https://github.com/a2ui-project/a2ui/pull/4438) (merged 2026-12-02, after `f30d0c1bf`) specifies the default graph checks for streamed surfaces in the core blueprint.
+2. Pull request [#4438](https://github.com/a2ui-project/a2ui/pull/4438) (merged 2026-12-02, before `a56ea1b4f`) specifies the default graph checks for streamed surfaces in the core blueprint.
 
 None reports a reference refused in a component the tree no longer reaches, or the gap between the specification text and the strict rules. I searched "dangling reference agent", "dangling reference placeholder", "orphan component strict", "allowDanglingReferences", "skipping invalid references", "not reachable from root" and "validate_payload dangling", issues and pull requests, on 2026-11-29.
 
 ## 53. The Python agent guide reads a renderer's capabilities under v0.9's key, `a2uiClientCapabilities`, so a v1.0 renderer's `a2uiRendererCapabilities` is never found (python/a2ui_agent docs)
 
-**Component:** at `f30d0c1bf`, the commit `a2ui-agent-sdk` 0.13.0 was released from: `python/a2ui_agent/agent_development.md`. It names the key in prose (line 63) and in the section on calling remote A2A agents (line 665), and reads or writes `A2UI_CLIENT_CAPABILITIES_KEY` in five snippets: "4b. A2UI Extension Version Negotiation" (lines 240 and 247), and the snippets at lines 491 to 504, 621, 675 to 691 and 714 to 728.
+**Component:** at `a56ea1b4f`, the commit `a2ui-agent-sdk` 0.14.1 was released from: `python/a2ui_agent/agent_development.md`. It names the key in prose (line 63) and in the section on calling remote A2A agents (line 674), and reads or writes `A2UI_CLIENT_CAPABILITIES_KEY` in five snippets: "4b. A2UI Extension Version Negotiation" (lines 240 and 247), and the snippets at lines 500 to 513, 630, 684 to 700 and 723 to 737.
 
 **Severity:** documentation. An agent built from the guide for a v1.0 renderer finds no capabilities on any request and cannot create a processor. The SDK itself is right: `read_renderer_capabilities` reads `a2uiRendererCapabilities` for v1.0 and `a2uiClientCapabilities` for v0.8 and v0.9 (`python/a2ui_agent/src/a2ui/utils/renderer_capabilities.py`), and `a2ui-a2a`'s `renderer_capabilities_from_message` goes through it.
 
@@ -2021,7 +1958,7 @@ Upstream's site guide gets it right: "read `metadata.a2uiRendererCapabilities` (
 
 ### Reproduction
 
-`a2ui-agent-sdk` 0.13.0, `a2ui-a2a` 0.5.0 and `a2a-sdk` 0.3.26 on Python 3.14.3, run on 2026-12-02. An A2A message carries `metadata = {"a2uiRendererCapabilities": {"1.0": {"supportedCatalogIds": ["https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"]}}}`, as a v1.0 renderer sends it. The generator holds the v1.0 basic catalog.
+`a2ui-agent-sdk` 0.14.1, `a2ui-a2a` 0.5.0 and `a2a-sdk` 1.4.1 on Python 3.14.3, run on 2026-12-12. An A2A message carries `metadata = {"a2uiRendererCapabilities": {"1.0": {"supportedCatalogIds": ["https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"]}}}`, as a v1.0 renderer sends it. The generator holds the v1.0 basic catalog.
 
 1. The guide's step 4b, `(context.message.metadata or {}).get(A2UI_CLIENT_CAPABILITIES_KEY)`, gives `None`, and `generator.create_processor(None)` raises `A2uiCatalogError: Renderer capabilities are required to create a request processor.`
 2. `renderer_capabilities_from_message(message, ProtocolVersion.V1_0)` gives `{"1.0": {"supportedCatalogIds": [...]}}`, and the processor is created.
@@ -2034,13 +1971,13 @@ Weathervane, A2UIVerse's agent on LangGraph (`a2uiverse-apps/long-tail/weather/a
 
 ### Prior art
 
-Pull request [#4425](https://github.com/a2ui-project/a2ui/pull/4425) (merged 2026-12-01, after `f30d0c1bf`) aligns the `a2uiClientCapabilities` examples of the v0.9 and v0.9.1 protocol documents and the site's guides with the version-keyed schemas, and does not touch `python/a2ui_agent/agent_development.md`. Issue [#3494](https://github.com/a2ui-project/a2ui/issues/3494) (closed) reported the site's renderer guide naming `a2uiClientCapabilities` on its v1.0 tab. Issue [#2476](https://github.com/a2ui-project/a2ui/issues/2476) (open) is about the v0.9 format. None reports the Python agent guide. I searched "a2uiClientCapabilities" and "a2uiRendererCapabilities", issues and pull requests, on 2026-12-01.
+Pull request [#4425](https://github.com/a2ui-project/a2ui/pull/4425) (merged 2026-12-01, before `a56ea1b4f`) aligns the `a2uiClientCapabilities` examples of the v0.9 and v0.9.1 protocol documents and the site's guides with the version-keyed schemas, and does not touch `python/a2ui_agent/agent_development.md`. Issue [#3494](https://github.com/a2ui-project/a2ui/issues/3494) (closed) reported the site's renderer guide naming `a2uiClientCapabilities` on its v1.0 tab. Issue [#2476](https://github.com/a2ui-project/a2ui/issues/2476) (open) is about the v0.9 format. None reports the Python agent guide. I searched "a2uiClientCapabilities" and "a2uiRendererCapabilities", issues and pull requests, on 2026-12-01.
 
 ---
 
 ## 54. The basic catalog's `Modal` is modal to the page, and a host that shows several surfaces has no way to scope it (web_core basic catalog)
 
-**Component:** at `f30d0c1bf`, the commit `@a2ui/web_core` 0.17.0 was released from:
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 was released from:
 `typescript/core/web_core/src/universal/basic_catalog/components/Modal.ts`: the overlay in a native `<dialog>`
 (line 154), opened with `showModal()` (line 137), the dialog fixed over the viewport (lines 63 to 65), a click
 on the overlay closing it (line 161). At `7a776e7a4`, the commit 0.16.1 was released from, the same file: an
@@ -2094,7 +2031,7 @@ A seam the host supplies that scopes a `Modal` to the surface it belongs to: the
 surface, the host deciding what draws over what. A host that shows one surface supplies nothing and keeps
 today's page-wide modal.
 
-A2UIVerse takes the basic `Modal` as 0.17.0 releases it, modal to the whole canvas (task-22.2 decision 6).
+A2UIVerse takes the basic `Modal` as 0.18.0 releases it, modal to the whole canvas (task-22.2 decision 6).
 
 ### Prior art
 
@@ -2107,7 +2044,7 @@ several surfaces.
 
 ## 55. The agent SDKs' comments spell a v1.0 message's version, and a capabilities key, `v1.0`, where their code takes `1.0` alone (typescript/agents/a2ui_agent, python/a2ui_agent)
 
-**Component:** at `f30d0c1bf`, the commit `@a2ui/agent` 0.3.0 and `a2ui-agent-sdk` 0.13.0 were released from. In TypeScript, under `typescript/agents/a2ui_agent/src/utils/`: the doc comment of `validatePayload` in `validation.ts` (line 66), of `resolveCatalogs` in `catalog-resolver.ts` (line 254) and of `validateEnvelope` in `envelope-validation.ts` (line 106). In Python, `python/a2ui_agent/src/a2ui/utils/renderer_state.py`, lines 244 and 1063. Unchanged on `upstream/main` at `9c3b32bc9` (2026-12-03).
+**Component:** at `242488183`, the commit `@a2ui/agent` 0.4.0 was released from, and `a56ea1b4f`, the commit `a2ui-agent-sdk` 0.14.1 was released from. In TypeScript, under `typescript/agents/a2ui_agent/src/utils/`: the doc comment of `validatePayload` in `validation.ts` (line 54), of `resolveCatalogs` in `catalog-resolver.ts` (line 254) and of `validateEnvelope` in `envelope-validation.ts` (line 106). In Python, `python/a2ui_agent/src/a2ui/utils/renderer_state.py`, lines 303 and 1130. Unchanged on `upstream/main` at `fa2714706` (2026-12-12).
 
 **Severity:** documentation. A message or a capabilities object written as the comments say is refused.
 
@@ -2119,7 +2056,7 @@ The v1.0 schemas spell the version `1.0`: a message's `version` and the key of `
 
 ### Reproduction
 
-`@a2ui/agent` 0.3.0 and `@a2ui/web_core` 0.17.0 on Node 22.23.5, and `a2ui-agent-sdk` 0.13.0 on Python 3.14.3, run on 2026-12-03, against the v1.0 basic catalog:
+`@a2ui/agent` 0.4.0 and `@a2ui/web_core` 0.18.0 on Node 22.23.5, and `a2ui-agent-sdk` 0.14.1 on Python 3.14.3, run on 2026-12-12, against the v1.0 basic catalog:
 
 1. `validatePayload([basicCatalog], message)`, the message a `createSurface` with `"version": "1.0"`, accepts it. With `"version": "v1.0"` it throws `Message 0 states version 'v1.0', but the catalogs target 1.0, whose messages state '1.0'.` Python's `validate_payload` answers the same.
 2. `resolveCatalogs([new CatalogConfig(basicCatalog)], {"1.0": {supportedCatalogIds: [basicCatalog.id]}})` gives one catalog. With the key `"v1.0"` it throws `The renderer capabilities have no '1.0' entry, which the registered catalogs read.`
@@ -2136,7 +2073,7 @@ Searched "validatePayload v1.0 version comment" and "a2ui_agent v1.0 spelled" in
 
 ## 56. The universal contract fixes an entry's tag page-wide, so a host cannot draw two catalogs that give one tag (typescript/core/web_core/src/universal)
 
-**Component:** at `f30d0c1bf`, the commit `@a2ui/web_core` and `@a2ui/react` 0.17.0 were released from: `registerUniversalElement` in `typescript/core/web_core/src/universal/register_universal_element.ts`, which `WebComponentNode` in `typescript/renderers/react/src/web_component_node.tsx` and `renderA2uiNode` in `typescript/core/web_core/src/universal/render-a2ui-node.ts` call before they create an entry's `tagName`. Unchanged on `upstream/main` at `53a931343` (2026-12-04).
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 and `@a2ui/react` 0.17.1 were released from: `registerUniversalElement` in `typescript/core/web_core/src/universal/register_universal_element.ts`, which `WebComponentNode` in `typescript/renderers/react/src/web_component_node.tsx` and `renderA2uiNode` in `typescript/core/web_core/src/universal/render-a2ui-node.ts` call before they create an entry's `tagName`. Unchanged on `upstream/main` at `fa2714706` (2026-12-12).
 
 **Severity:** a second catalog's surface is not drawn. Any host whose surfaces can name more than one catalog meets it: a surface holds a default catalog and other available catalogs, and two catalogs, or two versions of one catalog, can give the same tag.
 
@@ -2148,7 +2085,7 @@ A `WebComponentImplementation` pairs a component's schema with a `tagName` and a
 
 ### Reproduction
 
-`@a2ui/web_core` 0.17.0 on Node 22.23.5 in jsdom 29.1.1, run on 2026-12-06:
+`@a2ui/web_core` 0.18.0 on Node 22.23.5 in jsdom 29.1.1, run on 2026-12-12:
 
 ```js
 import {registerUniversalElement} from '@a2ui/web_core/v1_0';
@@ -2158,7 +2095,7 @@ registerUniversalElement({name: 'StatCard', tagName: 'a2ui-stat-card', element: 
 registerUniversalElement({name: 'StatCard', tagName: 'a2ui-stat-card', element: VendorBStatCard});
 ```
 
-The first call defines the tag. The second throws `Custom element tag name collision for "a2ui-stat-card": attempted to register VendorBStatCard, but tag name is already registered with VendorAStatCard.` `@a2ui/react` 0.17.0 makes the same call in `WebComponentNode` as it draws each entry, so the second catalog's surface throws as it is drawn.
+The first call defines the tag. The second throws `Custom element tag name collision for "a2ui-stat-card": attempted to register VendorBStatCard, but tag name is already registered with VendorAStatCard.` `@a2ui/react` 0.17.1 makes the same call in `WebComponentNode` as it draws each entry, so the second catalog's surface throws as it is drawn.
 
 ### Fix
 
@@ -2167,32 +2104,6 @@ Let the host name the tag. A catalog gives each entry a tag and defines nothing;
 ### Prior art
 
 Searched "tag name collision", "scoped custom element registry" and "customElements.define tag name" in issues and pull requests on 2026-12-05: nothing reports it. Pull request 4601 (merged 2026-12-05) adds to the guide that `registerUniversalElement` throws `Custom element tag name collision` for unrelated classes, and proposes no way around it.
-
-## 57. The no-Lit example of the guide to universal components waits for a `context` that `@a2ui/react` never assigns (docs/site, authoring-universal-components.mdx)
-
-**Component:** at `f30d0c1bf`, `docs/site/src/content/docs/guides/authoring-universal-components.mdx`, its section on writing a universal component without Lit: `StatBadgeElement` has a `context` setter and no `node`. `@a2ui/react` 0.17.0's `WebComponentNode` (`typescript/renderers/react/src/web_component_node.tsx`) assigns `element.node = node` alone, and `A2uiWebComponentElement` in `@a2ui/web_core` marks `context` deprecated.
-
-**Severity:** documentation. An element written as the example is drawn empty under `@a2ui/react`, though the guide says it "works across Lit, React, and Angular".
-
-**Reported:** fixed upstream by pull request 4601, merged 2026-12-05 after the pin: the example takes `node`. Nothing to file.
-
-### Issue
-
-The example binds when its `context` setter is called, and `@a2ui/react` 0.17.0 never calls it: it assigns `node`, which carries the context. The element is created and connected, and its binder is never made.
-
-### Reproduction
-
-`apps/client/src/catalogs/universalCatalog.test.tsx`, "finding 57", in A2UIVerse, run on 2026-12-06: the example's element as the guide writes it, its schema cut to a label and a value, in a catalog drawn by `@a2ui/react` 0.17.0's `A2uiSurface` in jsdom 29.1.1. The element is assigned `node` and never `context`, and its text stays empty.
-
-### Fix
-
-The example takes the context from `node` too, as pull request 4601 has it. A2UIVerse's tag fixture (`packages/registry-snapshot/fixtures/tag-catalog/`) adds a `node` setter that hands the node's context to the guide's `context` setter.
-
-### Prior art
-
-Pull request 4601, "docs(web): update universal Web Components guide and React host docs", found on 2026-12-06 by searching "StatBadgeElement": its brief says the example "implemented only the deprecated `context` setter, which Lit, React, and Angular do not assign when mounting a `ComponentNode`". Its new example imports from `@a2ui/web_core/universal/host`, a subpath no release carries.
-
----
 
 ## 58. The guide to universal components names an import path and a function the 0.17.0 release does not give a catalog (docs/site, authoring-universal-components.mdx)
 
@@ -2225,7 +2136,7 @@ Searched the issues and pull requests of `a2ui-project/a2ui` for "universal/host
 
 ## 59. `formatDate` takes a TR35 pattern and writes `EEE` as the short weekday three times and a quoted literal as tokens (web_core, Python core, Dart core)
 
-**Component:** at `f30d0c1bf`, the commit `@a2ui/web_core` 0.17.0 was released from: `DATE_TOKENS` (line 351) and `executeFormatDate` (line 571) in `typescript/core/web_core/src/common/basic_functions.ts`; the same token list in `python/a2ui_core/src/a2ui/core/basic_catalog/v1_0/function_impls.py` (line 336) and `dart/a2ui_core/lib/src/basic_catalog/locale_formatting.dart` (line 113). Unchanged at `09ef3e628` and on `upstream/main`.
+**Component:** at `242488183`, the commit `@a2ui/web_core` 0.18.0 was released from: `DATE_TOKENS` (line 428) and `executeFormatDate` (line 650) in `typescript/core/web_core/src/common/basic_functions.ts`; the same token list in `python/a2ui_core/src/a2ui/core/basic_catalog/v1_0/function_impls.py` (line 358) and `dart/a2ui_core/lib/src/basic_catalog/locale_formatting.dart` (line 113). Unchanged on `upstream/main` at `fa2714706` (2026-12-12).
 
 **Severity:** a date drawn wrong. A pattern written by TR35, as the catalog describes it, draws `TueTueTue` for `EEE`, and the v1.0 basic catalog's own examples draw `'PMt'` where they write `'at'`.
 
@@ -2239,7 +2150,7 @@ web_core expands the tokens of a fixed list, `yyyy|yy|MMMM|MMM|MM|M|EEEE|E|dd|d|
 
 ### Reproduction
 
-`FormatDateImplementation` from `@a2ui/web_core` 0.17.0 on Node 22.23.5, run on 2026-12-11:
+`FormatDateImplementation` from `@a2ui/web_core` 0.18.0 on Node 22.23.5, run on 2026-12-12:
 
 | `format`                         | value                 | result                                   |
 | -------------------------------- | --------------------- | ---------------------------------------- |
