@@ -1148,7 +1148,9 @@ policy across the SDKs, and pull request [#3199](https://github.com/a2ui-project
 **Severity:** a deprecation no implementation can follow. An entry written with `view` alone, as the
 deprecation asks, does not type-check, and cast past the type it draws nothing.
 
-**Reported:** not filed.
+**Reported:** `a2ui-project/a2ui` issue
+[#4757](https://github.com/a2ui-project/a2ui/issues/4757), PR
+[#4758](https://github.com/a2ui-project/a2ui/pull/4758) (in review).
 
 ### Issue
 
@@ -1184,6 +1186,10 @@ Run on a surface created at `1.0` on 2026-12-12.
 The interface takes an entry carrying `view`, `render` or both, and the surface tells a React entry by
 either field.
 
+Pull request #4758 does this, and has `createComponentImplementation` and
+`createBinderlessComponentImplementation` return `render` typed as present, since they always set it, so
+code that reads `render` from a factory-made entry keeps compiling.
+
 A2UIVerse's shell catalog builds `Slot` and `Attribution` with `createComponentImplementation` and
 puts a `view` of its own in place of the one the factory returns, as its `Table` does, so the
 factory's `render` fills the field. That `render` draws the component from the binder's props and,
@@ -1194,8 +1200,8 @@ with no component id to name a press by, raises nothing.
 Pull request #3841 is the deprecation itself. No issue or pull request asks for `view` alone or
 reports `render` still required (searched "render deprecated view", "ReactComponentImplementation
 render", "view required render optional" and "deprecate render" on 2026-11-27). Pull request
-[#4431](https://github.com/a2ui-project/a2ui/pull/4431) (open) edits the interface's file and leaves
-both fields as they are.
+[#4431](https://github.com/a2ui-project/a2ui/pull/4431) (draft) lists the interface's file and
+`node-view.tsx` among its files but changes no lines in either.
 
 ---
 
