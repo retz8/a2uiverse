@@ -90,14 +90,14 @@ Upstream's [guide to universal components](https://github.com/a2ui-project/a2ui/
 
 ### The apps
 
-Thirteen apps live in their own repository, [`a2uiverse-apps`](https://github.com/retz8/a2uiverse-apps), which doesn't depend on this one: an app joins only through its agent card and its catalog.
+Thirteen apps live in their own repository, [`a2uiverse-apps`](https://github.com/retz8/a2uiverse-apps), which doesn't depend on this one: an app joins only through its agent card and its catalog. Every app speaks A2UI v1.0, over A2A 1.0, and most over A2A 0.3 too.
 
 1. **GitHub, Gmail, Google Calendar, CircleCI and Linear**, on their vendors' MCP servers, each in its product's own look.
 2. **Florin, Redletter and Gazetteer**, three travel apps, their catalogs in Angular, Svelte and Vue.
 3. **Shop A, Shop B and Shop C**, three mock stores. Shop C is written by hand in Go.
 4. **Weathervane and Shelfmark**, built without the apps' kit, on LangGraph and on Genkit.
 
-The [apps' README](https://github.com/retz8/a2uiverse-apps#apps) says what each answers about and how it's built.
+The [apps' README](https://github.com/retz8/a2uiverse-apps#apps) says what each answers about, its ports and how it's built.
 
 ## Try it
 
