@@ -7,7 +7,7 @@ A2UI asks: _how does an agent express UI?_\
 
 A2UIVerse is to A2UI agents what a browser is to websites: it draws UI from any A2UI agent, in markup it didn't write. Where a browser takes an address and shows one site, A2UIVerse takes a question and puts every app that holds part of the answer on one screen.
 
-A2UIVerse is a working proof, built on [A2UI](https://a2ui.org) v1.0 and [A2A](https://github.com/a2aproject/A2A) as they are released, of three claims: many agents can be coordinated on one screen, agents can be published to a marketplace and installed like apps, and an app's catalog can be written in any web framework.
+Built on [A2UI](https://a2ui.org) v1.0 and [A2A](https://github.com/a2aproject/A2A), it brings three things together: **multi-agent coordination**, many agents contributing to one screen; an **agent marketplace**, where agents are published and installed like apps; and **universal components**, an app's catalog written in any web framework.
 
 <p align="center">
   <img src="docs/images/composing-inbox.gif" width="800" alt="One question answered on one screen: the layout lands, Gmail, GitHub and Linear fill their slots, and a merged table puts them on one timeline">
@@ -98,11 +98,11 @@ A vendor keeps the framework and the design system it already has. An app's cata
   <em>"I'm in Kyoto from 29 April to 5 May 2027: what should I see, are there public holidays, and how much is 100 dollars in euros?" Gazetteer answers in Vue, Redletter in Svelte and Florin in Angular. The canvas stacks the three slots; here the top of each is placed side by side. A hand-built replay, <code>?beat=gazetteer</code>.</em>
 </p>
 
-Upstream's [guide to universal components](https://github.com/a2ui-project/a2ui/blob/242488183b11647f6d1b3c1e5be04def487b254a/docs/site/src/content/docs/guides/authoring-universal-components.mdx) says "Any class extending `HTMLElement` and implementing `A2uiWebComponentElement` works across Lit, React, and Angular". The three travel apps hold A2UIVerse to it with Angular, Vue and Svelte inside a React host. [More in the app install design record](docs/design/app-install.md).
+Upstream's [guide to universal components](https://github.com/a2ui-project/a2ui/blob/242488183b11647f6d1b3c1e5be04def487b254a/docs/site/src/content/docs/guides/authoring-universal-components.mdx) says "Any class extending `HTMLElement` and implementing `A2uiWebComponentElement` works across Lit, React, and Angular". Gazetteer, Redletter and Florin are such elements, written in Vue, Svelte and Angular and drawn inside a React host. [More in the app install design record](docs/design/app-install.md).
 
 ## The apps, built outside the platform
 
-The apps live in their own repository, [`a2uiverse-apps`](https://github.com/retz8/a2uiverse-apps), built as other vendors would build them. That repository may not depend on this one, and an app joins only through its agent card and its packed catalog, so nothing an app does is shared code with the platform. The apps differ on every axis an ecosystem of vendors would:
+The apps live in their own repository, [`a2uiverse-apps`](https://github.com/retz8/a2uiverse-apps), as another vendor's would be. That repository doesn't depend on this one: an app joins only through its agent card and its packed catalog. The apps differ in look, framework, transport, sign-in and what they're built with:
 
 | App             | Its look                  | Catalog in  | First path on its card | Sign-in              | Built with               |
 | --------------- | ------------------------- | ----------- | ---------------------- | -------------------- | ------------------------ |
@@ -120,7 +120,7 @@ The apps live in their own repository, [`a2uiverse-apps`](https://github.com/ret
 | Redletter       | its own                   | Svelte      | JSON-RPC at A2A 1.0    | none                 | the agent kit, in Python |
 | Gazetteer       | its own                   | Vue         | JSON-RPC at A2A 1.0    | none                 | the agent kit, in Python |
 
-The first path is the binding and the A2A version an app's card lists first, the one the platform takes; every kit agent answers all six. An app with nothing packed is drawn with the shell's own basic catalog. Upstream's restaurant finder, which neither repository holds, is the strongest case: it joined with no change to its code. What each app answers about and how to run it are in [the apps' README](https://github.com/retz8/a2uiverse-apps#apps).
+The first path is the binding and the A2A version an app's card lists first, the one the platform takes; every kit agent answers all six. An app with nothing packed is drawn with the shell's own basic catalog. Upstream's restaurant finder, which neither repository holds, joined with no change to its code. What each app answers about and how to run it are in [the apps' README](https://github.com/retz8/a2uiverse-apps#apps).
 
 ## Try it
 
