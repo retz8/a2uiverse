@@ -1,9 +1,7 @@
-<h1 align="center">A2UIVerse</h1>
+# A2UIVerse
 
-<p align="center">
-  <b>The application ecosystem for A2UI agents.</b><br>
-  Ask one question, and every app that holds part of the answer draws its own UI on one screen.
-</p>
+**The application ecosystem for A2UI agents.**\
+Ask one question, and every app that holds part of the answer draws its own UI on one screen.
 
 <p align="center">
   <a href="#what-it-does">What it does</a> · <a href="#try-it">Try it</a> · <a href="#bring-your-own-agent">Bring your own agent</a> · <a href="#how-it-works">How it works</a> · <a href="#working-on-a2uiverse">Working on it</a>
