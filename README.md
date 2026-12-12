@@ -4,10 +4,6 @@
 Ask one question, and every app that holds part of the answer draws its own UI on one screen.
 
 <p align="center">
-  <a href="#what-it-does">What it does</a> · <a href="#try-it">Try it</a> · <a href="#bring-your-own-agent">Bring your own agent</a> · <a href="#how-it-works">How it works</a> · <a href="#working-on-a2uiverse">Working on it</a>
-</p>
-
-<p align="center">
   <img src="docs/images/composing-inbox.gif" width="800" alt="One question answered on one screen: the layout lands, Gmail, GitHub and Linear fill their slots, and a merged table puts them on one timeline">
 </p>
 
