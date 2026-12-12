@@ -162,7 +162,12 @@ Start A2UIVerse with `pnpm dev`, and your agent wherever it runs.
 
 In A2UIVerse, open **Apps** (under Back and Trail), then **Publish**. Claim a publisher name, then give your app an id and the URL of your agent card. With nothing more, your app draws with A2UI's basic catalog.
 
-To draw with your own components, pack your catalog with [Stellify](packages/stellify/README.md) and give Publish the folder it writes.
+To draw with your own components, pack your catalog with [Stellify](packages/stellify/README.md) and give Publish the folder it writes. Stellify installs from this repo, in your catalog package:
+
+```bash
+pnpm add -D "github:retz8/a2uiverse#86d4813fb8492e950561e7875bf560a5917b804e&path:packages/stellify"
+pnpm build && pnpm exec stellify pack    # writes dist/artifact/
+```
 
 ### 3. Ask for it
 
